@@ -1,38 +1,38 @@
 {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "contents": [
     {
-      "id": "prog-2026-11-28",
-      "date": "2026-11-28",
-      "title": "数组三剑客：map、filter 与 reduce",
-      "summary": "掌握 JavaScript 中最常用的三个数组方法，用声明式写法替代 for 循环，一次搞定数据的转换、筛选与汇总。",
-      "difficulty": "初级",
-      "concept": "在日常开发中，我们 80% 的数组操作都逃不出三类场景：把一个数组「变成」另一个数组（转换）、从数组中「挑出」满足条件的元素（筛选）、把数组「汇总」成一个值（聚合）。JavaScript 为这三类场景提供了三个内置方法：map、filter 和 reduce，它们统称为「函数式数组方法」，是每个前端开发者必须熟练掌握的基本功。\n\nmap 的作用是「一一映射」：它遍历原数组的每个元素，执行你提供的回调函数，并把每次的返回值收集到一个新数组里。关键点有三个：第一，它一定返回一个新数组，不会修改原数组（这叫「不可变性」，是避免 bug 的好习惯）；第二，新数组的长度与原数组完全相同；第三，回调函数必须写 return，否则新数组里全是 undefined——这是新手最常见的坑。\n\nfilter 的作用是「筛选」：回调函数需要返回一个布尔值，为 true 的元素会被保留到新数组中。它的返回值同样是一个新数组，但长度通常小于等于原数组。判断条件要写得明确，比如 price > 100 而不是 price，虽然 JS 会自动做真假转换，但显式写布尔表达式可读性更好。\n\nreduce 的作用是「累加 / 汇总」：它把整个数组「压缩」成一个值，比如求和、求最大值、拼接字符串，甚至把数组转成对象或 Map。它的回调有两个参数：第一个是「累加器」（accumulator，也就是上一次计算的结果），第二个是当前元素。reduce 还需要第二个参数作为累加器的「初始值」，初学者一定要养成写初始值的习惯——不写初始值时，空数组调用 reduce 会直接抛出 TypeError。\n\n在真实项目里，我们几乎总是把它们链式组合起来：先 filter 过滤掉脏数据，再 map 转换成视图需要的格式，最后 reduce 汇总成统计结果。例如订单列表页面要展示「高价值商品的总金额」，一行链式调用就完成了。相比 for 循环，这种写法意图更清晰、更不容易出错，也更方便做单元测试。\n\n性能方面有个实用经验：链式调用中每一步都会创建一个中间数组，对于普通业务列表（几千条以内）完全可以忽略；但如果要处理几万条以上的数据或在高频渲染中使用，就应当减少链长度，或者改用 for...of 一次性完成，避免不必要的内存分配。",
+      "id": "prog-2026-11-29",
+      "date": "2026-11-29",
+      "title": "Next.js Server Actions：在 App Router 中用函数调用完成数据变更",
+      "summary": "掌握 Server Actions 的工作原理、useActionState 表单状态管理，以及 revalidatePath 驱动的缓存更新全流程。",
+      "difficulty": "中级",
+      "concept": "Server Actions 是 Next.js 14 之后引入的「服务端函数」能力：你在文件顶部加一行 'use server'，导出的异步函数就能像普通函数一样在客户端组件里被调用，但实际执行发生在服务器进程内。它的本质是 Next.js 自动为这个函数生成了一个 POST 端点，把参数序列化后通过 RPC 形式发过去，执行完毕再把结果序列化回来。因此你不需要手写 /api/todos 路由、不需要写 fetch、不需要处理 loading / error 状态的胶水代码——表单提交、乐观更新、错误处理都在同一套 React 心智模型里完成。\n\nServer Actions 最常见的入口是 HTML <form> 的 action 属性。配合原生的 form 元素，你甚至可以做到「无 JavaScript 也能提交」（渐进增强）：Next.js 会自动把服务端函数编译进表单，未 hydration 时表单直接以原生 POST 提交。这也是它和传统 REST 接口相比最大的工程价值：表单逻辑写一次，交互体验与无 JS 回退都天然获得。\n\n表单状态管理推荐使用 React 19 / Next.js 提供的 useActionState（旧名 useFormState）。它把 action 包装一层，返回 [state, formAction, isPending]：state 是上一次 action 返回的对象，可用来展示服务端校验错误；formAction 是绑定给 <form action> 的新函数；isPending 是 React 自动追踪的提交中状态，可以直接驱动按钮的 disabled 与文案，无需自己写 useState + useEffect。\n\n最容易被忽略、也最容易在线上出 bug 的一点是缓存失效。Server Action 修改数据库后，Next.js 的 Router Cache 与 Data Cache 不会自动变脏，页面上仍然显示旧数据。必须显式调用 revalidatePath('/todos')（或 revalidateTag）来标记路径失效；如果目标是让当前页面立刻跳回最新状态，还可以在 action 末尾调用 redirect()。少了这一步，你本地开发时一切正常，上线后就会看到「提交成功但列表不刷新」的经典问题。\n\n工程实践上的几条经验：第一，服务端函数里务必要做参数校验与权限校验，因为 action 的 URL 可能被构造请求直接调用，客户端传来的任何数据都不可信；第二，不要在 Server Action 里访问浏览器 API（window、localStorage），它运行在 Node/Edge 运行时；第三，把 action 拆到独立的 'use server' 文件中比写在组件内更利于测试和复用；第四，try/catch 后返回结构化的 { ok: false, message } 而不是抛异常，前端才能优雅展示错误而不触发 Error Boundary。第五，Server Actions 适合 CRUD 类的表单型变更；对于高频读取、分页查询，仍建议用 Server Components + fetch 或 React Query 承担。",
       "codeExample": {
-        "language": "JavaScript",
-        "code": "// 模拟一组订单数据（实际项目中通常来自接口返回）\nconst orders = [\n  { id: 1, product: '键盘',   price: 299,  quantity: 2 },\n  { id: 2, product: '鼠标',   price: 99,   quantity: 3 },\n  { id: 3, product: '显示器', price: 1299, quantity: 1 },\n  { id: 4, product: '耳机',   price: 199,  quantity: 4 },\n];\n\n// 1. map：把每条订单映射成一段展示文案（生成等长的新数组）\nconst descriptions = orders.map((order) => `${order.product} x${order.quantity}`);\nconsole.log(descriptions);\n// [ '键盘 x2', '鼠标 x3', '显示器 x1', '耳机 x4' ]\n\n// 2. filter：挑出单价超过 100 元的订单\nconst expensive = orders.filter((order) => order.price > 100);\nconsole.log(expensive.length); // 3\n\n// 3. 链式组合：先筛选贵重商品，再算出每单的小计（price * quantity）\nconst expensiveTotals = orders\n  .filter((order) => order.price > 100)\n  .map((order) => order.price * order.quantity);\nconsole.log(expensiveTotals); // [ 598, 1299, 796 ]\n\n// 4. reduce：把所有订单汇总成一个总金额\nconst totalAmount = orders.reduce(\n  (sum, order) => sum + order.price * order.quantity,\n  0 // 累加器初始值，务必显式书写\n);\nconsole.log(totalAmount); // 2990\n\n// 5. reduce 也能做统计：计算所有商品的总件数\nconst totalQuantity = orders.reduce((sum, order) => sum + order.quantity, 0);\nconsole.log(totalQuantity); // 10\n\n// 验证：原数组没有被修改（map/filter/reduce 都是非破坏性的）\nconsole.log(orders.length); // 4",
-        "explanation": "第 1 段定义了一个订单数组，模拟后端返回的数据结构。\n\n`orders.map((order) => ...)` 遍历每个订单，返回模板字符串，最终得到长度为 4 的新数组 `descriptions`；注意箭头函数的返回值就是回调的返回值。\n\n`orders.filter((order) => order.price > 100)` 中回调返回布尔值，只有价格大于 100 的键盘、显示器、耳机被保留，所以 `expensive.length` 是 3。\n\n链式调用先 filter 后 map：filter 得到 3 条贵重订单，再对每条计算小计，得到 `[598, 1299, 796]`（299*2、1299*1、199*4）。\n\n`reduce` 的回调中 `sum` 是累加器，`order` 是当前元素，返回值会作为下一轮的 `sum`；第二个参数 `0` 是初始值，保证累加从 0 开始，也保证空数组不出错。总金额 = 598 + 297 + 1299 + 796 = 2990。\n\n最后一行打印 `orders.length` 验证原数组未被改动，体现这些方法的不可变性。"
+        "language": "TypeScript (Next.js App Router)",
+        "code": "// =========================================================\n// 1) app/actions/todo.ts —— 服务端函数（注意顶部 'use server'）\n// =========================================================\n'use server';\n\nimport { revalidatePath } from 'next/cache';\nimport { redirect } from 'next/navigation';\nimport { z } from 'zod';\nimport { db } from '@/lib/db'; // 假设的数据库客户端\n\n// 用 zod 做输入校验：永远不要信任客户端传来的数据\nconst TodoSchema = z.object({\n  title: z.string().min(1, '标题不能为空').max(100),\n});\n\nexport type ActionState = {\n  ok: boolean;\n  message?: string;\n  errors?: Record<string, string[]>;\n};\n\n// useActionState 要求 action 的第一个参数是「上一次的 state」\nexport async function createTodo(\n  prevState: ActionState,\n  formData: FormData,\n): Promise<ActionState> {\n  // 1) 校验\n  const parsed = TodoSchema.safeParse({\n    title: String(formData.get('title') ?? '').trim(),\n  });\n\n  if (!parsed.success) {\n    return {\n      ok: false,\n      message: '校验失败',\n      errors: parsed.error.flatten().fieldErrors,\n    };\n  }\n\n  // 2) 写入数据库（真实项目在这里还要做 session 权限校验）\n  try {\n    await db.todo.create({ data: { title: parsed.data.title } });\n  } catch (e) {\n    return { ok: false, message: '写入失败，请稍后重试' };\n  }\n\n  // 3) 关键一步：让 /todos 路由的缓存失效，页面才会显示新数据\n  revalidatePath('/todos');\n\n  // 4) 返回新的表单状态（可用于清空提示、展示成功文案）\n  return { ok: true, message: '创建成功' };\n}\n\n// 也支持不走表单、直接从客户端调用（例如删除按钮）\nexport async function deleteTodo(id: string): Promise<void> {\n  await db.todo.delete({ where: { id } });\n  revalidatePath('/todos');\n}\n\n// =========================================================\n// 2) app/todos/page.tsx —— 服务端组件负责读取数据\n// =========================================================\n// import { db } from '@/lib/db';\n// import { TodoForm } from './todo-form';\n//\n// export default async function TodoPage() {\n//   const todos = await db.todo.findMany({ orderBy: { createdAt: 'desc' } });\n//   return (\n//     <main>\n//       <h1>待办事项</h1>\n//       <TodoForm />\n//       <ul>{todos.map(t => <li key={t.id}>{t.title}</li>)}</ul>\n//     </main>\n//   );\n// }\n\n// =========================================================\n// 3) app/todos/todo-form.tsx —— 客户端组件负责交互\n// =========================================================\n'use client';\n\nimport { useActionState, useRef, useEffect } from 'react';\nimport { createTodo, type ActionState } from '@/app/actions/todo';\n\nconst initialState: ActionState = { ok: false };\n\nexport function TodoForm() {\n  // state = 上一次 action 的返回值；formAction = 绑定到 <form>；isPending = 提交中\n  const [state, formAction, isPending] = useActionState(createTodo, initialState);\n\n  // 提交成功后清空输入框\n  const formRef = useRef<HTMLFormElement>(null);\n  useEffect(() => {\n    if (state.ok) formRef.current?.reset();\n  }, [state]);\n\n  return (\n    <form ref={formRef} action={formAction}>\n      <label htmlFor=\"title\">标题</label>\n      <input id=\"title\" name=\"title\" disabled={isPending} />\n\n      <button type=\"submit\" disabled={isPending}>\n        {isPending ? '提交中…' : '添加'}\n      </button>\n\n      {state.message && (\n        <p role=\"status\" style={{ color: state.ok ? 'green' : 'crimson' }}>\n          {state.message}\n        </p>\n      )}\n    </form>\n  );\n}\n",
+        "explanation": "【文件 1 · app/actions/todo.ts】顶部的 'use server' 让整个模块成为 Server Action 集合。createTodo 接收 (prevState, formData)，这是 useActionState 的约定签名。流程为：先用 zod 校验输入并返回结构化错误 → try/catch 中写数据库 → 调用 revalidatePath('/todos') 让该路由的缓存失效 → 返回新的 ActionState。注意它返回对象而不是抛异常，前端就能平滑展示错误。\n\n【文件 2 · app/todos/page.tsx】一个 async 服务端组件直接 await 数据库查询渲染列表，这一步永远发生在服务器，不会把查询逻辑暴露给客户端。Server Action 修改数据后 revalidatePath 会让这个组件在下一次请求时重新执行，从而拿到最新列表。\n\n【文件 3 · app/todos/todo-form.tsx】客户端组件用 useActionState(createTodo, initialState) 得到三元组。formAction 传给 <form action>，Next.js 会自动做渐进增强：即使 JS 未加载也能提交。isPending 由 React 追踪，用来禁用按钮并切换文案，避免重复提交。useEffect 监听 state.ok 为 true 时 formRef.current.reset() 清空输入框。\n\n【整体数据流】用户点击提交 → React 调用 createTodo（实际发起内部 RPC POST）→ 服务端校验并写库 → revalidatePath 标记缓存失效 → action 返回新 state → React 更新 UI → 路由刷新拉取最新列表。全程没有手写 fetch 或 useState loading。"
       },
       "keyPoints": [
-        "map 用于「一一转换」，返回等长新数组，回调必须有 return，否则新数组全是 undefined",
-        "filter 用于「筛选」，回调返回布尔值，返回的新数组长度小于等于原数组",
-        "reduce 用于「汇总」，把数组压缩成一个值，务必显式传入累加器初始值（如 0、[]、{}）",
-        "map / filter / reduce 都不会修改原数组，遵循不可变数据思想，可放心链式组合",
-        "链式调用可读性好但会创建中间数组，超大数据量（数万条以上）时考虑用 for...of 一次遍历完成"
+        "'use server' 声明的异步函数运行在服务器，客户端调用它本质上是一次自动生成的 POST RPC 请求",
+        "useActionState 返回 [state, formAction, isPending]，把校验错误、提交态、表单绑定统一在一个 Hook 里解决",
+        "修改数据后必须调用 revalidatePath / revalidateTag，否则 Router Cache 会导致页面显示旧数据",
+        "Server Action 的入参不可信，必须在服务端做校验与鉴权（zod 是常用方案）",
+        "action 中应返回结构化状态对象而非抛异常，并避免访问 window 等浏览器 API"
       ],
       "exercise": {
-        "description": "给定一组学生成绩对象 `const students = [{ name: '小明', score: 85 }, { name: '小红', score: 92 }, { name: '小刚', score: 58 }, { name: '小丽', score: 76 }];`，请用一行链式调用完成：先筛选出及格（score >= 60）的学生，再提取他们的姓名得到新数组，并打印结果；然后用 reduce 计算全班的平均分（保留一位小数）。",
-        "hint": "第一部分用 `students.filter(...).map(...)`，注意 map 的回调返回 `student.name`；第二部分用 `students.reduce((sum, s) => sum + s.score, 0) / students.length`，最后用 `toFixed(1)` 保留一位小数。验证一下结果：及格者姓名应为 ['小明','小红','小丽']，平均分 77.8。",
+        "description": "实现一个「评论发布」功能：包含 app/actions/comment.ts（createComment 服务端函数，校验 1~200 字、写入数据库、revalidatePath('/posts/[id]')）和客户端表单组件（使用 useActionState，提交中禁用按钮、成功后清空输入框、失败时展示服务端返回的错误信息）。要求：即使用户关闭 JavaScript，表单依然能提交成功。",
+        "hint": "把 action 的签名定为 (prevState: ActionState, formData: FormData)，注意 revalidatePath 接收的动态路由需要用实际路径或传入 dynamic 参数；错误信息统一放在返回对象的 errors 字段里，渲染时读取 state.errors.content。清空输入框可在 useEffect 中监听 state.ok 触发 form.reset()。",
         "challenges": [
           {
             "id": "ch-1",
             "type": "fillBlank",
-            "question": "补全代码，把价格数组中的每个价格翻倍后求总和。",
-            "codeContext": "const prices = [10, 20, 30];\nconst total = prices\n  .____((price) => price * 2)\n  .____((sum, price) => sum + price, 0);\nconsole.log(total); // 120",
+            "question": "补全代码：在 Server Action 修改数据库后，需要调用 Next.js 提供的函数让路由缓存失效。",
+            "codeContext": "import { ______ } from 'next/cache';\n\nexport async function createComment(prev, formData) {\n  await db.comment.create({ data: { content: String(formData.get('content')) } });\n  ______(`/posts/${postId}`);\n  return { ok: true };\n}",
             "segments": [
               {
                 "type": "text",
-                "content": "const prices = [10, 20, 30];\nconst total = prices\n  .",
+                "content": "import { ",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -40,18 +40,18 @@
               {
                 "type": "blank",
                 "content": null,
-                "placeholder": "[选择方法]",
+                "placeholder": "[填入函数名]",
                 "options": [
-                  "map",
-                  "filter",
-                  "reduce",
-                  "forEach"
+                  "revalidatePath",
+                  "refreshPath",
+                  "invalidateCache",
+                  "clearCache"
                 ],
-                "correctAnswer": "map"
+                "correctAnswer": "revalidatePath"
               },
               {
                 "type": "text",
-                "content": "((price) => price * 2)\n  .",
+                "content": " } from 'next/cache';\n\nexport async function createComment(prev, formData) {\n  await db.comment.create({ data: { content: String(formData.get('content')) } });\n  ",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -59,56 +59,56 @@
               {
                 "type": "blank",
                 "content": null,
-                "placeholder": "[选择方法]",
+                "placeholder": "[填入函数名]",
                 "options": [
-                  "map",
-                  "filter",
-                  "reduce",
-                  "forEach"
+                  "revalidatePath",
+                  "router.refresh",
+                  "revalidate",
+                  "reload"
                 ],
-                "correctAnswer": "reduce"
+                "correctAnswer": "revalidatePath"
               },
               {
                 "type": "text",
-                "content": "((sum, price) => sum + price, 0);\nconsole.log(total); // 120",
+                "content": "(`/posts/${postId}`);\n  return { ok: true };\n}",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
               }
             ],
             "options": null,
-            "correctAnswer": "map, reduce",
-            "explanation": "第一步需要把每个价格「转换」成两倍，属于一一映射，用 map 得到 [20, 40, 60]；第二步需要把数组「汇总」成一个总和，用 reduce 并传入初始值 0，得到 120。filter 是筛选、forEach 无返回值，都不能用于这两步。"
+            "correctAnswer": "revalidatePath",
+            "explanation": "revalidatePath 从 next/cache 导入，用来标记指定路由的缓存失效。缺少这一步时，Server Action 修改了数据库但页面仍显示旧数据——这是 Server Actions 最高频的线上 bug。如果使用了 fetch 的 tag 体系，对应函数是 revalidateTag。"
           },
           {
             "id": "ch-2",
             "type": "multipleChoice",
-            "question": "关于 map 方法，下面哪个说法是正确的？",
-            "codeContext": "const nums = [1, 2, 3];\nconst result = nums.map((n) => n * 2);",
+            "question": "关于 useActionState(action, initialState) 的返回值，下列说法正确的是？",
+            "codeContext": "'use client';\nconst [state, formAction, isPending] = useActionState(createTodo, { ok: false });",
             "segments": null,
             "options": [
-              "map 会直接修改原数组 nums，并返回 undefined",
-              "map 返回一个新数组，长度与原数组相同，原数组不变",
-              "map 返回的数组长度一定比原数组短",
-              "map 的回调函数不需要返回值，也能得到正确结果"
+              "state 是 action 执行后返回的值，formAction 是绑定到 <form action> 的新 action，isPending 表示是否正在提交",
+              "state 是组件的本地 useState，formAction 是原始 action，isPending 需要手动维护",
+              "返回值是 [isPending, action, state]，顺序与 Hook 文档相反",
+              "useActionState 只能在服务端组件中使用，客户端组件应改用 useState"
             ],
-            "correctAnswer": "map 返回一个新数组，长度与原数组相同，原数组不变",
-            "explanation": "map 是非破坏性方法：它遍历每个元素并收集回调的返回值，生成一个与原数组等长的新数组，原数组保持不变。如果回调忘记 return，新数组中会是 undefined（而不是长度变短），这正是 map 与 filter 的核心区别。"
+            "correctAnswer": "state 是 action 执行后返回的值，formAction 是绑定到 <form action> 的新 action，isPending 表示是否正在提交",
+            "explanation": "useActionState 包装了原始 action：第一次调用 state 为 initialState，之后为 action 的返回值；formAction 需要传给 <form action={formAction}>；isPending 由 React 自动追踪提交状态，可直接用于禁用按钮。注意它必须在客户端组件（'use client'）中使用。"
           },
           {
             "id": "ch-3",
             "type": "codePrediction",
-            "question": "运行下面的代码，控制台会输出什么？",
-            "codeContext": "const nums = [1, 2, 3, 4, 5];\nconst result = nums\n  .filter((n) => n % 2 === 0)\n  .map((n) => n * 10);\nconsole.log(result);",
+            "question": "在下面的代码中，点击按钮后控制台（浏览器）与服务端终端分别会输出什么？",
+            "codeContext": "// app/actions/greet.ts\n'use server';\nexport async function greet(name: string) {\n  console.log('[server]', name);\n  return `Hello ${name}`;\n}\n\n// app/page.tsx（客户端组件）\n'use client';\nimport { greet } from './actions/greet';\n\nexport default function Page() {\n  return (\n    <button onClick={async () => {\n      const msg = await greet('Neo');\n      console.log('[client]', msg);\n    }}>\n      Click\n    </button>\n  );\n}",
             "segments": null,
             "options": [
-              "[ 10, 20, 30, 40, 50 ]",
-              "[ 20, 40 ]",
-              "[ 1, 3, 5 ]",
-              "[ 2, 4 ]"
+              "浏览器输出 [client] Hello Neo，服务端终端输出 [server] Neo",
+              "浏览器输出 [server] Neo 与 [client] Hello Neo，服务端无输出",
+              "浏览器输出 [client] undefined，因为 Server Action 不能返回值",
+              "浏览器与服务端都输出 [server] Neo 和 [client] Hello Neo"
             ],
-            "correctAnswer": "[ 20, 40 ]",
-            "explanation": "链式调用从左到右执行：先 filter 保留偶数，得到 [2, 4]；再对 [2, 4] 执行 map 把每个元素乘以 10，得到 [20, 40]。注意 map 是在 filter 的结果上执行，而不是在原数组上执行，所以奇数项不会出现在结果中。"
+            "correctAnswer": "浏览器输出 [client] Hello Neo，服务端终端输出 [server] Neo",
+            "explanation": "greet 虽然在客户端组件里被像普通函数一样调用，但 'use server' 使其体在服务器执行，因此 console.log('[server]', ...) 出现在服务端终端。返回值被序列化后传回客户端，await 拿到 'Hello Neo'，于是浏览器输出 [client] Hello Neo。这也说明：Server Action 的返回值必须可序列化。"
           }
         ]
       }
