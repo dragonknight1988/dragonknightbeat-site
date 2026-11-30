@@ -1,38 +1,39 @@
 {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "contents": [
     {
-      "id": "prog-2026-11-29",
-      "date": "2026-11-29",
-      "title": "Next.js Server Actions：在 App Router 中用函数调用完成数据变更",
-      "summary": "掌握 Server Actions 的工作原理、useActionState 表单状态管理，以及 revalidatePath 驱动的缓存更新全流程。",
+      "id": "prog-2026-11-30",
+      "date": "2026-11-30",
+      "title": "AsyncLocalStorage：在异步调用链中传递请求上下文（Node.js / Deno）",
+      "summary": "用 AsyncLocalStorage 实现 traceId / 请求作用域上下文，让任意深度的异步代码都能读到当前请求的数据，而不用层层透传参数。",
       "difficulty": "中级",
-      "concept": "Server Actions 是 Next.js 14 之后引入的「服务端函数」能力：你在文件顶部加一行 'use server'，导出的异步函数就能像普通函数一样在客户端组件里被调用，但实际执行发生在服务器进程内。它的本质是 Next.js 自动为这个函数生成了一个 POST 端点，把参数序列化后通过 RPC 形式发过去，执行完毕再把结果序列化回来。因此你不需要手写 /api/todos 路由、不需要写 fetch、不需要处理 loading / error 状态的胶水代码——表单提交、乐观更新、错误处理都在同一套 React 心智模型里完成。\n\nServer Actions 最常见的入口是 HTML <form> 的 action 属性。配合原生的 form 元素，你甚至可以做到「无 JavaScript 也能提交」（渐进增强）：Next.js 会自动把服务端函数编译进表单，未 hydration 时表单直接以原生 POST 提交。这也是它和传统 REST 接口相比最大的工程价值：表单逻辑写一次，交互体验与无 JS 回退都天然获得。\n\n表单状态管理推荐使用 React 19 / Next.js 提供的 useActionState（旧名 useFormState）。它把 action 包装一层，返回 [state, formAction, isPending]：state 是上一次 action 返回的对象，可用来展示服务端校验错误；formAction 是绑定给 <form action> 的新函数；isPending 是 React 自动追踪的提交中状态，可以直接驱动按钮的 disabled 与文案，无需自己写 useState + useEffect。\n\n最容易被忽略、也最容易在线上出 bug 的一点是缓存失效。Server Action 修改数据库后，Next.js 的 Router Cache 与 Data Cache 不会自动变脏，页面上仍然显示旧数据。必须显式调用 revalidatePath('/todos')（或 revalidateTag）来标记路径失效；如果目标是让当前页面立刻跳回最新状态，还可以在 action 末尾调用 redirect()。少了这一步，你本地开发时一切正常，上线后就会看到「提交成功但列表不刷新」的经典问题。\n\n工程实践上的几条经验：第一，服务端函数里务必要做参数校验与权限校验，因为 action 的 URL 可能被构造请求直接调用，客户端传来的任何数据都不可信；第二，不要在 Server Action 里访问浏览器 API（window、localStorage），它运行在 Node/Edge 运行时；第三，把 action 拆到独立的 'use server' 文件中比写在组件内更利于测试和复用；第四，try/catch 后返回结构化的 { ok: false, message } 而不是抛异常，前端才能优雅展示错误而不触发 Error Boundary。第五，Server Actions 适合 CRUD 类的表单型变更；对于高频读取、分页查询，仍建议用 Server Components + fetch 或 React Query 承担。",
+      "concept": "在服务端开发中最常见的一个痛点是：一个 HTTP 请求进来后，会触发一长串异步操作（查数据库、调用下游 RPC、写日志、抛错重试），而日志里最需要的 traceId、userId、租户 ID 这类\"请求级上下文\"，却必须一层一层作为参数手工传递。只要漏传一层，日志就断链；如果中间夹了一个第三方库回调（比如连接池、定时器），参数根本传不进去。AsyncLocalStorage（简称 ALS）就是 Node.js 官方给出的答案：它基于 async_hooks / AsyncContextFrame，会自动把一个对象绑定到\"当前异步调用链\"上，在这条链上启动的任何 Promise、setTimeout、事件回调都能通过 getStore() 取回来，而并发的其他请求完全隔离。\n\n核心 API 只有两个：als.run(store, callback) 用来在某个作用域内\"注入\"上下文并执行回调；als.getStore() 用来读取当前上下文。注意 run 的作用域是基于异步调用链的词法继承：在 run 回调内部启动的所有后代异步任务都会继承这份 store，但 run 回调之外的代码（包括同时处理的另一个请求）读到的是它自己的 store 或 undefined。store 本身是引用，你可以直接改（比如请求中途补充 userId），同一作用域内的后续 await 都能看到最新值；但这也意味着不要往 store 里塞大对象，否则容易造成内存滞留。\n\n工程实践上，ALS 最经典的用法就是分布式追踪的\"隐形 MDC\"。在 HTTP 入口中间件里调用 als.run({ traceId, userId }, next)，然后封装一个 logger.info()，内部自动带上 store 里的 traceId。这样业务代码零侵入：你写 controller、service、dao，完全不需要关心 traceId 怎么传，日志聚合系统（ELK / Loki / OpenTelemetry）却能拿到完整链路。同理还可以做\"请求作用域的依赖注入\"——比如每个请求独立的数据库事务对象、限流计数器、语言/时区偏好。\n\n跨运行时方面：Node.js 从 12.17 起稳定支持，通过 node:async_hooks 引入；Deno 同样支持 node:async_hooks 里的 AsyncLocalStorage（Deno Deploy 上也可用，但早期版本对 async_hooks 的性能开销做过特殊处理）。如果你希望代码同时跑在 Node 和 Deno，推荐统一写成 import { AsyncLocalStorage } from 'node:async_hooks'，两边都能解析，属于最省心的兼容写法。另外值得一提的是，Node 24+ 正在用新的 AsyncContextFrame（--experimental-async-context-frame）替代旧的 async_hooks 实现，API 不变但开销大幅降低；OpenTelemetry 的 Node SDK 底层也是靠 ALS 把 trace context 自动传播下去的。\n\n最后是几个踩坑提醒。第一，永远优先用 run() 而不是 enterWith()：enterWith 会修改\"当前执行上下文\"，影响范围容易失控，只适合日志中间件这类入口场景。第二，ALS 不是万能药，CPU 密集或超大量级的异步链上它有可观测的性能成本（旧实现单次 run 大约几百纳秒到几微秒），超高 QPS 服务建议实测后再全量铺开。第三，上下文穿越 EventEmitter、连接池、worker_threads 边界时可能丢失，必要时用 AsyncResource.bind() 手动绑定。第四，store 里只放\"轻量、请求级\"的数据，绝不要放 Buffer、Socket、大数组。",
       "codeExample": {
-        "language": "TypeScript (Next.js App Router)",
-        "code": "// =========================================================\n// 1) app/actions/todo.ts —— 服务端函数（注意顶部 'use server'）\n// =========================================================\n'use server';\n\nimport { revalidatePath } from 'next/cache';\nimport { redirect } from 'next/navigation';\nimport { z } from 'zod';\nimport { db } from '@/lib/db'; // 假设的数据库客户端\n\n// 用 zod 做输入校验：永远不要信任客户端传来的数据\nconst TodoSchema = z.object({\n  title: z.string().min(1, '标题不能为空').max(100),\n});\n\nexport type ActionState = {\n  ok: boolean;\n  message?: string;\n  errors?: Record<string, string[]>;\n};\n\n// useActionState 要求 action 的第一个参数是「上一次的 state」\nexport async function createTodo(\n  prevState: ActionState,\n  formData: FormData,\n): Promise<ActionState> {\n  // 1) 校验\n  const parsed = TodoSchema.safeParse({\n    title: String(formData.get('title') ?? '').trim(),\n  });\n\n  if (!parsed.success) {\n    return {\n      ok: false,\n      message: '校验失败',\n      errors: parsed.error.flatten().fieldErrors,\n    };\n  }\n\n  // 2) 写入数据库（真实项目在这里还要做 session 权限校验）\n  try {\n    await db.todo.create({ data: { title: parsed.data.title } });\n  } catch (e) {\n    return { ok: false, message: '写入失败，请稍后重试' };\n  }\n\n  // 3) 关键一步：让 /todos 路由的缓存失效，页面才会显示新数据\n  revalidatePath('/todos');\n\n  // 4) 返回新的表单状态（可用于清空提示、展示成功文案）\n  return { ok: true, message: '创建成功' };\n}\n\n// 也支持不走表单、直接从客户端调用（例如删除按钮）\nexport async function deleteTodo(id: string): Promise<void> {\n  await db.todo.delete({ where: { id } });\n  revalidatePath('/todos');\n}\n\n// =========================================================\n// 2) app/todos/page.tsx —— 服务端组件负责读取数据\n// =========================================================\n// import { db } from '@/lib/db';\n// import { TodoForm } from './todo-form';\n//\n// export default async function TodoPage() {\n//   const todos = await db.todo.findMany({ orderBy: { createdAt: 'desc' } });\n//   return (\n//     <main>\n//       <h1>待办事项</h1>\n//       <TodoForm />\n//       <ul>{todos.map(t => <li key={t.id}>{t.title}</li>)}</ul>\n//     </main>\n//   );\n// }\n\n// =========================================================\n// 3) app/todos/todo-form.tsx —— 客户端组件负责交互\n// =========================================================\n'use client';\n\nimport { useActionState, useRef, useEffect } from 'react';\nimport { createTodo, type ActionState } from '@/app/actions/todo';\n\nconst initialState: ActionState = { ok: false };\n\nexport function TodoForm() {\n  // state = 上一次 action 的返回值；formAction = 绑定到 <form>；isPending = 提交中\n  const [state, formAction, isPending] = useActionState(createTodo, initialState);\n\n  // 提交成功后清空输入框\n  const formRef = useRef<HTMLFormElement>(null);\n  useEffect(() => {\n    if (state.ok) formRef.current?.reset();\n  }, [state]);\n\n  return (\n    <form ref={formRef} action={formAction}>\n      <label htmlFor=\"title\">标题</label>\n      <input id=\"title\" name=\"title\" disabled={isPending} />\n\n      <button type=\"submit\" disabled={isPending}>\n        {isPending ? '提交中…' : '添加'}\n      </button>\n\n      {state.message && (\n        <p role=\"status\" style={{ color: state.ok ? 'green' : 'crimson' }}>\n          {state.message}\n        </p>\n      )}\n    </form>\n  );\n}\n",
-        "explanation": "【文件 1 · app/actions/todo.ts】顶部的 'use server' 让整个模块成为 Server Action 集合。createTodo 接收 (prevState, formData)，这是 useActionState 的约定签名。流程为：先用 zod 校验输入并返回结构化错误 → try/catch 中写数据库 → 调用 revalidatePath('/todos') 让该路由的缓存失效 → 返回新的 ActionState。注意它返回对象而不是抛异常，前端就能平滑展示错误。\n\n【文件 2 · app/todos/page.tsx】一个 async 服务端组件直接 await 数据库查询渲染列表，这一步永远发生在服务器，不会把查询逻辑暴露给客户端。Server Action 修改数据后 revalidatePath 会让这个组件在下一次请求时重新执行，从而拿到最新列表。\n\n【文件 3 · app/todos/todo-form.tsx】客户端组件用 useActionState(createTodo, initialState) 得到三元组。formAction 传给 <form action>，Next.js 会自动做渐进增强：即使 JS 未加载也能提交。isPending 由 React 追踪，用来禁用按钮并切换文案，避免重复提交。useEffect 监听 state.ok 为 true 时 formRef.current.reset() 清空输入框。\n\n【整体数据流】用户点击提交 → React 调用 createTodo（实际发起内部 RPC POST）→ 服务端校验并写库 → revalidatePath 标记缓存失效 → action 返回新 state → React 更新 UI → 路由刷新拉取最新列表。全程没有手写 fetch 或 useState loading。"
+        "language": "JavaScript",
+        "code": "// als-tracing.mjs  —— 需要 Node.js 18+（Deno 也可运行，见底部说明）\n// 运行：node als-tracing.mjs\n// 测试：curl http://localhost:3000/42  或  curl -H 'x-trace-id: abc-123' http://localhost:3000/42\n\nimport { AsyncLocalStorage } from 'node:async_hooks';\nimport { randomUUID } from 'node:crypto';\nimport { createServer } from 'node:http';\n\n// 1) 创建上下文存储实例：对整条异步调用链而言相当于\"隐形全局变量\"，但请求之间互相隔离\nconst store = new AsyncLocalStorage();\n\n// 2) 结构化日志：自动从 ALS 中取出 traceId / userId，业务代码无需手动传递\nfunction log(level, msg, extra = {}) {\n  const ctx = store.getStore(); // 不在上下文中时返回 undefined\n  console.log(\n    JSON.stringify({\n      level,\n      msg,\n      traceId: ctx?.traceId ?? '-',\n      userId: ctx?.userId ?? '-',\n      ...extra,\n      ts: Date.now(),\n    }),\n  );\n}\n\n// 3) 模拟\"隔了好几层\"的异步数据库调用（setTimeout + await 混合，最容易丢上下文的场景）\nfunction queryUser(id) {\n  log('info', 'db.query start', { id });\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      log('info', 'db.query done', { id });\n      resolve({ id, name: `user-${id}` });\n    }, 30);\n  });\n}\n\nasync function enrichProfile(user) {\n  await new Promise((r) => setTimeout(r, 5));\n  log('info', 'profile enriched', { id: user.id });\n  return { ...user, profile: { level: 3 } };\n}\n\n// 4) 请求处理器：入口处用 run() 建立上下文作用域\nasync function handle(req, res) {\n  const traceId = req.headers['x-trace-id'] ?? randomUUID();\n\n  // als.run(storeValue, callback)：callback 及其所有后代异步任务都能读到这份 store\n  await store.run({ traceId, userId: 'anonymous' }, async () => {\n    log('info', 'request in', { url: req.url });\n\n    const user = await queryUser(req.url.slice(1) || '1'); // 第 1 层异步\n    const profile = await enrichProfile(user); // 第 2 层异步\n\n    // store 是可变引用：修改后，同一作用域内的后续 await 都能看到新值\n    store.getStore().userId = profile.id;\n\n    await new Promise((r) => setTimeout(r, 10)); // 第 3 层异步，traceId 依然不丢\n    log('info', 'request out');\n\n    res.setHeader('x-trace-id', traceId);\n    res.setHeader('content-type', 'application/json');\n    res.end(JSON.stringify(profile));\n  });\n}\n\nconst server = createServer(handle);\nserver.listen(3000, () => {\n  log('info', 'listening', { port: 3000 });\n  console.log('listening on http://localhost:3000');\n});\n\n// Deno 运行方式（同一份代码）：\n//   deno run --allow-net --allow-env als-tracing.mjs\n// 说明：Deno 完整实现了 node:async_hooks 的 AsyncLocalStorage，写法完全一致。",
+        "explanation": "第 1 段 import：AsyncLocalStorage 从 node:async_hooks 引入，Node 与 Deno 都认这个说明符；randomUUID 用来生成 traceId。\n\n第 2 段 new AsyncLocalStorage()：只创建一次，作为模块级单例复用。它本身没有\"全局数据\"，真正的数据在每次 run() 时提供。\n\n第 3 段 log()：通过 store.getStore() 取当前上下文。如果在 run() 之外调用，返回 undefined，所以用 ?. 和 ?? '-' 做兜底。这是整套机制的关键——日志函数再也不需要接收 traceId 参数。\n\n第 4 段 queryUser / enrichProfile：故意写成多层异步（setTimeout、await 嵌套），用来证明上下文不会因为隔了几层调用而丢失，这正是传统传参方式最痛的地方。\n\n第 5 段 handle()：入口处读取或生成 traceId，然后 store.run({ traceId, userId }, async () => {...})。run 会创建一个新作用域，在回调内部的所有 Promise 链、定时器、事件回调都自动继承这份 store；不同请求各自 run，互不干扰。store.getStore().userId = ... 展示了 store 的可变性，改动会立即对同一作用域的后续代码可见。\n\n第 6 段 createServer / listen：启动一个最小 HTTP 服务，用 curl 指定 x-trace-id 即可观察到同一 traceId 贯穿所有日志行。"
       },
       "keyPoints": [
-        "'use server' 声明的异步函数运行在服务器，客户端调用它本质上是一次自动生成的 POST RPC 请求",
-        "useActionState 返回 [state, formAction, isPending]，把校验错误、提交态、表单绑定统一在一个 Hook 里解决",
-        "修改数据后必须调用 revalidatePath / revalidateTag，否则 Router Cache 会导致页面显示旧数据",
-        "Server Action 的入参不可信，必须在服务端做校验与鉴权（zod 是常用方案）",
-        "action 中应返回结构化状态对象而非抛异常，并避免访问 window 等浏览器 API"
+        "als.run(store, fn) 创建上下文作用域，fn 及其所有后代异步任务自动继承；als.getStore() 读取当前上下文",
+        "优先使用 run()，慎用 enterWith()——后者会修改当前执行上下文，影响范围难以控制",
+        "store 是引用类型且可变：适合放 traceId、userId、locale 等轻量请求级数据，绝不要放大对象或 Socket",
+        "跨运行时兼容写法：import { AsyncLocalStorage } from 'node:async_hooks'，Node.js 与 Deno 通用",
+        "上下文穿越 EventEmitter、连接池、worker_threads 时可能丢失，可用 AsyncResource.bind(fn) 手动绑定",
+        "Node 24+ 的 AsyncContextFrame 用更低开销的实现替代旧 async_hooks，API 不变但性能显著提升"
       ],
       "exercise": {
-        "description": "实现一个「评论发布」功能：包含 app/actions/comment.ts（createComment 服务端函数，校验 1~200 字、写入数据库、revalidatePath('/posts/[id]')）和客户端表单组件（使用 useActionState，提交中禁用按钮、成功后清空输入框、失败时展示服务端返回的错误信息）。要求：即使用户关闭 JavaScript，表单依然能提交成功。",
-        "hint": "把 action 的签名定为 (prevState: ActionState, formData: FormData)，注意 revalidatePath 接收的动态路由需要用实际路径或传入 dynamic 参数；错误信息统一放在返回对象的 errors 字段里，渲染时读取 state.errors.content。清空输入框可在 useEffect 中监听 state.ok 触发 form.reset()。",
+        "description": "给一个原生 HTTP 服务（或 Express/Koa/Fetch Handler）实现一个请求级日志上下文：1) 入口中间件用 AsyncLocalStorage 绑定 traceId（优先取 x-trace-id 请求头，否则生成 UUID）；2) 封装 logger.debug/info/error，自动输出 traceId 与耗时；3) 写一个 handleGetUser() 函数，内部至少两层异步（例如 await 查数据 + await 慢 I/O），且不接收任何 traceId 参数；4) 用两个并发 curl 请求验证日志中的 traceId 互不串号。",
+        "hint": "把 AsyncLocalStorage 实例做成模块级单例；中间件里用 als.run({ traceId, startTime: Date.now() }, () => next()) 包住整个请求处理。logger 内部只调用 als.getStore()，注意在 run 之外调用 logger 时要能优雅降级。验证串号可以让 handleGetUser 中间加一个随机 setTimeout（10~50ms），交错执行后再看日志。",
         "challenges": [
           {
             "id": "ch-1",
             "type": "fillBlank",
-            "question": "补全代码：在 Server Action 修改数据库后，需要调用 Next.js 提供的函数让路由缓存失效。",
-            "codeContext": "import { ______ } from 'next/cache';\n\nexport async function createComment(prev, formData) {\n  await db.comment.create({ data: { content: String(formData.get('content')) } });\n  ______(`/posts/${postId}`);\n  return { ok: true };\n}",
+            "question": "补全代码，使得回调及其后代异步任务都能读到 traceId。",
+            "codeContext": "const als = new AsyncLocalStorage();\n\nfunction withTrace(traceId, fn) {\n  return als.______({ traceId }, fn);\n}\n\nasync function handler() {\n  await new Promise((r) => setTimeout(r, 10));\n  const ctx = als.______();\n  console.log('trace =', ctx.traceId);\n}",
             "segments": [
               {
                 "type": "text",
-                "content": "import { ",
+                "content": "function withTrace(traceId, fn) {\n  return als.",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -40,18 +41,18 @@
               {
                 "type": "blank",
                 "content": null,
-                "placeholder": "[填入函数名]",
+                "placeholder": "[选择]",
                 "options": [
-                  "revalidatePath",
-                  "refreshPath",
-                  "invalidateCache",
-                  "clearCache"
+                  "run",
+                  "enterWith",
+                  "exit",
+                  "bind"
                 ],
-                "correctAnswer": "revalidatePath"
+                "correctAnswer": "run"
               },
               {
                 "type": "text",
-                "content": " } from 'next/cache';\n\nexport async function createComment(prev, formData) {\n  await db.comment.create({ data: { content: String(formData.get('content')) } });\n  ",
+                "content": "({ traceId }, fn);\n}\n\nasync function handler() {\n  await new Promise((r) => setTimeout(r, 10));\n  const ctx = als.",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -59,56 +60,56 @@
               {
                 "type": "blank",
                 "content": null,
-                "placeholder": "[填入函数名]",
+                "placeholder": "[选择]",
                 "options": [
-                  "revalidatePath",
-                  "router.refresh",
-                  "revalidate",
-                  "reload"
+                  "getStore",
+                  "get",
+                  "current",
+                  "run"
                 ],
-                "correctAnswer": "revalidatePath"
+                "correctAnswer": "getStore"
               },
               {
                 "type": "text",
-                "content": "(`/posts/${postId}`);\n  return { ok: true };\n}",
+                "content": "();\n  console.log('trace =', ctx.traceId);\n}",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
               }
             ],
             "options": null,
-            "correctAnswer": "revalidatePath",
-            "explanation": "revalidatePath 从 next/cache 导入，用来标记指定路由的缓存失效。缺少这一步时，Server Action 修改了数据库但页面仍显示旧数据——这是 Server Actions 最高频的线上 bug。如果使用了 fetch 的 tag 体系，对应函数是 revalidateTag。"
+            "correctAnswer": "run → getStore",
+            "explanation": "als.run(store, callback) 负责在指定作用域内注入上下文并执行回调；als.getStore() 负责读取当前异步调用链上的上下文。enterWith 虽然也能设置上下文，但语义是\"修改当前执行上下文\"，容易被并发请求串号，不是这里的正确答案。"
           },
           {
             "id": "ch-2",
             "type": "multipleChoice",
-            "question": "关于 useActionState(action, initialState) 的返回值，下列说法正确的是？",
-            "codeContext": "'use client';\nconst [state, formAction, isPending] = useActionState(createTodo, { ok: false });",
+            "question": "关于 AsyncLocalStorage，下面哪个说法是正确的？",
+            "codeContext": "const als = new AsyncLocalStorage();\n\n// 请求 A\nals.run({ traceId: 'A' }, async () => {\n  await fetchSomething();\n  console.log(als.getStore().traceId);\n});\n// 请求 B（并发）\nals.run({ traceId: 'B' }, async () => {\n  await fetchSomething();\n  console.log(als.getStore().traceId);\n});",
             "segments": null,
             "options": [
-              "state 是 action 执行后返回的值，formAction 是绑定到 <form action> 的新 action，isPending 表示是否正在提交",
-              "state 是组件的本地 useState，formAction 是原始 action，isPending 需要手动维护",
-              "返回值是 [isPending, action, state]，顺序与 Hook 文档相反",
-              "useActionState 只能在服务端组件中使用，客户端组件应改用 useState"
+              "把数据放进 ALS 后，仍然需要把它作为参数显式传给每个下游异步函数",
+              "在 als.run() 回调内启动的 Promise / setTimeout 链会继承该上下文，且与并发的其他 run() 作用域互相隔离",
+              "store 是深拷贝，run 内修改 store 属性不会被后续 await 看到",
+              "AsyncLocalStorage 只能在 Node.js 中使用，Deno 不支持"
             ],
-            "correctAnswer": "state 是 action 执行后返回的值，formAction 是绑定到 <form action> 的新 action，isPending 表示是否正在提交",
-            "explanation": "useActionState 包装了原始 action：第一次调用 state 为 initialState，之后为 action 的返回值；formAction 需要传给 <form action={formAction}>；isPending 由 React 自动追踪提交状态，可直接用于禁用按钮。注意它必须在客户端组件（'use client'）中使用。"
+            "correctAnswer": "在 als.run() 回调内启动的 Promise / setTimeout 链会继承该上下文，且与并发的其他 run() 作用域互相隔离",
+            "explanation": "ALS 的核心价值正是\"自动传播\"：后代异步任务无需传参即可读到上下文，并且每个 run 作用域相互隔离，所以请求 A 和 B 不会串号。store 是引用而非深拷贝，修改可被后续代码看到；Deno 通过 node:async_hooks 完整支持 AsyncLocalStorage，写法与 Node 完全一致。"
           },
           {
             "id": "ch-3",
             "type": "codePrediction",
-            "question": "在下面的代码中，点击按钮后控制台（浏览器）与服务端终端分别会输出什么？",
-            "codeContext": "// app/actions/greet.ts\n'use server';\nexport async function greet(name: string) {\n  console.log('[server]', name);\n  return `Hello ${name}`;\n}\n\n// app/page.tsx（客户端组件）\n'use client';\nimport { greet } from './actions/greet';\n\nexport default function Page() {\n  return (\n    <button onClick={async () => {\n      const msg = await greet('Neo');\n      console.log('[client]', msg);\n    }}>\n      Click\n    </button>\n  );\n}",
+            "question": "下面这段代码的输出顺序是什么？",
+            "codeContext": "import { AsyncLocalStorage } from 'node:async_hooks';\nconst als = new AsyncLocalStorage();\n\nals.run({ id: 1 }, async () => {\n  console.log(als.getStore().id);\n  await new Promise((r) => setTimeout(r, 10));\n  console.log(als.getStore().id);\n  als.run({ id: 2 }, () => {\n    console.log(als.getStore().id);\n  });\n  console.log(als.getStore().id);\n});",
             "segments": null,
             "options": [
-              "浏览器输出 [client] Hello Neo，服务端终端输出 [server] Neo",
-              "浏览器输出 [server] Neo 与 [client] Hello Neo，服务端无输出",
-              "浏览器输出 [client] undefined，因为 Server Action 不能返回值",
-              "浏览器与服务端都输出 [server] Neo 和 [client] Hello Neo"
+              "1, 1, 2, 1",
+              "1, 2, 2, 2",
+              "1, 1, 1, 1",
+              "1, undefined, 2, 1"
             ],
-            "correctAnswer": "浏览器输出 [client] Hello Neo，服务端终端输出 [server] Neo",
-            "explanation": "greet 虽然在客户端组件里被像普通函数一样调用，但 'use server' 使其体在服务器执行，因此 console.log('[server]', ...) 出现在服务端终端。返回值被序列化后传回客户端，await 拿到 'Hello Neo'，于是浏览器输出 [client] Hello Neo。这也说明：Server Action 的返回值必须可序列化。"
+            "correctAnswer": "1, 1, 2, 1",
+            "explanation": "第一次输出 1：run 注入了 { id: 1 }。await setTimeout 之后仍然是同一条异步链，所以第二个 1——上下文不会因为 await 而丢失。内层 als.run({ id: 2 }) 创建了一个嵌套作用域，回调内输出 2。内层 run 结束后回到外层作用域，输出仍是 1，说明嵌套作用域不会污染外层。"
           }
         ]
       }
