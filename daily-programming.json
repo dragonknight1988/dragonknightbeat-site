@@ -1,39 +1,38 @@
 {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "contents": [
     {
-      "id": "prog-2026-11-30",
-      "date": "2026-11-30",
-      "title": "AsyncLocalStorage：在异步调用链中传递请求上下文（Node.js / Deno）",
-      "summary": "用 AsyncLocalStorage 实现 traceId / 请求作用域上下文，让任意深度的异步代码都能读到当前请求的数据，而不用层层透传参数。",
-      "difficulty": "中级",
-      "concept": "在服务端开发中最常见的一个痛点是：一个 HTTP 请求进来后，会触发一长串异步操作（查数据库、调用下游 RPC、写日志、抛错重试），而日志里最需要的 traceId、userId、租户 ID 这类\"请求级上下文\"，却必须一层一层作为参数手工传递。只要漏传一层，日志就断链；如果中间夹了一个第三方库回调（比如连接池、定时器），参数根本传不进去。AsyncLocalStorage（简称 ALS）就是 Node.js 官方给出的答案：它基于 async_hooks / AsyncContextFrame，会自动把一个对象绑定到\"当前异步调用链\"上，在这条链上启动的任何 Promise、setTimeout、事件回调都能通过 getStore() 取回来，而并发的其他请求完全隔离。\n\n核心 API 只有两个：als.run(store, callback) 用来在某个作用域内\"注入\"上下文并执行回调；als.getStore() 用来读取当前上下文。注意 run 的作用域是基于异步调用链的词法继承：在 run 回调内部启动的所有后代异步任务都会继承这份 store，但 run 回调之外的代码（包括同时处理的另一个请求）读到的是它自己的 store 或 undefined。store 本身是引用，你可以直接改（比如请求中途补充 userId），同一作用域内的后续 await 都能看到最新值；但这也意味着不要往 store 里塞大对象，否则容易造成内存滞留。\n\n工程实践上，ALS 最经典的用法就是分布式追踪的\"隐形 MDC\"。在 HTTP 入口中间件里调用 als.run({ traceId, userId }, next)，然后封装一个 logger.info()，内部自动带上 store 里的 traceId。这样业务代码零侵入：你写 controller、service、dao，完全不需要关心 traceId 怎么传，日志聚合系统（ELK / Loki / OpenTelemetry）却能拿到完整链路。同理还可以做\"请求作用域的依赖注入\"——比如每个请求独立的数据库事务对象、限流计数器、语言/时区偏好。\n\n跨运行时方面：Node.js 从 12.17 起稳定支持，通过 node:async_hooks 引入；Deno 同样支持 node:async_hooks 里的 AsyncLocalStorage（Deno Deploy 上也可用，但早期版本对 async_hooks 的性能开销做过特殊处理）。如果你希望代码同时跑在 Node 和 Deno，推荐统一写成 import { AsyncLocalStorage } from 'node:async_hooks'，两边都能解析，属于最省心的兼容写法。另外值得一提的是，Node 24+ 正在用新的 AsyncContextFrame（--experimental-async-context-frame）替代旧的 async_hooks 实现，API 不变但开销大幅降低；OpenTelemetry 的 Node SDK 底层也是靠 ALS 把 trace context 自动传播下去的。\n\n最后是几个踩坑提醒。第一，永远优先用 run() 而不是 enterWith()：enterWith 会修改\"当前执行上下文\"，影响范围容易失控，只适合日志中间件这类入口场景。第二，ALS 不是万能药，CPU 密集或超大量级的异步链上它有可观测的性能成本（旧实现单次 run 大约几百纳秒到几微秒），超高 QPS 服务建议实测后再全量铺开。第三，上下文穿越 EventEmitter、连接池、worker_threads 边界时可能丢失，必要时用 AsyncResource.bind() 手动绑定。第四，store 里只放\"轻量、请求级\"的数据，绝不要放 Buffer、Socket、大数组。",
+      "id": "prog-2026-12-01",
+      "date": "2026-12-01",
+      "title": "sync.Pool 深度解析：高并发场景下的对象复用与 GC 协同",
+      "summary": "从内部实现与 GC 交互出发，掌握用 sync.Pool 构建零分配热路径的正确姿势与常见陷阱。",
+      "difficulty": "高级",
+      "concept": "sync.Pool 常被误用成\"通用缓存\"，但它的设计目标非常具体：为被高频创建与销毁的临时对象提供 GC 友好的复用机制。它的核心契约是\"池中对象随时可能消失\"，因此它不适合存放数据库连接、文件句柄、必须常驻的全局配置。把它当缓存用，往往会在某次 GC 后突然出现大量 New 调用，引发延迟毛刺。理解这条契约，是正确使用 sync.Pool 的第一步。\n\n从实现上看，Pool 内部为每个逻辑处理器 P 维护了一个本地池 poolLocal，包含 private 单槽位和 shared 双向队列。Get 时优先取当前 P 的 private，其次取本地 shared，最后去其他 P 的 shared 偷取（victim cache 机制的一部分）；Put 时同理优先写入 private。这种设计让绝大多数 Get/Put 都在无锁或极低竞争下完成，从而支撑每秒千万级的对象周转。代价是对象的归属与 P 的调度相关，程序在频繁创建销毁 goroutine 时，可能观察到\"明明 Put 了却 Get 不到\"的现象。\n\nGC 与 Pool 的交互是性能调优的关键。在 STW 阶段，运行时会执行 poolCleanup，把当前池整体降级为 victim cache，上一轮的 victim 则被彻底丢弃。也就是说一个被 Put 进去的对象，至少能扛过一次 GC（Go 1.13 引入的优化，缓解了 GC 后 Pool 被清空导致的分配风暴）。需要注意：GOGC=off 时 GC 不触发，victim cache 永不淘汰，池可能无限膨胀；反之 GOGC 设得很小，池的命中率会显著下降。\n\n工程实践上，最重要的一条是\"取出来必须重置\"。bytes.Buffer、sync.Map、encoder 这类对象携带内部状态，直接复用会把上一次请求的数据泄漏给下一次，这类 bug 极难排查。标准做法是 Get 后立刻 Reset，Put 前检查对象大小。常见模板：若 buf.Cap() 超过阈值（如 64KB），宁可丢弃不回池，避免个别超大对象把整池内存拉高。另外，Pool 本身没有容量上限，切勿在池里塞入会持有外部资源的对象，否则会间接延长资源生命周期、拖垮 fd 或内存水位。\n\n最后要会验证收益。用 testing.B 配合 b.ReportAllocs() 对比 allocs/op 与 B/op，用 runtime.MemStats 或 pprof alloc_objects 观察真实分配率。注意 benchmark 中不要把 Pool 的初始化写进循环，也不要依赖 Get 返回的具体对象。若对象生命周期跨越请求边界，或者对象本身很大（MB 级），更合适的做法是显式 freelist、分片池，甚至直接接受分配成本——GC 对短命小对象的处理效率其实非常高，盲目 Pool 化反而会因对象长期存活而增加 GC 扫描压力。",
       "codeExample": {
-        "language": "JavaScript",
-        "code": "// als-tracing.mjs  —— 需要 Node.js 18+（Deno 也可运行，见底部说明）\n// 运行：node als-tracing.mjs\n// 测试：curl http://localhost:3000/42  或  curl -H 'x-trace-id: abc-123' http://localhost:3000/42\n\nimport { AsyncLocalStorage } from 'node:async_hooks';\nimport { randomUUID } from 'node:crypto';\nimport { createServer } from 'node:http';\n\n// 1) 创建上下文存储实例：对整条异步调用链而言相当于\"隐形全局变量\"，但请求之间互相隔离\nconst store = new AsyncLocalStorage();\n\n// 2) 结构化日志：自动从 ALS 中取出 traceId / userId，业务代码无需手动传递\nfunction log(level, msg, extra = {}) {\n  const ctx = store.getStore(); // 不在上下文中时返回 undefined\n  console.log(\n    JSON.stringify({\n      level,\n      msg,\n      traceId: ctx?.traceId ?? '-',\n      userId: ctx?.userId ?? '-',\n      ...extra,\n      ts: Date.now(),\n    }),\n  );\n}\n\n// 3) 模拟\"隔了好几层\"的异步数据库调用（setTimeout + await 混合，最容易丢上下文的场景）\nfunction queryUser(id) {\n  log('info', 'db.query start', { id });\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      log('info', 'db.query done', { id });\n      resolve({ id, name: `user-${id}` });\n    }, 30);\n  });\n}\n\nasync function enrichProfile(user) {\n  await new Promise((r) => setTimeout(r, 5));\n  log('info', 'profile enriched', { id: user.id });\n  return { ...user, profile: { level: 3 } };\n}\n\n// 4) 请求处理器：入口处用 run() 建立上下文作用域\nasync function handle(req, res) {\n  const traceId = req.headers['x-trace-id'] ?? randomUUID();\n\n  // als.run(storeValue, callback)：callback 及其所有后代异步任务都能读到这份 store\n  await store.run({ traceId, userId: 'anonymous' }, async () => {\n    log('info', 'request in', { url: req.url });\n\n    const user = await queryUser(req.url.slice(1) || '1'); // 第 1 层异步\n    const profile = await enrichProfile(user); // 第 2 层异步\n\n    // store 是可变引用：修改后，同一作用域内的后续 await 都能看到新值\n    store.getStore().userId = profile.id;\n\n    await new Promise((r) => setTimeout(r, 10)); // 第 3 层异步，traceId 依然不丢\n    log('info', 'request out');\n\n    res.setHeader('x-trace-id', traceId);\n    res.setHeader('content-type', 'application/json');\n    res.end(JSON.stringify(profile));\n  });\n}\n\nconst server = createServer(handle);\nserver.listen(3000, () => {\n  log('info', 'listening', { port: 3000 });\n  console.log('listening on http://localhost:3000');\n});\n\n// Deno 运行方式（同一份代码）：\n//   deno run --allow-net --allow-env als-tracing.mjs\n// 说明：Deno 完整实现了 node:async_hooks 的 AsyncLocalStorage，写法完全一致。",
-        "explanation": "第 1 段 import：AsyncLocalStorage 从 node:async_hooks 引入，Node 与 Deno 都认这个说明符；randomUUID 用来生成 traceId。\n\n第 2 段 new AsyncLocalStorage()：只创建一次，作为模块级单例复用。它本身没有\"全局数据\"，真正的数据在每次 run() 时提供。\n\n第 3 段 log()：通过 store.getStore() 取当前上下文。如果在 run() 之外调用，返回 undefined，所以用 ?. 和 ?? '-' 做兜底。这是整套机制的关键——日志函数再也不需要接收 traceId 参数。\n\n第 4 段 queryUser / enrichProfile：故意写成多层异步（setTimeout、await 嵌套），用来证明上下文不会因为隔了几层调用而丢失，这正是传统传参方式最痛的地方。\n\n第 5 段 handle()：入口处读取或生成 traceId，然后 store.run({ traceId, userId }, async () => {...})。run 会创建一个新作用域，在回调内部的所有 Promise 链、定时器、事件回调都自动继承这份 store；不同请求各自 run，互不干扰。store.getStore().userId = ... 展示了 store 的可变性，改动会立即对同一作用域的后续代码可见。\n\n第 6 段 createServer / listen：启动一个最小 HTTP 服务，用 curl 指定 x-trace-id 即可观察到同一 traceId 贯穿所有日志行。"
+        "language": "Go",
+        "code": "package main\n\nimport (\n\t\"bytes\"\n\t\"fmt\"\n\t\"runtime\"\n\t\"sync\"\n)\n\n// maxReusableCap: 超过该容量的 buffer 直接丢弃，避免大对象长期占据内存\nconst maxReusableCap = 64 * 1024\n\n// bufferPool 复用 bytes.Buffer，热路径上消除分配\nvar bufferPool = sync.Pool{\n\tNew: func() any {\n\t\t// New 只在池中无可用对象时被调用\n\t\treturn new(bytes.Buffer)\n\t},\n}\n\n// GetBuffer 取出一个干净的 Buffer\nfunc GetBuffer() *bytes.Buffer {\n\tbuf := bufferPool.Get().(*bytes.Buffer)\n\tbuf.Reset() // 关键：清空历史数据，防止请求间数据串扰\n\treturn buf\n}\n\n// PutBuffer 归还 Buffer，超大对象不入池\nfunc PutBuffer(buf *bytes.Buffer) {\n\tif buf == nil {\n\t\treturn\n\t}\n\tif buf.Cap() > maxReusableCap {\n\t\treturn // 让 GC 回收，避免污染池\n\t}\n\tbufferPool.Put(buf)\n}\n\n// handleRequest 模拟 HTTP 处理器中的高频小分配场景\nfunc handleRequest(id, seq int) string {\n\tbuf := GetBuffer()\n\tdefer PutBuffer(buf)\n\n\tbuf.WriteString(\"user=\")\n\tfmt.Fprintf(buf, \"%d\", id)\n\tbuf.WriteString(\" seq=\")\n\tfmt.Fprintf(buf, \"%d\", seq)\n\treturn buf.String()\n}\n\nfunc main() {\n\tvar wg sync.WaitGroup\n\tfor w := 0; w < 4; w++ {\n\t\twg.Add(1)\n\t\tgo func(worker int) {\n\t\t\tdefer wg.Done()\n\t\t\tfor i := 0; i < 1000; i++ {\n\t\t\t\t_ = handleRequest(worker, i)\n\t\t\t}\n\t\t}(w)\n\t}\n\twg.Wait()\n\n\t// 触发 GC：poolCleanup 会把当前池降级为 victim cache\n\truntime.GC()\n\tfmt.Println(\"done, pool entries may be dropped after GC\")\n}",
+        "explanation": "第 1-11 行：导入依赖并定义 maxReusableCap 阈值，这是防止池被超大对象撑爆的关键参数。\n\n第 13-19 行：定义全局 sync.Pool。New 字段是兜底工厂，仅在池内无可用对象时调用，返回一个全新的 *bytes.Buffer。\n\n第 22-27 行：GetBuffer 中先 Get 再立刻 Reset。这一步是必须的——Pool 不会帮你清理状态，遗漏 Reset 会把上一个请求的数据泄漏到下一个请求。\n\n第 30-39 行：PutBuffer 做容量检查，超过 64KB 的 buffer 直接丢弃交给 GC。这样即使偶发超大请求，也不会让整池内存水位长期偏高。\n\n第 42-51 行：handleRequest 是典型的热路径，通过复用 Buffer，把原本每次调用的若干次小分配降为零分配。\n\n第 54-71 行：4 个 worker 并发压测，最后调用 runtime.GC() 演示 GC 对 Pool 的清理行为。真实项目中请用 testing.B + ReportAllocs 验证收益，而不是用 fmt.Println。"
       },
       "keyPoints": [
-        "als.run(store, fn) 创建上下文作用域，fn 及其所有后代异步任务自动继承；als.getStore() 读取当前上下文",
-        "优先使用 run()，慎用 enterWith()——后者会修改当前执行上下文，影响范围难以控制",
-        "store 是引用类型且可变：适合放 traceId、userId、locale 等轻量请求级数据，绝不要放大对象或 Socket",
-        "跨运行时兼容写法：import { AsyncLocalStorage } from 'node:async_hooks'，Node.js 与 Deno 通用",
-        "上下文穿越 EventEmitter、连接池、worker_threads 时可能丢失，可用 AsyncResource.bind(fn) 手动绑定",
-        "Node 24+ 的 AsyncContextFrame 用更低开销的实现替代旧 async_hooks，API 不变但性能显著提升"
+        "sync.Pool 的语义是\"对象随时可能被回收\"，只能存放可丢弃的临时对象，不能当连接池或业务缓存用",
+        "内部按 P 分片（private + shared）实现低竞争读写，理解 per-P 结构能解释\"Put 了却 Get 不到\"的错觉",
+        "Go 1.13 引入 victim cache，池中对象至少能存活一次 GC，缓解 GC 后的分配风暴",
+        "复用前必须 Reset、归还前必须做大小/完整性校验，否则会引发跨请求数据泄漏这类隐蔽 bug",
+        "用 testing.B 的 allocs/op、pprof alloc_objects 验证效果；大对象或长生命周期对象应放弃 Pool 化"
       ],
       "exercise": {
-        "description": "给一个原生 HTTP 服务（或 Express/Koa/Fetch Handler）实现一个请求级日志上下文：1) 入口中间件用 AsyncLocalStorage 绑定 traceId（优先取 x-trace-id 请求头，否则生成 UUID）；2) 封装 logger.debug/info/error，自动输出 traceId 与耗时；3) 写一个 handleGetUser() 函数，内部至少两层异步（例如 await 查数据 + await 慢 I/O），且不接收任何 traceId 参数；4) 用两个并发 curl 请求验证日志中的 traceId 互不串号。",
-        "hint": "把 AsyncLocalStorage 实例做成模块级单例；中间件里用 als.run({ traceId, startTime: Date.now() }, () => next()) 包住整个请求处理。logger 内部只调用 als.getStore()，注意在 run 之外调用 logger 时要能优雅降级。验证串号可以让 handleGetUser 中间加一个随机 setTimeout（10~50ms），交错执行后再看日志。",
+        "description": "实现一个基于 sync.Pool 的 Message 对象池：Message 结构体包含 Topic string 和 Payload []byte，要求提供 Acquire(topic string, payload []byte) *Message 与 Release(m *Message) 两个方法。约束：Payload 复用底层数组但长度不得超过 32KB，超过则直接丢弃；Release 必须把字段清空以防数据串扰；为它编写一个使用 b.RunParallel 的 benchmark，并对比池化前后的 allocs/op。",
+        "hint": "核心思路是三条：一是 Acquire 中用 copy 而不是直接赋值 payload 切片，避免外部修改影响池内对象；二是 Release 中显式置零 Topic 并把 Payload 重置为 len=0（保留 cap 以复用底层数组）；三是 benchmark 中用 b.ReportAllocs()，并注意 benchmark 循环体内不要写 fmt 或锁，否则数据会被噪声淹没。观察点：池化后 allocs/op 应接近 0，但如果 GOGC 调得非常小，命中率会明显下降。",
         "challenges": [
           {
             "id": "ch-1",
             "type": "fillBlank",
-            "question": "补全代码，使得回调及其后代异步任务都能读到 traceId。",
-            "codeContext": "const als = new AsyncLocalStorage();\n\nfunction withTrace(traceId, fn) {\n  return als.______({ traceId }, fn);\n}\n\nasync function handler() {\n  await new Promise((r) => setTimeout(r, 10));\n  const ctx = als.______();\n  console.log('trace =', ctx.traceId);\n}",
+            "question": "补全 Get/Reset/容量校验逻辑，使其成为安全的 buffer 池。",
+            "codeContext": "var pool = sync.Pool{New: func() any { return new(bytes.Buffer) }}\n\nconst maxCap = 64 * 1024\n\nfunc acquire() *bytes.Buffer {\n    b := pool.Get().(*bytes.Buffer)\n    ______A______\n    return b\n}\n\nfunc release(b *bytes.Buffer) {\n    if b.Cap() > ______B______ {\n        return\n    }\n    pool.Put(b)\n}",
             "segments": [
               {
                 "type": "text",
-                "content": "function withTrace(traceId, fn) {\n  return als.",
+                "content": "func acquire() *bytes.Buffer {\n    b := pool.Get().(*bytes.Buffer)\n    ",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -41,18 +40,18 @@
               {
                 "type": "blank",
                 "content": null,
-                "placeholder": "[选择]",
+                "placeholder": "[A: 取出后必须做什么]",
                 "options": [
-                  "run",
-                  "enterWith",
-                  "exit",
-                  "bind"
+                  "b.Reset()",
+                  "b.Truncate(0)",
+                  "b = new(bytes.Buffer)",
+                  "不需要任何操作"
                 ],
-                "correctAnswer": "run"
+                "correctAnswer": "b.Reset()"
               },
               {
                 "type": "text",
-                "content": "({ traceId }, fn);\n}\n\nasync function handler() {\n  await new Promise((r) => setTimeout(r, 10));\n  const ctx = als.",
+                "content": "\n    return b\n}\n\nfunc release(b *bytes.Buffer) {\n    if b.Cap() > ",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -60,56 +59,56 @@
               {
                 "type": "blank",
                 "content": null,
-                "placeholder": "[选择]",
+                "placeholder": "[B: 比较阈值]",
                 "options": [
-                  "getStore",
-                  "get",
-                  "current",
-                  "run"
+                  "maxCap",
+                  "b.Len()",
+                  "0",
+                  "b.Cap() / 2"
                 ],
-                "correctAnswer": "getStore"
+                "correctAnswer": "maxCap"
               },
               {
                 "type": "text",
-                "content": "();\n  console.log('trace =', ctx.traceId);\n}",
+                "content": " {\n        return\n    }\n    pool.Put(b)\n}",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
               }
             ],
             "options": null,
-            "correctAnswer": "run → getStore",
-            "explanation": "als.run(store, callback) 负责在指定作用域内注入上下文并执行回调；als.getStore() 负责读取当前异步调用链上的上下文。enterWith 虽然也能设置上下文，但语义是\"修改当前执行上下文\"，容易被并发请求串号，不是这里的正确答案。"
+            "correctAnswer": "b.Reset() / maxCap",
+            "explanation": "Get 取出的 Buffer 可能残留上一次调用的数据，必须 Reset 清空内容（Truncate(0) 语义不同，它不重置内部偏移语义且不回收已读部分，实践中统一用 Reset）。release 中用容量阈值 maxCap 判断，超大 buffer 不回池，交给 GC，防止池内内存水位被极端请求拉高。"
           },
           {
             "id": "ch-2",
             "type": "multipleChoice",
-            "question": "关于 AsyncLocalStorage，下面哪个说法是正确的？",
-            "codeContext": "const als = new AsyncLocalStorage();\n\n// 请求 A\nals.run({ traceId: 'A' }, async () => {\n  await fetchSomething();\n  console.log(als.getStore().traceId);\n});\n// 请求 B（并发）\nals.run({ traceId: 'B' }, async () => {\n  await fetchSomething();\n  console.log(als.getStore().traceId);\n});",
+            "question": "关于 sync.Pool，下面哪一项描述是正确的？",
+            "codeContext": "pool := sync.Pool{New: func() any { return newConn() }}\n// newConn 返回一个持有 net.Conn 的包装对象",
             "segments": null,
             "options": [
-              "把数据放进 ALS 后，仍然需要把它作为参数显式传给每个下游异步函数",
-              "在 als.run() 回调内启动的 Promise / setTimeout 链会继承该上下文，且与并发的其他 run() 作用域互相隔离",
-              "store 是深拷贝，run 内修改 store 属性不会被后续 await 看到",
-              "AsyncLocalStorage 只能在 Node.js 中使用，Deno 不支持"
+              "Pool 中的对象在任何情况下都不会被 GC 回收，适合存放数据库连接",
+              "Pool 有默认容量上限，超过后 Put 会阻塞直到有空位",
+              "Pool 中的对象可能在 GC 时被清理，因此只适合存放可丢弃的临时对象",
+              "Get 到的对象一定是当前 goroutine 之前 Put 进去的那个"
             ],
-            "correctAnswer": "在 als.run() 回调内启动的 Promise / setTimeout 链会继承该上下文，且与并发的其他 run() 作用域互相隔离",
-            "explanation": "ALS 的核心价值正是\"自动传播\"：后代异步任务无需传参即可读到上下文，并且每个 run 作用域相互隔离，所以请求 A 和 B 不会串号。store 是引用而非深拷贝，修改可被后续代码看到；Deno 通过 node:async_hooks 完整支持 AsyncLocalStorage，写法与 Node 完全一致。"
+            "correctAnswer": "Pool 中的对象可能在 GC 时被清理，因此只适合存放可丢弃的临时对象",
+            "explanation": "sync.Pool 的官方契约就是\"对象随时可能被丢弃\"，GC 时 poolCleanup 会清理池（victim cache 只是延缓一次 GC）。因此它不能用来管理连接、文件句柄这类需要稳定生命周期的资源——否则会出现连接莫名消失或 fd 泄漏。Pool 没有容量上限，也不会阻塞，Get 返回的对象与 Put 的对象也没有一一对应关系（per-P 结构决定了可能拿到别的 P 偷来的对象）。"
           },
           {
             "id": "ch-3",
             "type": "codePrediction",
-            "question": "下面这段代码的输出顺序是什么？",
-            "codeContext": "import { AsyncLocalStorage } from 'node:async_hooks';\nconst als = new AsyncLocalStorage();\n\nals.run({ id: 1 }, async () => {\n  console.log(als.getStore().id);\n  await new Promise((r) => setTimeout(r, 10));\n  console.log(als.getStore().id);\n  als.run({ id: 2 }, () => {\n    console.log(als.getStore().id);\n  });\n  console.log(als.getStore().id);\n});",
+            "question": "以下程序输出什么？",
+            "codeContext": "package main\n\nimport (\n    \"fmt\"\n    \"runtime\"\n    \"sync\"\n    \"sync/atomic\"\n)\n\nvar newCount int32\n\nfunc main() {\n    pool := sync.Pool{New: func() any {\n        atomic.AddInt32(&newCount, 1)\n        return new(int)\n    }}\n\n    p := pool.Get()   // 第 1 次：触发 New\n    pool.Put(p)\n\n    runtime.GC()      // 触发 poolCleanup，当前池降级为 victim\n\n    pool.Get()        // 第 2 次：还能命中 victim 吗？\n    fmt.Println(atomic.LoadInt32(&newCount))\n}",
             "segments": null,
             "options": [
-              "1, 1, 2, 1",
-              "1, 2, 2, 2",
-              "1, 1, 1, 1",
-              "1, undefined, 2, 1"
+              "1",
+              "2",
+              "3",
+              "不确定，随机输出 1 或 2"
             ],
-            "correctAnswer": "1, 1, 2, 1",
-            "explanation": "第一次输出 1：run 注入了 { id: 1 }。await setTimeout 之后仍然是同一条异步链，所以第二个 1——上下文不会因为 await 而丢失。内层 als.run({ id: 2 }) 创建了一个嵌套作用域，回调内输出 2。内层 run 结束后回到外层作用域，输出仍是 1，说明嵌套作用域不会污染外层。"
+            "correctAnswer": "2",
+            "explanation": "第一次 Get 触发 New，计数变 1，随后 Put 回池。runtime.GC() 执行 poolCleanup 时，当前池被整体降级为 victim cache，而上一轮的 victim 被丢弃。第二次 Get 时，运行时会先查 private/shared，再查 victim cache，因此仍然能命中刚降级的那个对象，不会再次调用 New，最终计数为 2。若再来一次 GC，victim 才会被真正清空，届时 Get 才会把计数加到 3。这正是 Go 1.13 victim cache 缓解 GC 后分配风暴的体现。"
           }
         ]
       }

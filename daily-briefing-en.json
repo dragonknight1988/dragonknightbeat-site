@@ -1,8 +1,8 @@
 {
- "date": "2026-11-30",
+ "date": "2026-12-01",
  "briefing": {
-  "date": "November 30, 2026",
-  "quote": "The second half of the AI competition is no longer about model parameters, but about whether intelligent agents can truly take over workflows.",
+  "date": "2026-12-01",
+  "quote": "Windfalls are not chased down — they are caught by those who prepared to receive them.",
   "sections": [
    {
     "id": "openclaw",
@@ -10,194 +10,186 @@
     "icon": "🦞",
     "articles": [
      {
-      "id": "brief-openclaw-001",
-      "title": "OpenClaw Releases v0.9: Native Multi-Agent Orchestration and Long-Term Memory Upgrade",
-      "summary": "The new release introduces parallel multi-agent orchestration and persistent cross-session memory, significantly improving task success rates.",
-      "detail": "OpenClaw officially announced the v0.9 release, focusing on three major upgrades: first, a multi-agent orchestration engine supporting subtask decomposition, parallel execution, and failure rollback; second, a persistent cross-session memory system that preserves project context through dual vector-plus-structured storage; and third, a Task Graph visualization panel allowing developers to track every tool call and reasoning chain in real time. Community feedback shows that completion rates for long-running tasks (30 minutes or more) have risen roughly 38 percent compared with the previous version.",
-      "impact": "For developers, this means building truly long-running automated workflows that can replace large volumes of repetitive operations and data-organization work. For the industry, open-source agent frameworks are entering a phase of engineering maturity, narrowing the gap with commercial closed-source solutions.",
-      "source": "OpenClaw Official Blog / GitHub Releases"
+      "id": "brief-001",
+      "title": "OpenClaw 3.0 Released: Multi-Agent Orchestration Engine Goes GA",
+      "summary": "The orchestration engine supports cross-session memory and task rollback, giving agent workflows production-grade reliability for the first time.",
+      "detail": "The OpenClaw team has released version 3.0, headlined by a new Orchestrator engine. It lets developers define multi-agent collaboration flows in declarative YAML, with support for resumable runs, failure rollback, and full-chain trace tracking. A new Memory Store elevates long-term memory from session-level to project-level; paired with vector indexing, it delivers stable recall across contexts of up to millions of tokens. Official figures show average completion time for complex tasks down 31% and tool-call failure rates down to 0.4%.",
+      "impact": "This marks the point at which open-source agent frameworks move from \"demo-ready\" to \"production-ready.\" Small and mid-sized teams no longer need to build expensive task scheduling and fault-tolerance systems in-house, and can instead focus resources on business logic and prompt engineering.",
+      "source": "OpenClaw Official Release Notes"
      },
      {
-      "id": "brief-openclaw-002",
-      "title": "OpenClaw Plugin Ecosystem Tops 3,000, Enterprise Integration Plugins Drive New Growth",
-      "summary": "The ecosystem continues to expand, with enterprise tool plugins for Slack, Notion, and Jira seeing the fastest download growth.",
-      "detail": "The OpenClaw ecosystem marketplace surpassed 3,000 plugins this week, with enterprise collaboration plugins accounting for more than 40 percent. The official team simultaneously launched a plugin quality certification program (Claw Certified); plugins passing security audits and compatibility tests will receive an official badge. Data shows that certified plugins see an average 2.4x lift in download conversion rates, and a revenue-sharing model for plugin authors has gone live alongside the program.",
-      "impact": "Ecosystem standardization will lower the barrier for enterprises to adopt open-source agents, plugin authors gain a sustainable path to commercialization, and the community is shifting from a phase of quantity expansion to one of quality competition.",
-      "source": "OpenClaw Ecosystem Monthly Report"
+      "id": "brief-002",
+      "title": "OpenClaw MCP Gateway Launches, One Integration Unlocks 200+ Tool Ecosystem",
+      "summary": "The community has shipped a unified MCP gateway that centralizes authentication, rate limiting, and auditing, sharply cutting tool integration costs.",
+      "detail": "The OpenClaw community, together with several cloud vendors, has launched the MCP Gateway as a unified entry layer for the Model Context Protocol. Developers need only integrate with the gateway once to access 200-plus official and community tools, including GitHub, Notion, Feishu, Slack, and Postgres. The gateway features built-in OAuth hosting, granular permissions, call quotas, and audit logs, allowing enterprise administrators to scope tool access at the agent level and mitigate unauthorized-call risks from prompt injection.",
+      "impact": "Tool fragmentation is one of the biggest pain points in agent deployment today. The unified gateway cuts integration and security-governance costs by 80% and is poised to become a default component of enterprise agent infrastructure.",
+      "source": "MCP Gateway Open-Source Repository & Community Announcement"
      },
      {
-      "id": "brief-openclaw-003",
-      "title": "Multiple SaaS Vendors Adopt OpenClaw as Default Automation Engine",
-      "summary": "SaaS platforms are accelerating adoption of open-source agent cores, with standardized Agent interfaces becoming an industry consensus.",
-      "detail": "Recently, at least five mainstream SaaS tools announced plans to use OpenClaw as their underlying automation engine, enabling users to invoke agents directly within their products to handle form processing, customer segmentation, report generation, and other tasks. Meanwhile, W3C and multiple vendors are advancing a draft Agent-Tool interface standard in an effort to unify tool invocation protocols. Industry observers believe 2027 will be the dividing line where \"Agent-native applications\" replace traditional workflow products.",
-      "impact": "SaaS product architectures face restructuring, with automation capability upgrading from a feature point to an underlying capability. Enterprise procurement decisions will increasingly weigh a product's agent openness and composability.",
-      "source": "TechCrunch / Industry Watch"
+      "id": "brief-003",
+      "title": "OpenClaw Adapts Deeply to Domestic Open-Source Models, Cutting Inference Costs by About 40%",
+      "summary": "The official integration covers mainstream domestic open-source weights, with quantized inference recipes and small-model routing strategies.",
+      "detail": "The OpenClaw team has launched a Model Adapter initiative, performing instruction fine-tuning and tool-call format alignment across multiple domestic open-source weights. A new Router component automatically routes tasks by complexity: simple tool calls go to small models, complex reasoning to large ones. Combined with INT4/AWQ quantization and batched inference, overall inference costs fall 38%–42% versus a pure API approach while maintaining tool-call accuracy.",
+      "impact": "This provides a controllable, low-cost private-deployment path for finance, government, and healthcare customers with strict data-compliance requirements, while further squeezing the viability of pure wrapper products.",
+      "source": "OpenClaw Technical Blog"
      }
     ]
    },
    {
     "id": "skills",
-    "title": "Top Skills in Demand",
-    "icon": "🛠️",
+    "title": "Top Skill Picks",
+    "icon": "🧩",
     "articles": [
      {
-      "id": "brief-skill-001",
-      "title": "MCP (Model Context Protocol) Development Becomes a Must-Have Skill for AI Engineers",
-      "summary": "Surging demand for MCP server development has made tool wrapping and context management a new highlight on résumés.",
-      "detail": "As leading large language models roll out full support for the MCP protocol, demand for talent who can package internal systems into AI-callable tools is rising fast. Recruitment data shows job postings tagged MCP, Tool Use, and Agent Orchestration have tripled year on year, with a salary premium of around 25%. Recommended learning path: understand JSON Schema tool definitions → implement authentication and rate limiting → master context compression and error recovery → contribute to open-source MCP servers.",
-      "impact": "One of the highest ROI AI engineering skills right now, with a low barrier for backend developers to transition and talent supply far below demand in the near term.",
-      "source": "Lagou / LinkedIn Hiring Trends Report"
+      "id": "brief-004",
+      "title": "Skill Spotlight: Multi-Statement Financial Report Analysis Agent",
+      "summary": "Automatically parses the three key financial statements and generates cross-check validations and anomaly attribution — a must-have efficiency tool for investors and researchers.",
+      "detail": "One of the hottest Skills this week. It reads financial reports in PDF/Excel format, automatically extracts the balance sheet, income statement, and cash flow statement, and performs cross-check validations, year-over-year and quarter-over-quarter calculations, and anomaly attribution. A built-in audit dictionary can flag signals of aggressive accounting practices. In real-world tests on annual reports under 500 pages, the full workflow takes about 4 minutes, with over 96% accuracy on extracting key figures, and can export traceable Excel details.",
+      "impact": "It compresses hours of manual data assembly by analysts into minutes, but conclusions still require human review. Best suited as an upstream accelerator for investment research workflows rather than a replacement.",
+      "source": "Weekly Skill Market Rankings"
      },
      {
-      "id": "brief-skill-002",
-      "title": "AI Video Generation Workflows: End-to-End Skills from Script to Final Cut Go Viral",
-      "summary": "After iterative updates from models like Sora and Veo, a blend of editing, storyboarding, and prompt engineering has become the new blue-collar craft.",
-      "detail": "Demand for short-video and e-commerce content keeps surging. Creators who can independently handle the full pipeline of scriptwriting → storyboard design → AI generation → post-production compositing are seeing significant income gains. Core skills include camera language and movement prompts, character consistency control, and multi-model orchestration (image-to-video + voice cloning + automated subtitles). Enrollments in this category across multiple online course platforms grew 180% quarter on quarter.",
-      "impact": "The barrier to content production has dropped sharply, enabling small and medium businesses to build in-house content teams; it has also created a new role — 'AI Content Director' — responsible for model selection and quality control.",
-      "source": "Newrank / Online Education Platform Data"
+      "id": "brief-005",
+      "title": "Skill Spotlight: UI-Faithful Frontend Assistant Gains Popularity",
+      "summary": "Produces maintainable component code directly from design screenshots, balancing visual fidelity and readability.",
+      "detail": "This Skill deeply integrates vision understanding models with a design token system. Input an app screenshot or Figma annotations, and it generates React and SwiftUI components for both platforms, automatically inferring spacing, corner radii, and font hierarchy to produce reusable Design Tokens. A new diff-comparison mode renders results in the browser and overlays them against the original image; after three iterations, visual fidelity typically reaches 90% or above.",
+      "impact": "Frontend work is shifting from writing pages to defining rules and reviewing output. Demand for junior, repetitive coding roles will continue to shrink; engineers who master design systems will be in higher demand.",
+      "source": "Developer Community Trending Posts"
      },
      {
-      "id": "brief-skill-003",
-      "title": "Talent Gap Widens in AI Security and Red Teaming",
-      "summary": "Amid tightening regulation, prompt attack defense and model compliance assessment skills are in hot demand.",
-      "detail": "As regulations modeled on the Measures for the Management of Generative AI Services take effect across multiple countries, companies need dedicated staff for pre-launch security assessments. Core capabilities include jailbreak attack simulation, data leakage testing, output compliance auditing, and the use of automated red-team toolchains. Enrollment in international certifications such as the C|AI Security Engineer has grown 60% quarter on quarter, and several major tech firms have established dedicated AI security engineer tracks.",
-      "impact": "One of the few fields where tighter regulation increases value. Compliance pressure will persist long-term, making it a strong entry point for security professionals moving into AI.",
-      "source": "Freebuf / Industry Certification Bodies"
+      "id": "brief-006",
+      "title": "Skill Spotlight: Local Knowledge Base Ops Automation",
+      "summary": "Automates document cleaning, chunking, index rebuilding, and retrieval evaluation — RAG ops no longer rely on gut feel.",
+      "detail": "Addressing the long-neglected challenge of RAG operations, this Skill delivers an end-to-end pipeline: semantic deduplication and format cleaning, structure-aware chunking instead of fixed-length splitting, incremental index rebuilds, and retrieval quality evaluation based on annotated question-answer pairs (hit rate, MRR). When evaluation metrics decline, it automatically triggers a rebuild and sends alerts, preventing the hidden degradation problem where knowledge bases get worse with use.",
+      "impact": "80% of RAG system quality issues stem from the data and index layers. This Skill standardizes operations and marks a key step for enterprise knowledge bases shifting from 'set it up and done' to 'long-term usability'.",
+      "source": "Weekly Skill Market Rankings"
      }
     ]
    },
    {
     "id": "ios",
-    "title": "iOS App Trends",
-    "icon": "🍎",
+    "title": "iOS App Updates",
+    "icon": "📱",
     "articles": [
      {
-      "id": "brief-ios-001",
-      "title": "iOS 27 Preview Bolsters On-Device Agent Capabilities, App Intents Ecosystem Overhauled",
-      "summary": "System-level agents can now execute multi-step tasks across apps; developers must adapt to the new Intent description spec early.",
-      "detail": "The latest developer preview shows iOS introducing cross-app task orchestration, letting users trigger multi-app workflows with a single command (e.g., 'Turn last week's meeting recordings into to-dos and send them to my work group'). The App Intents framework adds semantic description fields to help the system understand each app's capability boundaries. Developers report that early-adopted apps see significantly higher hit rates in agent dispatching than unadapted ones.",
-      "impact": "An app's ability to 'be discovered and invoked by agents' will become a new traffic gateway, and ASO logic may be partially replaced by AEO (Agent Engine Optimization). Developers should get ahead of this shift.",
-      "source": "Apple Developer Portal / 9to5Mac"
+      "id": "brief-007",
+      "title": "iOS 27 Developer Preview Opens Third-Party Agent Orchestration",
+      "summary": "App Intents adds a controlled Agent dispatch interface, letting Siri delegate multi-step tasks to third-party apps.",
+      "detail": "In its latest developer preview, Apple has opened an interface called App Agent Bridge, allowing third-party apps to take on multi-step tasks dispatched by Siri and Shortcuts in a restricted sandbox. All calls require explicit user authorization, and sensitive operations retain system-level confirmation prompts. In the same release, Spotlight search APIs are also opening to vetted Agent apps, enabling executable action cards to appear directly in search results.",
+      "impact": "The fight for iOS entry points is shifting from icon placement to orchestration rights. Apps that the system's Agents can call first will gain a significant distribution advantage, and indie developers have a window of roughly two quarters to adapt.",
+      "source": "Apple Developer documentation update"
      },
      {
-      "id": "brief-ios-002",
-      "title": "On-Device LLM Apps Outperform Cloud Rivals by 2.3x in User Retention",
-      "summary": "Privacy and response speed are the core selling points; on-device inference is reshaping the mobile AI app landscape.",
-      "detail": "A third-party analytics report shows that note-taking, scheduling, and health AI apps using on-device inference see 30-day retention rates on average 2.3 times higher than cloud-based equivalents. Users primarily value data staying on-device, offline availability, and instant responses. Main development approaches include calling system on-device model APIs, integrating lightweight open-source models (3B–7B quantized versions), and hybrid cloud-edge architectures.",
-      "impact": "Competition in mobile AI is shifting from 'how powerful the model is' to 'how smooth the experience is,' with on-device optimization and power-efficiency control emerging as new technical moats.",
-      "source": "Sensor Tower / QuestMobile"
+      "id": "brief-008",
+      "title": "On-Device Health Apps Break Out: Chronic Disease Management with Data That Never Leaves the Phone",
+      "summary": "Apps running health analytics and advice on-device are winning over privacy-conscious users at a rapid pace.",
+      "detail": "A wave of health apps touting \"fully local inference\" has recently climbed download charts in multiple countries. They read only Apple Health metrics such as heart rate, sleep, and blood glucose, running quantized models on-device for trend analysis and lifestyle advice — all data stays on the phone, with only summaries synced to the user's own iCloud. Developers say on-device models can now run smoothly at the 3B-parameter scale, with inference latency on par with cloud services.",
+      "impact": "Heavily regulated sectors like health and finance are poised to become the breakthrough arena for on-device AI. For users, usable AI capabilities no longer have to come at the cost of handing over their data.",
+      "source": "App Store charts watch"
      },
      {
-      "id": "brief-ios-003",
-      "title": "Subscription AI Apps Hit Record ARPU, but Rising Refund Rates Spark Debate",
-      "summary": "Users will pay for features that genuinely save time; 'gimmick' AI apps are seeing sharply shortened lifecycles.",
-      "detail": "App Store data shows average subscription prices for AI productivity apps have risen to $8–15 per month, with top products' ARPU up 40% year on year. Refund rates have also climbed about 18% over the same period, driven by feature homogenization, failure to demonstrate value during free trials, and friction in the cancellation flow. Well-run apps widely adopt 'first-week outcome-driven' onboarding designs.",
-      "impact": "AI app monetization has entered a 'value validation' phase — products must deliver quantifiable results in a very short window or risk being abandoned by users quickly.",
-      "source": "Appfigures / Developer Community"
+      "id": "brief-009",
+      "title": "Subscription Productivity Apps Raise Prices Together as One-Time Purchases Stage a Comeback",
+      "summary": "Several leading subscription apps have hiked prices, while some developers are testing high-priced buyout editions.",
+      "detail": "As model-inference costs are passed through, mainstream note-taking, writing, and video-editing apps have broadly raised subscription prices by 15%–30% this quarter. At the same time, a batch of indie developers has launched buyout versions priced at ¥300–500,主打 \"pay once, local-first, no forced AI bundling,\" which have been received better than expected among core users. Several research firms believe subscription fatigue is creating a genuine tiering of willingness to pay.",
+      "impact": "Pricing strategy itself is becoming a differentiating selling point. Developers need to reassess user lifetime value, and the cost structure behind AI features must be made explicit in pricing.",
+      "source": "Subscription economy industry report"
      }
     ]
    },
    {
     "id": "startups",
-    "title": "Tech Startups",
+    "title": "Startup Radar",
     "icon": "🚀",
     "articles": [
      {
-      "id": "brief-startup-001",
-      "title": "Embodied AI Firms Race to Close New Funding Rounds as Industrial Deployments Accelerate",
-      "summary": "Multiple robotics startups have raised hundreds of millions of yuan, with capital flowing into standardized industrial use cases such as sorting and inspection.",
-      "detail": "Over the past month, at least six embodied AI companies have disclosed new funding rounds, with individual deals mostly ranging from 200 million to 1 billion yuan. Investment focus has shifted from 'showcase' humanoid robots to replicable industrial scenarios: warehouse sorting, equipment inspection, and production line loading and unloading. Several companies have moved orders from the demo stage to small-batch delivery, with a payback period of roughly 18-24 months per unit, as the commercialization model begins to prove out.",
-      "impact": "Embodied AI is shifting from 'selling the future' to 'selling orders.' Companies that first establish standardized delivery and maintenance systems will build a scale advantage.",
-      "source": "36Kr / Investor disclosures"
+      "id": "brief-010",
+      "title": "Enterprise Agent Security Startup Doubles Valuation in New Funding Round",
+      "summary": "Focuses on Agent privilege escalation and prompt injection defenses, serving major clients in finance and manufacturing.",
+      "detail": "A startup specializing in AI Agent security announced a new funding round, with proceeds earmarked for building an Agent behavior auditing and zero-trust tool invocation platform. Its product performs intent evaluation and permission adjudication on every tool call an Agent makes, and offers attack-surface simulation testing. The company said annual recurring revenue grew more than fourfold over the past year, with clients mainly drawn from the finance, energy and manufacturing sectors, where compliance demands are especially stringent.",
+      "impact": "The more capable Agents become, the larger their risk surface grows. The security layer is emerging as a third independent track alongside the model and application layers, and the first batch of scaled winners is expected to emerge next year.",
+      "source": "Public funding disclosures"
      },
      {
-      "id": "brief-startup-002",
-      "title": "AI Infrastructure: Inference Cost Optimization Startups Attract Capital",
-      "summary": "Early-stage startups focused on inference acceleration, GPU memory management, and scheduling are securing large early rounds.",
-      "detail": "As large model applications scale, inference costs have become one of the largest line items for enterprises. A wave of startups focused on optimizing the inference layer is emerging, covering technologies such as KV cache compression, dynamic batching, heterogeneous compute scheduling, and model routing. One team's core pitch is 'intelligent routing to the cheapest sufficient model,' claiming a 60% reduction in inference costs for clients, and it secured a Series A round just eight months after founding.",
-      "impact": "The 'picks and shovels' business remains robust: a boom in AI applications directly drives demand for the infrastructure layer, making it one of the few startup directions with relatively high certainty today.",
-      "source": "The Information / Industry funding data"
-     },
-     {
-      "id": "brief-startup-003",
-      "title": "Vertical Industry AI Agent Startups Emerge: Legal, Healthcare and Manufacturing Become Key Battlegrounds",
-      "summary": "As competition in general-purpose agents heats up, vertical players are differentiating through data moats and compliance capabilities.",
-      "detail": "A growing number of teams are avoiding the red ocean of general-purpose agents in favor of deep domain expertise — for example, legal document review agents, clinical trial data organization agents, and manufacturing quality inspection report generation agents. These companies typically adopt a hybrid 'software license plus per-task pricing' model with high client renewal rates. Accumulated industry data and expert collaboration networks have become core barriers to entry.",
-      "impact": "Vertical agents are expected to achieve stable profitability first, and investors are shifting their focus from 'technological sophistication' to 'industry penetration and customer stickiness.'",
-      "source": "Guangnian Jiazi (Ages of Light) / VC databases"
+      "id": "brief-011",
+      "title": "Embodied AI Team Pivots to Warehouse Niche, Accelerating Commercialization",
+      "summary": "Abandons the general-purpose humanoid narrative to focus on piece picking and tote handling, cutting single-warehouse deployment to two weeks.",
+      "detail": "An embodied AI company announced a strategic focus on piece-picking scenarios in warehouse logistics, where its dual-arm robots, paired with 3D vision and force-control algorithms, can grasp small and medium-sized items on unstructured shelving. The company disclosed that single-warehouse deployment time has been compressed to two weeks, with an estimated payback period of roughly 14–18 months, and is in talks with several third-party logistics and e-commerce warehouse operators on bulk orders. At the same time, the company streamlined its general-purpose humanoid robot R&D line.",
+      "impact": "The embodied AI industry is shifting from demo-driven narratives to ROI-driven ones. Companies that can prove gross margin in a single scenario will win industrial capital backing faster than those chasing form-factor generality.",
+      "source": "Company launch event and interviews"
      }
     ]
    }
   ]
  },
  "hotProjects": {
-  "date": "2026-11-30",
-  "quote": "When a trend takes off, the scarcest thing is not opportunity, but the patience to develop it to its fullest.",
-  "summary": "AI competition has entered an execution-is-king phase, with vertically replicable Agent projects and commercialized embodied intelligence drawing the most capital and market attention.",
+  "date": "2026-12-01",
+  "quote": "The real wave comes when demand is already screaming — and supply hasn't learned to speak yet.",
+  "summary": "Agent infrastructure — orchestration, gateways, security — has overtaken point solutions as the biggest magnet for both capital and developer talent this quarter.",
   "projects": [
    {
     "id": "hot-001",
     "rank": 1,
-    "name": "Vertical Industry AI Agent Platforms",
+    "name": "MCP Tool Gateways & Agent Middleware",
     "heat": "🔥🔥🔥🔥🔥",
     "heatLevel": 5,
-    "oneLiner": "Specialized agents in legal, healthcare and manufacturing — turning industry know-how into a paid moat.",
-    "whyHot": "Competition in general-purpose large models is white-hot with thin margins, while vertical Agents build moats through industry data, expert networks and regulatory credentials. With high renewal rates and ARPU, this is one of the few AI startup directions that can quickly validate PMF.",
+    "oneLiner": "Consolidate scattered tool calls into a single chokepoint — the API gateway for the agent era.",
+    "whyHot": "Post-agent adoption has triggered an explosion in tool count, leaving authentication, rate limiting, auditing and cost accounting completely out of control. MCP has become the de facto standard for tool integration, giving gateway layers natural platform effects. Cloud vendors and the open-source community are doubling down, developer migration costs are minimal, and the growth curve is steep.",
     "highlights": [
-     "Proprietary industry data and expert partnerships form the core barrier",
-     "Hybrid billing (subscription + per-task) yields healthier cash flow",
-     "Partnerships with existing industry software vendors enable rapid customer acquisition",
-     "Regulatory compliance capability will become a long-term competitive edge"
+     "The protocol standard is already a de facto reality, with clear first-mover network effects",
+     "Strong enterprise willingness to pay — security and audit are must-haves",
+     "Extensible into usage-based billing, tool marketplaces and other business models",
+     "Active open-source ecosystem with fast-growing community contributions"
     ],
-    "riskTip": "Shallow industry understanding can reduce products to mere 'wrapper tools' — beware of tech giants undercutting with generic capabilities and channel advantages."
+    "riskTip": "Cloud vendors may enter with free offerings and squeeze the middleware layer; watch the sustainability and monetization paths of open-source projects."
    },
    {
     "id": "hot-002",
     "rank": 2,
-    "name": "Embodied Intelligence Industrial Solutions",
+    "name": "Agent Security & Permission Governance Platforms",
     "heat": "🔥🔥🔥🔥🔥",
     "heatLevel": 5,
-    "oneLiner": "Focused on standardized scenarios like sorting and inspection, trading replicable delivery for large-volume orders.",
-    "whyHot": "Capital has shifted from watching demos to watching orders, and teams with standardized delivery capabilities have proven out 18-24 month payback models. Industrial settings offer clear demand and high tolerance for error, making this the fastest track to a commercial closed loop for humanoid robotics.",
+    "oneLiner": "Fit a fuse on AI that acts on its own — blocking privilege escalation and injection attacks.",
+    "whyHot": "As agents begin operating real systems, prompt-injection-driven unauthorized calls have already caused real-world incidents. Heavily regulated sectors such as finance, energy and healthcare urgently need auditable, rollback-capable and limit-enforceable behavior controls. Budgets are defined and procurement cycles short; several startups have already achieved multi-fold ARR growth.",
     "highlights": [
-     "Standardized scenarios scale quickly with falling marginal costs",
-     "Rising manufacturing labor costs create durable long-term demand",
-     "Integrated hardware-software solutions carry significantly higher gross margins than pure software",
-     "After-sales service and maintenance systems are a key variable for scaling"
+     "Compliance-driven, high-urgency demand with short sales cycles",
+     "Attack surface keeps expanding alongside growing agent capabilities",
+     "Can establish industry standards and certification moats",
+     "Decoupled from the model layer — no reliance on a single vendor"
     ],
-    "riskTip": "Long hardware delivery cycles and slow receivables require ample cash flow; non-standard custom projects can erode margins — avoid dependence on a single major customer."
+    "riskTip": "Security products depend heavily on trust endorsement and industry accreditation, making cold starts difficult. If leading model vendors build in baseline protections, independent players must maintain depth and neutrality."
    },
    {
     "id": "hot-003",
     "rank": 3,
-    "name": "AI Inference Cost Optimization Infrastructure",
+    "name": "On-Device AI Health & Privacy-First Apps",
     "heat": "🔥🔥🔥🔥",
     "heatLevel": 4,
-    "oneLiner": "Model routing, KV cache compression and heterogeneous scheduling to cut enterprises' inference bills.",
-    "whyHot": "The explosion of AI applications has directly driven up inference spending, making it enterprises' largest cost item. Optimization startups don't compete with model providers — they fuel them, giving the business model strong certainty and clear willingness to pay. A classic 'selling shovels' play.",
+    "oneLiner": "No data leaves the device — yet you still get a flagship-model personal assistant experience.",
+    "whyHot": "On-device chip compute has crossed the threshold for smooth 3B-class model execution, while user concern over cloud data upload is at an all-time high. Sensitive domains like health and finance naturally fit a local-first strategy. With Apple opening up system-level scheduling permissions, distribution costs have dropped sharply, and the privacy premium is turning into real willingness to pay.",
     "highlights": [
-     "Customer ROI is quantifiable, driving high sales conversion",
-     "Technical moats lie in engineering details rather than model capability",
-     "Complementary rather than competitive with cloud and model providers",
-     "Extensible to adjacent businesses like AI FinOps and compute marketplaces"
+     "Device compute has passed the tipping point — no more experience trade-offs",
+     "Privacy is a tangible reason to pay",
+     "System vendors opening entry points lowers customer acquisition costs",
+     "Ideal for small teams running a high-margin indie development model"
     ],
-    "riskTip": "Cloud providers may internalize optimization as a standard feature — sustained leadership in scheduling algorithms and multi-cloud capability is essential."
+    "riskTip": "On-device capability caps are limited by model scale; shallow feature depth risks displacement by system-level functions. Health-related advice must heed compliance and liability boundaries."
    },
    {
     "id": "hot-004",
     "rank": 4,
-    "name": "On-Device AI Apps and Lightweight Models",
+    "name": "Vertical-Scene Embodied AI (Warehouse Picking)",
     "heat": "🔥🔥🔥🔥",
     "heatLevel": 4,
-    "oneLiner": "Data never leaves the device, offline-capable, second-level response — redefining the mobile AI experience.",
-    "whyHot": "Retention data shows on-device AI apps significantly outperform cloud-based rivals, with privacy concerns and response speed becoming key drivers of payment. As smartphone NPU compute keeps rising and system-level on-device model APIs open up, the on-device ecosystem window is opening.",
+    "oneLiner": "Skip the humanoid hype — build warehouse robots whose payback period actually adds up.",
+    "whyHot": "Persistent labor shortages and rising wage costs keep pushing warehouse automation demand higher, while vision and force-control maturity has just crossed the usability threshold. Compared with general-purpose humanoids, products focused on piece-level picking can present a clear 14–18 month ROI, speeding up customer decisions. Orders are starting to scale, and industrial capital is paying close attention.",
     "highlights": [
-     "Data stays on-device, sidestepping compliance and privacy risks",
-     "Offline functionality covers scenarios with unstable connectivity",
-     "System-level Agent scheduling creates new traffic entry points",
-     "Power and memory optimization form a technical barrier"
+     "Quantifiable ROI with a clear customer buy-in logic",
+     "Highly standardized scenarios with strong replicability",
+     "Compound moat across hardware, software and maintenance",
+     "Partnerships with logistics giants enable rapid scaling"
     ],
-    "riskTip": "On-device compute and memory remain hard constraints, limiting feature scope — beware of operating system vendors offering comparable capabilities directly."
+    "riskTip": "Hardware margins are highly exposed to supply-chain volatility, and delivery plus maintenance capability is the key barrier. Beware of price wars and over-concentrated customer bases."
    }
   ]
  }
