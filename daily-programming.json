@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "contents": [
     {
-      "id": "prog-2026-12-01",
-      "date": "2026-12-01",
-      "title": "sync.Pool 深度解析：高并发场景下的对象复用与 GC 协同",
-      "summary": "从内部实现与 GC 交互出发，掌握用 sync.Pool 构建零分配热路径的正确姿势与常见陷阱。",
-      "difficulty": "高级",
-      "concept": "sync.Pool 常被误用成\"通用缓存\"，但它的设计目标非常具体：为被高频创建与销毁的临时对象提供 GC 友好的复用机制。它的核心契约是\"池中对象随时可能消失\"，因此它不适合存放数据库连接、文件句柄、必须常驻的全局配置。把它当缓存用，往往会在某次 GC 后突然出现大量 New 调用，引发延迟毛刺。理解这条契约，是正确使用 sync.Pool 的第一步。\n\n从实现上看，Pool 内部为每个逻辑处理器 P 维护了一个本地池 poolLocal，包含 private 单槽位和 shared 双向队列。Get 时优先取当前 P 的 private，其次取本地 shared，最后去其他 P 的 shared 偷取（victim cache 机制的一部分）；Put 时同理优先写入 private。这种设计让绝大多数 Get/Put 都在无锁或极低竞争下完成，从而支撑每秒千万级的对象周转。代价是对象的归属与 P 的调度相关，程序在频繁创建销毁 goroutine 时，可能观察到\"明明 Put 了却 Get 不到\"的现象。\n\nGC 与 Pool 的交互是性能调优的关键。在 STW 阶段，运行时会执行 poolCleanup，把当前池整体降级为 victim cache，上一轮的 victim 则被彻底丢弃。也就是说一个被 Put 进去的对象，至少能扛过一次 GC（Go 1.13 引入的优化，缓解了 GC 后 Pool 被清空导致的分配风暴）。需要注意：GOGC=off 时 GC 不触发，victim cache 永不淘汰，池可能无限膨胀；反之 GOGC 设得很小，池的命中率会显著下降。\n\n工程实践上，最重要的一条是\"取出来必须重置\"。bytes.Buffer、sync.Map、encoder 这类对象携带内部状态，直接复用会把上一次请求的数据泄漏给下一次，这类 bug 极难排查。标准做法是 Get 后立刻 Reset，Put 前检查对象大小。常见模板：若 buf.Cap() 超过阈值（如 64KB），宁可丢弃不回池，避免个别超大对象把整池内存拉高。另外，Pool 本身没有容量上限，切勿在池里塞入会持有外部资源的对象，否则会间接延长资源生命周期、拖垮 fd 或内存水位。\n\n最后要会验证收益。用 testing.B 配合 b.ReportAllocs() 对比 allocs/op 与 B/op，用 runtime.MemStats 或 pprof alloc_objects 观察真实分配率。注意 benchmark 中不要把 Pool 的初始化写进循环，也不要依赖 Get 返回的具体对象。若对象生命周期跨越请求边界，或者对象本身很大（MB 级），更合适的做法是显式 freelist、分片池，甚至直接接受分配成本——GC 对短命小对象的处理效率其实非常高，盲目 Pool 化反而会因对象长期存活而增加 GC 扫描压力。",
+      "id": "prog-2026-12-02",
+      "date": "2026-12-02",
+      "title": "Rust 变量、可变性与 Shadowing（变量遮蔽）",
+      "summary": "掌握 Rust 中 let 绑定、mut 可变性、变量遮蔽与常量，这是所有 Rust 程序的第一块基石。",
+      "difficulty": "初级",
+      "concept": "在 Rust 中，用 let 关键字创建的变量默认是不可变的（immutable）。这与其他主流语言（如 C/Java/JS）中“变量默认可改”的设计完全相反。Rust 的设计哲学是“默认安全”：只有你显式用 let mut 声明的变量才能被重新赋值。这样做的好处是编译器可以在编译期阻止大量意外修改数据的 bug，也让并发场景下的数据竞争更容易被排除。如果你尝试给一个非 mut 的变量赋值，编译器会直接报错 E0384，并贴心地提示是否应该加上 mut。\n\nmut 关键字改变的是“绑定的可变性”，而不是数据本身的类型。比如 let mut name = String::from(\"Rust\") 之后，你可以 name.push_str(\"!\") 来原地修改字符串内容；但注意 let mut s = String::from(\"a\") 中 s 本身可以被重新绑定为另一个 String。相比之下，像 i32、f64 这样的基本类型是按值（Copy）语义工作的，赋值即复制。初学阶段先记住规则：想改就加 mut，不想改就别加，让编译器帮你把关。\n\nShadowing（变量遮蔽）是 Rust 特有的语法：用 let 关键字重新声明一个同名变量，新变量会“遮蔽”旧变量。例如 let x = 5; let x = x + 1; 这里并不是修改 x 的值，而是创建了一个新的 x。Shadowing 最实用的场景有三个：一是类型转换，例如 let spaces = \"   \"; let spaces = spaces.len();，旧的 spaces 是 &str，新的 spaces 是 usize，用 mut 是做不到这种类型变化的；二是只在某段代码中临时让变量变成“处理后的结果”，保持语义清晰；三是在 if let / match 后对 Option 进行解包后重绑为解包值。需要注意的是，shadowing 只在同一个作用域中生效，进入子代码块后离开该块，遮蔽会自动恢复。\n\n常量（const）与变量不同：必须标注类型、必须用大写下划线命名、只能用编译期常量表达式赋值，且在整个程序的任何作用域中都有效，不能用 mut 修改。经验上，配置项、协议号、固定容量这类“永远不该变的值”用 const，函数内部的计算中间值用 let，需要就地更新的状态（计数器、累加器、循环索引）用 let mut。把这三种绑定方式用对，是写出地道 Rust 代码的第一步。",
       "codeExample": {
-        "language": "Go",
-        "code": "package main\n\nimport (\n\t\"bytes\"\n\t\"fmt\"\n\t\"runtime\"\n\t\"sync\"\n)\n\n// maxReusableCap: 超过该容量的 buffer 直接丢弃，避免大对象长期占据内存\nconst maxReusableCap = 64 * 1024\n\n// bufferPool 复用 bytes.Buffer，热路径上消除分配\nvar bufferPool = sync.Pool{\n\tNew: func() any {\n\t\t// New 只在池中无可用对象时被调用\n\t\treturn new(bytes.Buffer)\n\t},\n}\n\n// GetBuffer 取出一个干净的 Buffer\nfunc GetBuffer() *bytes.Buffer {\n\tbuf := bufferPool.Get().(*bytes.Buffer)\n\tbuf.Reset() // 关键：清空历史数据，防止请求间数据串扰\n\treturn buf\n}\n\n// PutBuffer 归还 Buffer，超大对象不入池\nfunc PutBuffer(buf *bytes.Buffer) {\n\tif buf == nil {\n\t\treturn\n\t}\n\tif buf.Cap() > maxReusableCap {\n\t\treturn // 让 GC 回收，避免污染池\n\t}\n\tbufferPool.Put(buf)\n}\n\n// handleRequest 模拟 HTTP 处理器中的高频小分配场景\nfunc handleRequest(id, seq int) string {\n\tbuf := GetBuffer()\n\tdefer PutBuffer(buf)\n\n\tbuf.WriteString(\"user=\")\n\tfmt.Fprintf(buf, \"%d\", id)\n\tbuf.WriteString(\" seq=\")\n\tfmt.Fprintf(buf, \"%d\", seq)\n\treturn buf.String()\n}\n\nfunc main() {\n\tvar wg sync.WaitGroup\n\tfor w := 0; w < 4; w++ {\n\t\twg.Add(1)\n\t\tgo func(worker int) {\n\t\t\tdefer wg.Done()\n\t\t\tfor i := 0; i < 1000; i++ {\n\t\t\t\t_ = handleRequest(worker, i)\n\t\t\t}\n\t\t}(w)\n\t}\n\twg.Wait()\n\n\t// 触发 GC：poolCleanup 会把当前池降级为 victim cache\n\truntime.GC()\n\tfmt.Println(\"done, pool entries may be dropped after GC\")\n}",
-        "explanation": "第 1-11 行：导入依赖并定义 maxReusableCap 阈值，这是防止池被超大对象撑爆的关键参数。\n\n第 13-19 行：定义全局 sync.Pool。New 字段是兜底工厂，仅在池内无可用对象时调用，返回一个全新的 *bytes.Buffer。\n\n第 22-27 行：GetBuffer 中先 Get 再立刻 Reset。这一步是必须的——Pool 不会帮你清理状态，遗漏 Reset 会把上一个请求的数据泄漏到下一个请求。\n\n第 30-39 行：PutBuffer 做容量检查，超过 64KB 的 buffer 直接丢弃交给 GC。这样即使偶发超大请求，也不会让整池内存水位长期偏高。\n\n第 42-51 行：handleRequest 是典型的热路径，通过复用 Buffer，把原本每次调用的若干次小分配降为零分配。\n\n第 54-71 行：4 个 worker 并发压测，最后调用 runtime.GC() 演示 GC 对 Pool 的清理行为。真实项目中请用 testing.B + ReportAllocs 验证收益，而不是用 fmt.Println。"
+        "language": "Rust",
+        "code": "// 02_variables.rs\n// Rust 中的变量绑定、可变性、Shadowing 与常量\n\n// 常量：全大写 + 下划线，必须标注类型，编译期求值\nconst MAX_RETRIES: u32 = 3;\n\nfn main() {\n    // 1) 默认不可变变量\n    let username = String::from(\"rust_learner\");\n    // username.push_str(\"!\"); // ❌ 编译错误：不能修改不可变变量\n    println!(\"用户名：{}\", username);\n\n    // 2) mut：显式声明可变\n    let mut counter = 0;\n    counter += 1;\n    counter += 2;\n    println!(\"计数器：{}\", counter);\n\n    // 3) Shadowing：同名遮蔽，允许类型发生变化\n    let spaces = \"   \";            // 类型是 &str\n    let spaces = spaces.len();     // 类型变为 usize\n    println!(\"空格数量：{}\", spaces);\n\n    // 4) 类型标注（通常编译器可自动推断）\n    let score: f64 = 95.5;\n    println!(\"分数：{:.1}\", score);\n\n    // 5) 常量的使用\n    println!(\"最大重试次数：{}\", MAX_RETRIES);\n\n    // 6) 作用域结束，遮蔽自然失效\n    {\n        let counter = \"我在子作用域里遮蔽了上面的 counter\";\n        println!(\"{}\", counter);\n    }\n    // 这里的 counter 仍然是外层的 i32\n    println!(\"子作用域结束后 counter 依然是：{}\", counter);\n}\n",
+        "explanation": "第 5 行定义常量 MAX_RETRIES，类型标注 u32，命名遵循 Rust 常量惯例。第 9 行用 let 创建不可变的 username，如果取消第 11 行注释，编译器会报 E0384。第 15 行用 let mut 创建可变计数器，随后通过 += 更新。第 21-22 行演示 shadowing：第一次绑定是字符串字面量 &str，第二次绑定是 usize，这正是 shadowing 与 mut 的本质区别。第 25 行是显式类型标注，实际开发中多用于函数签名或消除歧义。第 32 行进入子作用域创建新的 counter（&str），遮蔽外层同名变量；第 36 行离开作用域后遮蔽结束，外层 counter（i32）恢复可见。"
       },
       "keyPoints": [
-        "sync.Pool 的语义是\"对象随时可能被回收\"，只能存放可丢弃的临时对象，不能当连接池或业务缓存用",
-        "内部按 P 分片（private + shared）实现低竞争读写，理解 per-P 结构能解释\"Put 了却 Get 不到\"的错觉",
-        "Go 1.13 引入 victim cache，池中对象至少能存活一次 GC，缓解 GC 后的分配风暴",
-        "复用前必须 Reset、归还前必须做大小/完整性校验，否则会引发跨请求数据泄漏这类隐蔽 bug",
-        "用 testing.B 的 allocs/op、pprof alloc_objects 验证效果；大对象或长生命周期对象应放弃 Pool 化"
+        "Rust 中 let 声明的变量默认不可变，可变必须显式加 mut，这是安全性的默认值。",
+        "Shadowing 用 let 重新绑定同名变量，可以改变类型；mut 只能改变值，不能改变类型。",
+        "常量 const 必须标注类型、全大写命名、编译期求值，作用域是全局的。",
+        "Shadowing 只在当前作用域有效，进入子作用域后旧变量被遮蔽，离开后自动恢复。",
+        "工程惯例：固定配置用 const，中间值用 let，就地更新的状态用 let mut，编译器会帮你把关。"
       ],
       "exercise": {
-        "description": "实现一个基于 sync.Pool 的 Message 对象池：Message 结构体包含 Topic string 和 Payload []byte，要求提供 Acquire(topic string, payload []byte) *Message 与 Release(m *Message) 两个方法。约束：Payload 复用底层数组但长度不得超过 32KB，超过则直接丢弃；Release 必须把字段清空以防数据串扰；为它编写一个使用 b.RunParallel 的 benchmark，并对比池化前后的 allocs/op。",
-        "hint": "核心思路是三条：一是 Acquire 中用 copy 而不是直接赋值 payload 切片，避免外部修改影响池内对象；二是 Release 中显式置零 Topic 并把 Payload 重置为 len=0（保留 cap 以复用底层数组）；三是 benchmark 中用 b.ReportAllocs()，并注意 benchmark 循环体内不要写 fmt 或锁，否则数据会被噪声淹没。观察点：池化后 allocs/op 应接近 0，但如果 GOGC 调得非常小，命中率会明显下降。",
+        "description": "编写一个名为 grade_report 的小程序：(1) 定义常量 FULL_MARK: u32 = 100；(2) 用 let mut 创建变量 passed_count 并通过循环统计 3 次及格；(3) 用 shadowing 把字符串形式的分数 \"88\" 转换为整数类型并参与计算；(4) 打印最终的及格人数与得分占满分的百分比。",
+        "hint": "统计用 passed_count += 1；类型转换可以用 let score_str = \"88\"; let score: u32 = score_str.parse().unwrap(); 再用 shadowing 写成 let score = score_str.parse::<u32>().unwrap(); 计算百分比时注意用 as f64 做类型提升避免整数除法。",
         "challenges": [
           {
             "id": "ch-1",
             "type": "fillBlank",
-            "question": "补全 Get/Reset/容量校验逻辑，使其成为安全的 buffer 池。",
-            "codeContext": "var pool = sync.Pool{New: func() any { return new(bytes.Buffer) }}\n\nconst maxCap = 64 * 1024\n\nfunc acquire() *bytes.Buffer {\n    b := pool.Get().(*bytes.Buffer)\n    ______A______\n    return b\n}\n\nfunc release(b *bytes.Buffer) {\n    if b.Cap() > ______B______ {\n        return\n    }\n    pool.Put(b)\n}",
+            "question": "补全代码：让变量 count 可以被重新赋值。",
+            "codeContext": "fn main() {\n    let mut count = 0;\n    count += 1;\n    println!(\"{}\", count);\n}",
             "segments": [
               {
                 "type": "text",
-                "content": "func acquire() *bytes.Buffer {\n    b := pool.Get().(*bytes.Buffer)\n    ",
+                "content": "let ",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -40,75 +40,55 @@
               {
                 "type": "blank",
                 "content": null,
-                "placeholder": "[A: 取出后必须做什么]",
+                "placeholder": "[选择]",
                 "options": [
-                  "b.Reset()",
-                  "b.Truncate(0)",
-                  "b = new(bytes.Buffer)",
-                  "不需要任何操作"
+                  "mut count",
+                  "count",
+                  "&mut count"
                 ],
-                "correctAnswer": "b.Reset()"
+                "correctAnswer": "mut count"
               },
               {
                 "type": "text",
-                "content": "\n    return b\n}\n\nfunc release(b *bytes.Buffer) {\n    if b.Cap() > ",
-                "placeholder": null,
-                "options": null,
-                "correctAnswer": null
-              },
-              {
-                "type": "blank",
-                "content": null,
-                "placeholder": "[B: 比较阈值]",
-                "options": [
-                  "maxCap",
-                  "b.Len()",
-                  "0",
-                  "b.Cap() / 2"
-                ],
-                "correctAnswer": "maxCap"
-              },
-              {
-                "type": "text",
-                "content": " {\n        return\n    }\n    pool.Put(b)\n}",
+                "content": " = 0;",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
               }
             ],
             "options": null,
-            "correctAnswer": "b.Reset() / maxCap",
-            "explanation": "Get 取出的 Buffer 可能残留上一次调用的数据，必须 Reset 清空内容（Truncate(0) 语义不同，它不重置内部偏移语义且不回收已读部分，实践中统一用 Reset）。release 中用容量阈值 maxCap 判断，超大 buffer 不回池，交给 GC，防止池内内存水位被极端请求拉高。"
+            "correctAnswer": "mut count",
+            "explanation": "Rust 中变量默认不可变，必须用 let mut 显式声明可变绑定才能执行 count += 1。&mut count 是创建可变引用的语法，不是变量声明，且不能在声明处使用。"
           },
           {
             "id": "ch-2",
             "type": "multipleChoice",
-            "question": "关于 sync.Pool，下面哪一项描述是正确的？",
-            "codeContext": "pool := sync.Pool{New: func() any { return newConn() }}\n// newConn 返回一个持有 net.Conn 的包装对象",
+            "question": "关于 Shadowing（变量遮蔽）与 mut，下列说法正确的是？",
+            "codeContext": "let spaces = \"   \";\nlet spaces = spaces.len();",
             "segments": null,
             "options": [
-              "Pool 中的对象在任何情况下都不会被 GC 回收，适合存放数据库连接",
-              "Pool 有默认容量上限，超过后 Put 会阻塞直到有空位",
-              "Pool 中的对象可能在 GC 时被清理，因此只适合存放可丢弃的临时对象",
-              "Get 到的对象一定是当前 goroutine 之前 Put 进去的那个"
+              "Shadowing 只能改变变量的值，不能改变变量的类型",
+              "mut 变量可以通过重新赋值把 String 变成 usize",
+              "Shadowing 是创建一个新的同名绑定，因此可以改变变量的类型，而 mut 不行",
+              "被 shadow 的旧变量会被立即销毁，之后无法再访问"
             ],
-            "correctAnswer": "Pool 中的对象可能在 GC 时被清理，因此只适合存放可丢弃的临时对象",
-            "explanation": "sync.Pool 的官方契约就是\"对象随时可能被丢弃\"，GC 时 poolCleanup 会清理池（victim cache 只是延缓一次 GC）。因此它不能用来管理连接、文件句柄这类需要稳定生命周期的资源——否则会出现连接莫名消失或 fd 泄漏。Pool 没有容量上限，也不会阻塞，Get 返回的对象与 Put 的对象也没有一一对应关系（per-P 结构决定了可能拿到别的 P 偷来的对象）。"
+            "correctAnswer": "Shadowing 是创建一个新的同名绑定，因此可以改变变量的类型，而 mut 不行",
+            "explanation": "let 重新声明同名变量会创建一个全新的绑定，类型可以与旧绑定不同（&str → usize）。mut 只允许在同一类型上修改值，把 String 赋值给 usize 变量会触发类型不匹配错误。被遮蔽的旧变量只是不可见，其生命周期仍由作用域和所有权规则管理。"
           },
           {
             "id": "ch-3",
             "type": "codePrediction",
-            "question": "以下程序输出什么？",
-            "codeContext": "package main\n\nimport (\n    \"fmt\"\n    \"runtime\"\n    \"sync\"\n    \"sync/atomic\"\n)\n\nvar newCount int32\n\nfunc main() {\n    pool := sync.Pool{New: func() any {\n        atomic.AddInt32(&newCount, 1)\n        return new(int)\n    }}\n\n    p := pool.Get()   // 第 1 次：触发 New\n    pool.Put(p)\n\n    runtime.GC()      // 触发 poolCleanup，当前池降级为 victim\n\n    pool.Get()        // 第 2 次：还能命中 victim 吗？\n    fmt.Println(atomic.LoadInt32(&newCount))\n}",
+            "question": "这段代码会输出什么？",
+            "codeContext": "fn main() {\n    let x = 5;\n    let x = x + 1;\n    let x = x * 2;\n    println!(\"{}\", x);\n}",
             "segments": null,
             "options": [
-              "1",
-              "2",
-              "3",
-              "不确定，随机输出 1 或 2"
+              "5",
+              "6",
+              "12",
+              "编译错误：x 不可变"
             ],
-            "correctAnswer": "2",
-            "explanation": "第一次 Get 触发 New，计数变 1，随后 Put 回池。runtime.GC() 执行 poolCleanup 时，当前池被整体降级为 victim cache，而上一轮的 victim 被丢弃。第二次 Get 时，运行时会先查 private/shared，再查 victim cache，因此仍然能命中刚降级的那个对象，不会再次调用 New，最终计数为 2。若再来一次 GC，victim 才会被真正清空，届时 Get 才会把计数加到 3。这正是 Go 1.13 victim cache 缓解 GC 后分配风暴的体现。"
+            "correctAnswer": "12",
+            "explanation": "每次 let x 都是新的遮蔽绑定：第一次 x=5，第二次 x=5+1=6，第三次 x=6*2=12，最终打印 12。因为是 shadowing 而非修改不可变变量，所以不会触发编译错误。"
           }
         ]
       }
