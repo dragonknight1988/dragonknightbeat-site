@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "contents": [
     {
-      "id": "prog-2026-12-03",
-      "date": "2026-12-03",
-      "title": "Kotlin Flow 冷流与热流：StateFlow 与 SharedFlow 的工程分工",
-      "summary": "掌握 StateFlow 管状态、SharedFlow 管事件的实战范式，写出可预测、可测试的响应式代码。",
+      "id": "prog-2026-12-04",
+      "date": "2026-12-04",
+      "title": "Flutter 中的 Isolate 并发：告别 JSON 解析与计算卡顿",
+      "summary": "用 Isolate.run / compute 把重计算任务移出 UI 线程，让列表滚动与动画在大数据解析时依然流畅。",
       "difficulty": "中级",
-      "concept": "在 Kotlin 协程体系里，Flow 分为冷流（Cold Flow）和热流（Hot Flow）。普通的 flow { } 构建器产出的是冷流：只有当有人调用 collect 时才开始执行，每个收集者都会触发一次完整的执行过程，收集结束即释放。这适合做\"一次性数据加载\"，但不适合表达\"一个持续存在、随时可被多人观察的当前值\"。为了解决这个问题，kotlinx.coroutines 提供了两个热流类型：StateFlow 和 SharedFlow。\n\nStateFlow 可以理解为\"可观察的变量\"。它必须有初始值，任何时刻都有 value 可读；它内置了 distinctUntilChanged 语义（连续设置相同的值不会触发下游）；它默认 conflates——如果收集者处理得慢，中间的值会被丢弃，只保留最新值。这三点决定了它的用途：StateFlow 永远用来表达\"UI 状态 / 领域状态\"，例如 Loading、Success(data)、Error(msg) 这类密封类构成的 UiState。在 Android 中，StateFlow 已经成为 LiveData 的官方替代方案，因为它不依赖 Android 生命周期、可以在纯 JVM 单元测试中直接使用。\n\nSharedFlow 则是\"事件广播总线\"。它没有当前值概念，通过 MutableSharedFlow(replay = n, extraBufferCapacity = m) 配置行为：replay 决定新订阅者能否收到最近的历史事件（一次性事件必须设为 0，否则页面重建会重放 Toast）；extraBufferCapacity 决定 emit 在背压时的行为。这里有个重要的工程细节：当缓冲区满了，emit 会挂起（suspend），不会像 tryEmit 那样静默失败。所以在 ViewModel 中发一次性事件（Toast、导航、Snackbar），应使用 SharedFlow 而不是 StateFlow，否则事件会被\"粘住\"，页面旋转后重复触发。\n\n实际项目中最常见的架构分层是：Repository 暴露 StateFlow<UiState> 与 SharedFlow<Event>，ViewModel 负责把多个上游 Flow 用 combine / flatMapLatest 组合成单一 UiState，View 层只做 collect。遇到\"多个订阅者共享同一个上游冷流\"的场景时，用 stateIn / shareIn 把冷流转热：stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), initial) 是最常用的写法，5 秒延迟是为了在屏幕旋转等配置变更时复用同一个上游请求。\n\n最后是测试与调试经验：StateFlow 可以在 runBlocking 中直接 .value 断言，事件流用 Turbine 这类库做断言非常方便；调试时避免在 collect 里做重活，否则 conflates 会掩盖问题，必要时可以用 buffer(16, BufferOverflow.SUSPEND) 显式控制背压。牢记一句话：状态用 StateFlow（最新值、可回放），事件用 SharedFlow（一次性、不回放）。",
+      "concept": "Dart 是单线程 + 事件循环（Event Loop）的模型，Flutter 的 UI 渲染、手势响应、setState 后的 build 全部跑在同一个「主 Isolate」上。经验值告诉我们：一次 build 或一个回调里只要阻塞超过 16ms，用户就能感知到掉帧；超过 200ms，系统甚至可能判定为「应用无响应」。常见的卡顿元凶并非网络 IO（async 能解决），而是 CPU 密集型工作——几万条 JSON 解密/解析、大数组排序、图片像素处理、正则暴力匹配、加解密与哈希。这些活儿必须搬出主 Isolate。\n\nIsolate 是 Dart 的并发单元，但和 Java/Go 的线程有本质区别：Isolate 之间**不共享内存**，只能通过消息（Message Passing）通信，消息在传递时会被复制。这带来两个工程上的关键结论：第一，你永远不需要加锁，也不会出现竞态；第二，跨 Isolate 传数据有拷贝成本，不要把一个 200MB 的对象来回搬，最好把「数据生成 + 计算」整个放进子 Isolate，只把精简后的结果传回来。\n\nFlutter 里使用 Isolate 有三个层次。最简单的是 `Isolate.run(() => ...)`（Dart 2.19+），它自动帮你开 Isolate、发消息、等结果，返回 `Future`；Flutter 侧更早的 `compute(callback, message)` 本质就是它的封装，语义相同。第二种是 `Isolate.spawn` + `SendPort` / `ReceivePort`，适合**长驻型**任务（持续推送进度、双向通信、后台监听）。第三种是 `IsolatePool` / `package:worker_manager` 这类封装，避免频繁 spawn 带来的开销。\n\n工程实践中的坑非常集中。首先是**函数可发送性**：传给 compute/Isolate.run 的闭包必须是「顶层函数或 static 方法」，或者闭包捕获的对象必须可被复制——`BuildContext`、`ChangeNotifier`、`Socket`、`Random` 之外的某些原生对象都不能传，一旦传了会抛 `Invalid argument(s): Illegal argument in isolate message`。其次是**返回值类型**：返回的必须是可序列化的简单结构（Map/List/String/num），不要返回自定义类实例，除非配合 `Isolate.exit` 与明确的消息协议。第三是「计算本身很快时不要用 Isolate」——spawn 一次 Isolate 大约有 0.1~1ms 的开销，加上消息拷贝，处理 1000 条数据可能反而更慢。\n\n最后一条进阶经验：当任务很大但需要进度反馈时，不要开一个巨大的 Isolate 干完再返回，而应该**分片（chunking）**。把 10 万条数据切成 100 片，用 `Isolate.run` 逐片或用 `SendPort` 循环发送，每片完成就通过端口或 `ValueNotifier` 上报进度。这样既不卡 UI，用户还能看到进度条推进，是列表导入、批量同步等场景的标准做法。",
       "codeExample": {
-        "language": "Kotlin",
-        "code": "import kotlinx.coroutines.*\nimport kotlinx.coroutines.flow.*\n\n/**\n * 演示 StateFlow（状态）与 SharedFlow（事件）的职责分工\n */\nclass UserRepository {\n    // 1. StateFlow：保存\"当前状态\"，永远有值，只保留最新值，重复值不通知\n    private val _users = MutableStateFlow<List<String>>(emptyList())\n    val users: StateFlow<List<String>> = _users.asStateFlow()\n\n    // 2. SharedFlow：广播\"一次性事件\"，replay = 0 表示新订阅者不会收到历史事件\n    private val _events = MutableSharedFlow<String>(\n        replay = 0,\n        extraBufferCapacity = 16\n    )\n    val events: SharedFlow<String> = _events.asSharedFlow()\n\n    suspend fun addUser(name: String) {\n        delay(100)                                  // 模拟网络耗时\n        _users.value = _users.value + name          // 修改状态：用 value\n        _events.emit(\"用户 $name 添加成功\")            // 发送事件：用 emit（缓冲满时挂起）\n    }\n\n    /** 把冷流转为热流：多个收集者共享同一次上游请求 */\n    fun userCount(): Flow<Int> = users.map { it.size }\n        .stateIn(\n            scope = CoroutineScope(Dispatchers.Default),\n            started = SharingStarted.WhileSubscribed(5_000),\n            initialValue = 0\n        )\n}\n\nfun main() = runBlocking {\n    val repo = UserRepository()\n\n    // 收集状态：新的 StateFlow 收集者会立刻拿到\"当前值\"\n    val stateJob = launch {\n        repo.users.collect { println(\"[状态] 用户列表 = $it\") }\n    }\n\n    // 收集一次性事件\n    val eventJob = launch {\n        repo.events.collect { println(\"[事件] $it\") }\n    }\n\n    delay(50)\n    repo.addUser(\"Alice\")\n    repo.addUser(\"Bob\")\n\n    delay(200)\n    stateJob.cancel()\n    eventJob.cancel()\n}",
-        "explanation": "第 6-9 行：MutableStateFlow 必须有初始值 emptyList()；对外通过 asStateFlow() 暴露只读视图，防止外部篡改，这是封装热流的标准做法。\n\n第 11-18 行：MutableSharedFlow 的 replay = 0 是关键，保证事件不会在页面重建时重放；extraBufferCapacity = 16 让 emit 在大多数情况下不挂起，但背压时仍会 suspend 而非丢失。\n\n第 20-24 行：addUser 中用 _users.value = ... 更新状态（同步、非挂起），用 _events.emit(...) 发送事件（挂起函数）。两者混用是初学者常见错误：把事件塞进 StateFlow 会导致\"粘性事件\"。\n\n第 28-33 行：stateIn 把冷流共享化，WhileSubscribed(5000) 表示最后一个订阅者消失 5 秒后才取消上游，配置变更时可复用结果。\n\n第 35-58 行：main 中用两个协程分别收集状态与事件。输出顺序上，StateFlow 会先打印初始值 []，随后每次 addUser 触发一次状态更新和一次事件广播；最后 cancel() 两个 Job 退出 collect。"
+        "language": "Dart",
+        "code": "import 'dart:convert';\nimport 'dart:isolate';\nimport 'dart:math';\n\nimport 'package:flutter/material.dart';\n\nvoid main() => runApp(const MyApp());\n\n/// 1) 必须是【顶层函数】或【static 方法】才能跨 Isolate 传递。\n/// 2) 入参和返回值都应是可复制的简单结构（String / List / Map / num）。\nList<Map<String, dynamic>> parseAndFilter(String rawJson, int minAge) {\n  final List<dynamic> list = jsonDecode(rawJson) as List<dynamic>;\n  final result = <Map<String, dynamic>>[];\n  for (final e in list) {\n    final m = Map<String, dynamic>.from(e as Map);\n    final age = (m['age'] as num?)?.toInt() ?? 0;\n    if (age >= minAge) {\n      // 模拟一点真实业务里的 CPU 开销：字符串处理 + 哈希\n      m['fingerprint'] = m['name'].toString().hashCode ^ age;\n      result.add(m);\n    }\n  }\n  // 同样可放在这里做排序等重活\n  result.sort((a, b) => (b['age'] as int).compareTo(a['age'] as int));\n  return result;\n}\n\nclass MyApp extends StatelessWidget {\n  const MyApp({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return MaterialApp(\n      title: 'Isolate Demo',\n      theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),\n      home: const JsonParsePage(),\n    );\n  }\n}\n\nclass JsonParsePage extends StatefulWidget {\n  const JsonParsePage({super.key});\n\n  @override\n  State<JsonParsePage> createState() => _JsonParsePageState();\n}\n\nclass _JsonParsePageState extends State<JsonParsePage> {\n  String _status = '点击按钮开始解析';\n  int _count = 0;\n  int _elapsedMs = 0;\n\n  /// 生成一份较大的模拟 JSON（约 5 万条用户）\n  String _buildSampleJson() {\n    final rnd = Random(42);\n    final buffer = StringBuffer('[');\n    for (var i = 0; i < 50000; i++) {\n      if (i > 0) buffer.write(',');\n      buffer.write(\n        '{\"id\":$i,\"name\":\"user_$i\",\"age\":${10 + rnd.nextInt(60)}}',\n      );\n    }\n    buffer.write(']');\n    return buffer.toString();\n  }\n\n  Future<void> _runParse() async {\n    setState(() {\n      _status = '解析中...（注意下方动画应保持流畅）';\n      _count = 0;\n      _elapsedMs = 0;\n    });\n\n    final raw = _buildSampleJson();\n    final sw = Stopwatch()..start();\n\n    // 核心：Isolate.run 把整个闭包丢到新的 Isolate 执行，\n    // 主 Isolate 立刻返回一个 Future，UI 线程完全不被阻塞。\n    final result = await Isolate.run(() => parseAndFilter(raw, 18));\n\n    sw.stop();\n    if (!mounted) return; // 异步返回后页面可能已销毁\n    setState(() {\n      _count = result.length;\n      _elapsedMs = sw.elapsedMilliseconds;\n      _status = '解析完成';\n    });\n  }\n\n  /// 对照实验：在主 Isolate 上同步执行同样的逻辑（会卡死 UI）\n  void _runSync() {\n    setState(() => _status = '同步解析中...（UI 会明显卡顿）');\n    final raw = _buildSampleJson();\n    final sw = Stopwatch()..start();\n    final result = parseAndFilter(raw, 18); // 直接在 UI 线程跑，掉帧！\n    sw.stop();\n    setState(() {\n      _count = result.length;\n      _elapsedMs = sw.elapsedMilliseconds;\n      _status = '同步解析完成（注意刚刚动画冻结了）';\n    });\n  }\n\n  @override\n  Widget build(BuildContext context) {\n    return Scaffold(\n      appBar: AppBar(title: const Text('Isolate 并发解析示例')),\n      body: Center(\n        child: Column(\n          mainAxisAlignment: MainAxisAlignment.center,\n          children: [\n            Text(_status, style: const TextStyle(fontSize: 18)),\n            const SizedBox(height: 12),\n            Text('符合条件的用户数: $_count'),\n            Text('耗时: ${_elapsedMs}ms'),\n            const SizedBox(height: 28),\n            // 这个无限旋转动画是「卡顿探测器」：解析期间它应当持续转动\n            const SizedBox(\n              width: 72,\n              height: 72,\n              child: CircularProgressIndicator(strokeWidth: 8),\n            ),\n            const SizedBox(height: 28),\n            Row(\n              mainAxisAlignment: MainAxisAlignment.center,\n              children: [\n                ElevatedButton(\n                  onPressed: _runParse,\n                  child: const Text('Isolate 解析'),\n                ),\n                const SizedBox(width: 16),\n                OutlinedButton(\n                  onPressed: _runSync,\n                  child: const Text('同步解析(对照)'),\n                ),\n              ],\n            ),\n          ],\n        ),\n      ),\n    );\n  }\n}\n",
+        "explanation": "【1】parseAndFilter 是顶层函数，这是 compute/Isolate.run 的硬性要求：跨 Isolate 传递的函数必须能在新 Isolate 中被解析到，实例方法持有 this（可能是 Widget/State）无法被复制。函数内做 jsonDecode、过滤、排序等 CPU 密集操作，入参是 String、返回 List<Map>，都是可安全复制的类型。\n\n【2】_buildSampleJson 用 StringBuffer 拼出 5 万条数据，避免字符串 += 带来的 O(n²) 内存抖动，本身耗时很小，可以留在主线程。\n\n【3】_runParse 中 `await Isolate.run(() => parseAndFilter(raw, 18))` 是整段代码的核心：Dart 会 spawn 一个同 isolate group 的新 Isolate，把闭包及捕获的 raw 复制过去，执行完通过端口把结果复制回来，主线程在 await 期间照常跑动画与手势。\n\n【4】`if (!mounted) return;` 是必须的：await 之后用户可能已经退出该页面，直接 setState 会抛异常，这是真实项目中高频 bug。\n\n【5】_runSync 是反例对照组，同样的计算直接在 UI Isolate 执行，CircularProgressIndicator 会明显卡顿，直观感受两者的差距。\n\n【6】Column 中的 CircularProgressIndicator 充当「帧率探针」，比打印日志更能直接验证是否阻塞了 UI 线程。"
       },
       "keyPoints": [
-        "StateFlow 必须有初始值、始终有 value、内置 distinctUntilChanged，只保留最新值（conflate）",
-        "一次性 UI 事件（Toast/导航）必须用 replay = 0 的 SharedFlow，用 StateFlow 会导致事件粘连与重复触发",
-        "对外暴露只读热流：MutableStateFlow → asStateFlow()，MutableSharedFlow → asSharedFlow()",
-        "冷流转热流用 stateIn / shareIn，配合 SharingStarted.WhileSubscribed(5000) 避免重复请求",
-        "emit 是挂起函数，缓冲区满会挂起背压；tryEmit 失败是静默的，关键事件不要用它"
+        "Dart 单线程事件循环：CPU 密集任务超过 16ms 就会掉帧，必须移出主 Isolate",
+        "Isolate 之间不共享内存、通过消息通信，天然免锁但有数据拷贝成本",
+        "Isolate.run / compute 要求回调是顶层函数或 static 方法，参数与返回值必须可复制",
+        "async/await 只解决 IO 等待，解决不了 CPU 密集型卡顿，二者用途不同",
+        "长驻任务用 Isolate.spawn + SendPort/ReceivePort，短任务用 Isolate.run，超大任务做分片并上报进度"
       ],
       "exercise": {
-        "description": "实现一个 SearchRepository：用 StateFlow<SearchUiState> 保存搜索状态（Idle / Loading / Success(list) / Error(msg)），用 SharedFlow<String> 发出一次性错误提示；再写一个 search(query: Flow<String>) 函数，对输入做 debounce(300) + flatMapLatest，并用 stateIn 暴露结果。要求：连续快速输入时旧请求被取消，空字符串回到 Idle。",
-        "hint": "UiState 用密封接口 + data object/data class 定义；flatMapLatest 保证切换查询时取消旧流；catch 操作符把异常转成 Error 状态并 emit 到 events；stateIn 的作用域用传入的 CoroutineScope 以便测试。",
+        "description": "实现一个「大列表模糊搜索」页面：本地有 20 万条产品数据（List<Map<String, dynamic>>，字段 name/price/category），用户在 TextField 输入关键词时，用 Isolate 在后台完成不区分大小写的包含匹配 + 按 price 升序排序，并把命中条数与耗时显示出来。要求：输入过程中搜索不得造成掉帧，且要对快速输入做防抖（debounce 300ms）。",
+        "hint": "1) 把搜索逻辑写成顶层函数 `List<Map<String, dynamic>> search(List<Map<String, dynamic>> data, String keyword)`；2) 在 StatefulWidget 中用 Timer 做 300ms 防抖，避免每次按键都 spawn Isolate；3) 用 `await Isolate.run(() => search(data, kw))` 执行；4) 用一个 ValueNotifier<int> 记录请求序号，结果返回时若序号不是最新就丢弃，防止旧结果覆盖新结果；5) 用 Stopwatch 显示耗时，用 CircularProgressIndicator 验证不卡顿。",
         "challenges": [
           {
             "id": "ch-1",
             "type": "fillBlank",
-            "question": "补全代码：把可变状态封装为对外只读的热流。",
-            "codeContext": "class Repo {\n    private val _state = MutableStateFlow<UiState>(UiState.Idle)\n    /* 对外暴露 */\n    val state: StateFlow<UiState> = _state.______\n}",
+            "question": "补全代码：把耗时的 JSON 解析放到独立 Isolate 中执行。",
+            "codeContext": "Future<void> loadUsers() async {\n  final raw = await http.read(Uri.parse('https://api.example.com/users'));\n  final list = await ______(parseUsers, raw);\n  return list;\n}",
             "segments": [
               {
                 "type": "text",
-                "content": "val state: StateFlow<UiState> = _state.",
+                "content": "final list = await ",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -42,46 +42,54 @@
                 "content": null,
                 "placeholder": "[选择]",
                 "options": [
-                  "asStateFlow()",
-                  "asSharedFlow()",
-                  "toStateFlow()",
-                  "stateIn()"
+                  "compute",
+                  "Future.microtask",
+                  "Stream.fromIterable",
+                  "SynchronousFuture"
                 ],
-                "correctAnswer": "asStateFlow()"
+                "correctAnswer": "compute"
+              },
+              {
+                "type": "text",
+                "content": "(parseUsers, raw);",
+                "placeholder": null,
+                "options": null,
+                "correctAnswer": null
               }
             ],
             "options": null,
-            "correctAnswer": "asStateFlow()",
-            "explanation": "asStateFlow() 返回只读的 StateFlow 视图，是封装 MutableStateFlow 的官方推荐方式。asSharedFlow() 类型不匹配；stateIn() 用于把冷流转热流，且需要作用域参数；toStateFlow() 并不存在。"
+            "correctAnswer": "compute",
+            "explanation": "compute(callback, message) 是 Flutter 提供的 Isolate 便捷封装，会在新的 Isolate 中执行 parseUsers 并返回 Future；Dart 2.19+ 也可以写成 `Isolate.run(() => parseUsers(raw))`。Future.microtask 仍跑在当前事件循环，Stream.fromIterable 是异步流，SynchronousFuture 更是同步返回，三者都不会切换 Isolate。"
           },
           {
             "id": "ch-2",
             "type": "multipleChoice",
-            "question": "关于 StateFlow 与 SharedFlow 的区别，下列说法错误的是？",
-            "codeContext": "val a = MutableStateFlow(0)\nval b = MutableSharedFlow<Int>(replay = 1)",
+            "question": "关于 Flutter 中使用 Isolate，下面哪一项说法是正确的？",
+            "codeContext": "void handleTap() {\n  final data = MyHugeList(); // 包含 10 万个对象\n  Isolate.run(() => processData(data, context));\n}",
             "segments": null,
             "options": [
-              "StateFlow 必须有初始值，且任何时刻都能读到 value",
-              "StateFlow 具备 distinctUntilChanged，相同值不会重复通知收集者",
-              "把 Toast 事件放进 StateFlow 是安全的，页面重建不会重复触发",
-              "replay = 0 的 SharedFlow 不会向新订阅者重放历史事件"
+              "Isolate 之间共享内存，所以需要用锁保护 data",
+              "把 BuildContext 一起捕获进闭包是可以的，Flutter 会自动处理",
+              "Isolate 之间通过消息通信，数据会被复制，因此传大对象有拷贝开销",
+              "async/await 与 Isolate 的作用完全相同，可以互相替代"
             ],
-            "correctAnswer": "把 Toast 事件放进 StateFlow 是安全的，页面重建不会重复触发",
-            "explanation": "StateFlow 天生\"粘性\"：新收集者会立刻收到当前值，页面重建后会导致 Toast/导航重复触发，这正是用 SharedFlow(replay = 0) 承载一次性事件的原因。"
+            "correctAnswer": "Isolate 之间通过消息通信，数据会被复制，因此传大对象有拷贝开销",
+            "explanation": "Dart 的 Isolate 采用消息传递而非共享内存，因此无需加锁，但对象在跨 Isolate 时会被复制，传超大对象会带来明显开销，最好在子 Isolate 内部生成数据、只回传精简结果。BuildContext、ChangeNotifier、Socket 等对象不可被复制，捕获它们会抛 `Illegal argument in isolate message`。async/await 仅解决 IO 等待，不能解决 CPU 密集型卡顿。"
           },
           {
             "id": "ch-3",
             "type": "codePrediction",
-            "question": "运行以下代码，控制台会输出什么？",
-            "codeContext": "runBlocking {\n    val state = MutableStateFlow(0)\n    launch {\n        for (i in 1..3) {\n            state.value = i\n            delay(20)\n        }\n    }\n    delay(25)\n    state.take(1).collect { println(\"collect: $it\") }\n}",
+            "question": "以下代码在 Dart VM / Flutter 中运行，控制台会依次输出什么？",
+            "codeContext": "import 'dart:isolate';\n\nFuture<void> main() async {\n  final data = [1, 2, 3];\n  await Isolate.run(() {\n    data.add(4);\n    print(data);\n  });\n  print(data);\n}",
             "segments": null,
             "options": [
-              "collect: 0",
-              "collect: 1",
-              "collect: 2"
+              "[1, 2, 3, 4] 然后 [1, 2, 3, 4]",
+              "[1, 2, 3, 4] 然后 [1, 2, 3]",
+              "[1, 2, 3] 然后 [1, 2, 3, 4]",
+              "抛出异常：不能在 Isolate 中修改外部捕获的变量"
             ],
-            "correctAnswer": "collect: 2",
-            "explanation": "启动协程后，i=1 在 0ms 写入、i=2 在 20ms 写入、i=3 在 40ms 写入。主线程 delay(25) 醒来时最新值是 2（此时 i=3 还没写入），StateFlow 只暴露最新值，因此 collect 拿到 2。若把 delay(25) 改为 delay(5)，则输出 collect: 1。"
+            "correctAnswer": "[1, 2, 3, 4] 然后 [1, 2, 3]",
+            "explanation": "Isolate.run 会把闭包及其捕获的 data 复制一份发送到新的 Isolate，子 Isolate 中的 data.add(4) 修改的是副本，因此子 Isolate 打印 [1, 2, 3, 4]；主 Isolate 的 data 不受影响，仍为 [1, 2, 3]。这正是 Isolate「不共享内存、消息复制」语义的直观体现，也解释了为什么想拿到修改结果必须通过返回值或 SendPort 传回。"
           }
         ]
       }
