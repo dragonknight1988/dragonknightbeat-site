@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "contents": [
     {
-      "id": "prog-2026-12-04",
-      "date": "2026-12-04",
-      "title": "Flutter 中的 Isolate 并发：告别 JSON 解析与计算卡顿",
-      "summary": "用 Isolate.run / compute 把重计算任务移出 UI 线程，让列表滚动与动画在大数据解析时依然流畅。",
-      "difficulty": "中级",
-      "concept": "Dart 是单线程 + 事件循环（Event Loop）的模型，Flutter 的 UI 渲染、手势响应、setState 后的 build 全部跑在同一个「主 Isolate」上。经验值告诉我们：一次 build 或一个回调里只要阻塞超过 16ms，用户就能感知到掉帧；超过 200ms，系统甚至可能判定为「应用无响应」。常见的卡顿元凶并非网络 IO（async 能解决），而是 CPU 密集型工作——几万条 JSON 解密/解析、大数组排序、图片像素处理、正则暴力匹配、加解密与哈希。这些活儿必须搬出主 Isolate。\n\nIsolate 是 Dart 的并发单元，但和 Java/Go 的线程有本质区别：Isolate 之间**不共享内存**，只能通过消息（Message Passing）通信，消息在传递时会被复制。这带来两个工程上的关键结论：第一，你永远不需要加锁，也不会出现竞态；第二，跨 Isolate 传数据有拷贝成本，不要把一个 200MB 的对象来回搬，最好把「数据生成 + 计算」整个放进子 Isolate，只把精简后的结果传回来。\n\nFlutter 里使用 Isolate 有三个层次。最简单的是 `Isolate.run(() => ...)`（Dart 2.19+），它自动帮你开 Isolate、发消息、等结果，返回 `Future`；Flutter 侧更早的 `compute(callback, message)` 本质就是它的封装，语义相同。第二种是 `Isolate.spawn` + `SendPort` / `ReceivePort`，适合**长驻型**任务（持续推送进度、双向通信、后台监听）。第三种是 `IsolatePool` / `package:worker_manager` 这类封装，避免频繁 spawn 带来的开销。\n\n工程实践中的坑非常集中。首先是**函数可发送性**：传给 compute/Isolate.run 的闭包必须是「顶层函数或 static 方法」，或者闭包捕获的对象必须可被复制——`BuildContext`、`ChangeNotifier`、`Socket`、`Random` 之外的某些原生对象都不能传，一旦传了会抛 `Invalid argument(s): Illegal argument in isolate message`。其次是**返回值类型**：返回的必须是可序列化的简单结构（Map/List/String/num），不要返回自定义类实例，除非配合 `Isolate.exit` 与明确的消息协议。第三是「计算本身很快时不要用 Isolate」——spawn 一次 Isolate 大约有 0.1~1ms 的开销，加上消息拷贝，处理 1000 条数据可能反而更慢。\n\n最后一条进阶经验：当任务很大但需要进度反馈时，不要开一个巨大的 Isolate 干完再返回，而应该**分片（chunking）**。把 10 万条数据切成 100 片，用 `Isolate.run` 逐片或用 `SendPort` 循环发送，每片完成就通过端口或 `ValueNotifier` 上报进度。这样既不卡 UI，用户还能看到进度条推进，是列表导入、批量同步等场景的标准做法。",
+      "id": "prog-2026-12-05",
+      "date": "2026-12-05",
+      "title": "Monorepo CI 提速实战：Git 部分克隆、稀疏检出与 Worktree 的流水线级优化",
+      "summary": "用 git partial clone + sparse-checkout + worktree 把大型 Monorepo 的 CI 构建时间从分钟级压缩到秒级，并保证多任务并行构建的隔离与一致性。",
+      "difficulty": "高级",
+      "concept": "在大型 Monorepo（数 GB、数千模块）中，CI 流水线最常见的性能瓶颈并非编译本身，而是 Git 侧的『源码准备』阶段：完整 clone 拉取全量历史、checkout 解压全部文件、多个并行 Job 各自重复一遍。解决思路是把 Git 当成『可寻址的内容存储』来用，只取构建真正需要的部分。\n\n第一层优化是 Partial Clone（部分克隆）。`git clone --filter=blob:none` 会拉取完整的 commit 与 tree 对象图，但把 blob（文件内容）延后按需下载；`--filter=tree:0` 更激进，连 tree 也延后。对只读历史做 `git log`/`git blame` 的场景，`blob:none` 几乎是免费的；后续任何 checkout 触发的 blob 下载会走批量协议（fetch-pack batch），比逐文件快得多。配合 `--depth=1`（shallow）可进一步砍掉历史对象，但注意 shallow 与 `git bisect`、`git rebase` 的兼容性会变差，需按 Job 类型区分。\n\n第二层是 Sparse Checkout（稀疏检出）。现代 Git 推荐使用 cone 模式：`git sparse-checkout init --cone` 后 `git sparse-checkout set apps/api libs/common`，它按目录语义匹配，性能与可读性都优于正则模式。关键工程经验是：稀疏检出必须与构建系统的『依赖闭包』联动——只检出目标模块而漏检它依赖的共享库，会在编译期才爆错，且 CI 日志极难定位。因此生产上通常由脚本解析 `package.json`/`go.mod`/`BUILD.bazel` 计算依赖闭包，再生成 sparse-checkout 路径列表。\n\n第三层是 Git Worktree（工作树）。`git worktree add` 可以在共享同一个 `.git` 对象库的前提下，挂出多个互相隔离的工作目录。在 CI 中的典型用法是：一个常驻的 bare/部分克隆仓库做缓存，多个并行 Job 各自 `worktree add` 到独立目录，从而零成本复用对象库、彻底避免 Job 间的文件污染；本地开发中则用于同时检出多个分支做长任务（如本地跑 E2E 时继续在另一分支修 Bug）。注意限制：同一分支不能被两个 worktree 同时检出（可用 `--detach` 或临时分支绕过），且 `git worktree prune` 应纳入清理流程。\n\n把三层组合进流水线的『增量 CI』架构：用 `git diff --name-only origin/main...HEAD` 判断变更影响面，配合 sparse-checkout 只准备受影响模块，用 worktree 隔离并行 Job，用对象库缓存（如 GitLab 的 `GIT_OBJECT_DIRECTORY` 共享或 gitea/git-http-backend 的服务端缓存）跨流水线复用。实测在 2GB Monorepo 上可将 checkout 阶段从 90s 降到 3-5s。\n\n最后是安全与一致性底线：任何『加速』都不能破坏可重现性。必须记录 `git rev-parse HEAD` 作为构建输入指纹，禁止在 CI 中 rebase/改写历史，且 partial clone 的延迟下载要求 Runner 具备稳定网络——否则离线构建会失败。对于发布流水线，仍建议使用完整克隆 + 签名校验（`git verify-tag`）来保证供应链安全。",
       "codeExample": {
-        "language": "Dart",
-        "code": "import 'dart:convert';\nimport 'dart:isolate';\nimport 'dart:math';\n\nimport 'package:flutter/material.dart';\n\nvoid main() => runApp(const MyApp());\n\n/// 1) 必须是【顶层函数】或【static 方法】才能跨 Isolate 传递。\n/// 2) 入参和返回值都应是可复制的简单结构（String / List / Map / num）。\nList<Map<String, dynamic>> parseAndFilter(String rawJson, int minAge) {\n  final List<dynamic> list = jsonDecode(rawJson) as List<dynamic>;\n  final result = <Map<String, dynamic>>[];\n  for (final e in list) {\n    final m = Map<String, dynamic>.from(e as Map);\n    final age = (m['age'] as num?)?.toInt() ?? 0;\n    if (age >= minAge) {\n      // 模拟一点真实业务里的 CPU 开销：字符串处理 + 哈希\n      m['fingerprint'] = m['name'].toString().hashCode ^ age;\n      result.add(m);\n    }\n  }\n  // 同样可放在这里做排序等重活\n  result.sort((a, b) => (b['age'] as int).compareTo(a['age'] as int));\n  return result;\n}\n\nclass MyApp extends StatelessWidget {\n  const MyApp({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return MaterialApp(\n      title: 'Isolate Demo',\n      theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),\n      home: const JsonParsePage(),\n    );\n  }\n}\n\nclass JsonParsePage extends StatefulWidget {\n  const JsonParsePage({super.key});\n\n  @override\n  State<JsonParsePage> createState() => _JsonParsePageState();\n}\n\nclass _JsonParsePageState extends State<JsonParsePage> {\n  String _status = '点击按钮开始解析';\n  int _count = 0;\n  int _elapsedMs = 0;\n\n  /// 生成一份较大的模拟 JSON（约 5 万条用户）\n  String _buildSampleJson() {\n    final rnd = Random(42);\n    final buffer = StringBuffer('[');\n    for (var i = 0; i < 50000; i++) {\n      if (i > 0) buffer.write(',');\n      buffer.write(\n        '{\"id\":$i,\"name\":\"user_$i\",\"age\":${10 + rnd.nextInt(60)}}',\n      );\n    }\n    buffer.write(']');\n    return buffer.toString();\n  }\n\n  Future<void> _runParse() async {\n    setState(() {\n      _status = '解析中...（注意下方动画应保持流畅）';\n      _count = 0;\n      _elapsedMs = 0;\n    });\n\n    final raw = _buildSampleJson();\n    final sw = Stopwatch()..start();\n\n    // 核心：Isolate.run 把整个闭包丢到新的 Isolate 执行，\n    // 主 Isolate 立刻返回一个 Future，UI 线程完全不被阻塞。\n    final result = await Isolate.run(() => parseAndFilter(raw, 18));\n\n    sw.stop();\n    if (!mounted) return; // 异步返回后页面可能已销毁\n    setState(() {\n      _count = result.length;\n      _elapsedMs = sw.elapsedMilliseconds;\n      _status = '解析完成';\n    });\n  }\n\n  /// 对照实验：在主 Isolate 上同步执行同样的逻辑（会卡死 UI）\n  void _runSync() {\n    setState(() => _status = '同步解析中...（UI 会明显卡顿）');\n    final raw = _buildSampleJson();\n    final sw = Stopwatch()..start();\n    final result = parseAndFilter(raw, 18); // 直接在 UI 线程跑，掉帧！\n    sw.stop();\n    setState(() {\n      _count = result.length;\n      _elapsedMs = sw.elapsedMilliseconds;\n      _status = '同步解析完成（注意刚刚动画冻结了）';\n    });\n  }\n\n  @override\n  Widget build(BuildContext context) {\n    return Scaffold(\n      appBar: AppBar(title: const Text('Isolate 并发解析示例')),\n      body: Center(\n        child: Column(\n          mainAxisAlignment: MainAxisAlignment.center,\n          children: [\n            Text(_status, style: const TextStyle(fontSize: 18)),\n            const SizedBox(height: 12),\n            Text('符合条件的用户数: $_count'),\n            Text('耗时: ${_elapsedMs}ms'),\n            const SizedBox(height: 28),\n            // 这个无限旋转动画是「卡顿探测器」：解析期间它应当持续转动\n            const SizedBox(\n              width: 72,\n              height: 72,\n              child: CircularProgressIndicator(strokeWidth: 8),\n            ),\n            const SizedBox(height: 28),\n            Row(\n              mainAxisAlignment: MainAxisAlignment.center,\n              children: [\n                ElevatedButton(\n                  onPressed: _runParse,\n                  child: const Text('Isolate 解析'),\n                ),\n                const SizedBox(width: 16),\n                OutlinedButton(\n                  onPressed: _runSync,\n                  child: const Text('同步解析(对照)'),\n                ),\n              ],\n            ),\n          ],\n        ),\n      ),\n    );\n  }\n}\n",
-        "explanation": "【1】parseAndFilter 是顶层函数，这是 compute/Isolate.run 的硬性要求：跨 Isolate 传递的函数必须能在新 Isolate 中被解析到，实例方法持有 this（可能是 Widget/State）无法被复制。函数内做 jsonDecode、过滤、排序等 CPU 密集操作，入参是 String、返回 List<Map>，都是可安全复制的类型。\n\n【2】_buildSampleJson 用 StringBuffer 拼出 5 万条数据，避免字符串 += 带来的 O(n²) 内存抖动，本身耗时很小，可以留在主线程。\n\n【3】_runParse 中 `await Isolate.run(() => parseAndFilter(raw, 18))` 是整段代码的核心：Dart 会 spawn 一个同 isolate group 的新 Isolate，把闭包及捕获的 raw 复制过去，执行完通过端口把结果复制回来，主线程在 await 期间照常跑动画与手势。\n\n【4】`if (!mounted) return;` 是必须的：await 之后用户可能已经退出该页面，直接 setState 会抛异常，这是真实项目中高频 bug。\n\n【5】_runSync 是反例对照组，同样的计算直接在 UI Isolate 执行，CircularProgressIndicator 会明显卡顿，直观感受两者的差距。\n\n【6】Column 中的 CircularProgressIndicator 充当「帧率探针」，比打印日志更能直接验证是否阻塞了 UI 线程。"
+        "language": "Bash",
+        "code": "#!/usr/bin/env bash\n# ci-prepare.sh —— Monorepo CI 源码准备脚本（Git/DevOps 高级优化）\n# 目标：把 2GB Monorepo 的 checkout 阶段从 ~90s 降到 ~5s\nset -euo pipefail\n\nREPO_URL=\"${REPO_URL:-git@github.com:acme/monorepo.git}\"\nCACHE_DIR=\"${CI_CACHE_DIR:-/var/cache/monorepo.git}\"\nWORK_DIR=\"${CI_WORKSPACE:-$PWD/workspace}\"\nBASE_BRANCH=\"${BASE_BRANCH:-main}\"\nTARGET_MODULE=\"${TARGET_MODULE:-apps/api}\"\n\n# ---------- 第 1 步：准备共享的 Bare 仓库（对象库缓存，跨 Job 复用） ----------\nif [ ! -d \"$CACHE_DIR\" ]; then\n  # partial clone：只拉 commit/tree，blob 按需下载；--filter=blob:none 是工程推荐值\n  git clone --bare --filter=blob:none --single-branch \\\n    --branch \"$BASE_BRANCH\" \"$REPO_URL\" \"$CACHE_DIR\"\nelse\n  # 增量 fetch：只更新引用，不动对象库已有内容\n  git --git-dir=\"$CACHE_DIR\" fetch --filter=blob:none \\\n    origin \"+refs/heads/*:refs/heads/*\" --prune\nfi\n\n# ---------- 第 2 步：解析依赖闭包，生成稀疏检出路径 ----------\n# 工程经验：不要手写路径列表，必须由依赖图推导，否则会出现\"检出不全导致编译期报错\"\nresolve_sparse_paths() {\n  local module=\"$1\"\n  local paths=\"${module}\"\n  # 简化示例：真实场景应解析 go.mod / package.json / BUILD 文件得到依赖闭包\n  if [ -f \"${module}/package.json\" ]; then\n    local deps\n    deps=$(git --git-dir=\"$CACHE_DIR\" show \"HEAD:${module}/package.json\" \\\n      | grep -oE '\"(@acme/[^\"]+)\"' | tr -d '\"' | sed 's|^@acme/|libs/|' || true)\n    paths=\"${paths}\"$'\\n'${deps}\n  fi\n  # 共享基础库始终检出\n  paths=\"${paths}\"$'\\n'\"libs/common\"$'\\n'\"tools/build\"\n  printf '%s\\n' \"$paths\" | sort -u\n}\n\nSPARSE_PATHS=$(resolve_sparse_paths \"$TARGET_MODULE\")\necho \"[ci] sparse-checkout paths:\"\necho \"$SPARSE_PATHS\"\n\n# ---------- 第 3 步：为本 Job 创建独立工作树（并行 Job 隔离） ----------\nrm -rf \"$WORK_DIR\"\n# worktree 共享 CACHE_DIR 的对象库，零复制成本；--detach 避免分支占用冲突\ngit --git-dir=\"$CACHE_DIR\" worktree prune\ngit --git-dir=\"$CACHE_DIR\" worktree add --detach \"$WORK_DIR\" HEAD\n\n# ---------- 第 4 步：在工作树内启用 cone 模式稀疏检出 ----------\ncd \"$WORK_DIR\"\ngit sparse-checkout init --cone\ngit sparse-checkout set $SPARSE_PATHS\n\n# ---------- 第 5 步：记录构建指纹（可重现性与供应链安全底线） ----------\nBUILD_SHA=$(git rev-parse HEAD)\nBUILD_TREE=$(git rev-parse HEAD^{tree})\necho \"[ci] build fingerprint: sha=${BUILD_SHA} tree=${BUILD_TREE}\" | tee build-fingerprint.json\n\n# ---------- 第 6 步：增量判断是否可跳过构建 ----------\nCHANGED=$(git --git-dir=\"$CACHE_DIR\" diff --name-only \\\n  \"origin/${BASE_BRANCH}...HEAD\" -- $SPARSE_PATHS | wc -l)\nif [ \"$CHANGED\" -eq 0 ]; then\n  echo \"[ci] 模块 ${TARGET_MODULE} 无变更，跳过构建\"\n  echo \"SKIPPED=true\" >> \"$GITHUB_OUTPUT\" 2>/dev/null || true\n  exit 0\nfi\n\necho \"[ci] ${CHANGED} 个文件变更，进入构建阶段\"\n# 后续接构建命令，例如：npm ci && npm run build --workspace=${TARGET_MODULE}",
+        "explanation": "【第 1 步】共享 Bare 仓库是整个优化的核心：`--filter=blob:none` 做 partial clone，首次拉取只下载提交与目录树；后续 Job 命中缓存后只做增量 fetch，对象库可被所有并行 Job 复用。\n\n【第 2 步】`resolve_sparse_paths` 通过解析模块的 `package.json` 得到内部依赖，再补上必须的共享库。这一步是工程重点——稀疏检出的正确性取决于依赖闭包是否完整，路径硬编码是 CI 最常见的隐性故障源。\n\n【第 3 步】`git worktree add --detach` 从共享对象库零拷贝挂出本 Job 的独立工作目录。`--detach` 让 HEAD 游离，多个并行 Job 即使指向同一 commit 也不会因为分支占用而冲突。\n\n【第 4 步】`sparse-checkout init --cone` + `set` 启用按目录语义的稀疏检出，只把依赖闭包内的文件写入磁盘，`git sparse-checkout set` 传入的是多行路径变量，通过 `$SPARSE_PATHS` 自动按空白拆分。\n\n【第 5 步】记录 `rev-parse HEAD` 与 `HEAD^{tree}` 作为构建指纹。partial clone 会延迟下载 blob，若 Runner 网络中断可能导致不可重现的失败，指纹是排查与审计的唯一依据。\n\n【第 6 步】用三点 diff `origin/main...HEAD` 计算相对合并基的变更文件，且限定在 sparse 路径内；结果为 0 说明模块无变更，直接跳过构建，实现真正的增量 CI。"
       },
       "keyPoints": [
-        "Dart 单线程事件循环：CPU 密集任务超过 16ms 就会掉帧，必须移出主 Isolate",
-        "Isolate 之间不共享内存、通过消息通信，天然免锁但有数据拷贝成本",
-        "Isolate.run / compute 要求回调是顶层函数或 static 方法，参数与返回值必须可复制",
-        "async/await 只解决 IO 等待，解决不了 CPU 密集型卡顿，二者用途不同",
-        "长驻任务用 Isolate.spawn + SendPort/ReceivePort，短任务用 Isolate.run，超大任务做分片并上报进度"
+        "Partial Clone（`--filter=blob:none`）延迟下载文件内容，保留完整提交图，是 Monorepo CI 的第一层提速手段",
+        "Sparse Checkout 必须与构建系统的依赖闭包联动，硬编码路径会导致编译期隐性故障",
+        "`git worktree` 在共享对象库的前提下提供隔离工作目录，是并行 CI Job 的零成本隔离方案",
+        "增量 CI 的判据是 `git diff --name-only origin/base...HEAD` 的三点语法，可精确算出相对合并基的变更",
+        "任何加速都不得牺牲可重现性：必须记录 HEAD/tree 指纹，发布流水线仍需完整克隆与签名验证"
       ],
       "exercise": {
-        "description": "实现一个「大列表模糊搜索」页面：本地有 20 万条产品数据（List<Map<String, dynamic>>，字段 name/price/category），用户在 TextField 输入关键词时，用 Isolate 在后台完成不区分大小写的包含匹配 + 按 price 升序排序，并把命中条数与耗时显示出来。要求：输入过程中搜索不得造成掉帧，且要对快速输入做防抖（debounce 300ms）。",
-        "hint": "1) 把搜索逻辑写成顶层函数 `List<Map<String, dynamic>> search(List<Map<String, dynamic>> data, String keyword)`；2) 在 StatefulWidget 中用 Timer 做 300ms 防抖，避免每次按键都 spawn Isolate；3) 用 `await Isolate.run(() => search(data, kw))` 执行；4) 用一个 ValueNotifier<int> 记录请求序号，结果返回时若序号不是最新就丢弃，防止旧结果覆盖新结果；5) 用 Stopwatch 显示耗时，用 CircularProgressIndicator 验证不卡顿。",
+        "description": "为一个包含 `apps/web`、`apps/api`、`libs/ui`、`libs/common` 的 Monorepo 编写 CI 预处理脚本：当 `apps/api` 依赖 `libs/common` 时，脚本应只检出这两个目录；若改动仅发生在 `apps/web`，脚本应输出 SKIPPED=true 退出。要求使用共享 Bare 仓库 + worktree + sparse-checkout 三件套，并输出构建指纹。",
+        "hint": "关键点有三个：① 用 `git diff --name-only origin/main...HEAD -- <paths>` 限定改动范围来判断是否跳过；② `resolve_sparse_paths` 中不要只返回目标模块，必须追加它的内部依赖目录；③ worktree 用 `--detach` 创建以避免并行 Job 的分支占用冲突，脚本末尾记得用 `worktree prune` 清理已失效的工作树。",
         "challenges": [
           {
             "id": "ch-1",
             "type": "fillBlank",
-            "question": "补全代码：把耗时的 JSON 解析放到独立 Isolate 中执行。",
-            "codeContext": "Future<void> loadUsers() async {\n  final raw = await http.read(Uri.parse('https://api.example.com/users'));\n  final list = await ______(parseUsers, raw);\n  return list;\n}",
+            "question": "补全命令，使 clone 只下载 commit 与 tree、延迟下载 blob：",
+            "codeContext": "git clone --bare --filter=______ --single-branch --branch main git@github.com:acme/monorepo.git /var/cache/monorepo.git",
             "segments": [
               {
                 "type": "text",
-                "content": "final list = await ",
+                "content": "git clone --bare --filter=",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -40,56 +40,56 @@
               {
                 "type": "blank",
                 "content": null,
-                "placeholder": "[选择]",
+                "placeholder": "[填入过滤器]",
                 "options": [
-                  "compute",
-                  "Future.microtask",
-                  "Stream.fromIterable",
-                  "SynchronousFuture"
+                  "blob:none",
+                  "tree:0",
+                  "blob:limit=1m",
+                  "no-blobs"
                 ],
-                "correctAnswer": "compute"
+                "correctAnswer": "blob:none"
               },
               {
                 "type": "text",
-                "content": "(parseUsers, raw);",
+                "content": " --single-branch --branch main git@github.com:acme/monorepo.git /var/cache/monorepo.git",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
               }
             ],
             "options": null,
-            "correctAnswer": "compute",
-            "explanation": "compute(callback, message) 是 Flutter 提供的 Isolate 便捷封装，会在新的 Isolate 中执行 parseUsers 并返回 Future；Dart 2.19+ 也可以写成 `Isolate.run(() => parseUsers(raw))`。Future.microtask 仍跑在当前事件循环，Stream.fromIterable 是异步流，SynchronousFuture 更是同步返回，三者都不会切换 Isolate。"
+            "correctAnswer": "blob:none",
+            "explanation": "`--filter=blob:none` 表示不下载任何 blob（文件内容），但保留完整 commit 与 tree 对象图，因此 `git log`、`git diff --name-only` 都能正常工作，checkout 时才按需批量下载 blob。`tree:0` 更激进但会让目录树操作也需联网，`blob:limit=1m` 只是限制大文件，`no-blobs` 不是合法过滤器写法。"
           },
           {
             "id": "ch-2",
             "type": "multipleChoice",
-            "question": "关于 Flutter 中使用 Isolate，下面哪一项说法是正确的？",
-            "codeContext": "void handleTap() {\n  final data = MyHugeList(); // 包含 10 万个对象\n  Isolate.run(() => processData(data, context));\n}",
+            "question": "关于 `git worktree` 在 CI 并行 Job 中的使用，下列说法错误的是？",
+            "codeContext": "git --git-dir=/var/cache/monorepo.git worktree add --detach $WORK_DIR HEAD",
             "segments": null,
             "options": [
-              "Isolate 之间共享内存，所以需要用锁保护 data",
-              "把 BuildContext 一起捕获进闭包是可以的，Flutter 会自动处理",
-              "Isolate 之间通过消息通信，数据会被复制，因此传大对象有拷贝开销",
-              "async/await 与 Isolate 的作用完全相同，可以互相替代"
+              "多个 worktree 共享同一个对象库，不会复制 .git 中的历史数据",
+              "使用 --detach 可避免多个 Job 同时检出同一分支导致的冲突",
+              "worktree 之间完全隔离，一个 worktree 中修改文件不会影响另一个工作目录",
+              "同一个分支可以被多个 worktree 同时检出，只要工作目录路径不同即可"
             ],
-            "correctAnswer": "Isolate 之间通过消息通信，数据会被复制，因此传大对象有拷贝开销",
-            "explanation": "Dart 的 Isolate 采用消息传递而非共享内存，因此无需加锁，但对象在跨 Isolate 时会被复制，传超大对象会带来明显开销，最好在子 Isolate 内部生成数据、只回传精简结果。BuildContext、ChangeNotifier、Socket 等对象不可被复制，捕获它们会抛 `Illegal argument in isolate message`。async/await 仅解决 IO 等待，不能解决 CPU 密集型卡顿。"
+            "correctAnswer": "同一个分支可以被多个 worktree 同时检出，只要工作目录路径不同即可",
+            "explanation": "Git 明确限制同一分支不能在多个 worktree 中同时检出（会报 'already checked out'），这正是 CI 中使用 `--detach` 游离 HEAD 或为每个 Job 创建临时分支的原因。其余三项均为 worktree 的正确特性：对象库共享、工作目录隔离、`--detach` 解除分支占用。"
           },
           {
             "id": "ch-3",
             "type": "codePrediction",
-            "question": "以下代码在 Dart VM / Flutter 中运行，控制台会依次输出什么？",
-            "codeContext": "import 'dart:isolate';\n\nFuture<void> main() async {\n  final data = [1, 2, 3];\n  await Isolate.run(() {\n    data.add(4);\n    print(data);\n  });\n  print(data);\n}",
+            "question": "在 sparse-checkout 路径为 apps/api 与 libs/common 的工作树中，以下脚本执行后会输出什么？",
+            "codeContext": "# 前提：当前 HEAD 相对 origin/main 的变更文件如下：\n# apps/web/src/App.tsx\n# apps/api/src/main.go\n# libs/common/util.go\n# docs/design.md\n\nCHANGED=$(git diff --name-only origin/main...HEAD -- apps/api libs/common | wc -l)\nif [ \"$CHANGED\" -eq 0 ]; then\n  echo \"SKIPPED=true\"\nelse\n  echo \"SKIPPED=false CHANGED=$CHANGED\"\nfi",
             "segments": null,
             "options": [
-              "[1, 2, 3, 4] 然后 [1, 2, 3, 4]",
-              "[1, 2, 3, 4] 然后 [1, 2, 3]",
-              "[1, 2, 3] 然后 [1, 2, 3, 4]",
-              "抛出异常：不能在 Isolate 中修改外部捕获的变量"
+              "SKIPPED=true",
+              "SKIPPED=false CHANGED=4",
+              "SKIPPED=false CHANGED=2",
+              "fatal: 路径不在工作树中"
             ],
-            "correctAnswer": "[1, 2, 3, 4] 然后 [1, 2, 3]",
-            "explanation": "Isolate.run 会把闭包及其捕获的 data 复制一份发送到新的 Isolate，子 Isolate 中的 data.add(4) 修改的是副本，因此子 Isolate 打印 [1, 2, 3, 4]；主 Isolate 的 data 不受影响，仍为 [1, 2, 3]。这正是 Isolate「不共享内存、消息复制」语义的直观体现，也解释了为什么想拿到修改结果必须通过返回值或 SendPort 传回。"
+            "correctAnswer": "SKIPPED=false CHANGED=2",
+            "explanation": "`git diff --name-only origin/main...HEAD -- <paths>` 的路径限定会过滤掉 `apps/web/src/App.tsx` 与 `docs/design.md`，只剩 `apps/api/src/main.go` 和 `libs/common/util.go` 共 2 行，因此 CHANGED=2，走 else 分支输出 `SKIPPED=false CHANGED=2`。三点语法 `A...B` 比较的是相对合并基的变更，比两点语法更适合增量 CI 判断。"
           }
         ]
       }
