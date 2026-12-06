@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "contents": [
     {
-      "id": "prog-2026-12-05",
-      "date": "2026-12-05",
-      "title": "Monorepo CI 提速实战：Git 部分克隆、稀疏检出与 Worktree 的流水线级优化",
-      "summary": "用 git partial clone + sparse-checkout + worktree 把大型 Monorepo 的 CI 构建时间从分钟级压缩到秒级，并保证多任务并行构建的隔离与一致性。",
-      "difficulty": "高级",
-      "concept": "在大型 Monorepo（数 GB、数千模块）中，CI 流水线最常见的性能瓶颈并非编译本身，而是 Git 侧的『源码准备』阶段：完整 clone 拉取全量历史、checkout 解压全部文件、多个并行 Job 各自重复一遍。解决思路是把 Git 当成『可寻址的内容存储』来用，只取构建真正需要的部分。\n\n第一层优化是 Partial Clone（部分克隆）。`git clone --filter=blob:none` 会拉取完整的 commit 与 tree 对象图，但把 blob（文件内容）延后按需下载；`--filter=tree:0` 更激进，连 tree 也延后。对只读历史做 `git log`/`git blame` 的场景，`blob:none` 几乎是免费的；后续任何 checkout 触发的 blob 下载会走批量协议（fetch-pack batch），比逐文件快得多。配合 `--depth=1`（shallow）可进一步砍掉历史对象，但注意 shallow 与 `git bisect`、`git rebase` 的兼容性会变差，需按 Job 类型区分。\n\n第二层是 Sparse Checkout（稀疏检出）。现代 Git 推荐使用 cone 模式：`git sparse-checkout init --cone` 后 `git sparse-checkout set apps/api libs/common`，它按目录语义匹配，性能与可读性都优于正则模式。关键工程经验是：稀疏检出必须与构建系统的『依赖闭包』联动——只检出目标模块而漏检它依赖的共享库，会在编译期才爆错，且 CI 日志极难定位。因此生产上通常由脚本解析 `package.json`/`go.mod`/`BUILD.bazel` 计算依赖闭包，再生成 sparse-checkout 路径列表。\n\n第三层是 Git Worktree（工作树）。`git worktree add` 可以在共享同一个 `.git` 对象库的前提下，挂出多个互相隔离的工作目录。在 CI 中的典型用法是：一个常驻的 bare/部分克隆仓库做缓存，多个并行 Job 各自 `worktree add` 到独立目录，从而零成本复用对象库、彻底避免 Job 间的文件污染；本地开发中则用于同时检出多个分支做长任务（如本地跑 E2E 时继续在另一分支修 Bug）。注意限制：同一分支不能被两个 worktree 同时检出（可用 `--detach` 或临时分支绕过），且 `git worktree prune` 应纳入清理流程。\n\n把三层组合进流水线的『增量 CI』架构：用 `git diff --name-only origin/main...HEAD` 判断变更影响面，配合 sparse-checkout 只准备受影响模块，用 worktree 隔离并行 Job，用对象库缓存（如 GitLab 的 `GIT_OBJECT_DIRECTORY` 共享或 gitea/git-http-backend 的服务端缓存）跨流水线复用。实测在 2GB Monorepo 上可将 checkout 阶段从 90s 降到 3-5s。\n\n最后是安全与一致性底线：任何『加速』都不能破坏可重现性。必须记录 `git rev-parse HEAD` 作为构建输入指纹，禁止在 CI 中 rebase/改写历史，且 partial clone 的延迟下载要求 Runner 具备稳定网络——否则离线构建会失败。对于发布流水线，仍建议使用完整克隆 + 签名校验（`git verify-tag`）来保证供应链安全。",
+      "id": "prog-2026-12-06",
+      "date": "2026-12-06",
+      "title": "SwiftUI 状态管理初探：@State 与 @Binding",
+      "summary": "理解 SwiftUI 为什么需要状态属性包装器，掌握 @State 持有状态、@Binding 共享状态的标准用法。",
+      "difficulty": "初级",
+      "concept": "SwiftUI 的视图和 UIKit 时代的 UIViewController 有本质区别：View 只是一个遵循 View 协议的 struct（值类型），它的 body 属性会随着状态变化被反复调用，生成一棵新的视图树，再由框架和旧树做 diff，最终更新屏幕。这意味着视图结构体本身是“临时工”，随时可能被销毁重建。所以任何需要在多次渲染之间保留的数据，都不能直接写成普通属性，否则一刷新就回到初始值。为了解决这个问题，SwiftUI 引入了属性包装器（Property Wrapper），把数据的真正存储“藏”在框架内部，视图只是一个访问入口。@State 就是其中最基础的一个。\n\n@State 表示“这个视图拥有这份状态”。当你写 @State private var count: Int = 0 时，count 的实际存储由 SwiftUI 接管，即使 CounterView 这个 struct 被重新创建，count 的值依然保留。它的适用场景非常明确：只属于当前视图、体量小、生命周期和界面相关的 UI 局部状态——比如计数器的值、开关的布尔状态、TextField 里正在输入的文本、ScrollView 的滚动位置。官方约定 @State 修饰的属性应该用 private 标记，因为它本来就不应该被外部随意修改。\n\n@Binding 则完全相反，它不创建任何存储，只是“借用”别人状态的一份读写引用。最常见的场景是父视图持有状态，子视图需要展示并修改它。父视图在调用子视图时，用 $ 符号把 @State 变量转换成 Binding 传进去（例如 StepperView(count: $count)），子视图声明 @Binding var count: Int。这样子视图里对 count 的任何修改，都会直接反映到父视图的状态上，两边永远一致。这在实际工程里极大减少了“父传值、子回传回调”那种冗长的 delegate / closure 写法。\n\n使用上有几个关键习惯：第一，取 Binding 一定要加 $ 前缀，忘了 $ 会得到值本身而不是绑定，编译器会报“无法把 Int 转成 Binding<Int>”；第二，@Binding 属性不加 private，因为它就是给外部传入用的；第三，状态的归属原则是“放在使用它的最高层，再通过 Binding 往下分发”，不要在父子视图各存一份拷贝，否则必然出现数据不同步的 bug；第四，状态尽量贴着使用它的视图放，而不是全部堆在根视图，避免 View 变成“上帝视图”。\n\n最后是工程经验上的边界判断：@State 只适合值类型和轻量的本地 UI 状态。当一份数据需要跨多个页面共享、需要在视图之外（例如网络层、ViewModel）修改、或者是一个引用类型的对象时，就应该升级到 @StateObject / @ObservedObject / @EnvironmentObject（配合 Observable 宏或 ObservableObject 协议）。判断口诀是：“这份数据的作用范围有多大、生命周期归谁”。今天先把 @State 和 @Binding 用熟，后面再学对象型状态就会非常顺。",
       "codeExample": {
-        "language": "Bash",
-        "code": "#!/usr/bin/env bash\n# ci-prepare.sh —— Monorepo CI 源码准备脚本（Git/DevOps 高级优化）\n# 目标：把 2GB Monorepo 的 checkout 阶段从 ~90s 降到 ~5s\nset -euo pipefail\n\nREPO_URL=\"${REPO_URL:-git@github.com:acme/monorepo.git}\"\nCACHE_DIR=\"${CI_CACHE_DIR:-/var/cache/monorepo.git}\"\nWORK_DIR=\"${CI_WORKSPACE:-$PWD/workspace}\"\nBASE_BRANCH=\"${BASE_BRANCH:-main}\"\nTARGET_MODULE=\"${TARGET_MODULE:-apps/api}\"\n\n# ---------- 第 1 步：准备共享的 Bare 仓库（对象库缓存，跨 Job 复用） ----------\nif [ ! -d \"$CACHE_DIR\" ]; then\n  # partial clone：只拉 commit/tree，blob 按需下载；--filter=blob:none 是工程推荐值\n  git clone --bare --filter=blob:none --single-branch \\\n    --branch \"$BASE_BRANCH\" \"$REPO_URL\" \"$CACHE_DIR\"\nelse\n  # 增量 fetch：只更新引用，不动对象库已有内容\n  git --git-dir=\"$CACHE_DIR\" fetch --filter=blob:none \\\n    origin \"+refs/heads/*:refs/heads/*\" --prune\nfi\n\n# ---------- 第 2 步：解析依赖闭包，生成稀疏检出路径 ----------\n# 工程经验：不要手写路径列表，必须由依赖图推导，否则会出现\"检出不全导致编译期报错\"\nresolve_sparse_paths() {\n  local module=\"$1\"\n  local paths=\"${module}\"\n  # 简化示例：真实场景应解析 go.mod / package.json / BUILD 文件得到依赖闭包\n  if [ -f \"${module}/package.json\" ]; then\n    local deps\n    deps=$(git --git-dir=\"$CACHE_DIR\" show \"HEAD:${module}/package.json\" \\\n      | grep -oE '\"(@acme/[^\"]+)\"' | tr -d '\"' | sed 's|^@acme/|libs/|' || true)\n    paths=\"${paths}\"$'\\n'${deps}\n  fi\n  # 共享基础库始终检出\n  paths=\"${paths}\"$'\\n'\"libs/common\"$'\\n'\"tools/build\"\n  printf '%s\\n' \"$paths\" | sort -u\n}\n\nSPARSE_PATHS=$(resolve_sparse_paths \"$TARGET_MODULE\")\necho \"[ci] sparse-checkout paths:\"\necho \"$SPARSE_PATHS\"\n\n# ---------- 第 3 步：为本 Job 创建独立工作树（并行 Job 隔离） ----------\nrm -rf \"$WORK_DIR\"\n# worktree 共享 CACHE_DIR 的对象库，零复制成本；--detach 避免分支占用冲突\ngit --git-dir=\"$CACHE_DIR\" worktree prune\ngit --git-dir=\"$CACHE_DIR\" worktree add --detach \"$WORK_DIR\" HEAD\n\n# ---------- 第 4 步：在工作树内启用 cone 模式稀疏检出 ----------\ncd \"$WORK_DIR\"\ngit sparse-checkout init --cone\ngit sparse-checkout set $SPARSE_PATHS\n\n# ---------- 第 5 步：记录构建指纹（可重现性与供应链安全底线） ----------\nBUILD_SHA=$(git rev-parse HEAD)\nBUILD_TREE=$(git rev-parse HEAD^{tree})\necho \"[ci] build fingerprint: sha=${BUILD_SHA} tree=${BUILD_TREE}\" | tee build-fingerprint.json\n\n# ---------- 第 6 步：增量判断是否可跳过构建 ----------\nCHANGED=$(git --git-dir=\"$CACHE_DIR\" diff --name-only \\\n  \"origin/${BASE_BRANCH}...HEAD\" -- $SPARSE_PATHS | wc -l)\nif [ \"$CHANGED\" -eq 0 ]; then\n  echo \"[ci] 模块 ${TARGET_MODULE} 无变更，跳过构建\"\n  echo \"SKIPPED=true\" >> \"$GITHUB_OUTPUT\" 2>/dev/null || true\n  exit 0\nfi\n\necho \"[ci] ${CHANGED} 个文件变更，进入构建阶段\"\n# 后续接构建命令，例如：npm ci && npm run build --workspace=${TARGET_MODULE}",
-        "explanation": "【第 1 步】共享 Bare 仓库是整个优化的核心：`--filter=blob:none` 做 partial clone，首次拉取只下载提交与目录树；后续 Job 命中缓存后只做增量 fetch，对象库可被所有并行 Job 复用。\n\n【第 2 步】`resolve_sparse_paths` 通过解析模块的 `package.json` 得到内部依赖，再补上必须的共享库。这一步是工程重点——稀疏检出的正确性取决于依赖闭包是否完整，路径硬编码是 CI 最常见的隐性故障源。\n\n【第 3 步】`git worktree add --detach` 从共享对象库零拷贝挂出本 Job 的独立工作目录。`--detach` 让 HEAD 游离，多个并行 Job 即使指向同一 commit 也不会因为分支占用而冲突。\n\n【第 4 步】`sparse-checkout init --cone` + `set` 启用按目录语义的稀疏检出，只把依赖闭包内的文件写入磁盘，`git sparse-checkout set` 传入的是多行路径变量，通过 `$SPARSE_PATHS` 自动按空白拆分。\n\n【第 5 步】记录 `rev-parse HEAD` 与 `HEAD^{tree}` 作为构建指纹。partial clone 会延迟下载 blob，若 Runner 网络中断可能导致不可重现的失败，指纹是排查与审计的唯一依据。\n\n【第 6 步】用三点 diff `origin/main...HEAD` 计算相对合并基的变更文件，且限定在 sparse 路径内；结果为 0 说明模块无变更，直接跳过构建，实现真正的增量 CI。"
+        "language": "Swift",
+        "code": "import SwiftUI\n\n// 子视图：不拥有状态，只通过 @Binding 借用父视图的读写权限\nstruct StepperView: View {\n    @Binding var count: Int      // 双向绑定，注意这里不写 private\n    let title: String\n\n    var body: some View {\n        HStack(spacing: 16) {\n            Button(\"-\") { count -= 1 }          // 直接修改会同步回父视图\n            Text(\"\\(title)：\\(count)\")\n                .frame(width: 120)\n            Button(\"+\") { count += 1 }\n        }\n        .font(.title3)\n        .padding(8)\n        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 12))\n    }\n}\n\n// 父视图：@State 拥有并保存这两份状态\nstruct CounterView: View {\n    @State private var count: Int = 0     // 计数器，私有状态\n    @State private var step: Int = 1      // 步长，私有状态\n\n    var body: some View {\n        VStack(spacing: 24) {\n            Text(\"SwiftUI @State / @Binding 演示\")\n                .font(.headline)\n\n            // 用 $ 把 @State 转成 Binding 传给子视图\n            StepperView(count: $count, title: \"计数器\")\n            StepperView(count: $step, title: \"步长\")\n\n            Text(\"当前计数：\\(count)，步长：\\(step)\")\n                .foregroundStyle(.secondary)\n\n            Button(\"按步长加一\") {\n                count += step            // 父视图也能直接改自己的状态\n            }\n            .buttonStyle(.borderedProminent)\n\n            Button(\"重置\") {\n                count = 0\n                step = 1\n            }\n        }\n        .padding()\n    }\n}\n\n#Preview {\n    CounterView()\n}",
+        "explanation": "1) StepperView 里的 @Binding var count: Int 不保存任何数据，它只是父视图状态的一条“通道”，在子视图里 count -= 1 会直接改到父视图的 @State。\\n2) CounterView 用 @State private var count / step 声明两份私有状态，即使 View 结构体重建，这两个值也不会丢失。\\n3) 调用子视图时写 $count 和 $step，$ 是从 @State 生成 Binding 的固定语法，漏掉会编译失败。\\n4) body 里任何对 count / step 的修改都会触发 SwiftUI 重新计算 body，屏幕上的 Text 自动更新，无需手动刷新。\\n5) 两个 StepperView 共享同一套组件，但绑定的是不同的状态（count 和 step），这就是 @Binding 的价值：组件可复用、状态归父视图。\\n6) #Preview 是 Xcode 15+ 的预览宏，运行后可以直接在 Canvas 中看到效果。"
       },
       "keyPoints": [
-        "Partial Clone（`--filter=blob:none`）延迟下载文件内容，保留完整提交图，是 Monorepo CI 的第一层提速手段",
-        "Sparse Checkout 必须与构建系统的依赖闭包联动，硬编码路径会导致编译期隐性故障",
-        "`git worktree` 在共享对象库的前提下提供隔离工作目录，是并行 CI Job 的零成本隔离方案",
-        "增量 CI 的判据是 `git diff --name-only origin/base...HEAD` 的三点语法，可精确算出相对合并基的变更",
-        "任何加速都不得牺牲可重现性：必须记录 HEAD/tree 指纹，发布流水线仍需完整克隆与签名验证"
+        "@State 用于“视图拥有状态”：存储由 SwiftUI 接管，视图重建后值不丢失，通常配合 private 使用",
+        "@Binding 用于“借用他人状态”：本身不存储数据，只是对已有状态的双向读写引用",
+        "$ 前缀把 @State 变量转换成 Binding 传给子视图，例如 StepperView(count: $count)",
+        "状态归属原则：放在使用它的最高层，通过 Binding 向下分发，避免父子各存一份导致不同步",
+        "跨页面共享或引用类型对象不要用 @State，应升级到 @StateObject / @ObservedObject / @EnvironmentObject"
       ],
       "exercise": {
-        "description": "为一个包含 `apps/web`、`apps/api`、`libs/ui`、`libs/common` 的 Monorepo 编写 CI 预处理脚本：当 `apps/api` 依赖 `libs/common` 时，脚本应只检出这两个目录；若改动仅发生在 `apps/web`，脚本应输出 SKIPPED=true 退出。要求使用共享 Bare 仓库 + worktree + sparse-checkout 三件套，并输出构建指纹。",
-        "hint": "关键点有三个：① 用 `git diff --name-only origin/main...HEAD -- <paths>` 限定改动范围来判断是否跳过；② `resolve_sparse_paths` 中不要只返回目标模块，必须追加它的内部依赖目录；③ worktree 用 `--detach` 创建以避免并行 Job 的分支占用冲突，脚本末尾记得用 `worktree prune` 清理已失效的工作树。",
+        "description": "做一个“温度换算器”界面：父视图 TempConverterView 持有 @State private var celsius: Double = 0，包含一个自定义子视图 TempField（用 @Binding var value: Double 接收输入），以及一个只读子视图 FahrenheitLabel（用 let 或 @Binding 显示华氏度）。要求输入摄氏度时，界面实时显示对应的华氏度（F = C × 9/5 + 32），并提供一个“重置”按钮把温度恢复到 0。扩展：再加一个 @State 的 Bool 开关，切换是否显示小数点后两位。",
+        "hint": "先定义子视图 struct TempField: View { @Binding var value: Double … }，内部用 TextField(\"摄氏度\", value: $value, format: .number) 让输入框自动回写绑定值。父视图里计算华氏度只需要派生属性 computed property：var fahrenheit: Double { celsius * 9 / 5 + 32 }，不要额外存一份 @State，避免数据不一致。",
         "challenges": [
           {
             "id": "ch-1",
             "type": "fillBlank",
-            "question": "补全命令，使 clone 只下载 commit 与 tree、延迟下载 blob：",
-            "codeContext": "git clone --bare --filter=______ --single-branch --branch main git@github.com:acme/monorepo.git /var/cache/monorepo.git",
+            "question": "补全代码，让子视图能双向修改父视图的 count。",
+            "codeContext": "struct ChildView: View {\n    @_____ var count: Int\n    var body: some View {\n        Button(\"+1\") { count += 1 }\n    }\n}\n\nstruct ParentView: View {\n    @State private var count = 0\n    var body: some View {\n        ChildView(count: ______)\n    }\n}",
             "segments": [
               {
                 "type": "text",
-                "content": "git clone --bare --filter=",
+                "content": "子视图属性应声明为 ",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -40,56 +40,75 @@
               {
                 "type": "blank",
                 "content": null,
-                "placeholder": "[填入过滤器]",
+                "placeholder": "[选择属性包装器]",
                 "options": [
-                  "blob:none",
-                  "tree:0",
-                  "blob:limit=1m",
-                  "no-blobs"
+                  "@State",
+                  "@Binding",
+                  "@ObservedObject",
+                  "@Environment"
                 ],
-                "correctAnswer": "blob:none"
+                "correctAnswer": "@Binding"
               },
               {
                 "type": "text",
-                "content": " --single-branch --branch main git@github.com:acme/monorepo.git /var/cache/monorepo.git",
+                "content": "，而父视图调用处应传入 ",
+                "placeholder": null,
+                "options": null,
+                "correctAnswer": null
+              },
+              {
+                "type": "blank",
+                "content": null,
+                "placeholder": "[选择传参写法]",
+                "options": [
+                  "count",
+                  "$count",
+                  "Binding(count)",
+                  "self.count"
+                ],
+                "correctAnswer": "$count"
+              },
+              {
+                "type": "text",
+                "content": "。",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
               }
             ],
             "options": null,
-            "correctAnswer": "blob:none",
-            "explanation": "`--filter=blob:none` 表示不下载任何 blob（文件内容），但保留完整 commit 与 tree 对象图，因此 `git log`、`git diff --name-only` 都能正常工作，checkout 时才按需批量下载 blob。`tree:0` 更激进但会让目录树操作也需联网，`blob:limit=1m` 只是限制大文件，`no-blobs` 不是合法过滤器写法。"
+            "correctAnswer": "@Binding, $count",
+            "explanation": "子视图不拥有状态，只借用父视图的读写权限，因此用 @Binding；父视图侧需要把 @State 变量转换成 Binding，语法是加 $ 前缀，写作 $count。写成 count 只会传 Int 值，无法回写。"
           },
           {
             "id": "ch-2",
             "type": "multipleChoice",
-            "question": "关于 `git worktree` 在 CI 并行 Job 中的使用，下列说法错误的是？",
-            "codeContext": "git --git-dir=/var/cache/monorepo.git worktree add --detach $WORK_DIR HEAD",
+            "question": "关于 SwiftUI 中的 @State，下列说法正确的是？",
+            "codeContext": "struct MyView: View {\n    @State private var isOn = false\n    var body: some View {\n        Toggle(\"开关\", isOn: $isOn)\n    }\n}",
             "segments": null,
             "options": [
-              "多个 worktree 共享同一个对象库，不会复制 .git 中的历史数据",
-              "使用 --detach 可避免多个 Job 同时检出同一分支导致的冲突",
-              "worktree 之间完全隔离，一个 worktree 中修改文件不会影响另一个工作目录",
-              "同一个分支可以被多个 worktree 同时检出，只要工作目录路径不同即可"
+              "@State 的值在 View 结构体每次被重新创建时都会被重置为初始值",
+              "@State 的存储由 SwiftUI 管理，视图重建后状态依然保留",
+              "@State 修饰的属性可以省略 private，且推荐暴露给外部直接修改",
+              "@State 适合保存需要跨多个页面共享的全局用户信息"
             ],
-            "correctAnswer": "同一个分支可以被多个 worktree 同时检出，只要工作目录路径不同即可",
-            "explanation": "Git 明确限制同一分支不能在多个 worktree 中同时检出（会报 'already checked out'），这正是 CI 中使用 `--detach` 游离 HEAD 或为每个 Job 创建临时分支的原因。其余三项均为 worktree 的正确特性：对象库共享、工作目录隔离、`--detach` 解除分支占用。"
+            "correctAnswer": "@State 的存储由 SwiftUI 管理，视图重建后状态依然保留",
+            "explanation": "@State 的本质是把数据的实际存储从 struct 中挪到框架内部的存储区，因此视图 body 重算、结构体重建时数据不会丢。A 描述的是普通属性；C 与官方约定相反（@State 应标记 private）；D 的场景应该用 @StateObject / @EnvironmentObject 等对象型状态。"
           },
           {
             "id": "ch-3",
             "type": "codePrediction",
-            "question": "在 sparse-checkout 路径为 apps/api 与 libs/common 的工作树中，以下脚本执行后会输出什么？",
-            "codeContext": "# 前提：当前 HEAD 相对 origin/main 的变更文件如下：\n# apps/web/src/App.tsx\n# apps/api/src/main.go\n# libs/common/util.go\n# docs/design.md\n\nCHANGED=$(git diff --name-only origin/main...HEAD -- apps/api libs/common | wc -l)\nif [ \"$CHANGED\" -eq 0 ]; then\n  echo \"SKIPPED=true\"\nelse\n  echo \"SKIPPED=false CHANGED=$CHANGED\"\nfi",
+            "question": "运行下面的代码，先等待界面出现，然后点击按钮一次，控制台依次打印什么？",
+            "codeContext": "struct DemoView: View {\n    @State private var n = 0\n\n    var body: some View {\n        Button(\"点击\") {\n            n += 1\n            print(\"点击后: \\(n)\")\n        }\n        .onAppear {\n            n = 5\n            print(\"初始化: \\(n)\")\n        }\n    }\n}",
             "segments": null,
             "options": [
-              "SKIPPED=true",
-              "SKIPPED=false CHANGED=4",
-              "SKIPPED=false CHANGED=2",
-              "fatal: 路径不在工作树中"
+              "初始化: 0 然后 点击后: 1",
+              "初始化: 5 然后 点击后: 6",
+              "初始化: 5 然后 点击后: 5",
+              "初始化: 0 然后 点击后: 6"
             ],
-            "correctAnswer": "SKIPPED=false CHANGED=2",
-            "explanation": "`git diff --name-only origin/main...HEAD -- <paths>` 的路径限定会过滤掉 `apps/web/src/App.tsx` 与 `docs/design.md`，只剩 `apps/api/src/main.go` 和 `libs/common/util.go` 共 2 行，因此 CHANGED=2，走 else 分支输出 `SKIPPED=false CHANGED=2`。三点语法 `A...B` 比较的是相对合并基的变更，比两点语法更适合增量 CI 判断。"
+            "correctAnswer": "初始化: 5 然后 点击后: 6",
+            "explanation": "onAppear 在视图出现时执行，此时先给 n 赋值 5，所以打印“初始化: 5”（n 的初始值 0 已被覆盖，不会被打印）。点击按钮时执行 n += 1，n 从 5 变成 6，因此打印“点击后: 6”。注意 print 语句里的 n 是赋值之后的值。"
           }
         ]
       }
