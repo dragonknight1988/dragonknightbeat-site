@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "contents": [
     {
-      "id": "prog-2026-12-06",
-      "date": "2026-12-06",
-      "title": "SwiftUI 状态管理初探：@State 与 @Binding",
-      "summary": "理解 SwiftUI 为什么需要状态属性包装器，掌握 @State 持有状态、@Binding 共享状态的标准用法。",
-      "difficulty": "初级",
-      "concept": "SwiftUI 的视图和 UIKit 时代的 UIViewController 有本质区别：View 只是一个遵循 View 协议的 struct（值类型），它的 body 属性会随着状态变化被反复调用，生成一棵新的视图树，再由框架和旧树做 diff，最终更新屏幕。这意味着视图结构体本身是“临时工”，随时可能被销毁重建。所以任何需要在多次渲染之间保留的数据，都不能直接写成普通属性，否则一刷新就回到初始值。为了解决这个问题，SwiftUI 引入了属性包装器（Property Wrapper），把数据的真正存储“藏”在框架内部，视图只是一个访问入口。@State 就是其中最基础的一个。\n\n@State 表示“这个视图拥有这份状态”。当你写 @State private var count: Int = 0 时，count 的实际存储由 SwiftUI 接管，即使 CounterView 这个 struct 被重新创建，count 的值依然保留。它的适用场景非常明确：只属于当前视图、体量小、生命周期和界面相关的 UI 局部状态——比如计数器的值、开关的布尔状态、TextField 里正在输入的文本、ScrollView 的滚动位置。官方约定 @State 修饰的属性应该用 private 标记，因为它本来就不应该被外部随意修改。\n\n@Binding 则完全相反，它不创建任何存储，只是“借用”别人状态的一份读写引用。最常见的场景是父视图持有状态，子视图需要展示并修改它。父视图在调用子视图时，用 $ 符号把 @State 变量转换成 Binding 传进去（例如 StepperView(count: $count)），子视图声明 @Binding var count: Int。这样子视图里对 count 的任何修改，都会直接反映到父视图的状态上，两边永远一致。这在实际工程里极大减少了“父传值、子回传回调”那种冗长的 delegate / closure 写法。\n\n使用上有几个关键习惯：第一，取 Binding 一定要加 $ 前缀，忘了 $ 会得到值本身而不是绑定，编译器会报“无法把 Int 转成 Binding<Int>”；第二，@Binding 属性不加 private，因为它就是给外部传入用的；第三，状态的归属原则是“放在使用它的最高层，再通过 Binding 往下分发”，不要在父子视图各存一份拷贝，否则必然出现数据不同步的 bug；第四，状态尽量贴着使用它的视图放，而不是全部堆在根视图，避免 View 变成“上帝视图”。\n\n最后是工程经验上的边界判断：@State 只适合值类型和轻量的本地 UI 状态。当一份数据需要跨多个页面共享、需要在视图之外（例如网络层、ViewModel）修改、或者是一个引用类型的对象时，就应该升级到 @StateObject / @ObservedObject / @EnvironmentObject（配合 Observable 宏或 ObservableObject 协议）。判断口诀是：“这份数据的作用范围有多大、生命周期归谁”。今天先把 @State 和 @Binding 用熟，后面再学对象型状态就会非常顺。",
+      "id": "prog-2026-12-07",
+      "date": "2026-12-07",
+      "title": "Python 装饰器进阶：functools.wraps、参数化装饰器与工程实战",
+      "summary": "掌握带参数的装饰器、元信息保留与装饰器叠放顺序，写出可复用的计时、重试、缓存等横切逻辑工具。",
+      "difficulty": "中级",
+      "concept": "装饰器（Decorator）本质上是「高阶函数 + 闭包」的语法糖：它接收一个函数，返回一个（通常更强大的）函数。初级阶段我们只会写 `@timer` 这种无参装饰器，但在真实工程中，横切逻辑几乎总需要配置项——重试次数、超时时间、缓存 TTL、日志级别等。这时就要用「三层嵌套」结构：外层函数接收装饰器参数并返回真正的装饰器，中层接收被装饰函数，内层是实际执行的 wrapper。记住一个口诀：有参数的装饰器比无参装饰器多一层函数调用。\n\n很多初学者的装饰器会破坏被装饰函数的元信息：被装饰后 `func.__name__` 变成了 `wrapper`，`help()`、Sphinx 文档、Flask/FastAPI 的路由识别、`unittest.mock.patch` 等都会因此出现诡异问题。标准库的 `functools.wraps(func)` 会把原函数的 `__name__`、`__doc__`、`__module__`、`__annotations__` 以及 `__wrapped__` 属性拷贝到 wrapper 上。工程经验：只要你手写装饰器，`@functools.wraps` 就应该视为强制规范，而不是可选项。此外 `functools.WRAPPER_ASSIGNMENTS` 和 `functools.update_wrapper` 可以做更细粒度的定制。\n\n装饰器可以叠放，执行顺序是「自下而上、由内而外」：\n\n```python\n@retry(max_attempts=3)\n@timer\ndef fetch(): ...\n```\n\n等价于 `fetch = retry(max_attempts=3)(timer(fetch))`，即 timer 在最内层、最先包裹原函数，retry 在外层。所以 timer 测量的是「单次调用」的耗时，而 retry 会重试整个（已计时的）过程。调试时建议用 `print(fetch.__wrapped__)` 逐层剥开确认包裹顺序。生产中常见的组合还包括：`@cache @retry @timer`（先缓存、再重试、最后计时）。\n\n关于闭包与作用域，必须理解 Python 的「延迟绑定」：内层函数引用外层变量时，查找发生在调用时刻而非定义时刻。在 for 循环里生成一组装饰器/回调时，如果不把循环变量绑定为默认参数（`def cb(i=i)`）或用 `functools.partial`，最终所有回调都会看到循环结束后的最后一个值——这是线上排查成本极高的经典 bug。\n\n最后给出落地建议：装饰器适合做「与业务正交」的关注点（日志、计时、重试、限流、鉴权、事务、缓存），但当它开始修改业务返回值结构、需要感知具体参数语义时，就应考虑显式函数调用或类封装。可读性优先：`@retry(max_attempts=3, backoff=0.5)` 远比在函数体里复制粘贴 try/except 清晰。",
       "codeExample": {
-        "language": "Swift",
-        "code": "import SwiftUI\n\n// 子视图：不拥有状态，只通过 @Binding 借用父视图的读写权限\nstruct StepperView: View {\n    @Binding var count: Int      // 双向绑定，注意这里不写 private\n    let title: String\n\n    var body: some View {\n        HStack(spacing: 16) {\n            Button(\"-\") { count -= 1 }          // 直接修改会同步回父视图\n            Text(\"\\(title)：\\(count)\")\n                .frame(width: 120)\n            Button(\"+\") { count += 1 }\n        }\n        .font(.title3)\n        .padding(8)\n        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 12))\n    }\n}\n\n// 父视图：@State 拥有并保存这两份状态\nstruct CounterView: View {\n    @State private var count: Int = 0     // 计数器，私有状态\n    @State private var step: Int = 1      // 步长，私有状态\n\n    var body: some View {\n        VStack(spacing: 24) {\n            Text(\"SwiftUI @State / @Binding 演示\")\n                .font(.headline)\n\n            // 用 $ 把 @State 转成 Binding 传给子视图\n            StepperView(count: $count, title: \"计数器\")\n            StepperView(count: $step, title: \"步长\")\n\n            Text(\"当前计数：\\(count)，步长：\\(step)\")\n                .foregroundStyle(.secondary)\n\n            Button(\"按步长加一\") {\n                count += step            // 父视图也能直接改自己的状态\n            }\n            .buttonStyle(.borderedProminent)\n\n            Button(\"重置\") {\n                count = 0\n                step = 1\n            }\n        }\n        .padding()\n    }\n}\n\n#Preview {\n    CounterView()\n}",
-        "explanation": "1) StepperView 里的 @Binding var count: Int 不保存任何数据，它只是父视图状态的一条“通道”，在子视图里 count -= 1 会直接改到父视图的 @State。\\n2) CounterView 用 @State private var count / step 声明两份私有状态，即使 View 结构体重建，这两个值也不会丢失。\\n3) 调用子视图时写 $count 和 $step，$ 是从 @State 生成 Binding 的固定语法，漏掉会编译失败。\\n4) body 里任何对 count / step 的修改都会触发 SwiftUI 重新计算 body，屏幕上的 Text 自动更新，无需手动刷新。\\n5) 两个 StepperView 共享同一套组件，但绑定的是不同的状态（count 和 step），这就是 @Binding 的价值：组件可复用、状态归父视图。\\n6) #Preview 是 Xcode 15+ 的预览宏，运行后可以直接在 Canvas 中看到效果。"
+        "language": "Python",
+        "code": "import time\nimport functools\n\n\ndef timer(func):\n    \"\"\"计时装饰器：打印函数的执行耗时。\"\"\"\n    @functools.wraps(func)  # 保留原函数的 __name__ / __doc__ 等元信息\n    def wrapper(*args, **kwargs):\n        start = time.perf_counter()          # 高精度计时\n        result = func(*args, **kwargs)       # 执行原函数，透传参数\n        elapsed = time.perf_counter() - start\n        print(f'[timer] {func.__name__} 耗时 {elapsed:.6f}s')\n        return result                        # 原样返回结果，不要吞掉返回值\n    return wrapper\n\n\ndef retry(max_attempts=3, exceptions=(Exception,)):\n    \"\"\"可传参的重试装饰器（三层嵌套）。\"\"\"\n    def decorator(func):                     # 第 2 层：真正的装饰器\n        @functools.wraps(func)\n        def wrapper(*args, **kwargs):        # 第 3 层：执行体\n            last_exc = None\n            for attempt in range(1, max_attempts + 1):\n                try:\n                    return func(*args, **kwargs)\n                except exceptions as exc:    # 只捕获指定异常，避免吞掉 KeyboardInterrupt\n                    last_exc = exc\n                    print(f'[retry] 第 {attempt}/{max_attempts} 次失败: {exc}')\n            raise last_exc                   # 全部失败后抛出最后一个异常\n        return wrapper\n    return decorator                         # 第 1 层：返回装饰器\n\n\n_call_counter = 0\n\n\n@retry(max_attempts=4, exceptions=(ConnectionError,))\n@timer                                      # 先 timer 后 retry：timer 测的是单次调用\ndef fetch_user(user_id):\n    \"\"\"模拟不稳定的网络请求。\"\"\"\n    global _call_counter\n    _call_counter += 1\n    time.sleep(0.05)                        # 模拟网络延迟\n    if _call_counter < 3:\n        raise ConnectionError(f'第 {_call_counter} 次请求超时')\n    return {'id': user_id, 'name': 'Alice'}\n\n\nif __name__ == '__main__':\n    print('函数名保留:', fetch_user.__name__)   # fetch_user，而不是 wrapper\n    print('文档字符串:', fetch_user.__doc__)\n    print('调用结果:', fetch_user(1))\n    print('查看被包裹函数:', fetch_user.__wrapped__)\n",
+        "explanation": "第 6-13 行 timer：用 `time.perf_counter()` 高精度计时，`wrapper(*args, **kwargs)` 保证能适配任意签名的函数，`return result` 保证返回值不丢失，`@functools.wraps(func)` 保留元信息。\n\n第 16-33 行 retry：三层嵌套。外层 `retry(max_attempts=..., exceptions=...)` 接收配置并返回 `decorator`；`decorator` 接收被装饰函数；`wrapper` 是实际执行体。for 循环尝试调用，只有命中 `exceptions` 中的异常才重试，避免捕获 `KeyboardInterrupt` / `SystemExit`；全部失败后 `raise last_exc` 让调用方感知失败。\n\n第 38-42 行：装饰器叠放。`@retry(...)` 在上、`@timer` 在下，等价于 `fetch_user = retry(...)(timer(fetch_user))`，所以 timer 位于内层，计时的是单次真实请求；retry 位于外层，负责整体重试。\n\n第 47-49 行：验证 `__name__` 和 `__doc__` 被正确保留（若不加 `functools.wraps` 会输出 `wrapper` 和 `None`），`__wrapped__` 属性可拿到最内层原函数，常用于调试与测试 mock。"
       },
       "keyPoints": [
-        "@State 用于“视图拥有状态”：存储由 SwiftUI 接管，视图重建后值不丢失，通常配合 private 使用",
-        "@Binding 用于“借用他人状态”：本身不存储数据，只是对已有状态的双向读写引用",
-        "$ 前缀把 @State 变量转换成 Binding 传给子视图，例如 StepperView(count: $count)",
-        "状态归属原则：放在使用它的最高层，通过 Binding 向下分发，避免父子各存一份导致不同步",
-        "跨页面共享或引用类型对象不要用 @State，应升级到 @StateObject / @ObservedObject / @EnvironmentObject"
+        "带参数的装饰器是三层嵌套：参数层 → 装饰器层 → wrapper 层；无参装饰器只有两层",
+        "手写装饰器必须加 @functools.wraps(func)，否则 __name__/__doc__ 被覆盖，影响文档、路由识别与测试",
+        "wrapper 签名统一写成 (*args, **kwargs)，并显式 return 原函数结果，避免参数或返回值丢失",
+        "装饰器叠放顺序为自下而上：@retry @timer 表示 timer 在内层，retry 在外层，直接决定耗时统计口径",
+        "闭包延迟绑定是经典坑：循环中生成回调时用默认参数 def cb(i=i) 或 functools.partial 固定变量值"
       ],
       "exercise": {
-        "description": "做一个“温度换算器”界面：父视图 TempConverterView 持有 @State private var celsius: Double = 0，包含一个自定义子视图 TempField（用 @Binding var value: Double 接收输入），以及一个只读子视图 FahrenheitLabel（用 let 或 @Binding 显示华氏度）。要求输入摄氏度时，界面实时显示对应的华氏度（F = C × 9/5 + 32），并提供一个“重置”按钮把温度恢复到 0。扩展：再加一个 @State 的 Bool 开关，切换是否显示小数点后两位。",
-        "hint": "先定义子视图 struct TempField: View { @Binding var value: Double … }，内部用 TextField(\"摄氏度\", value: $value, format: .number) 让输入框自动回写绑定值。父视图里计算华氏度只需要派生属性 computed property：var fahrenheit: Double { celsius * 9 / 5 + 32 }，不要额外存一份 @State，避免数据不一致。",
+        "description": "为上面的 retry 装饰器增加「指数退避（exponential backoff）」能力：新增参数 `backoff=0.0`（秒），第 n 次失败后休眠 `backoff * 2**(n-1)` 秒再重试（backoff=0 表示不休避）。要求保留 functools.wraps、只捕获 exceptions 指定的异常，并且装饰后的函数签名与文档不变。写完后测试：调用一个前 3 次抛 ConnectionError、第 4 次成功的函数，观察每次重试前的休眠时间是否为 0.5s、1s、2s（backoff=0.5 时）。",
+        "hint": "在 except 分支中计算 `delay = backoff * (2 ** (attempt - 1))`，`if delay > 0: time.sleep(delay)`；注意最后一次尝试失败后不应该再休避（可判断 attempt < max_attempts）。退避时间用 time.sleep 实现，计时函数仍用 time.perf_counter。",
         "challenges": [
           {
             "id": "ch-1",
             "type": "fillBlank",
-            "question": "补全代码，让子视图能双向修改父视图的 count。",
-            "codeContext": "struct ChildView: View {\n    @_____ var count: Int\n    var body: some View {\n        Button(\"+1\") { count += 1 }\n    }\n}\n\nstruct ParentView: View {\n    @State private var count = 0\n    var body: some View {\n        ChildView(count: ______)\n    }\n}",
+            "question": "补全 timer 装饰器的 wrapper 签名，使其能适配任意参数的被装饰函数。",
+            "codeContext": "def timer(func):\n    @functools.wraps(func)\n    def wrapper(__________):\n        start = time.perf_counter()\n        result = func(*args, **kwargs)\n        return result\n    return wrapper",
             "segments": [
               {
                 "type": "text",
-                "content": "子视图属性应声明为 ",
+                "content": "def wrapper(",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -40,75 +40,54 @@
               {
                 "type": "blank",
                 "content": null,
-                "placeholder": "[选择属性包装器]",
+                "placeholder": "[选择]",
                 "options": [
-                  "@State",
-                  "@Binding",
-                  "@ObservedObject",
-                  "@Environment"
+                  "*args, **kwargs",
+                  "**kwargs",
+                  "self, *args",
+                  "*args"
                 ],
-                "correctAnswer": "@Binding"
+                "correctAnswer": "*args, **kwargs"
               },
               {
                 "type": "text",
-                "content": "，而父视图调用处应传入 ",
-                "placeholder": null,
-                "options": null,
-                "correctAnswer": null
-              },
-              {
-                "type": "blank",
-                "content": null,
-                "placeholder": "[选择传参写法]",
-                "options": [
-                  "count",
-                  "$count",
-                  "Binding(count)",
-                  "self.count"
-                ],
-                "correctAnswer": "$count"
-              },
-              {
-                "type": "text",
-                "content": "。",
+                "content": "):",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
               }
             ],
             "options": null,
-            "correctAnswer": "@Binding, $count",
-            "explanation": "子视图不拥有状态，只借用父视图的读写权限，因此用 @Binding；父视图侧需要把 @State 变量转换成 Binding，语法是加 $ 前缀，写作 $count。写成 count 只会传 Int 值，无法回写。"
+            "correctAnswer": "*args, **kwargs",
+            "explanation": "*args, **kwargs 能同时接收任意位置参数和关键字参数并原样转发给 func，是通用装饰器的标准写法。只写 *args 会丢失关键字参数（如 func(a, key=1)），只写 **kwargs 会丢失位置参数，写 self 会把普通函数错误地当成方法签名。"
           },
           {
             "id": "ch-2",
             "type": "multipleChoice",
-            "question": "关于 SwiftUI 中的 @State，下列说法正确的是？",
-            "codeContext": "struct MyView: View {\n    @State private var isOn = false\n    var body: some View {\n        Toggle(\"开关\", isOn: $isOn)\n    }\n}",
-            "segments": null,
+            "question": "关于下面这段装饰器代码，下列说法正确的是？",
+            "codeContext": "def bold(func):\n    def wrapper(*a, **kw):\n        return f'<b>{func(*a, **kw)}</b>'\n    return wrapper\n\ndef italic(func):\n    def wrapper(*a, **kw):\n        return f'<i>{func(*a, **kw)}</i>'\n    return wrapper\n\n@bold\n@italic\ndef greet(name):\n    return f'hello {name}'\n\nprint(greet('Tom'))",
             "options": [
-              "@State 的值在 View 结构体每次被重新创建时都会被重置为初始值",
-              "@State 的存储由 SwiftUI 管理，视图重建后状态依然保留",
-              "@State 修饰的属性可以省略 private，且推荐暴露给外部直接修改",
-              "@State 适合保存需要跨多个页面共享的全局用户信息"
+              "输出 <i><b>hello Tom</b></i>，因为装饰器自上而下执行",
+              "输出 <b><i>hello Tom</i></b>，等价于 greet = bold(italic(greet))",
+              "运行报错，因为两个装饰器都没有使用 functools.wraps",
+              "输出 <b>hello Tom</b>，最外层的 bold 会覆盖 italic"
             ],
-            "correctAnswer": "@State 的存储由 SwiftUI 管理，视图重建后状态依然保留",
-            "explanation": "@State 的本质是把数据的实际存储从 struct 中挪到框架内部的存储区，因此视图 body 重算、结构体重建时数据不会丢。A 描述的是普通属性；C 与官方约定相反（@State 应标记 private）；D 的场景应该用 @StateObject / @EnvironmentObject 等对象型状态。"
+            "correctAnswer": "输出 <b><i>hello Tom</i></b>，等价于 greet = bold(italic(greet))",
+            "explanation": "多个装饰器叠放时，靠近函数的装饰器（italic）先被应用，处于内层；bold 在外层。等价于 greet = bold(italic(greet))，调用时先执行 bold 的 wrapper，再进入 italic 的 wrapper，最后执行原函数，所以结果是 <b><i>hello Tom</i></b>。缺少 functools.wraps 不会导致报错，只会影响元信息。"
           },
           {
             "id": "ch-3",
             "type": "codePrediction",
-            "question": "运行下面的代码，先等待界面出现，然后点击按钮一次，控制台依次打印什么？",
-            "codeContext": "struct DemoView: View {\n    @State private var n = 0\n\n    var body: some View {\n        Button(\"点击\") {\n            n += 1\n            print(\"点击后: \\(n)\")\n        }\n        .onAppear {\n            n = 5\n            print(\"初始化: \\(n)\")\n        }\n    }\n}",
-            "segments": null,
+            "question": "这段代码的输出是什么？",
+            "codeContext": "def counter(func):\n    def wrapper(*args, **kwargs):\n        wrapper.calls += 1\n        return func(*args, **kwargs)\n    wrapper.calls = 0\n    return wrapper\n\n@counter\ndef greet(name):\n    return f'hi {name}'\n\ngreet('a')\ngreet('b')\ngreet('c')\nprint(greet.calls)",
             "options": [
-              "初始化: 0 然后 点击后: 1",
-              "初始化: 5 然后 点击后: 6",
-              "初始化: 5 然后 点击后: 5",
-              "初始化: 0 然后 点击后: 6"
+              "0",
+              "1",
+              "3",
+              "AttributeError: 'function' object has no attribute 'calls'"
             ],
-            "correctAnswer": "初始化: 5 然后 点击后: 6",
-            "explanation": "onAppear 在视图出现时执行，此时先给 n 赋值 5，所以打印“初始化: 5”（n 的初始值 0 已被覆盖，不会被打印）。点击按钮时执行 n += 1，n 从 5 变成 6，因此打印“点击后: 6”。注意 print 语句里的 n 是赋值之后的值。"
+            "correctAnswer": "3",
+            "explanation": "wrapper 是一个函数对象，Python 允许给函数对象动态绑定属性（wrapper.calls = 0）。由于闭包会记住 wrapper 这个对象，每次调用都会在同一个 wrapper 上累加 calls。三次调用后 calls 为 3。注意 greet.calls 实际访问的是 wrapper.calls——如果加了 functools.wraps，不会复制 calls 属性，结果依然正确。"
           }
         ]
       }
