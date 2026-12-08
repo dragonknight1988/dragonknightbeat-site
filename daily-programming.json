@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "contents": [
     {
-      "id": "prog-2026-12-07",
-      "date": "2026-12-07",
-      "title": "Python 装饰器进阶：functools.wraps、参数化装饰器与工程实战",
-      "summary": "掌握带参数的装饰器、元信息保留与装饰器叠放顺序，写出可复用的计时、重试、缓存等横切逻辑工具。",
+      "id": "prog-2026-12-08",
+      "date": "2026-12-08",
+      "title": "TypeScript 判别联合与类型收窄：用类型系统建模业务状态",
+      "summary": "掌握 Discriminated Union 与类型收窄（Narrowing），用类型而非注释来描述复杂业务状态，杜绝 'data 可能为 undefined' 之类的运行时事故。",
       "difficulty": "中级",
-      "concept": "装饰器（Decorator）本质上是「高阶函数 + 闭包」的语法糖：它接收一个函数，返回一个（通常更强大的）函数。初级阶段我们只会写 `@timer` 这种无参装饰器，但在真实工程中，横切逻辑几乎总需要配置项——重试次数、超时时间、缓存 TTL、日志级别等。这时就要用「三层嵌套」结构：外层函数接收装饰器参数并返回真正的装饰器，中层接收被装饰函数，内层是实际执行的 wrapper。记住一个口诀：有参数的装饰器比无参装饰器多一层函数调用。\n\n很多初学者的装饰器会破坏被装饰函数的元信息：被装饰后 `func.__name__` 变成了 `wrapper`，`help()`、Sphinx 文档、Flask/FastAPI 的路由识别、`unittest.mock.patch` 等都会因此出现诡异问题。标准库的 `functools.wraps(func)` 会把原函数的 `__name__`、`__doc__`、`__module__`、`__annotations__` 以及 `__wrapped__` 属性拷贝到 wrapper 上。工程经验：只要你手写装饰器，`@functools.wraps` 就应该视为强制规范，而不是可选项。此外 `functools.WRAPPER_ASSIGNMENTS` 和 `functools.update_wrapper` 可以做更细粒度的定制。\n\n装饰器可以叠放，执行顺序是「自下而上、由内而外」：\n\n```python\n@retry(max_attempts=3)\n@timer\ndef fetch(): ...\n```\n\n等价于 `fetch = retry(max_attempts=3)(timer(fetch))`，即 timer 在最内层、最先包裹原函数，retry 在外层。所以 timer 测量的是「单次调用」的耗时，而 retry 会重试整个（已计时的）过程。调试时建议用 `print(fetch.__wrapped__)` 逐层剥开确认包裹顺序。生产中常见的组合还包括：`@cache @retry @timer`（先缓存、再重试、最后计时）。\n\n关于闭包与作用域，必须理解 Python 的「延迟绑定」：内层函数引用外层变量时，查找发生在调用时刻而非定义时刻。在 for 循环里生成一组装饰器/回调时，如果不把循环变量绑定为默认参数（`def cb(i=i)`）或用 `functools.partial`，最终所有回调都会看到循环结束后的最后一个值——这是线上排查成本极高的经典 bug。\n\n最后给出落地建议：装饰器适合做「与业务正交」的关注点（日志、计时、重试、限流、鉴权、事务、缓存），但当它开始修改业务返回值结构、需要感知具体参数语义时，就应考虑显式函数调用或类封装。可读性优先：`@retry(max_attempts=3, backoff=0.5)` 远比在函数体里复制粘贴 try/except 清晰。",
+      "concept": "在真实业务里，我们经常要表达\"一个请求可能是未开始、加载中、成功、失败\"这类状态。最偷懒的写法是定义一个大而全的接口：{ status: string; data?: T; error?: Error; loading?: boolean }。这种写法的问题在于它允许了大量不可能存在的组合——比如 loading 为 true 同时 error 也有值，或者 status 是 'success' 但 data 为 undefined。类型系统本该在编译期拦住这些非法状态，但这种\"可选字段平铺\"的建模方式把责任全推给了运行时。\n\n判别联合（Discrimuted Union，也叫 Tagged Union）的思路是：把\"互斥的状态\"建模成联合类型的多个成员，每个成员共享一个字面量类型的\"标签字段\"（discriminant，例如 status 或 kind），其余字段随状态而变化。这样一来，TS 就能通过检查标签字段自动收窄（Narrowing）到具体成员，非法状态在编译期直接报错。上面的例子应写成 { status: 'idle' } | { status: 'loading'; startedAt: number } | { status: 'success'; data: T } | { status: 'error'; error: Error }——'success' 里没有 error 字段，也就不可能出现\"成功了却拿不到数据\"。\n\n类型收窄是 TS 控制流分析（Control Flow Analysis）的结果：当你写 if (state.status === 'success')、switch (state.status)、typeof x === 'string'、Array.isArray(x)、x instanceof Error，甚至 if (x) 这样的真值检查时，TS 都会在对应分支里把变量的类型缩窄到更精确的子类型。收窄是\"按词法位置\"生效的，一个被收窄的变量若在闭包里被重新赋值，TS 会保守地放弃收窄；用 const 声明或把值提取到不可变变量中，是工程上提升收窄可靠性的常用技巧。\n\n工程中还有一个几乎必写的模式：穷尽性检查（Exhaustiveness Check）。在 switch 的 default 分支里写 const _check: never = state;，当你给联合新增了一个成员（比如新增 { status: 'refunding' }）却忘了处理时，state 在 default 分支的类型会变成那个新成员，赋值给 never 就会编译失败，编译器精确地告诉你\"还有分支没处理\"。这比靠 code review 记得改所有 switch 可靠得多，尤其适合状态机、Redux reducer、后端返回码解析等场景。\n\n最后是自定义类型守卫（User-Defined Type Guard）：当收窄条件无法用简单表达式表达（例如跨字段校验、正则、第三方数据），可以用 (x: T) => x is U 形式的函数返回值来告诉 TS \"通过这个函数返回 true 后，x 就是 U\"。注意类型守卫只是类型层面的承诺，函数实现必须真的保证这一点，否则会产生\"类型说安全、运行时却崩\"的隐蔽 bug。实际项目中我推荐：内部状态机用判别联合 + 穷尽 switch，对外部数据（接口返回、localStorage、消息）用类型守卫做运行时校验（可配合 zod 之类的库），两道防线各司其职。",
       "codeExample": {
-        "language": "Python",
-        "code": "import time\nimport functools\n\n\ndef timer(func):\n    \"\"\"计时装饰器：打印函数的执行耗时。\"\"\"\n    @functools.wraps(func)  # 保留原函数的 __name__ / __doc__ 等元信息\n    def wrapper(*args, **kwargs):\n        start = time.perf_counter()          # 高精度计时\n        result = func(*args, **kwargs)       # 执行原函数，透传参数\n        elapsed = time.perf_counter() - start\n        print(f'[timer] {func.__name__} 耗时 {elapsed:.6f}s')\n        return result                        # 原样返回结果，不要吞掉返回值\n    return wrapper\n\n\ndef retry(max_attempts=3, exceptions=(Exception,)):\n    \"\"\"可传参的重试装饰器（三层嵌套）。\"\"\"\n    def decorator(func):                     # 第 2 层：真正的装饰器\n        @functools.wraps(func)\n        def wrapper(*args, **kwargs):        # 第 3 层：执行体\n            last_exc = None\n            for attempt in range(1, max_attempts + 1):\n                try:\n                    return func(*args, **kwargs)\n                except exceptions as exc:    # 只捕获指定异常，避免吞掉 KeyboardInterrupt\n                    last_exc = exc\n                    print(f'[retry] 第 {attempt}/{max_attempts} 次失败: {exc}')\n            raise last_exc                   # 全部失败后抛出最后一个异常\n        return wrapper\n    return decorator                         # 第 1 层：返回装饰器\n\n\n_call_counter = 0\n\n\n@retry(max_attempts=4, exceptions=(ConnectionError,))\n@timer                                      # 先 timer 后 retry：timer 测的是单次调用\ndef fetch_user(user_id):\n    \"\"\"模拟不稳定的网络请求。\"\"\"\n    global _call_counter\n    _call_counter += 1\n    time.sleep(0.05)                        # 模拟网络延迟\n    if _call_counter < 3:\n        raise ConnectionError(f'第 {_call_counter} 次请求超时')\n    return {'id': user_id, 'name': 'Alice'}\n\n\nif __name__ == '__main__':\n    print('函数名保留:', fetch_user.__name__)   # fetch_user，而不是 wrapper\n    print('文档字符串:', fetch_user.__doc__)\n    print('调用结果:', fetch_user(1))\n    print('查看被包裹函数:', fetch_user.__wrapped__)\n",
-        "explanation": "第 6-13 行 timer：用 `time.perf_counter()` 高精度计时，`wrapper(*args, **kwargs)` 保证能适配任意签名的函数，`return result` 保证返回值不丢失，`@functools.wraps(func)` 保留元信息。\n\n第 16-33 行 retry：三层嵌套。外层 `retry(max_attempts=..., exceptions=...)` 接收配置并返回 `decorator`；`decorator` 接收被装饰函数；`wrapper` 是实际执行体。for 循环尝试调用，只有命中 `exceptions` 中的异常才重试，避免捕获 `KeyboardInterrupt` / `SystemExit`；全部失败后 `raise last_exc` 让调用方感知失败。\n\n第 38-42 行：装饰器叠放。`@retry(...)` 在上、`@timer` 在下，等价于 `fetch_user = retry(...)(timer(fetch_user))`，所以 timer 位于内层，计时的是单次真实请求；retry 位于外层，负责整体重试。\n\n第 47-49 行：验证 `__name__` 和 `__doc__` 被正确保留（若不加 `functools.wraps` 会输出 `wrapper` 和 `None`），`__wrapped__` 属性可拿到最内层原函数，常用于调试与测试 mock。"
+        "language": "TypeScript",
+        "code": "// ===== 1. 用判别联合建模请求生命周期 =====\ntype RequestState<T> =\n  | { status: 'idle' }\n  | { status: 'loading'; startedAt: number }\n  | { status: 'success'; data: T; duration: number }\n  | { status: 'error'; error: Error; retryCount: number };\n\n// switch + 类型收窄：每个分支里 state 的类型都被精确推导\nfunction format<T>(state: RequestState<T>): string {\n  switch (state.status) {\n    case 'idle':\n      return '未开始';\n    case 'loading':\n      // 这里 state 只有 startedAt，访问 data 会编译报错\n      return `加载中（已耗时 ${Date.now() - state.startedAt}ms）`;\n    case 'success':\n      return `成功：${JSON.stringify(state.data)}，耗时 ${state.duration}ms`;\n    case 'error':\n      return `失败：${state.error.message}（已重试 ${state.retryCount} 次）`;\n    default: {\n      // ===== 2. 穷尽性检查：新增状态未处理时编译期即报错 =====\n      const _exhaustive: never = state;\n      return _exhaustive;\n    }\n  }\n}\n\n// ===== 3. 自定义类型守卫：处理无法用表达式收窄的场景 =====\nfunction isSuccess<T>(\n  state: RequestState<T>\n): state is Extract<RequestState<T>, { status: 'success' }> {\n  return state.status === 'success' && (state as any).data !== undefined;\n}\n\nfunction render<T>(state: RequestState<T>): T | null {\n  if (isSuccess(state)) {\n    // 经过守卫后，state 被收窄为 { status: 'success'; data: T; duration: number }\n    return state.data;\n  }\n  return null;\n}\n\n// ===== 4. 演示 =====\nconst states: RequestState<{ name: string }>[] = [\n  { status: 'idle' },\n  { status: 'loading', startedAt: Date.now() - 120 },\n  { status: 'success', data: { name: 'Alice' }, duration: 120 },\n  { status: 'error', error: new Error('网络超时'), retryCount: 2 },\n];\n\nfor (const s of states) {\n  console.log(format(s));\n}\nconsole.log('render 结果:', render(states[2]));",
+        "explanation": "第 1 部分：RequestState<T> 是判别联合，四个成员共享字面量标签 status，各自携带不同字段——'success' 必有 data，'error' 必有 error，编译器保证不可能出现状态与字段错配。\n\n第 2 部分：format 中的 switch (state.status) 触发控制流收窄，每个 case 分支里 state 被缩窄为对应成员，例如在 'loading' 分支里访问 state.data 会直接编译失败。default 分支里 state 的类型已被所有 case 消耗完，理论上是 never；一旦有人新增了状态而没加 case，state 就不再是 never，const _exhaustive: never = state 会报错，从而强制你补全分支。\n\n第 3 部分：isSuccess 是用户自定义类型守卫，签名 state is Extract<...> 告诉 TS 返回 true 时变量的具体类型。Extract 用于从联合里挑出 status 为 'success' 的成员，比手写完整结构体更耐维护。\n\n第 4 部分：构造四个不同状态并依次格式化输出，最后用 render 演示类型守卫如何让调用方安全拿到 data。"
       },
       "keyPoints": [
-        "带参数的装饰器是三层嵌套：参数层 → 装饰器层 → wrapper 层；无参装饰器只有两层",
-        "手写装饰器必须加 @functools.wraps(func)，否则 __name__/__doc__ 被覆盖，影响文档、路由识别与测试",
-        "wrapper 签名统一写成 (*args, **kwargs)，并显式 return 原函数结果，避免参数或返回值丢失",
-        "装饰器叠放顺序为自下而上：@retry @timer 表示 timer 在内层，retry 在外层，直接决定耗时统计口径",
-        "闭包延迟绑定是经典坑：循环中生成回调时用默认参数 def cb(i=i) 或 functools.partial 固定变量值"
+        "判别联合用共享的字面量标签字段（status / kind / type）区分互斥状态，比可选字段平铺更能杜绝非法状态组合",
+        "TS 的控制流分析会根据 === 字面量、typeof、instanceof、真值判断等自动收窄类型",
+        "default 分支里的 const _: never = state 是穷尽性检查，新增状态时编译器会强制你处理",
+        "自定义类型守卫 (x: T) => x is U 可处理复杂校验，但实现必须真正兑现类型承诺",
+        "对外部不可信数据（接口、localStorage、消息）应做运行时校验后再信任其类型，可用 zod 等库配合"
       ],
       "exercise": {
-        "description": "为上面的 retry 装饰器增加「指数退避（exponential backoff）」能力：新增参数 `backoff=0.0`（秒），第 n 次失败后休眠 `backoff * 2**(n-1)` 秒再重试（backoff=0 表示不休避）。要求保留 functools.wraps、只捕获 exceptions 指定的异常，并且装饰后的函数签名与文档不变。写完后测试：调用一个前 3 次抛 ConnectionError、第 4 次成功的函数，观察每次重试前的休眠时间是否为 0.5s、1s、2s（backoff=0.5 时）。",
-        "hint": "在 except 分支中计算 `delay = backoff * (2 ** (attempt - 1))`，`if delay > 0: time.sleep(delay)`；注意最后一次尝试失败后不应该再休避（可判断 attempt < max_attempts）。退避时间用 time.sleep 实现，计时函数仍用 time.perf_counter。",
+        "description": "实现一个订单状态机 OrderState，包含 'created'（有 orderId、amount）、'paid'（有 orderId、amount、paidAt）、'shipped'（有 orderId、amount、paidAt、trackingNo）、'cancelled'（有 orderId、reason）四种状态。要求：1) 编写 getOrderTimeline(state) 函数，用 switch 输出每个状态对应的关键时间点；2) 在 default 分支加入穷尽性检查；3) 编写类型守卫 isPaid(state)，判断订单是否已支付。然后故意给联合新增一个 'refunding' 状态但不修改 switch，观察编译器的报错信息。",
+        "hint": "先用 type OrderState = A | B | C | D 定义联合，每个成员都带 status: 'created' 这样的字面量标签。switch 里 case 'paid' 分支可以直接访问 state.paidAt。类型守卫返回类型写成 state is Extract<OrderState, { status: 'paid' }> 会比手写结构更简洁。穷尽性检查的写法是 default: { const _e: never = state; return _e; }。",
         "challenges": [
           {
             "id": "ch-1",
             "type": "fillBlank",
-            "question": "补全 timer 装饰器的 wrapper 签名，使其能适配任意参数的被装饰函数。",
-            "codeContext": "def timer(func):\n    @functools.wraps(func)\n    def wrapper(__________):\n        start = time.perf_counter()\n        result = func(*args, **kwargs)\n        return result\n    return wrapper",
+            "question": "补全代码，使 area 函数既能正确收窄，又能在分支遗漏时给出编译期警告。",
+            "codeContext": "type Shape =\n  | { kind: 'circle'; radius: number }\n  | { kind: 'rect'; width: number; height: number };",
             "segments": [
               {
                 "type": "text",
-                "content": "def wrapper(",
+                "content": "function area(s: Shape): number {\n  if (s.",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -42,52 +42,71 @@
                 "content": null,
                 "placeholder": "[选择]",
                 "options": [
-                  "*args, **kwargs",
-                  "**kwargs",
-                  "self, *args",
-                  "*args"
+                  "kind",
+                  "type",
+                  "shape"
                 ],
-                "correctAnswer": "*args, **kwargs"
+                "correctAnswer": "kind"
               },
               {
                 "type": "text",
-                "content": "):",
+                "content": " === 'circle') {\n    return Math.PI * s.radius ** 2;\n  }\n  // 走到这里，TS 已收窄为 rect，可以直接返回 s. ",
+                "placeholder": null,
+                "options": null,
+                "correctAnswer": null
+              },
+              {
+                "type": "blank",
+                "content": null,
+                "placeholder": "[选择]",
+                "options": [
+                  "width * s.height",
+                  "radius ** 2",
+                  "data.value"
+                ],
+                "correctAnswer": "width * s.height"
+              },
+              {
+                "type": "text",
+                "content": ";\n}",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
               }
             ],
             "options": null,
-            "correctAnswer": "*args, **kwargs",
-            "explanation": "*args, **kwargs 能同时接收任意位置参数和关键字参数并原样转发给 func，是通用装饰器的标准写法。只写 *args 会丢失关键字参数（如 func(a, key=1)），只写 **kwargs 会丢失位置参数，写 self 会把普通函数错误地当成方法签名。"
+            "correctAnswer": "kind",
+            "explanation": "判别联合的标签字段必须在所有成员中都存在且为字面量类型，本例中是 kind（若用 type 命名标签同样可行，但这里成员字段是 kind）。通过 s.kind === 'circle' 判断后，if 为假的分支会被收窄为 { kind: 'rect'; width: number; height: number }，因此可以安全访问 s.width 与 s.height。"
           },
           {
             "id": "ch-2",
             "type": "multipleChoice",
-            "question": "关于下面这段装饰器代码，下列说法正确的是？",
-            "codeContext": "def bold(func):\n    def wrapper(*a, **kw):\n        return f'<b>{func(*a, **kw)}</b>'\n    return wrapper\n\ndef italic(func):\n    def wrapper(*a, **kw):\n        return f'<i>{func(*a, **kw)}</i>'\n    return wrapper\n\n@bold\n@italic\ndef greet(name):\n    return f'hello {name}'\n\nprint(greet('Tom'))",
+            "question": "关于 switch 中的穷尽性检查（const _e: never = state），下列说法正确的是？",
+            "codeContext": "switch (state.status) {\n  case 'idle': return '未开始';\n  case 'loading': return '加载中';\n  case 'success': return '成功';\n  case 'error': return '失败';\n  default: {\n    const _e: never = state;\n    return _e;\n  }\n}",
+            "segments": null,
             "options": [
-              "输出 <i><b>hello Tom</b></i>，因为装饰器自上而下执行",
-              "输出 <b><i>hello Tom</i></b>，等价于 greet = bold(italic(greet))",
-              "运行报错，因为两个装饰器都没有使用 functools.wraps",
-              "输出 <b>hello Tom</b>，最外层的 bold 会覆盖 italic"
+              "当联合新增了成员但 switch 未补对应 case 时，default 中的 state 不再是 never，从而在编译期报错",
+              "never 可以被赋值给任意类型，所以这段代码永远不会报错",
+              "default 分支中 state 的类型是联合类型的全部成员",
+              "穷尽性检查只在运行时生效，编译期不会有任何提示"
             ],
-            "correctAnswer": "输出 <b><i>hello Tom</i></b>，等价于 greet = bold(italic(greet))",
-            "explanation": "多个装饰器叠放时，靠近函数的装饰器（italic）先被应用，处于内层；bold 在外层。等价于 greet = bold(italic(greet))，调用时先执行 bold 的 wrapper，再进入 italic 的 wrapper，最后执行原函数，所以结果是 <b><i>hello Tom</i></b>。缺少 functools.wraps 不会导致报错，只会影响元信息。"
+            "correctAnswer": "当联合新增了成员但 switch 未补对应 case 时，default 中的 state 不再是 never，从而在编译期报错",
+            "explanation": "控制流分析会把每个 case 消耗掉的成员从联合中剔除；所有成员都被处理后，default 中 state 的类型为 never。若新增了 'refunding' 却没有对应 case，state 在 default 处的类型就是 { status: 'refunding' }，无法赋给 never，编译报错。注意 never 只能赋给 never（它是最底层类型，可以赋给其他类型但反之不行），因此选项 2、3、4 都不成立。"
           },
           {
             "id": "ch-3",
             "type": "codePrediction",
-            "question": "这段代码的输出是什么？",
-            "codeContext": "def counter(func):\n    def wrapper(*args, **kwargs):\n        wrapper.calls += 1\n        return func(*args, **kwargs)\n    wrapper.calls = 0\n    return wrapper\n\n@counter\ndef greet(name):\n    return f'hi {name}'\n\ngreet('a')\ngreet('b')\ngreet('c')\nprint(greet.calls)",
+            "question": "以下代码最终输出什么？",
+            "codeContext": "const reducer = (state, action) => {\n  switch (action.type) {\n    case 'add':\n      return { ...state, count: state.count + action.payload };\n    case 'reset':\n      return { ...state, count: 0 };\n    default:\n      return state;\n  }\n};\n\nlet s = { count: 0 };\ns = reducer(s, { type: 'add', payload: 3 });\ns = reducer(s, { type: 'add', payload: 4 });\ns = reducer(s, { type: 'reset' });\ns = reducer(s, { type: 'unknown' });\ns = reducer(s, { type: 'add', payload: 5 });\nconsole.log(s.count);",
+            "segments": null,
             "options": [
+              "5",
+              "7",
               "0",
-              "1",
-              "3",
-              "AttributeError: 'function' object has no attribute 'calls'"
+              "抛出 TypeError"
             ],
-            "correctAnswer": "3",
-            "explanation": "wrapper 是一个函数对象，Python 允许给函数对象动态绑定属性（wrapper.calls = 0）。由于闭包会记住 wrapper 这个对象，每次调用都会在同一个 wrapper 上累加 calls。三次调用后 calls 为 3。注意 greet.calls 实际访问的是 wrapper.calls——如果加了 functools.wraps，不会复制 calls 属性，结果依然正确。"
+            "correctAnswer": "5",
+            "explanation": "0 + 3 = 3，3 + 4 = 7，reset 后 count 变为 0，{ type: 'unknown' } 走 default 分支原样返回 state（count 仍为 0），最后 0 + 5 = 5。default 分支必须原样返回 state，否则会丢失状态——这正是判别联合 + reducer 模式中常见的一处陷阱。"
           }
         ]
       }
