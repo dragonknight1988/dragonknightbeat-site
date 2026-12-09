@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "contents": [
     {
-      "id": "prog-2026-12-08",
-      "date": "2026-12-08",
-      "title": "TypeScript 判别联合与类型收窄：用类型系统建模业务状态",
-      "summary": "掌握 Discriminated Union 与类型收窄（Narrowing），用类型而非注释来描述复杂业务状态，杜绝 'data 可能为 undefined' 之类的运行时事故。",
-      "difficulty": "中级",
-      "concept": "在真实业务里，我们经常要表达\"一个请求可能是未开始、加载中、成功、失败\"这类状态。最偷懒的写法是定义一个大而全的接口：{ status: string; data?: T; error?: Error; loading?: boolean }。这种写法的问题在于它允许了大量不可能存在的组合——比如 loading 为 true 同时 error 也有值，或者 status 是 'success' 但 data 为 undefined。类型系统本该在编译期拦住这些非法状态，但这种\"可选字段平铺\"的建模方式把责任全推给了运行时。\n\n判别联合（Discrimuted Union，也叫 Tagged Union）的思路是：把\"互斥的状态\"建模成联合类型的多个成员，每个成员共享一个字面量类型的\"标签字段\"（discriminant，例如 status 或 kind），其余字段随状态而变化。这样一来，TS 就能通过检查标签字段自动收窄（Narrowing）到具体成员，非法状态在编译期直接报错。上面的例子应写成 { status: 'idle' } | { status: 'loading'; startedAt: number } | { status: 'success'; data: T } | { status: 'error'; error: Error }——'success' 里没有 error 字段，也就不可能出现\"成功了却拿不到数据\"。\n\n类型收窄是 TS 控制流分析（Control Flow Analysis）的结果：当你写 if (state.status === 'success')、switch (state.status)、typeof x === 'string'、Array.isArray(x)、x instanceof Error，甚至 if (x) 这样的真值检查时，TS 都会在对应分支里把变量的类型缩窄到更精确的子类型。收窄是\"按词法位置\"生效的，一个被收窄的变量若在闭包里被重新赋值，TS 会保守地放弃收窄；用 const 声明或把值提取到不可变变量中，是工程上提升收窄可靠性的常用技巧。\n\n工程中还有一个几乎必写的模式：穷尽性检查（Exhaustiveness Check）。在 switch 的 default 分支里写 const _check: never = state;，当你给联合新增了一个成员（比如新增 { status: 'refunding' }）却忘了处理时，state 在 default 分支的类型会变成那个新成员，赋值给 never 就会编译失败，编译器精确地告诉你\"还有分支没处理\"。这比靠 code review 记得改所有 switch 可靠得多，尤其适合状态机、Redux reducer、后端返回码解析等场景。\n\n最后是自定义类型守卫（User-Defined Type Guard）：当收窄条件无法用简单表达式表达（例如跨字段校验、正则、第三方数据），可以用 (x: T) => x is U 形式的函数返回值来告诉 TS \"通过这个函数返回 true 后，x 就是 U\"。注意类型守卫只是类型层面的承诺，函数实现必须真的保证这一点，否则会产生\"类型说安全、运行时却崩\"的隐蔽 bug。实际项目中我推荐：内部状态机用判别联合 + 穷尽 switch，对外部数据（接口返回、localStorage、消息）用类型守卫做运行时校验（可配合 zod 之类的库），两道防线各司其职。",
+      "id": "prog-2026-12-09",
+      "date": "2026-12-09",
+      "title": "Next.js App Router 深度缓存架构：use cache / cacheTag / cacheLife 与按需失效",
+      "summary": "掌握 Next.js 新一代缓存体系，用 use cache 声明式缓存数据、用 cacheTag + revalidateTag 实现毫秒级精确失效，并配合 PPR 与 Suspense 构建高性能混合渲染架构。",
+      "difficulty": "高级",
+      "concept": "在 Next.js App Router 中，「缓存」不是一个开关，而是一套分层体系：Request Memoization（单次请求内去重）、Data Cache（跨请求持久化数据）、Full Route Cache（整条路由的渲染结果）、Router Cache（客户端路由跳转的内存缓存）。过去我们用 `fetch(url, { next: { revalidate } })` 或 `unstable_cache` 来影响这层体系，但它们分别只能缓存「一次 fetch」和「一个任意函数」，粒度和可组合性都不理想，且与构建期静态分析脱钩。\n\n从 Next.js 15/16 起，`'use cache'` 成为官方推荐的数据缓存原语：把它写在任意 async 函数（Server Component、Server Action、工具函数）顶部，编译器就会把这个函数的返回值整体写入 Data Cache，并自动生成稳定的缓存键（基于函数源码 + 参数序列化）。它的价值在于「声明式 + 可组合」：缓存单元就是普通函数，可以互相调用、可以被 import，测试时也能直接跑。\n\n`cacheLife()` 与 `cacheTag()` 是配套的元数据 API。前者用 `stale / revalidate / expire` 三段式（或 `seconds/minutes/hours/days/weeks` 预设）描述新鲜度窗口：stale 之内直接命中，之后进入 SWR 式后台重验证，超过 expire 则必须同步重新生成。后者给缓存打上业务标签，让你能用 `revalidateTag('products-42')` 精确失效，而不是 `revalidatePath('/products')` 那种粗粒度的整页失效。工程上标签命名建议遵循 `资源-子域`（如 `product-${id}`、`orders-user-${id}`），并且标签必须是字面量或在缓存函数内计算后传入，避免调用方遗漏。\n\n注意 `use cache` 函数内部不能使用任何动态请求 API（`cookies()`、`headers()`、`searchParams`、未 await 的 `params`），否则会在构建期报错。正确做法是：在缓存函数外读取动态值，把它作为参数传进去 —— 参数会参与缓存键计算，从而自然形成 `getProducts(category)` 这样的多键缓存。\n\n配合 Partial Prerendering（PPR），你可以把整条路由渲染成「静态壳 + 动态洞」：首字节立刻返回构建好的 HTML 骨架，被 `<Suspense>` 包裹的动态片段随后流式补齐。这是目前电商首页、内容站、Dashboard 类应用的最佳性能架构：TTFB 接近纯静态，同时保持个性化与实时性。",
       "codeExample": {
-        "language": "TypeScript",
-        "code": "// ===== 1. 用判别联合建模请求生命周期 =====\ntype RequestState<T> =\n  | { status: 'idle' }\n  | { status: 'loading'; startedAt: number }\n  | { status: 'success'; data: T; duration: number }\n  | { status: 'error'; error: Error; retryCount: number };\n\n// switch + 类型收窄：每个分支里 state 的类型都被精确推导\nfunction format<T>(state: RequestState<T>): string {\n  switch (state.status) {\n    case 'idle':\n      return '未开始';\n    case 'loading':\n      // 这里 state 只有 startedAt，访问 data 会编译报错\n      return `加载中（已耗时 ${Date.now() - state.startedAt}ms）`;\n    case 'success':\n      return `成功：${JSON.stringify(state.data)}，耗时 ${state.duration}ms`;\n    case 'error':\n      return `失败：${state.error.message}（已重试 ${state.retryCount} 次）`;\n    default: {\n      // ===== 2. 穷尽性检查：新增状态未处理时编译期即报错 =====\n      const _exhaustive: never = state;\n      return _exhaustive;\n    }\n  }\n}\n\n// ===== 3. 自定义类型守卫：处理无法用表达式收窄的场景 =====\nfunction isSuccess<T>(\n  state: RequestState<T>\n): state is Extract<RequestState<T>, { status: 'success' }> {\n  return state.status === 'success' && (state as any).data !== undefined;\n}\n\nfunction render<T>(state: RequestState<T>): T | null {\n  if (isSuccess(state)) {\n    // 经过守卫后，state 被收窄为 { status: 'success'; data: T; duration: number }\n    return state.data;\n  }\n  return null;\n}\n\n// ===== 4. 演示 =====\nconst states: RequestState<{ name: string }>[] = [\n  { status: 'idle' },\n  { status: 'loading', startedAt: Date.now() - 120 },\n  { status: 'success', data: { name: 'Alice' }, duration: 120 },\n  { status: 'error', error: new Error('网络超时'), retryCount: 2 },\n];\n\nfor (const s of states) {\n  console.log(format(s));\n}\nconsole.log('render 结果:', render(states[2]));",
-        "explanation": "第 1 部分：RequestState<T> 是判别联合，四个成员共享字面量标签 status，各自携带不同字段——'success' 必有 data，'error' 必有 error，编译器保证不可能出现状态与字段错配。\n\n第 2 部分：format 中的 switch (state.status) 触发控制流收窄，每个 case 分支里 state 被缩窄为对应成员，例如在 'loading' 分支里访问 state.data 会直接编译失败。default 分支里 state 的类型已被所有 case 消耗完，理论上是 never；一旦有人新增了状态而没加 case，state 就不再是 never，const _exhaustive: never = state 会报错，从而强制你补全分支。\n\n第 3 部分：isSuccess 是用户自定义类型守卫，签名 state is Extract<...> 告诉 TS 返回 true 时变量的具体类型。Extract 用于从联合里挑出 status 为 'success' 的成员，比手写完整结构体更耐维护。\n\n第 4 部分：构造四个不同状态并依次格式化输出，最后用 render 演示类型守卫如何让调用方安全拿到 data。"
+        "language": "TypeScript (TSX)",
+        "code": "// app/products/[category]/page.tsx\nimport { Suspense } from 'react'\nimport { cacheLife, cacheTag } from 'next/cache'\nimport { getCart } from '@/lib/cart'\n\ntype Product = { id: string; name: string }\n\n// 1) 声明式缓存：返回值写入 Data Cache，键 = 函数源码 + category\nasync function getProducts(category: string) {\n  'use cache'\n\n  cacheLife('hours')                 // 1 小时内直接命中，之后 SWR 后台重验证\n  cacheTag(`products-${category}`)   // 打标签，方便精确失效\n\n  const res = await fetch(\n    `https://api.shop.com/products?cat=${category}`,\n    { next: { tags: [`products-${category}`] } }\n  )\n  if (!res.ok) throw new Error('load failed')\n\n  return (await res.json()) as Product[]\n}\n\n// 2) 动态片段：内部调用 cookies()，永远不能被缓存\nasync function CartSummary() {\n  const cart = await getCart()\n  return <aside>购物车 {cart.count} 件</aside>\n}\n\nasync function ProductGrid({ category }: { category: string }) {\n  // 命中缓存时这里几乎零成本；未命中则渲染期流式拉取\n  const products = await getProducts(category)\n  return (\n    <ul>\n      {products.map((p) => (\n        <li key={p.id}>{p.name}</li>\n      ))}\n    </ul>\n  )\n}\n\nexport default async function Page({\n  params,\n}: {\n  params: Promise<{ category: string }>\n}) {\n  const { category } = await params\n\n  return (\n    <main>\n      <h1>{category} 分类</h1>\n\n      {/* PPR：静态壳立即返回，动态洞随后流式补齐 */}\n      <Suspense fallback={<p>加载购物车…</p>}>\n        <CartSummary />\n      </Suspense>\n\n      <ProductGrid category={category} />\n    </main>\n  )\n}\n\n// ---------------------------------------------------------\n// app/admin/actions.ts\n'use server'\n\nimport { revalidateTag } from 'next/cache'\n\nexport async function publishProduct(category: string) {\n  await db.product.create({ /* ... */ })\n\n  // 只失效这一个分类的缓存，其它分类与页面零影响\n  revalidateTag(`products-${category}`)\n}\n",
+        "explanation": "【第 1 段】`async function getProducts(category)` 顶部的 `'use cache'` 让编译器把整个函数的返回值缓存起来。缓存键由函数体源码指纹 + 序列化后的参数 `category` 共同决定，所以 `getProducts('shoes')` 与 `getProducts('bags')` 天然是两条互不干扰的缓存记录。\n\n【cacheLife / cacheTag】`cacheLife('hours')` 等价于 `cacheLife({ stale: 3600, revalidate: 900, expire: 86400 })` 的预设版：1 小时内完全新鲜，之后进入 stale-while-revalidate（先回旧数据，后台更新），超过 expire 才会阻塞重建。`cacheTag('products-shoes')` 允许外部用 tag 主动踢掉这条记录。\n\n【CartSummary】使用了 `cookies()`，属于动态 API。它不被 `use cache` 包裹，而是被 `<Suspense fallback>` 包住 —— 于是它成为静态壳上的一个「洞」，由服务端流式输出补齐，不会拖慢首屏 HTML 的到达。\n\n【params】App Router 中 `params` 是 Promise，必须 `await` 之后才能得到 `category`，并且 await 的位置在组件体内而不是缓存函数内（缓存函数里不能读取动态 params）。\n\n【publishProduct】Server Action 写完数据后调用 `revalidateTag('products-shoes')`。注意参数传入的 tag 必须与缓存函数里 `cacheTag` 的值完全一致，否则不会失效；这也是为什么工程上要抽一个 `productTag(category)` 工具函数来统一构造标签。\n\n【渲染结果】首次构建时静态壳（标题、骨架）被写入 Full Route Cache；用户访问时 TTFB 极低，购物车通过流式响应补入，商品列表来自 Data Cache。"
       },
       "keyPoints": [
-        "判别联合用共享的字面量标签字段（status / kind / type）区分互斥状态，比可选字段平铺更能杜绝非法状态组合",
-        "TS 的控制流分析会根据 === 字面量、typeof、instanceof、真值判断等自动收窄类型",
-        "default 分支里的 const _: never = state 是穷尽性检查，新增状态时编译器会强制你处理",
-        "自定义类型守卫 (x: T) => x is U 可处理复杂校验，但实现必须真正兑现类型承诺",
-        "对外部不可信数据（接口、localStorage、消息）应做运行时校验后再信任其类型，可用 zod 等库配合"
+        "`'use cache'` 让任意 async 函数成为缓存单元，缓存键 = 函数源码 + 参数，可组合、可测试",
+        "`cacheLife()` 用 stale / revalidate / expire 三段式控制新鲜度，支持 'seconds'...'weeks' 预设",
+        "`cacheTag()` + `revalidateTag()` 提供业务级精确失效，远优于 `revalidatePath` 的整页失效",
+        "缓存函数内禁止使用 cookies()/headers()/searchParams 等动态 API，动态值应作为参数传入",
+        "PPR + Suspense 实现「静态壳 + 动态洞」：静态 TTFB + 流式个性化，是高性能混合渲染的核心架构"
       ],
       "exercise": {
-        "description": "实现一个订单状态机 OrderState，包含 'created'（有 orderId、amount）、'paid'（有 orderId、amount、paidAt）、'shipped'（有 orderId、amount、paidAt、trackingNo）、'cancelled'（有 orderId、reason）四种状态。要求：1) 编写 getOrderTimeline(state) 函数，用 switch 输出每个状态对应的关键时间点；2) 在 default 分支加入穷尽性检查；3) 编写类型守卫 isPaid(state)，判断订单是否已支付。然后故意给联合新增一个 'refunding' 状态但不修改 switch，观察编译器的报错信息。",
-        "hint": "先用 type OrderState = A | B | C | D 定义联合，每个成员都带 status: 'created' 这样的字面量标签。switch 里 case 'paid' 分支可以直接访问 state.paidAt。类型守卫返回类型写成 state is Extract<OrderState, { status: 'paid' }> 会比手写结构更简洁。穷尽性检查的写法是 default: { const _e: never = state; return _e; }。",
+        "description": "为一个 Dashboard 页面实现缓存架构：顶部「今日交易额」来自数据库（每 5 分钟重验证一次，按日期打标签）；右上角「用户头像」必须实时（不可缓存）；下方「最近 10 条订单」按店铺 ID 打标签缓存。要求：整体返回静态壳，用户头像部分流式渲染；当有新订单写入时，通过 Server Action 让对应店铺的列表立即失效，而今日交易额不受影响。",
+        "hint": "把三块数据拆成三个函数：`getDailyVolume(date)` 用 `use cache` + `cacheLife('minutes')` + `cacheTag('volume-' + date)`；`getRecentOrders(shopId)` 用 `use cache` + `cacheTag('orders-' + shopId)`；`getProfile()` 不加 `use cache`，直接调用 `cookies()`。页面外层不需要 `force-dynamic`，用 `<Suspense>` 包住头像即可。Server Action 里只调用 `revalidateTag('orders-' + shopId)`。",
         "challenges": [
           {
             "id": "ch-1",
             "type": "fillBlank",
-            "question": "补全代码，使 area 函数既能正确收窄，又能在分支遗漏时给出编译期警告。",
-            "codeContext": "type Shape =\n  | { kind: 'circle'; radius: number }\n  | { kind: 'rect'; width: number; height: number };",
+            "question": "补全代码：让函数结果被缓存，并在写入新订单后仅失效对应店铺的订单列表。",
+            "codeContext": "async function getRecentOrders(shopId: string) {\n  /* (1) */\n  cacheTag(`orders-${shopId}`)\n  return db.order.findMany({ where: { shopId }, take: 10 })\n}\n\nexport async function createOrder(shopId: string) {\n  await db.order.create({ /* ... */ })\n  /* (2) */\n}",
             "segments": [
               {
                 "type": "text",
-                "content": "function area(s: Shape): number {\n  if (s.",
+                "content": "async function getRecentOrders(shopId: string) {\n  '",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -42,15 +42,15 @@
                 "content": null,
                 "placeholder": "[选择]",
                 "options": [
-                  "kind",
-                  "type",
-                  "shape"
+                  "use cache",
+                  "use server",
+                  "use client"
                 ],
-                "correctAnswer": "kind"
+                "correctAnswer": "use cache"
               },
               {
                 "type": "text",
-                "content": " === 'circle') {\n    return Math.PI * s.radius ** 2;\n  }\n  // 走到这里，TS 已收窄为 rect，可以直接返回 s. ",
+                "content": "'\n  cacheTag(`orders-${shopId}`)\n  return db.order.findMany({ where: { shopId }, take: 10 })\n}\n\nexport async function createOrder(shopId: string) {\n  await db.order.create({ /* ... */ })\n  ",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -60,53 +60,53 @@
                 "content": null,
                 "placeholder": "[选择]",
                 "options": [
-                  "width * s.height",
-                  "radius ** 2",
-                  "data.value"
+                  "revalidatePath('/dashboard')",
+                  "revalidateTag(`orders-${shopId}`)",
+                  "router.refresh()"
                 ],
-                "correctAnswer": "width * s.height"
+                "correctAnswer": "revalidateTag(`orders-${shopId}`)"
               },
               {
                 "type": "text",
-                "content": ";\n}",
+                "content": "\n}",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
               }
             ],
             "options": null,
-            "correctAnswer": "kind",
-            "explanation": "判别联合的标签字段必须在所有成员中都存在且为字面量类型，本例中是 kind（若用 type 命名标签同样可行，但这里成员字段是 kind）。通过 s.kind === 'circle' 判断后，if 为假的分支会被收窄为 { kind: 'rect'; width: number; height: number }，因此可以安全访问 s.width 与 s.height。"
+            "correctAnswer": "use cache",
+            "explanation": "函数体需要被写入 Data Cache，因此必须使用 `'use cache'` 指令（`'use server'` 是暴露 Server Action、`'use client'` 是客户端边界，都不做数据缓存）。失效时用 `revalidateTag` 精确踢掉 `orders-${shopId}` 这一条缓存；`revalidatePath('/dashboard')` 会连带失效页面上所有缓存，包括今日交易额，粒度过大；`router.refresh()` 只是客户端重新请求，服务端缓存仍在，属于「看起来刷新了其实还是旧数据」的典型坑。"
           },
           {
             "id": "ch-2",
             "type": "multipleChoice",
-            "question": "关于 switch 中的穷尽性检查（const _e: never = state），下列说法正确的是？",
-            "codeContext": "switch (state.status) {\n  case 'idle': return '未开始';\n  case 'loading': return '加载中';\n  case 'success': return '成功';\n  case 'error': return '失败';\n  default: {\n    const _e: never = state;\n    return _e;\n  }\n}",
+            "question": "关于 `'use cache'` 函数，下列说法错误的是？",
+            "codeContext": "async function getReport(userId: string) {\n  'use cache'\n  const uid = (await cookies()).get('uid')?.value\n  return db.report.findFirst({ where: { userId: uid ?? userId } })\n}",
             "segments": null,
             "options": [
-              "当联合新增了成员但 switch 未补对应 case 时，default 中的 state 不再是 never，从而在编译期报错",
-              "never 可以被赋值给任意类型，所以这段代码永远不会报错",
-              "default 分支中 state 的类型是联合类型的全部成员",
-              "穷尽性检查只在运行时生效，编译期不会有任何提示"
+              "它会在构建期报错，因为内部使用了动态 API cookies()",
+              "它的缓存键由函数源码和参数共同决定，与调用位置无关",
+              "可以把 userId 从外部读取后作为参数传入，从而正常使用缓存",
+              "它必须写在文件顶部的 Server Component 中，不能写在普通工具函数里"
             ],
-            "correctAnswer": "当联合新增了成员但 switch 未补对应 case 时，default 中的 state 不再是 never，从而在编译期报错",
-            "explanation": "控制流分析会把每个 case 消耗掉的成员从联合中剔除；所有成员都被处理后，default 中 state 的类型为 never。若新增了 'refunding' 却没有对应 case，state 在 default 处的类型就是 { status: 'refunding' }，无法赋给 never，编译报错。注意 never 只能赋给 never（它是最底层类型，可以赋给其他类型但反之不行），因此选项 2、3、4 都不成立。"
+            "correctAnswer": "它必须写在文件顶部的 Server Component 中，不能写在普通工具函数里",
+            "explanation": "`'use cache'` 不限于 Server Component，任何 async 函数（包括 lib 目录下的纯工具函数、Server Action 内部调用的函数）都可以使用，这正是它相比 `unstable_cache` 的可组合优势。选项 A 正确：缓存函数内出现 `cookies()`/`headers()` 会破坏「结果只依赖参数」的假设，构建期会报 `Route ... used ... outside a Server Component` 或动态 API 相关错误；B、C 也是正确的使用姿势。"
           },
           {
             "id": "ch-3",
             "type": "codePrediction",
-            "question": "以下代码最终输出什么？",
-            "codeContext": "const reducer = (state, action) => {\n  switch (action.type) {\n    case 'add':\n      return { ...state, count: state.count + action.payload };\n    case 'reset':\n      return { ...state, count: 0 };\n    default:\n      return state;\n  }\n};\n\nlet s = { count: 0 };\ns = reducer(s, { type: 'add', payload: 3 });\ns = reducer(s, { type: 'add', payload: 4 });\ns = reducer(s, { type: 'reset' });\ns = reducer(s, { type: 'unknown' });\ns = reducer(s, { type: 'add', payload: 5 });\nconsole.log(s.count);",
+            "question": "下面的代码在生产环境中被连续访问两次（两个独立用户、相隔 3 秒），控制台总共会输出多少行 'DB QUERY'？",
+            "codeContext": "// app/stats/page.tsx\nasync function getStats() {\n  'use cache'\n  cacheLife('hours')\n  console.log('DB QUERY')\n  return { views: 42 }\n}\n\nexport default async function Page() {\n  const stats = await getStats()\n  return <p>{stats.views}</p>\n}",
             "segments": null,
             "options": [
-              "5",
-              "7",
-              "0",
-              "抛出 TypeError"
+              "0 行",
+              "1 行",
+              "2 行",
+              "4 行"
             ],
-            "correctAnswer": "5",
-            "explanation": "0 + 3 = 3，3 + 4 = 7，reset 后 count 变为 0，{ type: 'unknown' } 走 default 分支原样返回 state（count 仍为 0），最后 0 + 5 = 5。default 分支必须原样返回 state，否则会丢失状态——这正是判别联合 + reducer 模式中常见的一处陷阱。"
+            "correctAnswer": "1 行",
+            "explanation": "第一次访问时缓存未命中，执行函数体并打印一次 'DB QUERY'，结果写入 Data Cache（有效期按 `cacheLife('hours')` 计）。第二次访问命中缓存，函数体根本不会执行，因此不再打印。注意两点：一是 Data Cache 跨请求持久化（不止内存中的 Router Cache），所以独立用户也能命中；二是若把 `cacheLife` 改成 `expire` 很短的值或调用 `revalidateTag`，则第二次访问会重新执行并再打印一次。"
           }
         ]
       }

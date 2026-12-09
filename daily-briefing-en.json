@@ -1,8 +1,8 @@
 {
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "briefing": {
-  "date": "December 8, 2026",
-  "quote": "The value of an agent lies not in what it can answer, but in what it dares to do on your behalf — moving from the chat box to chains of action is AI's coming of age.",
+  "date": "December 9, 2026",
+  "quote": "Once agents start making decisions on people's behalf, the moat around the toolchain lasts longer than the model itself.",
   "sections": [
    {
     "id": "openclaw",
@@ -11,201 +11,193 @@
     "articles": [
      {
       "id": "brief-oc-001",
-      "title": "OpenClaw 0.9 Released: Multi-Agent Orchestration Engine ClawFlow Goes Open Source",
-      "summary": "OpenClaw ships version 0.9, open-sourcing the multi-agent orchestration engine ClawFlow with task sharding, failure retries, and human-review checkpoints.",
-      "detail": "OpenClaw's official blog announced the 0.9 release, headlined by the open-sourcing of the internally developed ClawFlow orchestration engine. ClawFlow offers declarative DAG definitions, a sub-agent communication protocol called ClawIPC, and a visual debugging console, enabling complex tasks to be broken into reusable agent nodes. Community benchmarks show ClawFlow improving success rates by roughly 31% over single-agent approaches in web automation and data-cleaning scenarios. The company also published a 2027 roadmap focused on local model runtimes and a plugin sandbox.",
-      "impact": "Multi-agent orchestration is shifting from a proprietary vendor capability to open-source infrastructure. Startups can skip the underlying scheduling layer and build vertical applications directly, significantly lowering the development barrier for the agent application layer.",
-      "source": "OpenClaw Official Blog / GitHub Release"
+      "title": "OpenClaw v0.14 Released: Native Multi-Agent Collaboration and Sandbox-Level Permission Isolation",
+      "summary": "OpenClaw releases v0.14, introducing a Swarm orchestrator and tool-granularity permission sandboxes, significantly tightening its security model.",
+      "detail": "OpenClaw's official blog announced v0.14 today, headlined by a new Swarm orchestrator that lets developers organize multiple sub-agents into directed task graphs with shared context, alongside a tool-level sandbox that allows file system, network, and Shell capabilities to be authorized and audited separately. The company says the release cut accidental operations by about 62% in pilots across 40 enterprises, and added a Session Replay debugging panel that lets developers step through an agent's reasoning and tool-call chains.",
+      "impact": "For teams deploying enterprise-grade agents, filled-in permissions and auditing lower the barrier to entering heavily regulated industries. Competing frameworks must accelerate on the security front or risk losing government and enterprise deals to early movers.",
+      "source": "OpenClaw Official Blog"
      },
      {
       "id": "brief-oc-002",
-      "title": "ClawHub Plugin Marketplace Tops 12 Million Monthly Downloads; Enterprise Plugins Exceed Half for the First Time",
-      "summary": "ClawHub's monthly downloads surpassed 12 million, with enterprise-grade plugins accounting for more than half for the first time, putting security audits in the spotlight.",
-      "detail": "OpenClaw's official plugin marketplace ClawHub released November figures: 12 million monthly downloads, up 47% month on month, and a total of 32,000 plugins. Enterprise plugins targeting CRM, ERP, and ticketing systems now make up 53% of the catalog. ClawHub simultaneously launched ClawAudit, a plugin security rating system scoring permission scope, data cross-border flows, and dependency chains. Only 2,100 plugins have achieved the top L4 certification, mostly from official sources and leading vendors.",
-      "impact": "The expansion of the plugin ecosystem is rapidly widening the capability boundary of agents, but the security rating system will also stratify the ecosystem. Plugins that fail to pass the audit will face entry barriers in the enterprise market.",
-      "source": "ClawHub Ecosystem Monthly Report"
+      "title": "MCP Ecosystem Surpasses 30,000 Tools; OpenClaw Alliance Launches Tool Quality Ratings",
+      "summary": "MCP tool count tops 30,000 as the OpenClaw Alliance rolls out an official rating system; low-quality and malicious tools will be demoted.",
+      "detail": "The Model Context Protocol ecosystem has seen explosive growth in Q4 2026, with registered tools surpassing 30,000, roughly 40% of them community-contributed. To address uneven tool quality, the OpenClaw Alliance teamed up with three security firms to launch the \"MCP Trust Score,\" scoring tools across four dimensions: completeness of permission declarations, output stability, least-privilege adherence, and audit logging. Tools scoring below the threshold will be flagged with reduced rankings in the default store, while malicious tools will be added to a community blacklist synced to major IDE plugins.",
+      "impact": "The tool ecosystem is shifting from a quantity race to a quality race. Independent MCP tool developers must take permission declaration standards seriously or face a sharp drop in exposure.",
+      "source": "InfoQ / MCP Ecosystem Weekly"
      },
      {
       "id": "brief-oc-003",
-      "title": "OpenClaw Desktop Adds MCP 2.0 Support, Closing the Last Mile of Cross-App Automation",
-      "summary": "The new version of OpenClaw Desktop supports the MCP 2.0 protocol, enabling file, clipboard, and window control across desktop applications.",
-      "detail": "OpenClaw Desktop 2.4 adds MCP 2.0 support and a new Desktop Bridge channel, allowing agents—after user authorization—to read local files, operate the clipboard, switch windows, and trigger in-app shortcuts. The update introduces an \"action preview\" mechanism that generates rollback snapshots before sensitive operations. In third-party testing, cross-application automation tasks spanning Excel, email, and the browser achieved an 84% completion rate. The company stressed that all operations run locally by default, with only de-identified commands sent to the cloud.",
-      "impact": "Completing desktop-level automation capabilities means agents can genuinely replace parts of RPA workflows, delivering a direct impact on the office automation market for small and medium-sized businesses.",
-      "source": "OpenClaw Desktop Changelog"
+      "title": "OpenClaw Desktop Tops 8 Million Users as Battle for the Desktop Agent Entry Point Heats Up",
+      "summary": "OpenClaw Desktop monthly active users exceed 8 million, competing with Microsoft Copilot and Raycast AI for the desktop entry point.",
+      "detail": "According to third-party monitoring data, OpenClaw Desktop's monthly active users passed 8 million in early December, with developers accounting for about 55% and the rest coming from operations, finance, legal, and other functional roles. The product recently launched a \"local-first mode\" that completes file organization, spreadsheet processing, and local script automation fully offline, keeping sensitive data on-device. Industry observers widely believe the desktop will replace the browser as the primary battleground of the agent era, since a large share of real workflows still live in local files and desktop software.",
+      "impact": "The value of the desktop agent entry point is coming into focus. Browser vendors and office software giants are likely to ramp up acquisitions and in-house development; smaller teams should consider binding to a platform or finding vertical niches soon.",
+      "source": "TechCrunch"
      }
     ]
    },
    {
     "id": "skills",
-    "title": "Top Recommended Skills",
-    "icon": "🎯",
+    "title": "Top In-Demand Skills",
+    "icon": "🧩",
     "articles": [
      {
       "id": "brief-sk-001",
-      "title": "MCP Server Development Emerges as One of the Hottest Skills in the Job Market",
-      "summary": "Recruitment platform data shows demand for MCP Server-related roles surged 180% quarter on quarter, establishing a new benchmark for AI engineers.",
-      "detail": "According to joint data from Lagou and LinkedIn, job postings containing the keyword \"MCP\" in Q4 2026 rose 180% quarter on quarter, with an average salary premium of 23%. Employers especially value candidates who can wrap internal systems into services callable by agents, covering three core areas: authentication design, idempotent interfaces, and audit logging. Scaffolding tools such as ClawKit and MCPForge have emerged in the community, cutting the time to build an MCP Server from scratch from two weeks to two days.",
-      "impact": "Mastering MCP development means gaining the \"system interface layer\" skill set of the AI era. It remains a scarce skill in the short term but will become a baseline competency for backend engineers in the long run.",
-      "source": "Lagou / LinkedIn Recruitment Data Report"
+      "title": "Agent Evaluation (Evals) Emerges as the Year's Hottest Hybrid Skill",
+      "summary": "Demand for pre-deployment evaluation and red-teaming roles for enterprise-grade agents is surging, with salary premiums reaching 30%.",
+      "detail": "Recruitment data from multiple hiring platforms shows a 210% year-on-year increase in Q4 for roles such as \"Agent Evaluation Engineer\" and \"LLM Red Teamer.\" Core skills include building reproducible task suites, designing tool-call correctness metrics, crafting adversarial prompts, and setting up automated regression pipelines. Unlike traditional testing roles, this direction requires understanding prompt engineering, probabilistic outputs, and business compliance simultaneously. Recommended mastery of evaluation frameworks such as promptfoo, DeepEval, and LangSmith, plus at least one end-to-end evaluation platform built from scratch.",
+      "impact": "For developers, this is a high-value path to level up from \"writing prompts\" to \"guaranteeing AI system reliability.\" For enterprises, a dedicated evaluation team is becoming a mandatory prerequisite before launch.",
+      "source": "Maimai / LinkedIn hiring trends"
      },
      {
       "id": "brief-sk-002",
-      "title": "Context Engineering Replaces Prompt Engineering as the New Keyword",
-      "summary": "Context Engineering courses and open-source tools are going viral, shifting focus to memory management, retrieval strategies, and long-task state retention.",
-      "detail": "As agents take on long-running tasks, single-prompt techniques are no longer enough for complex scenarios. Recently popular open-source tools such as ContextKit and MemTrace focus on context compression, layered long- and short-term memory, and retrieval priority ranking. Coursera and GeekTime have both launched related courses, with completion rates far exceeding those of traditional prompt engineering courses. Top AI teams now explicitly distinguish between Prompt Engineer and Context Engineer in job descriptions, with the latter commanding roughly 30% higher pay.",
-      "impact": "Context management directly determines an agent's stability and cost. Engineers who master layered memory and retrieval strategies will hold a competitive edge in the wave of agent productization.",
-      "source": "GitHub Trending / GeekTime Course Data"
+      "title": "Browser-Use Automation Skills Go Viral: Let Agents Operate Web Pages Like Humans",
+      "summary": "Browser-driven agent automation is emerging as an RPA alternative, with tutorials and plugins doubling in three weeks.",
+      "detail": "With multimodal models' ability to interpret page screenshots improving sharply, browser automation skill packs have become the fastest-growing category recently. Representative areas include DOM+visual dual-channel element location, complex form filling, cross-site data transfer, and web state assertions. Compared with traditional RPA, agent-based approaches can adapt to page redesigns, dynamic rendering, and CAPTCHA handling, significantly reducing maintenance costs. Ready-to-import skill packs for OpenClaw and Claude Code have already surfaced in the community, greatly lowering the learning curve.",
+      "impact": "Repetitive web operations in finance, customer service, and operations roles will be replaced faster; but enterprises need to establish account permission and data exfiltration policies in advance to avoid compliance risks from automation.",
+      "source": "Hacker News / OpenSource China"
      },
      {
       "id": "brief-sk-003",
-      "title": "AI Video Workflow Editors Rise in Demand as Traditional Editing Software Shift Toward Agentization",
-      "summary": "Short-video and e-commerce teams are urgently hiring editors skilled in AI video workflows, with Sora-like tools and the CapCut API becoming must-have skills.",
-      "detail": "Short video and live-stream e-commerce have entered a cost-reduction cycle, driving a surge in demand for versatile editors who can use AI for script generation, storyboard creation, material matching, and automated rough cuts. Hiring requirements center on three areas: multimodal generation toolchains, CapCut's open API, and fine-tuning for controllable character consistency. Some MCN agencies have adopted \"AI video workflow\" as a team performance metric, compressing per-video production time from 8 hours to 90 minutes.",
-      "impact": "Falling video production costs will fuel an explosion in content supply, while also accelerating the replacement of purely execution-based editing roles. Creativity and workflow design capability are becoming the new moat.",
-      "source": "BOSS Zhipin Industry Watch"
+      "title": "Long-Context Engineering Replaces Fine-Tuning as a Key Skill Candidate for 2027",
+      "summary": "Context compression, memory layering, and retrieval orchestration are becoming the mainstream optimization path for model applications.",
+      "detail": "With context windows commonly surpassing one million tokens, industry consensus is shifting from \"fine-tuning models\" to \"engineering context.\" Specific skills include layered memory design (short-term working memory + long-term semantic memory), automatic summarization and compression, conflict resolution, and key-fact retrieval ranking. Research shows strong context engineering can boost complex task success rates by 25-40%, at far lower cost than fine-tuning. Companion tools such as mem0, Letta, and Zep are also beginning to offer standardized memory APIs.",
+      "impact": "For small and mid-sized teams, mastering context engineering enables product-grade results without training models — making it currently the most cost-effective technology investment.",
+      "source": "The Information / Jiqizhixin"
      }
     ]
    },
    {
     "id": "ios",
     "title": "iOS App Updates",
-    "icon": "📱",
+    "icon": "🍎",
     "articles": [
      {
       "id": "brief-ios-001",
-      "title": "Apple Intelligence 3.0 Introduces On-Device Agent Framework, App Intents Overhauled",
-      "summary": "iOS 26.2 ships Apple Intelligence 3.0, opening an on-device agent framework that lets third-party apps be invoked by system-level agents.",
-      "detail": "Apple has released iOS 26.2 and the Apple Intelligence 3.0 SDK to developers, with the biggest change being the newly opened On-Device Agent Framework. Through updated App Intents, developers declare app capabilities that Siri and system agents can orchestrate across apps. The new framework emphasizes on-device inference and differential privacy, keeping sensitive data on the device. Apple has also launched an \"Agent Ready\" certification badge, which receives weighting in App Store search.",
-      "impact": "By entering the agent race through a system-level entry point, Apple is set to reshape app distribution logic; developers who adopt App Intents early stand to gain a significant traffic advantage.",
-      "source": "Apple Developer News"
+      "title": "iOS 27 Beta 2 Expands On-Device LLM APIs, Letting Apps Set Custom Inference Budgets",
+      "summary": "Apple Intelligence opens up finer-grained control over on-device inference, allowing developers to set power and latency caps per use case.",
+      "detail": "Apple has pushed iOS 27 Beta 2 to developers, adding an \"Inference Budget\" parameter to the Foundation Models framework. It lets developers define maximum power tiers, response latency, and model size caps for different features. The update also supports on-device loading of LoRA adapters, so developers can port general-purpose models to vertical scenarios with lightweight adapters instead of full fine-tuning. In testing, a 3B-class model on the iPhone 17 Pro sustained roughly 28 tokens/s at the medium power tier.",
+      "impact": "On-device AI is shifting from a \"system capability\" to a \"programmable capability.\" Indie developers can build differentiated AI features at low cost, and privacy compliance becomes easier to clear in review.",
+      "source": "9to5Mac / Apple Developer"
      },
      {
       "id": "brief-ios-002",
-      "title": "Subscription Fatigue Sets In: One-Time Purchase and AI Usage-Based Apps Grow 64% in 2026",
-      "summary": "Appfigures data shows iOS apps using one-time purchases or AI usage-based pricing saw revenue climb 64%, amid clear signs of subscription fatigue.",
-      "detail": "Appfigures' latest report finds that apps using a hybrid \"one-time purchase + AI usage packs\" model grew revenue 64% year over year in 2026, while renewal rates for pure subscription apps slipped to 42%. Users are noticeably fatigued by recurring monthly charges, especially in the productivity tools category. Developers are beginning to tie AI inference costs to pricing, selling by call duration or token packs alongside one-time unlocks for premium features. Veteran apps including Notability and Halide have adjusted their pricing strategies accordingly.",
-      "impact": "Pricing models are reshaping app business models; making AI inference costs transparent makes users more willing to pay for actual usage, and developers will need to rethink their monetization paths.",
-      "source": "Appfigures 2026 Annual Report"
+      "title": "App Store Rolls Out \"AI-Generated Content\" Labels Worldwide; Unlabeled Apps Risk Removal",
+      "summary": "Apple updates its review guidelines, requiring prominent in-app labeling of AI-generated text, images, and audio.",
+      "detail": "Apple has added clause 2.5.14 to the latest App Store Review Guidelines, requiring all apps containing AI-generated content to label its origin prominently in the interface and disclose training data sources in their privacy policy. AI apps covering psychological, medical, or legal advice must also provide disclaimers and a human fallback channel. Non-compliant apps must complete remediation before February 2027 or face removal. Google Play introduced similar rules months ago, signaling a clear industry-wide trend toward regulation.",
+      "impact": "Compliance costs for AI apps are rising, but the room for \"AI-wrapped\" app speculation is shrinking, strengthening the brand-credibility advantage of legitimate teams.",
+      "source": "MacRumors / Apple Developer Announcement"
      },
      {
       "id": "brief-ios-003",
-      "title": "iOS Indie Breakout: Offline-First Note-Taking App Quill Tops Charts in Multiple Countries",
-      "summary": "Local-first, cloud-free note app Quill passed 800,000 downloads in a week, as a privacy-first narrative becomes the new growth hack.",
-      "detail": "Quill, built by a three-person team, centers on \"fully offline, no account, no cloud\" as its core selling point, paired with Apple Pencil handwriting and local vector search. It topped the App Store productivity charts in the US, Japan, and Germany. The app uses a one-time purchase priced at $29 and generated over $2 million in its first week. The founder disclosed on X that the key value proposition is a backlash against large model providers' data policies, a message that resonates strongly with users who embrace \"your data belongs only to you.\"",
-      "impact": "Privacy and local-first positioning are emerging as a differentiator against AI cloud giants, and indie developers still have significant opportunities in niche markets.",
-      "source": "App Store Charts / Founder posts on X"
+      "title": "A Wave of \"Agent-Native\" Apps Emerges in the iOS Ecosystem, with App Intents as the Key Bridge",
+      "summary": "Developers use App Intents to expose app capabilities to system-level agents, giving lightweight apps a new distribution channel.",
+      "detail": "As the system-level Siri agent gains support for multi-step task orchestration, a batch of apps built around App Intents is gaining traction. Rather than chasing long user sessions, they expose core capabilities — such as booking, price comparison, and data organization — to agents in a structured format. Data shows that utility apps integrated with App Intents saw average organic exposure rise about 35% in Q4. The developer community broadly believes that \"designing apps for agents\" will be the next paradigm shift after \"designing apps for touchscreens.\"",
+      "impact": "App distribution logic is moving from \"user search\" to \"agent recommendation.\" Developers need to rethink ASO and how they package capabilities, adding intent declarations and structured data as early as possible.",
+      "source": "Swift by Sundell / Appfigures"
      }
     ]
    },
    {
     "id": "startups",
-    "title": "Tech Startups",
+    "title": "Startup Radar",
     "icon": "🚀",
     "articles": [
      {
       "id": "brief-st-001",
-      "title": "AgentOps Startup TraceLoop Raises $85 Million Series B",
-      "summary": "TraceLoop, focused on AI agent observability, has closed a Series B round at a valuation above $1 billion, joining the unicorn club.",
-      "detail": "San Francisco-based TraceLoop announced an $85 million Series B led by Index Ventures. The company offers end-to-end observability products for AI agents, covering tool-call tracing, cost attribution, anomaly replay and compliance auditing. It currently serves more than 400 enterprise customers, with year-over-year ARR growth of 5x. The company stressed that as agents move into production, observability has shifted from an \"option\" to a \"compliance necessity.\"",
-      "impact": "AgentOps is replicating the commercialization path of DevOps, and observability is among the first segments in the agent infrastructure layer to establish a viable business model.",
-      "source": "TechCrunch"
+      "title": "Chinese AI infrastructure firm Yunshu Intelligence raises B+ round, valuation tops $2 billion",
+      "summary": "Inference acceleration and heterogeneous compute scheduling startup Yunshu Intelligence closes new funding round, counting leading LLM developers among its clients.",
+      "detail": "Yunshu Intelligence announced the close of a B+ round worth nearly 1 billion yuan, co-led by two national-level industry funds. The company's core product is a software-hardware co-scheduling platform for large-model inference that pool-blends GPUs, NPUs and domestic AI chips, boosting inference throughput by roughly 1.8x at equal compute. It currently serves more than 40 clients across finance, telecom operators and LLM startups. Proceeds will fund domestic chip integration and overseas market expansion.",
+      "impact": "Inference cost remains the biggest bottleneck to LLM commercialization; efficiency gains at the infrastructure layer will directly determine gross margins for downstream applications, with investment opportunities shifting from the model layer to the base layer.",
+      "source": "36Kr"
      },
      {
       "id": "brief-st-002",
-      "title": "Chinese-founded Embodied AI Firm Ember Robotics Unveils Home Bipedal Robot",
-      "summary": "Ember Robotics has launched a $7,999 home bipedal robot capable of autonomously planning and executing household tasks.",
-      "detail": "Founded by former DJI and Boston Dynamics engineers, Ember Robotics unveiled its first home bipedal robot, Ember One, priced at $7,999, targeting three household scenarios: folding laundry, tidying and carrying items. The product runs an on-device VLA model with cloud teleoperation as a fallback and offers 4 hours of battery life per charge. The company announced a $42 million Series A round, plans mass production in Q2 2027, and has already received over 12,000 pre-orders.",
-      "impact": "Home embodied AI has fallen from six-figure to four-figure pricing, bringing the commercialization tipping point closer — though safety standards and after-sales networks remain practical challenges.",
-      "source": "Ember Robotics Launch Event / The Information"
+      "title": "Embodied AI startup Origin Robotics raises hundreds of millions in Pre-A round, targets flexible factory assembly",
+      "summary": "Origin Robotics has deployed dual-arm robots that autonomously learn assembly processes at three manufacturing plants.",
+      "detail": "Origin Robotics disclosed a Pre-A round worth several hundred million yuan today. Its flagship product is a general-purpose assembly robot with force-controlled dual arms that learns process flows via a vision-force multimodal model, cutting new production line deployment from three months to two weeks. The company says it has achieved batch deployment at three plants in consumer electronics and auto parts, with one robot replacing about 2.5 line stations. Proceeds will mainly fund capacity expansion and overseas market certifications.",
+      "impact": "Embodied AI is moving from the lab to on-site ROI validation, and teams with real delivery cases will drive the next round of funding divergence.",
+      "source": "LatePost"
      },
      {
       "id": "brief-st-003",
-      "title": "AI Healthcare Startup ViraLens Receives FDA Breakthrough Device Designation",
-      "summary": "ViraLens's multimodal pathology model has received FDA Breakthrough Device Designation, aiding the detection of 14 types of early-stage tumors.",
-      "detail": "Boston-based startup ViraLens announced that its multimodal large pathology model has received FDA Breakthrough Device Designation. The system combines pathology slide images, genomic data and electronic health records, achieving 92% sensitivity in identifying 14 types of early tumors in internal trials. The company has completed a $110 million Series C round, is conducting multi-center clinical trials with Mayo Clinic, and targets commercial deployment by 2027.",
-      "impact": "AI healthcare is moving from imaging assistance toward multimodal diagnosis; a clear regulatory pathway will accelerate in-hospital adoption, though clinical validation and liability determination remain long-term hurdles.",
-      "source": "Fierce Healthcare"
-     },
-     {
-      "id": "brief-st-004",
-      "title": "New Contender in the Open-Source LLM Arena: Aurelia, Mistral Rival, Releases 32B Reasoning Model",
-      "summary": "European startup Aurelia has released a 32B open-source reasoning model that outperforms same-size rivals on math and coding benchmarks.",
-      "detail": "Zurich-based Aurelia has released Aurelia-R1, a 32B-parameter open-source reasoning model using a mixture-of-experts architecture and long chain-of-thought distillation, surpassing mainstream open-source models of the same size on MATH-500 and LiveCodeBench. The model weights are released under the Apache 2.0 license, alongside an 8B distilled version. The company has completed a $60 million seed round; its founders come from DeepMind and ETH Zurich, with the goal of building a European-controlled open-source model foundation.",
-      "impact": "Open-source model competition has entered a phase of \"same size, higher efficiency.\" Small and mid-sized businesses can deploy locally to access near-flagship capabilities, further lowering the barrier to AI applications.",
-      "source": "Aurelia Official Blog"
+      "title": "Overseas startup Formora reimagines financial analysis with AI, ARR grows 6x in one year",
+      "summary": "Formora offers agent-based financial modeling to CFO teams and has served more than 300 growth-stage companies.",
+      "detail": "US startup Formora announced that annual recurring revenue (ARR) grew 6x over the past year, surpassing $50 million. Its product packages financial modeling, scenario analysis and cash flow forecasting into auditable agent workflows, with its biggest selling point being that every conclusion can be traced back to specific data sources and calculation steps to meet audit requirements. The company recently launched a \"Board Room\" module that auto-generates board materials. Enterprise-facing agents are proving their commercial path through high contract values.",
+      "impact": "The key for enterprise agents is not chat experience but auditability; vertical applications with industry knowledge and compliance capabilities are more likely to win high deal sizes and renewals.",
+      "source": "The Information"
      }
     ]
    }
   ]
  },
  "hotProjects": {
-  "date": "2026-12-08",
-  "quote": "You don't chase the wave — you treat every infrastructure upgrade as your own product opportunity.",
-  "summary": "The Agent infrastructure layer (orchestration, observability, MCP interfaces) has replaced raw model capability as the most certain startup and investment theme of late 2026.",
+  "date": "2026-12-09",
+  "quote": "The frontier never rewards the smartest people — only those who see the chain first and move fastest.",
+  "summary": "Today's biggest trend is the fight over agent infrastructure and entry points, heating up across desktop runtimes, evaluation toolchains, and system-level intent layers.",
   "projects": [
    {
     "id": "hot-001",
     "rank": 1,
-    "name": "ClawFlow Multi-Agent Orchestration Engine",
+    "name": "Agent Evals & Red-Teaming Platforms",
     "heat": "🔥🔥🔥🔥🔥",
     "heatLevel": 5,
-    "oneLiner": "Open-source multi-agent task orchestration framework that breaks complex workflows into reusable agent nodes.",
-    "whyHot": "OpenClaw 0.9 officially open-sourced ClawFlow, surpassing 38,000 GitHub Stars and 6,000 Forks within two weeks. The developer community has already built hundreds of example workflows on it — from browser automation to customer-service ticketing and data analysis — earning it the nickname \"Airflow of the Agent era.\" Multiple cloud vendors have announced hosted integrations, an unusually fast ecosystem expansion.",
+    "oneLiner": "Automated pre-launch evaluation, adversarial testing, and continuous regression for AI agents.",
+    "whyHot": "Enterprise agents are entering large-scale deployment, where a single failure costs far more than one round of evaluation. Hiring demand is up 210% year on year, and leading companies have made evals a hard gate for release — yet few mature products exist, leaving a clear tooling gap.",
     "highlights": [
-     "Declarative DAG descriptions with out-of-the-box task decomposition and failure retries",
-     "ClawIPC sub-agent communication protocol, advancing toward an industry standard",
-     "Visual debugger with breakpoints and replay, lowering the development barrier",
-     "Hosted SaaS versions already emerging, with a clear path to commercialization"
+     "Automated benchmark building and task simulation",
+     "Tool-call accuracy and hallucination detection",
+     "Compliance auditing and session replay",
+     "Continuous regression with CI/CD integration"
     ],
-    "riskTip": "Fierce ecosystem competition: LangGraph, AutoGen and others coexist, and standards remain unsettled. High concentration of core contributors poses a single-point-of-failure risk."
+    "riskTip": "Evaluation standards remain unsettled and customer education costs are high; watch for foundation-model vendors baking basic eval capabilities into their platforms and squeezing out independent tools."
    },
    {
     "id": "hot-002",
     "rank": 2,
-    "name": "TraceLoop AgentOps Observability Platform",
+    "name": "Desktop Agent Runtime",
     "heat": "🔥🔥🔥🔥🔥",
     "heatLevel": 5,
-    "oneLiner": "Full-chain tracing and cost attribution for AI agents — the Datadog of the Agent era.",
-    "whyHot": "As agents move into enterprise production environments, runaway calls, spiraling costs and compliance risks have become the three biggest pain points. TraceLoop closed an $85 million Series B, with year-over-year ARR growth of 5x, serving leading firms in finance, healthcare and e-commerce. The industry broadly sees AgentOps as the most certain infrastructure category after DevOps and MLOps.",
+    "oneLiner": "Jockeying to become the primary entry point for agents working on local files and desktop apps.",
+    "whyHot": "OpenClaw Desktop surpassing 8 million monthly active users confirms real demand, with local-first, offline-capable, and privacy-controllable becoming decisive enterprise buying criteria. Local workflows beyond the browser remain a blank market, and the three-way battle among Microsoft, Apple, and startups is just beginning.",
     "highlights": [
-     "Tool-call-level tracing with anomaly replay, cutting fault-isolation time severalfold",
-     "Cost attribution by agent and by department, mapping directly to finance accounting",
-     "One-click compliance audit reports meeting financial regulatory requirements",
-     "Deep integration with mainstream agent frameworks and the MCP ecosystem"
+     "Local file and desktop app automation",
+     "Permission sandboxing and least-privilege models",
+     "Offline inference and edge-cloud collaboration",
+     "Cross-application task orchestration"
     ],
-    "riskTip": "Cloud providers and APM giants may enter via bundled offerings; independent vendors need to build moats through depth and industry know-how."
+    "riskTip": "The fight over entry points will inevitably draw pressure from giants; independent teams without a vertical-scene moat risk being marginalized in the platformization wave."
    },
    {
     "id": "hot-003",
     "rank": 3,
-    "name": "MCP Server Toolchain Ecosystem (MCPForge et al.)",
+    "name": "MCP Tool Ecosystem & Quality Ratings",
     "heat": "🔥🔥🔥🔥",
     "heatLevel": 4,
-    "oneLiner": "Developer tools and marketplaces that quickly wrap enterprise internal systems into agent-callable interfaces.",
-    "whyHot": "The MCP protocol has become the de facto standard, and enterprise demand has shifted from \"using agents\" to \"letting agents call my systems.\" Scaffolding like MCPForge compresses development cycles from two weeks to two days, while companion tools for security audits, sandbox testing and staged rollouts form a complete pipeline. MCP-related job postings grew 180% quarter over quarter, corroborating the category's heat.",
+    "oneLiner": "Building the agent era's 'app store' around tool standardization, trusted ratings, and security governance.",
+    "whyHot": "MCP tools have surpassed 30,000, but quality is uneven and cases of malicious tools and permission abuse are emerging. Once Trust Score-style rating systems are adopted by mainstream IDEs and agent platforms, they become de facto distribution rules — and teams that control the standard gain strong network effects.",
     "highlights": [
-     "Scaffolding generates the auth, idempotency and audit-log trio",
-     "Local sandbox testing and mock calls reduce deployment risk",
-     "Connected to plugin marketplaces like ClawHub — publish equals distribution",
-     "Strong demand for enterprise on-premise deployments with high deal sizes"
+     "Tool permission declaration standards and auditing",
+     "Quality scoring and blacklist mechanisms",
+     "Tool discovery and recommendation engines",
+     "Enterprise private tool marketplaces"
     ],
-    "riskTip": "The underlying protocol is still dominated by a few large vendors, creating change risk. The tooling layer is heavily commoditized and must evolve into vertical industry solutions."
+    "riskTip": "The battle over standards is fierce, and official consortia may ship competing solutions; business models dependent on a single distribution platform are poorly risk-buffered."
    },
    {
     "id": "hot-004",
     "rank": 4,
-    "name": "Ember One Home Bipedal Robot",
+    "name": "Flexible Assembly in Embodied-AI Factories",
     "heat": "🔥🔥🔥🔥",
     "heatLevel": 4,
-    "oneLiner": "A $7,999 home bipedal robot focused on autonomous planning and execution of household chores.",
-    "whyHot": "Embodied AI prices have dipped into the consumer range for the first time, with over 12,000 units pre-ordered in the first week, lifting supply-chain and components stocks broadly. The team hails from DJI and Boston Dynamics with a clear technical route: on-device VLA models handle routine tasks, while cloud teleoperation covers long-tail scenarios. Capital markets broadly view 2027 as the first year of commercialization for home robots.",
+    "oneLiner": "Rebuilding small-batch, high-mix factory lines with self-learning dual-arm robots.",
+    "whyHot": "Embodied AI is starting to deliver measurable ROI, with deployment timelines cut from months to weeks and clear appetite for repurchase and line expansion. Demographic shifts plus manufacturing upgrades are producing real orders, and leading teams have entered a phase of funding divergence.",
     "highlights": [
-     "$7,999 pricing breaks the industry's six-figure convention",
-     "Edge-cloud collaborative architecture balancing cost and long-tail coverage",
-     "Over 12,000 pre-orders locked in, validating real demand",
-     "Boosting upstream supply-chain interest in harmonic reducers, dexterous hands and more"
+     "Vision-force multimodal manipulation models",
+     "Rapid process transfer and few-shot learning",
+     "Shorter line deployment cycles",
+     "ROI and labor-replacement modeling"
     ],
-    "riskTip": "Household safety standards and liability insurance remain underdeveloped; after-sales networks and mass-production yield are the two tests before scale — beware of overheated hype."
+    "riskTip": "Hardware delivery and after-sales are heavy, straining cash flow; the industry is still early overall — beware of valuation overreach and disappointing deployments."
    }
   ]
  }
