@@ -1,8 +1,8 @@
 {
- "date": "2026-12-09",
+ "date": "2026-12-10",
  "briefing": {
-  "date": "December 9, 2026",
-  "quote": "Once agents start making decisions on people's behalf, the moat around the toolchain lasts longer than the model itself.",
+  "date": "2026-12-10",
+  "quote": "When models begin to invoke tools autonomously, an agent's value truly shifts from 'speaking' to 'doing.'",
   "sections": [
    {
     "id": "openclaw",
@@ -11,193 +11,201 @@
     "articles": [
      {
       "id": "brief-oc-001",
-      "title": "OpenClaw v0.14 Released: Native Multi-Agent Collaboration and Sandbox-Level Permission Isolation",
-      "summary": "OpenClaw releases v0.14, introducing a Swarm orchestrator and tool-granularity permission sandboxes, significantly tightening its security model.",
-      "detail": "OpenClaw's official blog announced v0.14 today, headlined by a new Swarm orchestrator that lets developers organize multiple sub-agents into directed task graphs with shared context, alongside a tool-level sandbox that allows file system, network, and Shell capabilities to be authorized and audited separately. The company says the release cut accidental operations by about 62% in pilots across 40 enterprises, and added a Session Replay debugging panel that lets developers step through an agent's reasoning and tool-call chains.",
-      "impact": "For teams deploying enterprise-grade agents, filled-in permissions and auditing lower the barrier to entering heavily regulated industries. Competing frameworks must accelerate on the security front or risk losing government and enterprise deals to early movers.",
-      "source": "OpenClaw Official Blog"
+      "title": "OpenClaw v2.7 Released: Introduces Multi-Agent Orchestration Layer OrchestrationKit",
+      "summary": "The new version ships a built-in multi-agent orchestration toolkit supporting task decomposition, parallel execution, and failure retries, significantly cutting the cost of building complex workflows.",
+      "detail": "The OpenClaw team officially released v2.7 this week, headlined by the new OrchestrationKit orchestration layer. The module lets developers describe multi-agent workflows in declarative YAML; a built-in planner automatically breaks high-level tasks into subtasks, dispatches them to different agent roles for parallel execution, and triggers LLM-powered self-healing retries on failure. Official benchmarks show end-to-end completion time reduced by about 42% versus v2.6 in typical research workflow scenarios, with token costs down nearly 30%. The release also strengthens sandbox isolation with fine-grained file and network permission controls on both Linux and macOS.",
+      "impact": "Multi-agent orchestration is moving from hand-written glue code to a platform model, accelerating enterprise-grade agent adoption and shifting the developer community's focus from single-point prompt optimization to workflow architecture design.",
+      "source": "OpenClaw Official Blog / GitHub Release"
      },
      {
       "id": "brief-oc-002",
-      "title": "MCP Ecosystem Surpasses 30,000 Tools; OpenClaw Alliance Launches Tool Quality Ratings",
-      "summary": "MCP tool count tops 30,000 as the OpenClaw Alliance rolls out an official rating system; low-quality and malicious tools will be demoted.",
-      "detail": "The Model Context Protocol ecosystem has seen explosive growth in Q4 2026, with registered tools surpassing 30,000, roughly 40% of them community-contributed. To address uneven tool quality, the OpenClaw Alliance teamed up with three security firms to launch the \"MCP Trust Score,\" scoring tools across four dimensions: completeness of permission declarations, output stability, least-privilege adherence, and audit logging. Tools scoring below the threshold will be flagged with reduced rankings in the default store, while malicious tools will be added to a community blacklist synced to major IDE plugins.",
-      "impact": "The tool ecosystem is shifting from a quantity race to a quality race. Independent MCP tool developers must take permission declaration standards seriously or face a sharp drop in exposure.",
-      "source": "InfoQ / MCP Ecosystem Weekly"
+      "title": "OpenClaw Plugin Marketplace Tops 2 Million Monthly Active Developers; Security Audit Mechanism Upgraded",
+      "summary": "Monthly active developers on the plugin marketplace surpassed 2 million, while officials introduced signature verification and automated vulnerability scanning to strengthen supply-chain security.",
+      "detail": "OpenClaw's plugin ecosystem continues to expand. Official data shows monthly active developers on the plugin marketplace have surpassed 2 million, with over 38,000 plugins listed across office automation, data analysis, code generation, e-commerce operations, and more. Alongside this growth, security concerns have drawn attention: this week the team launched a plugin signature verification system and an automated vulnerability scanning pipeline. All submitted plugins must pass static analysis, dependency review, and sandbox behavior detection before publication. A 'Trusted Publisher' badge mechanism was also introduced, encouraging maintainers to enable two-factor authentication and version rollback protection.",
+      "impact": "Ecosystem growth and security governance are advancing in step, clearing compliance hurdles for large-scale enterprise adoption of third-party plugins while giving plugin authors a more trusted commercial distribution channel.",
+      "source": "OpenClaw Ecosystem Weekly"
      },
      {
       "id": "brief-oc-003",
-      "title": "OpenClaw Desktop Tops 8 Million Users as Battle for the Desktop Agent Entry Point Heats Up",
-      "summary": "OpenClaw Desktop monthly active users exceed 8 million, competing with Microsoft Copilot and Raycast AI for the desktop entry point.",
-      "detail": "According to third-party monitoring data, OpenClaw Desktop's monthly active users passed 8 million in early December, with developers accounting for about 55% and the rest coming from operations, finance, legal, and other functional roles. The product recently launched a \"local-first mode\" that completes file organization, spreadsheet processing, and local script automation fully offline, keeping sensitive data on-device. Industry observers widely believe the desktop will replace the browser as the primary battleground of the agent era, since a large share of real workflows still live in local files and desktop software.",
-      "impact": "The value of the desktop agent entry point is coming into focus. Browser vendors and office software giants are likely to ramp up acquisitions and in-house development; smaller teams should consider binding to a platform or finding vertical niches soon.",
-      "source": "TechCrunch"
+      "title": "OpenClaw Launches Local Reasoning Mode for On-Device Small Model Collaboration",
+      "summary": "A new Local Reasoning mode allows core tasks to dynamically switch between cloud large models and on-device small models, balancing cost and privacy.",
+      "detail": "Targeting finance and healthcare clients with strict data privacy requirements, OpenClaw added a Local Reasoning mode in v2.7. Users can define data classification policies in configuration, automatically routing tasks involving sensitive fields to on-device models (supporting quantized versions of open-source models such as Llama and Qwen), while non-sensitive inference calls cloud flagship models. Official tests show the hybrid mode maintains 92% task accuracy while reducing inference costs by around 55%, with sensitive data never leaving the local device. The feature is currently in closed beta for enterprise edition users.",
+      "impact": "Edge-cloud collaboration is becoming the mainstream paradigm for agent deployment, potentially accelerating compliant AI agent adoption in highly regulated sectors such as finance, healthcare, and government.",
+      "source": "OpenClaw Enterprise Edition Announcement"
      }
     ]
    },
    {
     "id": "skills",
-    "title": "Top In-Demand Skills",
-    "icon": "🧩",
+    "title": "Top Skills in Demand",
+    "icon": "🛠️",
     "articles": [
      {
       "id": "brief-sk-001",
-      "title": "Agent Evaluation (Evals) Emerges as the Year's Hottest Hybrid Skill",
-      "summary": "Demand for pre-deployment evaluation and red-teaming roles for enterprise-grade agents is surging, with salary premiums reaching 30%.",
-      "detail": "Recruitment data from multiple hiring platforms shows a 210% year-on-year increase in Q4 for roles such as \"Agent Evaluation Engineer\" and \"LLM Red Teamer.\" Core skills include building reproducible task suites, designing tool-call correctness metrics, crafting adversarial prompts, and setting up automated regression pipelines. Unlike traditional testing roles, this direction requires understanding prompt engineering, probabilistic outputs, and business compliance simultaneously. Recommended mastery of evaluation frameworks such as promptfoo, DeepEval, and LangSmith, plus at least one end-to-end evaluation platform built from scratch.",
-      "impact": "For developers, this is a high-value path to level up from \"writing prompts\" to \"guaranteeing AI system reliability.\" For enterprises, a dedicated evaluation team is becoming a mandatory prerequisite before launch.",
-      "source": "Maimai / LinkedIn hiring trends"
+      "title": "AI Agent Engineer: The Leap from Prompts to Workflow Architecture",
+      "summary": "Master tool-calling design, context management, and multi-agent collaboration to become the most sought-after hybrid tech role of 2026.",
+      "detail": "With enterprise AI Agent projects surging, demand for \"AI Agent Engineers\" exploded in Q4 2026. Core competencies include interface design for tool calling (function calling), long-context memory management, failure recovery and observability, and multi-agent role definition and task orchestration. Hiring data shows candidates with hands-on experience in LangGraph, OpenClaw OrchestrationKit, or similar frameworks typically command a 30%-50% salary premium. Developers are advised to build projects around \"business process automation\" rather than piling up demos.",
+      "impact": "Developers with Agent engineering skills will occupy a scarce position in enterprise AI transformation, with a career ceiling significantly higher than traditional application development roles.",
+      "source": "LinkedIn Talent Insights / Lagou recruitment data"
      },
      {
       "id": "brief-sk-002",
-      "title": "Browser-Use Automation Skills Go Viral: Let Agents Operate Web Pages Like Humans",
-      "summary": "Browser-driven agent automation is emerging as an RPA alternative, with tutorials and plugins doubling in three weeks.",
-      "detail": "With multimodal models' ability to interpret page screenshots improving sharply, browser automation skill packs have become the fastest-growing category recently. Representative areas include DOM+visual dual-channel element location, complex form filling, cross-site data transfer, and web state assertions. Compared with traditional RPA, agent-based approaches can adapt to page redesigns, dynamic rendering, and CAPTCHA handling, significantly reducing maintenance costs. Ready-to-import skill packs for OpenClaw and Claude Code have already surfaced in the community, greatly lowering the learning curve.",
-      "impact": "Repetitive web operations in finance, customer service, and operations roles will be replaced faster; but enterprises need to establish account permission and data exfiltration policies in advance to avoid compliance risks from automation.",
-      "source": "Hacker News / OpenSource China"
+      "title": "On-Device AI Optimization: Quantization, Distillation, and NPU Scheduling Emerge as a New Frontier",
+      "summary": "As flagship phones and PCs now ship with built-in NPUs, demand is rising fast for engineers skilled in model quantization and on-device performance tuning.",
+      "detail": "Mainstream flagship devices in 2026 generally exceed 80 TOPS of NPU compute, making it common to run 7B-13B parameter models on-device. But getting a model running is only the first step: balancing power consumption, memory, and response latency requires skills in GPTQ/AWQ quantization, knowledge distillation, KV Cache optimization, and NPU operator scheduling. Several domestic device makers are building dedicated on-device AI teams, with hiring focused on hands-on experience in ONNX Runtime, MNN, Core ML, and Qualcomm/MediaTek SDKs.",
+      "impact": "On-device AI optimization is the critical link between model capability and real user experience; mastering this skill will make engineers a core technical asset at smart hardware companies.",
+      "source": "Machine Intelligence (Jiqizhixin) / Major tech job postings"
      },
      {
       "id": "brief-sk-003",
-      "title": "Long-Context Engineering Replaces Fine-Tuning as a Key Skill Candidate for 2027",
-      "summary": "Context compression, memory layering, and retrieval orchestration are becoming the mainstream optimization path for model applications.",
-      "detail": "With context windows commonly surpassing one million tokens, industry consensus is shifting from \"fine-tuning models\" to \"engineering context.\" Specific skills include layered memory design (short-term working memory + long-term semantic memory), automatic summarization and compression, conflict resolution, and key-fact retrieval ranking. Research shows strong context engineering can boost complex task success rates by 25-40%, at far lower cost than fine-tuning. Companion tools such as mem0, Letta, and Zep are also beginning to offer standardized memory APIs.",
-      "impact": "For small and mid-sized teams, mastering context engineering enables product-grade results without training models — making it currently the most cost-effective technology investment.",
-      "source": "The Information / Jiqizhixin"
+      "title": "Must-Have for AI Product Managers: An Evaluation-Driven Iteration Methodology",
+      "summary": "Shifting from \"shipping by feel\" to \"evaluation-driven,\" building automated test sets and A/B feedback loops is now a core competitive edge for AI products.",
+      "detail": "In 2026, AI product interviews have shifted from \"how to design features\" to \"how to evaluate model performance.\" Top companies generally expect PMs to build multi-dimensional evaluation systems covering accuracy, latency, cost, and user satisfaction, as well as to design online A/B testing and offline replay mechanisms. Candidates skilled in LLM-as-Judge, crowdsourced human annotation management, and bad-case root-cause analysis are more highly favored. It is recommended to learn evaluation tools such as OpenAI Evals and LangSmith, and to compile a complete evaluation case study.",
+      "impact": "Evaluation capability is replacing feature design as the core methodology of AI products; those who master it can significantly improve iteration efficiency and launch quality.",
+      "source": "Tencent AI Product Research Institute / Knowledge Planet"
      }
     ]
    },
    {
     "id": "ios",
     "title": "iOS App Updates",
-    "icon": "🍎",
+    "icon": "📱",
     "articles": [
      {
       "id": "brief-ios-001",
-      "title": "iOS 27 Beta 2 Expands On-Device LLM APIs, Letting Apps Set Custom Inference Budgets",
-      "summary": "Apple Intelligence opens up finer-grained control over on-device inference, allowing developers to set power and latency caps per use case.",
-      "detail": "Apple has pushed iOS 27 Beta 2 to developers, adding an \"Inference Budget\" parameter to the Foundation Models framework. It lets developers define maximum power tiers, response latency, and model size caps for different features. The update also supports on-device loading of LoRA adapters, so developers can port general-purpose models to vertical scenarios with lightweight adapters instead of full fine-tuning. In testing, a 3B-class model on the iPhone 17 Pro sustained roughly 28 tokens/s at the medium power tier.",
-      "impact": "On-device AI is shifting from a \"system capability\" to a \"programmable capability.\" Indie developers can build differentiated AI features at low cost, and privacy compliance becomes easier to clear in review.",
-      "source": "9to5Mac / Apple Developer"
+      "title": "Apple Intelligence 3.0 Opens On-Device Multimodal APIs",
+      "summary": "The iOS 27 developer beta adds unified interfaces for on-device image, voice and screen context, letting third apps tap system-level intelligence.",
+      "detail": "In the second iOS 27 developer beta, Apple opened up Apple Intelligence 3.0's multimodal APIs, allowing third-party apps to access on-device image understanding, speech transcription and screen context through a unified ContextKit interface — all processed on-device. Developers can build scenarios such as auto-filling forms from what's on screen or generating meeting minutes from audio, without uploading any user data. Early adopters include Notability, Fantastical and Things 3, all of which report significant gains in interaction efficiency.",
+      "impact": "Opening system-level intelligence to third parties will reshape the iOS app landscape, further widening the experience gap between AI-native and traditional apps.",
+      "source": "MacRumors / Apple Developer Documentation"
      },
      {
       "id": "brief-ios-002",
-      "title": "App Store Rolls Out \"AI-Generated Content\" Labels Worldwide; Unlabeled Apps Risk Removal",
-      "summary": "Apple updates its review guidelines, requiring prominent in-app labeling of AI-generated text, images, and audio.",
-      "detail": "Apple has added clause 2.5.14 to the latest App Store Review Guidelines, requiring all apps containing AI-generated content to label its origin prominently in the interface and disclose training data sources in their privacy policy. AI apps covering psychological, medical, or legal advice must also provide disclaimers and a human fallback channel. Non-compliant apps must complete remediation before February 2027 or face removal. Google Play introduced similar rules months ago, signaling a clear industry-wide trend toward regulation.",
-      "impact": "Compliance costs for AI apps are rising, but the room for \"AI-wrapped\" app speculation is shrinking, strengthening the brand-credibility advantage of legitimate teams.",
-      "source": "MacRumors / Apple Developer Announcement"
+      "title": "App Store Launches AI Apps Section With Dedicated Recommendation Algorithm",
+      "summary": "A new App Store AI section optimizes recommendations using real-world engagement and retention data, opening a fresh traffic dividend for indie developers.",
+      "detail": "Apple this week launched an AI apps section in the App Store spanning four categories: creativity, productivity, education and health. Unlike past editorial picks, the section introduces new ranking factors that weigh actual AI feature usage time, retention rates and user ratings more heavily, while downplaying download counts. Several indie developers reported tens of thousands of organic visits within a week of launch for their niche AI tools. Apple also published an AI App Design Guide emphasizing transparency, user consent and privacy labeling requirements.",
+      "impact": "The shift in traffic distribution will favor vertical AI apps that genuinely solve user problems, while further undermining the old playbook of gaming the charts for downloads.",
+      "source": "App Store Connect Official Announcement"
      },
      {
       "id": "brief-ios-003",
-      "title": "A Wave of \"Agent-Native\" Apps Emerges in the iOS Ecosystem, with App Intents as the Key Bridge",
-      "summary": "Developers use App Intents to expose app capabilities to system-level agents, giving lightweight apps a new distribution channel.",
-      "detail": "As the system-level Siri agent gains support for multi-step task orchestration, a batch of apps built around App Intents is gaining traction. Rather than chasing long user sessions, they expose core capabilities — such as booking, price comparison, and data organization — to agents in a structured format. Data shows that utility apps integrated with App Intents saw average organic exposure rise about 35% in Q4. The developer community broadly believes that \"designing apps for agents\" will be the next paradigm shift after \"designing apps for touchscreens.\"",
-      "impact": "App distribution logic is moving from \"user search\" to \"agent recommendation.\" Developers need to rethink ASO and how they package capabilities, adding intent declarations and structured data as early as possible.",
-      "source": "Swift by Sundell / Appfigures"
+      "title": "Swift Assist Open-Sources Plugin Ecosystem With Custom Model Support",
+      "summary": "Swift Assist's plugin protocol is now open source, enabling developers to plug in self-hosted models or third-party LLMs to build their own Xcode coding assistant.",
+      "detail": "Apple has open-sourced Swift Assist's plugin protocol under the Apache 2.0 license. Developers can implement the AssistPlugin interface to connect self-hosted models (such as Qwen-Coder and DeepSeek-Coder) or internal enterprise codebases. Plugins support context-aware code completion, refactoring suggestions and test generation, and can access project symbol tables to improve accuracy. Several financial institution and automaker R&D teams have already built intranet-compliant coding assistants on top of it, reporting roughly 25% gains in coding efficiency.",
+      "impact": "An open developer toolchain lets enterprises benefit from AI-assisted coding while staying compliant, and reduces dependence on any single commercial model.",
+      "source": "Swift.org / GitHub"
      }
     ]
    },
    {
     "id": "startups",
-    "title": "Startup Radar",
+    "title": "Rising Tech Startups",
     "icon": "🚀",
     "articles": [
      {
       "id": "brief-st-001",
-      "title": "Chinese AI infrastructure firm Yunshu Intelligence raises B+ round, valuation tops $2 billion",
-      "summary": "Inference acceleration and heterogeneous compute scheduling startup Yunshu Intelligence closes new funding round, counting leading LLM developers among its clients.",
-      "detail": "Yunshu Intelligence announced the close of a B+ round worth nearly 1 billion yuan, co-led by two national-level industry funds. The company's core product is a software-hardware co-scheduling platform for large-model inference that pool-blends GPUs, NPUs and domestic AI chips, boosting inference throughput by roughly 1.8x at equal compute. It currently serves more than 40 clients across finance, telecom operators and LLM startups. Proceeds will fund domestic chip integration and overseas market expansion.",
-      "impact": "Inference cost remains the biggest bottleneck to LLM commercialization; efficiency gains at the infrastructure layer will directly determine gross margins for downstream applications, with investment opportunities shifting from the model layer to the base layer.",
-      "source": "36Kr"
+      "title": "Chinese AI Agent startup LuoYi AI closes Series A+ round at over $1 billion valuation",
+      "summary": "Enterprise process automation agent company LuoYi AI raised several hundred million yuan in a Series A+ round, pushing its post-money valuation past $1 billion and into unicorn status.",
+      "detail": "LuoYi AI, founded in 2024, announced the completion of a several-hundred-million-yuan Series A+ round led by a top-tier US dollar fund, with existing shareholders oversubscribing their follow-on commitments. The company's flagship 'business process agent platform' has landed with more than 300 enterprise clients across finance, retail and manufacturing. Average annual contract value per client has risen from 300,000 yuan in its early days to 1.2 million yuan, with net revenue retention (NDR) reaching 145%. The founding team hails from Alibaba Cloud and Microsoft Research Asia, and its core moat lies in industry-specific toolchain accumulation and private deployment capabilities.",
+      "impact": "The enterprise AI Agent sector is shifting from 'storytelling' to 'revenue competition,' with companies that have real deployment data beginning to enjoy a valuation premium.",
+      "source": "36Kr / PEdaily"
      },
      {
       "id": "brief-st-002",
-      "title": "Embodied AI startup Origin Robotics raises hundreds of millions in Pre-A round, targets flexible factory assembly",
-      "summary": "Origin Robotics has deployed dual-arm robots that autonomously learn assembly processes at three manufacturing plants.",
-      "detail": "Origin Robotics disclosed a Pre-A round worth several hundred million yuan today. Its flagship product is a general-purpose assembly robot with force-controlled dual arms that learns process flows via a vision-force multimodal model, cutting new production line deployment from three months to two weeks. The company says it has achieved batch deployment at three plants in consumer electronics and auto parts, with one robot replacing about 2.5 line stations. Proceeds will mainly fund capacity expansion and overseas market certifications.",
-      "impact": "Embodied AI is moving from the lab to on-site ROI validation, and teams with real delivery cases will drive the next round of funding divergence.",
-      "source": "LatePost"
+      "title": "Hardware startup PhotonVision launches consumer AR glasses weighing just 48 grams",
+      "summary": "Chinese startup unveils ultra-light 48-gram AR glasses with in-house waveguide and on-device AI assistant, priced from 2,999 yuan.",
+      "detail": "Shenzhen startup PhotonVision this week released HaloGlass, a pair of consumer AR glasses weighing 48 grams, built on a proprietary diffractive waveguide solution with a 50-degree field of view and 3,000-nit brightness at the eye. The device features an on-device AI assistant supporting real-time subtitles, object recognition and navigation prompts. The founder team comes from OPPO and NED Optics, and the Pre-A round has received strategic investment from a leading smartphone maker. Mass production is slated for Q1 2027, with a launch price of 2,999 yuan and a target of 100,000 units shipped.",
+      "impact": "Lighter form factors and lower prices are pushing AR glasses across the consumer threshold, positioning 2027 as the likely true starting point for the 'year one of AI glasses.'",
+      "source": "Leiphone / Jizhi Guangnian"
      },
      {
       "id": "brief-st-003",
-      "title": "Overseas startup Formora reimagines financial analysis with AI, ARR grows 6x in one year",
-      "summary": "Formora offers agent-based financial modeling to CFO teams and has served more than 300 growth-stage companies.",
-      "detail": "US startup Formora announced that annual recurring revenue (ARR) grew 6x over the past year, surpassing $50 million. Its product packages financial modeling, scenario analysis and cash flow forecasting into auditable agent workflows, with its biggest selling point being that every conclusion can be traced back to specific data sources and calculation steps to meet audit requirements. The company recently launched a \"Board Room\" module that auto-generates board materials. Enterprise-facing agents are proving their commercial path through high contract values.",
-      "impact": "The key for enterprise agents is not chat experience but auditability; vertical applications with industry knowledge and compliance capabilities are more likely to win high deal sizes and renewals.",
-      "source": "The Information"
+      "title": "New AI security frontier: ShieldMind launches model behavior audit platform",
+      "summary": "LLM security startup ShieldMind debuts an audit platform helping enterprises detect prompt injection, data leaks and compliance risks.",
+      "detail": "As enterprise AI adoption accelerates, model security incidents are on the rise. ShieldMind has launched an enterprise-facing large model behavior audit platform that monitors prompt injection, unauthorized tool calls and sensitive data exfiltration in real time, while providing compliance reports aligned with China's Measures for the Management of Generative AI Services and the EU AI Act. The product already serves more than 60 financial and healthcare clients, with average deal sizes exceeding 800,000 yuan. The company was founded by former Ant Group security team members, and its tens-of-millions-of-yuan angel round was backed by a security industry fund.",
+      "impact": "AI security is shifting from a 'cost center' to a 'must-have procurement item,' set to become an independent and fast-growing category in enterprise AI budgets.",
+      "source": "Anquan Neican / Qichacha"
+     },
+     {
+      "id": "brief-st-004",
+      "title": "Edtech startup ZhiYuan AI breaks 100 million yuan ARR in six months with multimodal tutoring",
+      "summary": "AI tutoring app ZhiYuan AI,主打 multimodal 'see-your-homework' interaction, surpassed 100 million yuan ARR within six months, with industry-leading user retention.",
+      "detail": "ZhiYuan AI's K12 tutoring app supports photo-based problem recognition, understanding of handwritten working and voice explanations, and generates personalized exercises based on each student's error profile. The company disclosed that its paying users grew sixfold in six months, ARR surpassed 100 million yuan, and next-month retention reached 68%, far above the industry average of 40%. The team emphasizes compliant operations, avoiding the K9 core-subject tutoring red lines and instead focusing on learning habits and thinking skills training. A Series A round is underway, with reports putting the valuation at 3 billion yuan.",
+      "impact": "Compliance-driven maturation and multimodal experience upgrades are opening new room in education AI, with products holding a retention edge best positioned to prove out a commercialization loop first.",
+      "source": "芥末堆 / LatePost"
      }
     ]
    }
   ]
  },
  "hotProjects": {
-  "date": "2026-12-09",
-  "quote": "The frontier never rewards the smartest people — only those who see the chain first and move fastest.",
-  "summary": "Today's biggest trend is the fight over agent infrastructure and entry points, heating up across desktop runtimes, evaluation toolchains, and system-level intent layers.",
+  "date": "2026-12-10",
+  "quote": "When the wind rises, what matters more than 'seeing it' is 'building it.'",
+  "summary": "Multi-agent orchestration and on-device AI optimization are this week's two main tracks, while enterprise Agent platforms enter a revenue-driven phase of divergence.",
   "projects": [
    {
     "id": "hot-001",
     "rank": 1,
-    "name": "Agent Evals & Red-Teaming Platforms",
+    "name": "Multi-Agent Orchestration Frameworks",
     "heat": "🔥🔥🔥🔥🔥",
     "heatLevel": 5,
-    "oneLiner": "Automated pre-launch evaluation, adversarial testing, and continuous regression for AI agents.",
-    "whyHot": "Enterprise agents are entering large-scale deployment, where a single failure costs far more than one round of evaluation. Hiring demand is up 210% year on year, and leading companies have made evals a hard gate for release — yet few mature products exist, leaving a clear tooling gap.",
+    "oneLiner": "Underlying frameworks that let multiple AI agents collaborate like a team to complete complex tasks.",
+    "whyHot": "After OpenClaw v2.7 released OrchestrationKit, multi-agent orchestration moved from hand-written scripts toward platformization, with frameworks at home and abroad securing funding in quick succession. Enterprise demand has upgraded from single-point Q&A to end-to-end process automation, directly driving purchases of core capabilities such as workflow orchestration, task decomposition, and failure recovery. Gartner predicts that 50% of enterprise AI projects will adopt multi-agent architectures before 2027.",
     "highlights": [
-     "Automated benchmark building and task simulation",
-     "Tool-call accuracy and hallucination detection",
-     "Compliance auditing and session replay",
-     "Continuous regression with CI/CD integration"
+     "Declarative workflow definitions and visual debugging tools",
+     "Inter-agent communication protocols and state-sharing mechanisms",
+     "Observability of token cost and task success rates",
+     "Private deployment and enterprise permission system integration"
     ],
-    "riskTip": "Evaluation standards remain unsettled and customer education costs are high; watch for foundation-model vendors baking basic eval capabilities into their platforms and squeezing out independent tools."
+    "riskTip": "Frameworks are heavily homogeneous — beware of projects that 'pile on features without solving real scenarios.' Focus on teams with paying customers and NDR data."
    },
    {
     "id": "hot-002",
     "rank": 2,
-    "name": "Desktop Agent Runtime",
-    "heat": "🔥🔥🔥🔥🔥",
-    "heatLevel": 5,
-    "oneLiner": "Jockeying to become the primary entry point for agents working on local files and desktop apps.",
-    "whyHot": "OpenClaw Desktop surpassing 8 million monthly active users confirms real demand, with local-first, offline-capable, and privacy-controllable becoming decisive enterprise buying criteria. Local workflows beyond the browser remain a blank market, and the three-way battle among Microsoft, Apple, and startups is just beginning.",
+    "name": "On-Device AI Optimization & Model Compression Services",
+    "heat": "🔥🔥🔥🔥",
+    "heatLevel": 4,
+    "oneLiner": "Quantization, distillation, and scheduling technologies that let large models run efficiently on phones, PCs, and in-car systems.",
+    "whyHot": "Flagship devices in 2026普遍 exceed 80 TOPS of NPU compute, and Apple Intelligence 3.0, along with Qualcomm and MediaTek, have successively opened up on-device inference capabilities, creating enormous demand for model adaptation and tuning. But most application teams lack experience in quantization, distillation, and operator tuning, giving rise to a specialized third-party service market. Privacy and compliance requirements further push 'sensitive data never leaving the device' into a hard constraint.",
     "highlights": [
-     "Local file and desktop app automation",
-     "Permission sandboxing and least-privilege models",
-     "Offline inference and edge-cloud collaboration",
-     "Cross-application task orchestration"
+     "GPTQ/AWQ quantization and knowledge distillation pipelines",
+     "NPU operator adaptation and memory scheduling optimization",
+     "Dynamic routing strategies for hybrid edge-cloud inference",
+     "On-device benchmarking and power-consumption baselines"
     ],
-    "riskTip": "The fight over entry points will inevitably draw pressure from giants; independent teams without a vertical-scene moat risk being marginalized in the platformization wave."
+    "riskTip": "Hardware fragmentation drives up delivery costs, and business models easily fall into project-based traps. Watch for whether teams can build cross-platform toolchains and standardized products."
    },
    {
     "id": "hot-003",
     "rank": 3,
-    "name": "MCP Tool Ecosystem & Quality Ratings",
+    "name": "AI Application Evaluation & Observability Platforms",
     "heat": "🔥🔥🔥🔥",
     "heatLevel": 4,
-    "oneLiner": "Building the agent era's 'app store' around tool standardization, trusted ratings, and security governance.",
-    "whyHot": "MCP tools have surpassed 30,000, but quality is uneven and cases of malicious tools and permission abuse are emerging. Once Trust Score-style rating systems are adopted by mainstream IDEs and agent platforms, they become de facto distribution rules — and teams that control the standard gain strong network effects.",
+    "oneLiner": "Infrastructure providing automated evaluation, bad-case attribution, and online monitoring for AI products.",
+    "whyHot": "The core pain point of AI product iteration has shifted from 'not enough features' to 'unstable performance,' making evaluation-driven development an industry consensus. Leading companies broadly require PM and engineering teams to build LLM-as-Judge, offline replay, and online A/B systems. International players in this track (LangSmith, Braintrust) are growing rapidly, while the domestic market still relies mainly on open-source tools — leaving a clear commercialization gap.",
     "highlights": [
-     "Tool permission declaration standards and auditing",
-     "Quality scoring and blacklist mechanisms",
-     "Tool discovery and recommendation engines",
-     "Enterprise private tool marketplaces"
+     "Multi-dimensional evaluation set management and version comparison",
+     "LLM-as-Judge combined with human annotation",
+     "Online trace tracking and cost analysis",
+     "Industry benchmark libraries and compliance audit reports"
     ],
-    "riskTip": "The battle over standards is fierce, and official consortia may ship competing solutions; business models dependent on a single distribution platform are poorly risk-buffered."
+    "riskTip": "Giants may fold evaluation capabilities into their own cloud platforms; startups need to build moats through vertical industry depth and neutrality."
    },
    {
     "id": "hot-004",
     "rank": 4,
-    "name": "Flexible Assembly in Embodied-AI Factories",
-    "heat": "🔥🔥🔥🔥",
-    "heatLevel": 4,
-    "oneLiner": "Rebuilding small-batch, high-mix factory lines with self-learning dual-arm robots.",
-    "whyHot": "Embodied AI is starting to deliver measurable ROI, with deployment timelines cut from months to weeks and clear appetite for repurchase and line expansion. Demographic shifts plus manufacturing upgrades are producing real orders, and leading teams have entered a phase of funding divergence.",
+    "name": "Consumer AR Glasses & On-Device AI Assistants",
+    "heat": "🔥🔥🔥",
+    "heatLevel": 3,
+    "oneLiner": "Lightweight AI glasses that bring real-time captions, recognition, and navigation right before your eyes.",
+    "whyHot": "Emerging teams like PhotonView have pushed weight below 50 grams and prices into the ¥3,000 tier, while Meta, ByteDance, and other giants iterate aggressively. Large AI models are upgrading glasses from 'display peripherals' to 'proactive intelligent assistants,' with high-frequency scenarios like real-time translation, meeting minutes, and navigation prompts already validated by users. On the supply chain side, waveguide and Micro-LED costs are falling fast, laying the groundwork for mass production.",
     "highlights": [
-     "Vision-force multimodal manipulation models",
-     "Rapid process transfer and few-shot learning",
-     "Shorter line deployment cycles",
-     "ROI and labor-replacement modeling"
+     "Diffractive waveguides and ultra-bright Micro-LED displays",
+     "On-device multimodal models with low-power wake word",
+     "Privacy and compliance handling of first-person-view data",
+     "App ecosystem and developer SDK development"
     ],
-    "riskTip": "Hardware delivery and after-sales are heavy, straining cash flow; the industry is still early overall — beware of valuation overreach and disappointing deployments."
+    "riskTip": "Battery life, wearing experience, and a killer app remain the three biggest hurdles — beware of projects that 'wow at the launch event but miss mass production.'"
    }
   ]
  }

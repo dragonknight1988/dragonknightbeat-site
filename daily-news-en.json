@@ -1,97 +1,84 @@
 {
- "date": "2026-12-09",
- "weekday": "Wednesday",
- "overview": "China's leadership sets the tone for the 2027 economic agenda and cultural prosperity, while overseas security incidents and global central bank policy meetings draw dual attention.",
+ "date": "2026-12-10",
+ "weekday": "Thursday",
+ "overview": "Economic policy sets a tone of stability, trade and consumption show resilience, while capital market reform and AI implementation advance in parallel.",
  "trendingTopics": [
-  "National unified market",
-  "Real estate policy",
-  "Overseas Chinese safety",
-  "Aerospace engines",
-  "Computing power supply chain",
-  "Fed policy meeting",
-  "Consumer rights protection",
-  "New energy vehicles"
+  "Macroeconomic Policy",
+  "Market Stabilization Mechanism",
+  "Trade Resilience",
+  "Consumption Boost",
+  "Capital Market Reform",
+  "AI Applications",
+  "Digital Trade",
+  "Cybersecurity"
  ],
  "sections": [
   {
    "id": "domestic",
-   "title": "Domestic Politics",
+   "title": "China Politics",
    "icon": "🇨🇳",
    "articles": [
     {
      "id": "news-001",
-     "title": "Forging New Prospects for the Flourishing Development of Culture and the Arts",
-     "summary": "Xi Jinping has issued important instructions on cultural and artistic endeavors, stressing firm cultural confidence, steadfast commitment to innovation and creation, and dedicated practical work.",
-     "detail": "The instructions set out requirements of firm cultural confidence, commitment to innovation and creation, and dedicated practical work, pointing toward continuously opening new prospects for the flourishing development of culture and the arts. Xinhua also published a commentary outlining the direction and focus of cultural work.",
-     "impact": "Sets the tone for cultural creation and cultural industry development in the next phase, benefiting the cultural content industry and related public service investment.",
+     "title": "Xi Jinping Signs Order as Chairman of CMC",
+     "summary": "Baidu search trends show that an order signed by Xi Jinping, chairman of the Central Military Commission, has drawn wide attention.",
+     "detail": "The news trended on Baidu's hot search list and attracted broad public interest. The material provides only headline information; the specific contents of the order are subject to the official release.",
+     "impact": "A major military development reflecting the ongoing advancement of national defense and armed forces buildup.",
      "importance": "hot",
      "tags": [
-      "Cultural Industry",
-      "Cultural Confidence",
-      "Cultural and Artistic Creation"
+      "Military Administration"
      ]
     },
     {
      "id": "news-002",
-     "title": "What the Politburo Meeting Signals About the Direction of Economic Work in 2027",
-     "summary": "The Politburo meeting has sent signals clarifying the main approach and direction of economic work for 2027.",
-     "detail": "Interpretations of the meeting focus on the overall layout and policy orientation for 2027 economic work, providing a framework for next year's macroeconomic regulation and reform tasks. The content echoes a China National Radio financial commentary calling for 'seeking progress while maintaining stability, using progress to sustain stability, and steering China's economy toward new, better and stronger growth.'",
-     "impact": "The meeting's policy tone will shape the direction of fiscal, monetary and industrial policies, providing an anchor for market expectations.",
-     "importance": "hot",
+     "title": "16 Departments Issue Plan for Service Sector Jobs Drive",
+     "summary": "Sixteen government departments jointly issued a document rolling out an action plan to boost employment through service sector development.",
+     "detail": "The document lays out measures to promote jobs via the service sector, pushing job creation from multiple angles. The move closely links industrial development with employment stabilization, providing support for the job market.",
+     "impact": "The service sector is the main channel for job absorption; the plan is expected to improve employment conditions.",
+     "importance": "important",
      "tags": [
-      "Macroeconomy",
-      "Policy Signals",
-      "Economic Work"
+      "Employment Policy",
+      "Service Sector",
+      "Livelihood Protection"
      ]
     },
     {
      "id": "news-003",
-     "title": "Breaking Barriers, Unblocking Circulation: How the National Unified Market Is Being Built",
-     "summary": "A multi-dimensional explanation of the path toward building a national unified market, centered on removing barriers, smoothing circulation and optimizing allocation.",
-     "detail": "The report examines the approach to building a national unified market from three angles: breaking barriers, unblocking circulation and optimizing allocation. A related piece on turning the blueprint of the 'six networks' into reality focuses on progress in implementing plans during the opening year.",
-     "impact": "Building a unified market helps lower institutional transaction costs, benefiting logistics, factor markets and cross-regional businesses.",
+     "title": "China's First 11-Month Trade Report: Resilient and Vibrant",
+     "summary": "Data shows China's foreign trade in the first 11 months demonstrated strong resilience and vitality, with imports and exports holding steady.",
+     "detail": "Officials characterized the first 11-month trade performance as showing 'strong resilience and ample vitality,' indicating that external trade remains active despite a complex global environment. Steady trade has provided important support for economic operations.",
+     "impact": "Stable foreign trade helps secure industrial and supply chains and strengthens economic resilience.",
      "importance": "important",
      "tags": [
-      "National Unified Market",
-      "Market System Building",
-      "Factor Allocation"
+      "Trade in Goods",
+      "Industrial & Supply Chains",
+      "Macroeconomics"
      ]
     },
     {
      "id": "news-004",
-     "title": "High Standards for Electing Delegates to the 21st CPC National Congress",
-     "summary": "Plans have been laid for electing delegates to the 21st CPC National Congress with high standards and quality.",
-     "detail": "The arrangements emphasize the standards and quality requirements for the delegate election process, providing support for organizing and preparing subsequent important meetings following the 20th CPC National Congress.",
-     "impact": "Concerns the standardization of intraparty political life, laying an organizational foundation for subsequent important meetings.",
+     "title": "Trade-In Policies Continue to Stimulate Consumer Spending",
+     "summary": "Trade-in programs keep gaining momentum, effectively boosting consumer activity and driving sales of related goods.",
+     "detail": "The policy releases consumer demand through trade-in schemes and has yielded positive results. The rebound on the consumer side provides leverage for expanding domestic demand.",
+     "impact": "Continued policy benefits are expected to keep driving consumption and support domestic demand expansion.",
      "importance": "important",
      "tags": [
-      "Organizational Building",
-      "Intraparty Democracy"
+      "Consumption Boost",
+      "Trade-In Program",
+      "Domestic Demand"
      ]
     },
     {
      "id": "news-005",
-     "title": "Former Zhuhai Mayor Expelled from Party: Used Fake ID Card",
-     "summary": "The former mayor of Zhuhai has been expelled from the Communist Party over serious disciplinary and legal violations, with the notice citing the use of a fake identity card.",
-     "detail": "The official notice disclosed details of his misconduct and legal violations, one of which involved using a fake ID card. The handling of the case reflects the consistent stance of exercising full and rigorous Party self-governance and enforcing Party discipline strictly.",
-     "impact": "Signals stronger disciplinary constraints, serving as a warning for local governance and conduct among the cadre ranks.",
-     "importance": "important",
-     "tags": [
-      "Anti-Corruption",
-      "Party Conduct and Integrity"
-     ]
-    },
-    {
-     "id": "news-006",
-     "title": "At the Yellow River's Final Bend: 80 Years of Harnessing the River by the People",
-     "summary": "Looking back at 80 years of the people's efforts to tame the Yellow River through the changes at its final bend.",
-     "detail": "Using the Yellow River's final bend as an entry point, the report reviews 80 years of governance practices and the new landscape along the banks, showcasing the ecological and developmental transformation of the great river's winding course.",
-     "impact": "Provides a model for basin governance and ecological protection achievements, boosting the narrative of high-quality development in the Yellow River Basin.",
+     "title": "Localities Tackle Livelihood Challenges with Proactive Services",
+     "summary": "Multiple localities have shifted their approach from 'seeking help everywhere' to 'proactive service,' introducing measures to solve livelihood issues close to home.",
+     "detail": "Local governments are responding to public concerns by bringing services closer to the people and streamlining administrative procedures. Governance is moving from reactive responses to proactive identification and resolution of problems.",
+     "impact": "Optimized government service models help improve public satisfaction and enhance grassroots governance.",
      "importance": "normal",
      "tags": [
-      "Ecological Protection",
-      "Basin Governance",
-      "Infrastructure"
+      "Grassroots Governance",
+      "Public Services",
+      "Livelihood Protection"
      ]
     }
    ]
@@ -102,163 +89,178 @@
    "icon": "🌍",
    "articles": [
     {
-     "id": "news-007",
-     "title": "Two More Asian Attack Victims in New York",
-     "summary": "Two more Asian individuals were assaulted in New York, following earlier attacks that left a Chinese shop owner with multiple injuries and an Asian woman attacked while discussing a case.",
-     "detail": "A string of violent incidents targeting Asians has drawn attention: a Chinese shop owner was beaten, sustaining multiple wounds and heavy bleeding, while an Asian woman was attacked as she discussed the Liang Jiecai case. Safety concerns have also been raised in subway areas, with the remark 'waiting for a train in New York means hiding behind a large garbage bin' widely circulated.",
-     "impact": "Personal safety issues for overseas Chinese and Asian communities are back in the spotlight, likely pushing local security and anti-hate crime measures higher on the agenda.",
+     "id": "news-006",
+     "title": "Iran Says Two Tankers Caught Fire East of Strait of Hormuz",
+     "summary": "Iran says two tankers caught fire while conducting ship-to-ship crude oil operations in waters east of the Strait of Hormuz.",
+     "detail": "Iran's Islamic Revolutionary Guard Corps Navy said the two tankers were engaged in ship-to-ship crude oil transfers east of the Strait of Hormuz when the fire broke out. The strait is a critical global crude shipping route, and the incident has drawn attention from international energy markets.",
+     "impact": "The incident could stoke concerns over energy transport security in the Middle East and weigh on international oil price sentiment.",
      "importance": "hot",
      "tags": [
-      "Overseas Chinese Safety",
-      "Public Security",
-      "Human Rights Protection"
+      "Middle East",
+      "Global Energy",
+      "Shipping Safety"
+     ]
+    },
+    {
+     "id": "news-007",
+     "title": "Ukrainian, European and US Representatives Hold Talks in Brussels",
+     "summary": "Ukraine's presidential office says representatives from Ukraine, Europe and the United States are holding talks in Brussels.",
+     "detail": "According to Ukraine's national news agency, presidential office chief Budanov said the three parties are meeting in the Belgian capital. Details of the talks have not been disclosed.",
+     "impact": "Multilateral engagement could help advance a diplomatic resolution to the situation.",
+     "importance": "important",
+     "tags": [
+      "European Security",
+      "Multilateral Talks"
      ]
     },
     {
      "id": "news-008",
-     "title": "Xi Jinping Meets Polish Prime Minister Tusk",
-     "summary": "Xi Jinping met with Polish Prime Minister Donald Tusk, exchanging views on bilateral relations and issues of mutual concern.",
-     "detail": "The meeting was part of high-level diplomatic engagement between China and Poland. Coverage focused on the guiding role of top-level interaction in shaping bilateral ties.",
-     "impact": "Helps stabilize dialogue between China and Europe and provides political direction for practical cooperation in relevant fields.",
-     "importance": "important",
+     "title": "Saudi Arabia and Turkey Discuss Defense Cooperation and Regional Security",
+     "summary": "Saudi Arabia's defense minister says talks with his Turkish counterpart covered defense cooperation and joint efforts to address regional challenges and uphold security and stability.",
+     "detail": "The two sides exchanged views on deepening defense cooperation and jointly addressing regional challenges to maintain security and stability. No further details on specific cooperation were disclosed.",
+     "impact": "Stronger defense coordination among regional states could shape the trajectory of the Middle East security landscape.",
+     "importance": "normal",
      "tags": [
-      "High-Level Exchanges",
-      "Bilateral Relations"
+      "Middle East",
+      "Defense Cooperation",
+      "Regional Security"
      ]
     },
     {
      "id": "news-009",
-     "title": "Chinese Woman Beaten on Japanese Street; Surveillance Footage Released",
-     "summary": "A Chinese woman was assaulted on the street, drawing widespread attention after surveillance footage was released.",
-     "detail": "The footage captured the incident, sparking discussion on social media and raising questions about the personal safety of Chinese nationals overseas.",
-     "impact": "May draw attention to outbound travel safety and consular protection services.",
-     "importance": "important",
+     "title": "Mexican President Says Summit with Trump Will Focus on Trade, Not Security",
+     "summary": "Mexican President Sheinbaum says her meeting with Trump will focus on trade issues rather than security matters.",
+     "detail": "Sheinbaum made clear that trade will be the core topic of the meeting. Trade and tariff issues in North America have been in the spotlight in recent months.",
+     "impact": "Rising focus on North American trade could influence the direction of regional economic and trade relations.",
+     "importance": "normal",
      "tags": [
-      "Outbound Travel Safety",
-      "Overseas Chinese Safety"
+      "International Trade",
+      "Regional Economy",
+      "Tariff Policy"
      ]
     },
     {
      "id": "news-010",
-     "title": "Iranian Navy Says Oil Tanker Hit Mine, Caught Fire in Strait of Hormuz",
-     "summary": "Iran's navy reported that an oil tanker struck a mine and caught fire on a shipping lane east of the Strait of Hormuz.",
-     "detail": "Iranian authorities said the tanker hit a mine and ignited on an 'unauthorized' route east of the Strait of Hormuz. Casualties and damage have not been disclosed.",
-     "impact": "The Strait of Hormuz is a critical chokepoint for global oil and gas shipments; the incident could raise regional shipping and energy price risks.",
-     "importance": "important",
-     "tags": [
-      "Middle East Situation",
-      "International Energy",
-      "Maritime Security"
-     ]
-    },
-    {
-     "id": "news-011",
-     "title": "Russia Comments on Intelligence Support for Ukraine and Japanese Missile Deployment",
-     "summary": "Russia called Germany's alleged provision of targeting intelligence on Russian territory 'hostile,' and protested Japan's plan to deploy missiles in Hokkaido.",
-     "detail": "A Russian spokesperson said Germany plans to supply Ukraine with intelligence on targets inside Russia, which Moscow considers a hostile act. Russia's foreign ministry also lodged a strong protest over Japan's plan to long-term station missile systems equipped with hypersonic warheads at a Hokkaido base by year-end.",
-     "impact": "Regional security competition grows more complex, with confrontational factors rising simultaneously in Europe and Northeast Asia.",
+     "title": "Serbian Parliament Speaker: Ready to Take China-Serbia Ties to the Next Level",
+     "summary": "The speaker of Serbia's National Assembly says he is ready to push bilateral cooperation to a new level.",
+     "detail": "The Serbian parliament speaker expressed willingness to deepen cooperation and further advance bilateral relations. Specific areas of cooperation were not disclosed.",
+     "impact": "Statements at the senior level could help deepen bilateral trade, economic and cross-sector cooperation.",
      "importance": "normal",
      "tags": [
-      "European Security",
-      "Defense Developments"
+      "Foreign Cooperation",
+      "International Exchange",
+      "Trade and Economic Ties"
      ]
     }
    ]
   },
   {
    "id": "finance",
-   "title": "Finance",
+   "title": "Finance Updates",
    "icon": "📈",
    "articles": [
     {
-     "id": "news-012",
-     "title": "6 Key Figures That Frame China's New Economic Landscape in 2026",
-     "summary": "Six core indicators highlight the new trends and structural shifts shaping China's economy in 2026.",
-     "detail": "A data-driven special report interpreting the current state of the economy. It corroborates the assessment from CNR Financial Commentary — 'seeking progress while maintaining stability, using progress to sustain stability, and steering China's economy toward new, better and higher-quality growth' — underscoring the policy orientation toward 'progress' and 'innovation.'",
-     "impact": "Provides markets with a clear reference point for economic performance, helping shore up confidence in medium- and long-term growth.",
+     "id": "news-011",
+     "title": "Understanding the Timing and Momentum of Economic Work in 2027",
+     "summary": "Analysis of the timing and prevailing trends facing economic work in 2027, with a look at the macroeconomic landscape and policy direction.",
+     "detail": "The piece examines the \"timing\" and \"momentum\" underpinning economic work in 2027, analyzing the current operating backdrop and key policy priorities. The related content offers a reference point for understanding the next phase of economic policy direction.",
+     "impact": "Helps gauge the trajectory of macro policy and key economic priorities for the period ahead.",
      "importance": "hot",
      "tags": [
       "Macroeconomy",
-      "Economic Data",
-      "Economic Outlook"
-     ]
-    },
-    {
-     "id": "news-013",
-     "title": "One Increase, One Cut: Financial System Adapts to Industrial Upgrading",
-     "summary": "Through a structural adjustment of 'one increase, one cut,' the financial system is actively aligning with the needs of industrial upgrading.",
-     "detail": "The report notes that the financial system is recalibrating resources on both the increase and cut sides to proactively shift gear in step with industrial upgrading, reflecting the logic of matching capital allocation with industrial transformation.",
-     "impact": "Changes in credit structure will affect financing conditions for manufacturing and tech firms, as well as performance of related sectors.",
-     "importance": "important",
-     "tags": [
-      "Financial Services",
-      "Industrial Upgrading",
-      "Credit Structure"
-     ]
-    },
-    {
-     "id": "news-014",
-     "title": "Reading the Real Estate Policy Signals: Three Misconceptions to Correct",
-     "summary": "A review of recent real estate policy signals clarifies three common misconceptions.",
-     "detail": "The analysis focuses on the policy's intended meaning, pointing out several market misreadings of real estate policies to help all parties better understand the regulatory direction and policy boundaries.",
-     "impact": "Helps correct market expectations and stabilize buyers' and developers' views on the policy outlook.",
-     "importance": "important",
-     "tags": [
-      "Real Estate",
-      "Housing Market Controls",
+      "Economic Policy",
       "Policy Interpretation"
      ]
     },
     {
-     "id": "news-015",
-     "title": "Only One of Top 10 Best-Selling Models in November Is a Gas-Powered Car",
-     "summary": "Just one of the top 10 best-selling car models in November ran on gasoline, with new energy vehicles dominating overwhelmingly.",
-     "detail": "The rankings show new energy models holding a commanding lead at the top of sales, with only one gas-powered vehicle in the top 10, reflecting the ongoing shift in the powertrain mix of the passenger car market.",
-     "impact": "The acceleration of the new energy transition will further expose pressure on the traditional fuel vehicle supply chain.",
+     "id": "news-012",
+     "title": "Why Next Year's Economic Work Is Anchored on \"Stability\"",
+     "summary": "News 1+1 examines why next year's economic work centers on the word \"stability,\" explaining the policy rationale behind seeking progress while ensuring stability.",
+     "detail": "The program analyzes the overall tone of next year's economic work, emphasizing the role of \"stability\" across economic policy. The requirement for stability runs through all aspects of the economic agenda.",
+     "impact": "Signals policy continuity and stability, helping to anchor market expectations.",
      "importance": "important",
      "tags": [
-      "New Energy Vehicles",
-      "Auto Consumption",
-      "Market Structure"
+      "Macroeconomy",
+      "Policy Interpretation",
+      "Market Expectations"
+     ]
+    },
+    {
+     "id": "news-013",
+     "title": "Shanghai Stock Exchange Forum: Step Up Research on More Incremental Policies",
+     "summary": "The Shanghai Stock Exchange held a symposium with market experts, saying it will work with relevant parties to expedite research and rollout of additional incremental policies.",
+     "detail": "The Shanghai Stock Exchange convened a symposium with market experts to hear feedback and confirmed it will intensify research on further incremental policies alongside relevant stakeholders. The meeting focused on market concerns and advancing the policy pipeline and implementation.",
+     "impact": "Rising expectations of incremental policies could bolster confidence in the capital market.",
+     "importance": "important",
+     "tags": [
+      "Capital Market",
+      "Securities Market",
+      "Policy Pipeline"
+     ]
+    },
+    {
+     "id": "news-014",
+     "title": "High-Profile Symposium Draws Multiple Institutions and Experts",
+     "summary": "A major symposium was held with participation from brokerages, fund companies, insurers, foreign institutions, and scholars.",
+     "detail": "Brokerages, fund companies, insurance companies, foreign institutions, and experts attended the symposium to discuss market-related issues. The source material did not disclose specific conclusions from the meeting.",
+     "impact": "Broad participation from multiple institution types helps build market consensus and gather diverse views.",
+     "importance": "important",
+     "tags": [
+      "Capital Market",
+      "Financial Institutions",
+      "Market Mechanisms"
+     ]
+    },
+    {
+     "id": "news-015",
+     "title": "Four-Pronged Effort to Strengthen Market Stabilization Mechanisms",
+     "summary": "Relevant authorities are advancing work on four fronts to further improve market stabilization mechanisms and steady capital market operations.",
+     "detail": "Efforts to refine market stabilization mechanisms are being rolled out along four dimensions, aimed at market stability and healthy development. The arrangements provide institutional support for smooth market operations.",
+     "impact": "Stronger stabilization mechanisms can enhance market resilience and steady investor expectations.",
+     "importance": "important",
+     "tags": [
+      "Market Stabilization",
+      "Capital Market",
+      "Institutional Development"
      ]
     },
     {
      "id": "news-016",
-     "title": "Multiple Authorities Probe Irregularities in SF Express's Cash-on-Delivery Business",
-     "summary": "Multiple government departments have launched an investigation into irregularities in SF Express's cash-on-delivery operations.",
-     "detail": "In response to problems reported in the cash-on-delivery process, several authorities have moved in to investigate, focusing on compliance in express delivery services and payment settlement.",
-     "impact": "Could drive compliance reforms in express delivery and last-mile payment, affecting business process design at related companies.",
+     "title": "Hong Kong Lowers Tax Exemption Thresholds for Funds and Family Offices",
+     "summary": "Hong Kong's Legislative Council passed an amendment ordinance significantly lowering tax exemption thresholds and easing investment restrictions for funds and family offices.",
+     "detail": "The amendment ordinance was passed by Hong Kong's Legislative Council, covering lower tax exemption thresholds and relaxed investment restrictions for funds and family offices. The move is seen as a key step to boost the competitiveness of Hong Kong's asset and wealth management industry.",
+     "impact": "Likely to attract more capital and family offices, strengthening Hong Kong's competitiveness as an international financial center.",
      "importance": "important",
      "tags": [
-      "Logistics & Express",
-      "Consumer Rights",
-      "Industry Regulation"
+      "Family Offices",
+      "Wealth Management",
+      "Financial Opening"
      ]
     },
     {
      "id": "news-017",
-     "title": "Airfares Plunge to Rock-Bottom Prices",
-     "summary": "Ticket prices on some routes have fallen sharply, described as hitting 'floor prices.'",
-     "detail": "The report covers the decline in airfares, reflecting shifts in supply and demand in the current civil aviation travel market.",
-     "impact": "Lower travel costs benefit cultural and tourism spending, but airlines face seasonal pressure on revenue.",
-     "importance": "normal",
+     "title": "Eight Departments Issue Guidance Catalogue for Priority Digital Trade Sectors",
+     "summary": "Eight ministries including the Ministry of Commerce issued a Guidance Catalogue for Priority Digital Trade Sectors, covering big data, computing power, blockchain, and more.",
+     "detail": "The catalogue was jointly issued by eight departments led by the Ministry of Commerce, setting out priority development directions for digital trade across key areas including big data, computing power, and blockchain. The deployment provides guidance for digital trade growth.",
+     "impact": "Favors digital services and computing power-related industries, promoting standardized development of digital trade.",
+     "importance": "important",
      "tags": [
-      "Air Transport",
-      "Tourism Consumption",
-      "Price Volatility"
+      "Digital Trade",
+      "Big Data",
+      "Computing Power"
      ]
     },
     {
      "id": "news-018",
-     "title": "Pension Money Flowing Into Online Course Livestreams Draws Attention",
-     "summary": "The use of some pension funds for spending in online course livestreams has drawn concern.",
-     "detail": "The report focuses on elderly funds flowing into online course livestreams, touching on the boundary between online spending by senior citizens and livestream marketing practices.",
-     "impact": "Could spur rules and consumer protection measures targeting online spending by the elderly.",
-     "importance": "normal",
+     "title": "Shenzhen Port Foreign Trade Container Throughput Hits Record in First 11 Months",
+     "summary": "Shenzhen Port's foreign trade container throughput exceeded 32 million TEU in the first 11 months, setting a record high.",
+     "detail": "Data shows Shenzhen Port's foreign trade container throughput surpassed 32 million TEU in the first 11 months, breaking previous records. The growth in port throughput reflects rising foreign trade activity.",
+     "impact": "Strong port data underscores trade resilience and provides support for the regional economy.",
+     "importance": "important",
      "tags": [
-      "Silver Economy",
-      "Livestream E-commerce",
-      "Consumer Protection"
+      "Port Logistics",
+      "Foreign Trade",
+      "Container Shipping"
      ]
     }
    ]
@@ -270,78 +272,80 @@
    "articles": [
     {
      "id": "news-019",
-     "title": "Fed Opens Two-Day FOMC Policy Meeting",
-     "summary": "The Federal Reserve has officially opened its two-day FOMC monetary policy meeting, with global markets watching for the outcome.",
-     "detail": "The policy meeting is a critical juncture for global asset pricing. Markets are also tracking Goldman Sachs' view on U.S. equities: it forecasts the S&P 500 will rise more than 20% over the next 12 months, though that target is highly dependent on the AI rally holding up.",
-     "impact": "The outcome will directly shape expectations for dollar liquidity and global risk-asset valuations.",
-     "importance": "hot",
+     "title": "Bank of Canada Unanimously Approves Rate Hike",
+     "summary": "Bank of Canada Governor Tiff Macklem said the central bank's governing council unanimously agreed to raise interest rates.",
+     "detail": "Macklem said council members unanimously backed the rate hike, adding that lower tariffs benefit exports and reduce costs. He noted the bank cannot offset the impact of 338 targeted tariffs and expressed optimism about reaching a trade deal.",
+     "impact": "The rate hike will affect North American financing costs and currency trends, putting pressure on the Canadian dollar.",
+     "importance": "important",
      "tags": [
-      "Federal Reserve",
       "Monetary Policy",
-      "Global Capital Markets"
+      "Currency Markets",
+      "Tariff Policy"
      ]
     },
     {
      "id": "news-020",
-     "title": "French PM Bypasses Vote on Social Security Bill, Faces No-Confidence Risk",
-     "summary": "France's prime minister plans to push through a social security budget bill without a vote, triggering a no-confidence motion and raising the risk of being ousted.",
-     "detail": "French PM Lecornu intends to bypass a vote to pass the social security budget bill, while setting a new 2027 social security deficit target of EUR 14 billion. Both the Socialist Party and La France Insoumise have signaled they may table a no-confidence motion, while the National Rally has yet to decide.",
-     "impact": "Rising political uncertainty in Europe could weigh on risk appetite for eurozone assets and increase bond market volatility.",
-     "importance": "important",
+     "title": "Canadian Dollar Extends Decline to Two-Week Low",
+     "summary": "The Canadian dollar extended its slide, falling 0.4% to a two-week low, before dropping further to an intraday low.",
+     "detail": "Currency markets showed the Canadian dollar continuing to weaken against the US dollar, down 0.4% to a two-week low. Monetary policy expectations and trade friction jointly weighed on the currency.",
+     "impact": "The weaker Canadian dollar reflects cautious market expectations for the economic and trade outlook.",
+     "importance": "normal",
      "tags": [
-      "Fiscal Policy"
+      "Forex Market",
+      "Exchange Rate Volatility",
+      "North American Economy"
      ]
     },
     {
      "id": "news-021",
-     "title": "Goldman Says AI a Key Driver of S&P 500 Earnings",
-     "summary": "Goldman Sachs sees artificial intelligence as a major driver of S&P 500 earnings, noting that overlooked stocks may offer better value if the AI trade cools.",
-     "detail": "Goldman Sachs forecasts the S&P 500 will rise more than 20% over the next 12 months, but stresses the target depends on the AI sector's continued performance. Should the AI rally fade, market leadership could rotate toward out-of-favor names.",
-     "impact": "Highlights concentration risk in the U.S. AI trade and could influence global tech stock allocation strategies.",
-     "importance": "important",
+     "title": "Micron Shares Rise; Super Micro Jumps 7.5%",
+     "summary": "Micron shares rose 11%; Super Micro Computer climbed 7.5% after the company said it is not a target of investigation.",
+     "detail": "Micron shares posted a significant gain of 11%. Super Micro Computer rose 7.5% after the company clarified it is not a target of a US Department of Justice investigation, easing market concerns.",
+     "impact": "Sentiment in the tech hardware sector improved, reflecting renewed market confidence in the fundamentals of related companies.",
+     "importance": "normal",
      "tags": [
-      "U.S. Equity Market",
-      "Artificial Intelligence",
-      "Investment Strategy"
+      "Semiconductors",
+      "US Stock Market",
+      "Tech Hardware"
      ]
     },
     {
      "id": "news-022",
-     "title": "U.S. Natural Gas Futures Jump Over 5%; Boeing Deliveries Hit Low",
-     "summary": "U.S. natural gas futures rose more than 5% to $3.652 per million BTU; Boeing delivered just 45 aircraft in November, the lowest in nearly a year.",
-     "detail": "In commodities, U.S. natural gas futures surged. On the manufacturing side, Boeing delivered 45 aircraft in November, its lowest monthly total in nearly a year. Meanwhile, traders are no longer fully pricing in a 50 basis point cumulative ECB rate hike by the end of 2027.",
-     "impact": "Higher energy prices combined with slower aerospace deliveries could disrupt costs and expectations across related supply chains.",
-     "importance": "normal",
+     "title": "Bitcoin Market Cap Returns to $1 Trillion",
+     "summary": "Bitcoin's market capitalization returned to the $1 trillion level, renewing attention on crypto assets.",
+     "detail": "Bitcoin's market cap reclaimed the $1 trillion mark, signaling a rebound in crypto market activity. The source provided no further market details.",
+     "impact": "A crypto recovery could improve sentiment across digital asset-related sectors.",
+     "importance": "important",
      "tags": [
-      "Commodities",
-      "Aerospace Manufacturing",
-      "Central Bank Policy"
+      "Crypto Assets",
+      "Digital Finance",
+      "Capital Markets"
      ]
     },
     {
      "id": "news-023",
-     "title": "Nasdaq Golden Dragon China Index Falls as U.S.-Listed Chinese Shares Weak",
-     "summary": "The Nasdaq Golden Dragon China Index fell more than 0.5%, with several U.S.-listed Chinese stocks posting notable declines.",
-     "detail": "The Nasdaq Golden Dragon China Index slipped more than 0.5%, with individual names dropping sharply, including Li Auto, down 5.95%, and Canadian Solar, down 8.84%. The KBW Bank Index fell 1% to its lowest level since April. Germany's 10-year yield dropped 5 basis points to 3.17%.",
-     "impact": "Parallel weakness in Chinese concept stocks and bank shares signals a near-term pullback in overseas investor risk appetite.",
-     "importance": "normal",
+     "title": "EIA Crude Inventory Rise Exceeds Expectations; Brent Falls",
+     "summary": "EIA data showed US crude oil inventories rose more than expected last week, sending Brent crude futures lower.",
+     "detail": "US Energy Information Administration data showed distillate inventories rose 5.89 million barrels, with crude stockpiles beating expectations. On the back of the report, Brent crude futures reversed earlier gains to turn lower, while US crude futures edged down.",
+     "impact": "Inventory data weighed on international oil prices, pressuring energy prices in the near term.",
+     "importance": "important",
      "tags": [
-      "Chinese Concept Stocks",
-      "Overseas Markets",
-      "Bank Stocks"
+      "Global Energy",
+      "Commodities",
+      "Crude Oil Market"
      ]
     },
     {
      "id": "news-024",
-     "title": "Japan Plans Deferral of Sale Proceeds Tax to Support M&A",
-     "summary": "Japan plans to let companies defer paying tax on 80% of proceeds from business sales when the funds are used for new acquisitions or investment.",
-     "detail": "According to market reports, Japan intends to allow companies to defer tax on 80% of proceeds from selling a business, provided the funds are reinvested in new acquisitions or investment. The measure is expected to take effect in fiscal 2027 and run for three years.",
-     "impact": "The move could spur corporate M&A and business restructuring activity, affecting the pace of dealmaking across the Asia-Pacific region.",
+     "title": "UK Online Investment Platform Resolves Cyberattack",
+     "summary": "UK online stock trading platform Hargreaves Lansdown suffered a cyberattack; the incident has been contained.",
+     "detail": "Hargreaves Lansdown was hit by a cyberattack, after which the company said the incident had been \"contained and resolved.\" Users are watching closely for updates on platform services.",
+     "impact": "Cybersecurity risks at financial institutions are back in focus, underscoring the need for security investment.",
      "importance": "normal",
      "tags": [
-      "Tax Policy",
-      "Corporate M&A",
-      "Cross-Border Investment"
+      "Cybersecurity",
+      "Fintech",
+      "Risk Management"
      ]
     }
    ]
@@ -353,149 +357,152 @@
    "articles": [
     {
      "id": "news-025",
-     "title": "Batch of 'Compute Metals' Arrives in China from the US",
-     "summary": "A cargo batch known as 'compute metals' has arrived in China from the United States, drawing attention across the industry chain.",
-     "detail": "Reports say a batch of 'compute metals' completed cross-border transport and arrived in China, involving upstream material supplies for compute hardware. The source did not disclose specific categories or quantities.",
-     "impact": "Reflects cross-border flows of upstream materials in the compute industry chain and may affect supply expectations for related raw materials.",
+     "title": "OpenAI Partners with Mazda to Apply AI in Vehicle Engineering",
+     "summary": "OpenAI and Mazda have reached an agreement to apply artificial intelligence technology to vehicle engineering.",
+     "detail": "The two sides signed a cooperation agreement to bring AI capabilities into vehicle engineering processes. The source material did not disclose the specific scope or timeline of applications.",
+     "impact": "AI is accelerating its penetration into automotive R&D, potentially boosting overall vehicle development efficiency.",
      "importance": "important",
      "tags": [
-      "Compute Industry Chain",
-      "Critical Materials",
-      "Supply Chain"
+      "Artificial Intelligence",
+      "Automotive Industry",
+      "Smart Manufacturing"
      ]
     },
     {
      "id": "news-026",
-     "title": "Tianshan Engine Debuts, Military Fans Say the Wait Was Worth It",
-     "summary": "The domestic 'Tianshan' engine has debuted, sparking interest among military enthusiasts who say it was 'not a wasted wait.'",
-     "detail": "Reports indicate the 'Tianshan' engine has officially entered public view and is seen as a significant advance in aviation propulsion. The source did not disclose technical parameters or mass-production plans.",
-     "impact": "Could accelerate the localization of aviation propulsion and lift expectations for related airframe and component suppliers.",
-     "importance": "important",
+     "title": "Google Cloud and Salesforce Launch GeminiForce",
+     "summary": "Google Cloud and Salesforce have launched GeminiForce, enabling sales teams to complete preparation, pitching and follow-up without switching apps.",
+     "detail": "The product targets sales scenarios, allowing staff to handle customer preparation, pitching and follow-up within a single environment. The partnership reflects the deep convergence of cloud and AI capabilities in enterprise software.",
+     "impact": "Enterprise AI adoption is accelerating, potentially reshaping the sales and office software ecosystem.",
+     "importance": "normal",
      "tags": [
-      "Aviation Engine",
-      "High-End Manufacturing"
+      "Artificial Intelligence",
+      "Cloud Computing",
+      "Enterprise Services"
      ]
     },
     {
      "id": "news-027",
-     "title": "Meta Launches Muse Ember 1.1 Model",
-     "summary": "Meta Platforms announced that Muse Ember 1.1 is live on Muse Code and the company's model API.",
-     "detail": "Meta Platforms said Muse Ember 1.1 has officially gone live on Muse Code and the company's model API, with the model designated Muse-Ember-1.1.",
-     "impact": "Large-model iteration is accelerating, intensifying competition in overseas AI toolchains.",
+     "title": "Google Partners with South Africa to Design AI Policy Tools",
+     "summary": "Google announced a partnership with the South African Presidency and a university policy innovation lab to co-design AI policy guidelines and tools.",
+     "detail": "Google will work with the South African Presidency and Stellenbosch University's Policy Innovation Lab to jointly develop policy guidelines and AI policy tools. The collaboration focuses on AI governance at the policy level.",
+     "impact": "Tech companies are participating in the design of AI governance rules, which could influence the formation of regional AI regulatory frameworks.",
      "importance": "normal",
      "tags": [
       "Artificial Intelligence",
-      "Large Models",
-      "Tech Companies"
+      "Tech Governance",
+      "International Cooperation"
      ]
     },
     {
      "id": "news-028",
-     "title": "'Fat妞 and Tanker' Share the Stage at Zhuhai Airshow, Little Yellow Cart Steals the Show",
-     "summary": "At the Zhuhai Airshow, the 'Fat妞 + tanker' pairing appeared together, while a guiding 'little yellow cart' unexpectedly stole the spotlight.",
-     "detail": "A large transport aircraft and a tanker displaying side by side at the airshow drew attention, and the 'little yellow cart' guiding vehicles on site also became a talking point. Additionally, footage of a 101-year-old Korean War veteran boarding the Zhuhai warship was recorded and circulated.",
-     "impact": "The airshow's displays boost attention to the aviation industry and raise public awareness of domestic equipment.",
+     "title": "UK Cyber Agency Urges Fixes for .NET Framework Flaw",
+     "summary": "The UK's National Cyber Security Centre is urging organizations to act immediately to mitigate active exploitation of a Microsoft .NET framework vulnerability.",
+     "detail": "The agency said a vulnerability affecting ASP.NET in Microsoft's .NET framework is being actively exploited, and that it has received reports of such activity, calling on organizations to take immediate mitigation measures.",
+     "impact": "Active exploitation of a critical vulnerability raises software supply chain and system security risks.",
+     "importance": "important",
+     "tags": [
+      "Cybersecurity",
+      "Software Vulnerabilities",
+      "Information Security"
+     ]
+    },
+    {
+     "id": "news-029",
+     "title": "China Builds 'Nuclear Alchemy Furnace' with Potential to Blast Cancer Cells",
+     "summary": "China has built a device dubbed a 'nuclear alchemy furnace,' a major national asset with the potential to blast cancer cells.",
+     "detail": "Reports highlight China's newly built 'nuclear alchemy furnace,' whose capabilities could be applied to medical applications such as destroying cancer cells. The source material did not disclose specific technical parameters or application progress.",
+     "impact": "A breakthrough in major scientific facilities could open new frontiers for medical and nuclear technology applications.",
+     "importance": "important",
+     "tags": [
+      "Cutting-Edge Technology",
+      "Medical Technology",
+      "Nuclear Applications"
+     ]
+    },
+    {
+     "id": "news-030",
+     "title": "New-Energy Aircraft Policy Clear, but Airworthiness and Cost Hurdles Remain",
+     "summary": "Observations from the airshow show the policy direction for new-energy aircraft is clear, yet the industry still faces airworthiness and cost hurdles before commercialization.",
+     "detail": "Relevant observations note that the policy direction for new-energy aircraft has become clear, but industrialization still faces two practical challenges: airworthiness certification and cost. Players across the supply chain continue to explore viable paths.",
+     "impact": "Clear policy points the way for the industry, while airworthiness and cost remain key thresholds before scale-up.",
      "importance": "normal",
      "tags": [
-      "Airshow",
-      "Aviation Industry"
+      "Aviation Industry",
+      "New Energy",
+      "Airworthiness Certification"
      ]
     }
    ]
   },
   {
    "id": "other",
-   "title": "Other Top Stories",
+   "title": "Other Top News",
    "icon": "📰",
    "articles": [
     {
-     "id": "news-029",
-     "title": "Consumer Watchdog Flags Tinghua Liquor for False Claims",
-     "summary": "China's 315 Consumer Rights Gala exposed Tinghua Liquor for claiming unproven benefits such as 'anti-tumor' and 'immune-boosting' effects.",
-     "detail": "The exposure targeted claims made in Tinghua Liquor's marketing, including 'anti-tumor' and 'immune-boosting' benefits, raising compliance questions around health-function advertising. No follow-up investigation details have been disclosed.",
-     "impact": "Could tighten compliance enforcement on liquor and health product marketing; consumers urged to stay wary of efficacy claims.",
-     "importance": "hot",
+     "id": "news-031",
+     "title": "315 Gala Exposes Tinghua Liquor: Anti-Tumor and Immunity-Boosting Claims Questioned",
+     "summary": "The annual 315 consumer rights gala exposed Tinghua Liquor, whose claims of anti-tumor and immunity-boosting effects have drawn scrutiny and attention.",
+     "detail": "The exposé focused on Tinghua Liquor's functional health claims, including anti-tumor and immunity-boosting benefits, sparking consumer and public concern. The compliance of such promotional claims has become a key point of debate.",
+     "impact": "Could push toward stricter compliance enforcement in liquor and health product advertising, while raising consumer rights awareness.",
+     "importance": "important",
      "tags": [
       "Consumer Rights",
-      "Food & Beverage",
-      "Advertising Compliance"
-     ]
-    },
-    {
-     "id": "news-030",
-     "title": "19-Year-Old Dies After Allegedly Selling Plasma 16 Times in Eight Months",
-     "summary": "A 19-year-old is believed to have died after selling plasma 16 times over eight months, drawing public attention.",
-     "detail": "The report highlights issues around collection frequency and safety oversight at plasma centers, with the family and the public questioning operational standards. No investigation conclusions have been disclosed.",
-     "impact": "Could prompt a review of licensing standards at single-donor plasma centers and regulations on donation frequency.",
-     "importance": "important",
-     "tags": [
-      "Public Health",
-      "Blood Safety",
-      "Industry Regulation"
-     ]
-    },
-    {
-     "id": "news-031",
-     "title": "Drunk Driver Who Killed Two and Fled Receives Death Sentence with Reprieve on Appeal",
-     "summary": "A man who killed a 64-year-old man and a 4-year-old child while driving drunk, then fled and crashed into another car, had his sentence changed from life imprisonment to a suspended death sentence on appeal.",
-     "detail": "The defendant caused two deaths while driving drunk, fled the scene and struck another vehicle. He was sentenced to life imprisonment at first instance; the appellate court changed the sentence to a suspended death penalty. The case has sparked debate over the severity of penalties for drunk driving offenses.",
-     "impact": "The ruling may serve as a key sentencing reference in future severe drunk-driving cases.",
-     "importance": "important",
-     "tags": [
-      "Traffic Safety",
-      "Judiciary"
+      "Advertising Compliance",
+      "Baijiu Industry"
      ]
     },
     {
      "id": "news-032",
-     "title": "Wild Giant Pandas Filmed Three Times in Two Days in Chengdu",
-     "summary": "Wild giant pandas were captured on camera three times in two days in Chengdu.",
-     "detail": "The footage records wild giant pandas in their natural habitat, reflecting local progress in ecosystem and habitat conservation.",
-     "impact": "Provides tangible evidence of biodiversity conservation gains and supports eco-tourism outreach.",
-     "importance": "normal",
+     "title": "19-Year-Old's Illness Linked to Frequent Plasma Selling Sparks Concern",
+     "summary": "A 19-year-old reportedly suffered serious consequences after selling plasma 16 times in eight months, drawing widespread attention.",
+     "detail": "Reports indicate the young man sold plasma 16 times over roughly eight months before suffering serious health complications. The case has sparked public discussion on the management of plasma collection centers and oversight of donation frequency.",
+     "impact": "Could drive stronger industry standards and regulatory scrutiny of plasma collection, safeguarding blood product safety.",
+     "importance": "important",
      "tags": [
-      "Ecological Conservation",
-      "Biodiversity",
-      "Wildlife"
+      "Blood Product Safety",
+      "Public Health",
+      "Medical Regulation"
      ]
     },
     {
      "id": "news-033",
-     "title": "Authorities Warn Against Fake Weather Reports and Accident Rumors",
-     "summary": "Authorities have urged the public to beware of false weather information and rumors about accidents.",
-     "detail": "The notice addresses recent cases of fabricated weather reports and accident-related rumors, calling on the public to rely on official channels and avoid spreading misinformation.",
-     "impact": "Helps clean up the online information environment and raise media literacy and rumor awareness.",
+     "title": "The 'Most Respectable' Humanities Careers Are Driving Young Chinese Away",
+     "summary": "An article discusses why the so-called 'most respectable' careers in the humanities are turning young Chinese away.",
+     "detail": "The piece examines the career dilemma facing humanities graduates, analyzing the declining real-world appeal of related jobs. The topic reflects shifts in youth employment attitudes and industry prospects.",
+     "impact": "Highlights changing youth employment structures and may influence choices of majors in higher education.",
      "importance": "normal",
      "tags": [
-      "Online Governance",
-      "Rumor Control",
-      "Public Communications"
+      "Youth Employment",
+      "Career Choices",
+      "Higher Education"
      ]
     },
     {
      "id": "news-034",
-     "title": "30-Year-Old Zhengzhou Store Shuts Two Months Early for Lunar New Year",
-     "summary": "A Zhengzhou business that has operated for over 30 years announced it would close two months early for the Lunar New Year holiday, sparking discussion.",
-     "detail": "The store's decision to shut two months ahead of the holiday reflects the operating rhythms and holiday planning of small businesses and self-employed operators.",
-     "impact": "Sheds light on business pressure and staffing cycles among individual operators, serving as a useful micro-level indicator.",
+     "title": "Chinese Universities Are Increasingly Resembling High Schools",
+     "summary": "An article discusses the 'high school-ification' of Chinese university management and learning styles, prompting reflection.",
+     "detail": "The article highlights trends in campus administration and teaching methods, arguing that universities are taking on high school-like characteristics in certain respects. The topic has sparked debate over higher education training models.",
+     "impact": "Prompts reflection on talent cultivation models and university governance approaches.",
      "importance": "normal",
      "tags": [
-      "Small Business Economy",
-      "Services Sector",
-      "Consumer Market"
+      "Higher Education",
+      "Talent Development",
+      "Education Reform"
      ]
     },
     {
      "id": "news-035",
-     "title": "Traditional Chinese Medicine Showcase in Egypt Wins Over Million-Follower Blogger",
-     "summary": "A traditional Chinese medicine cultural event in Egypt won over a local blogger with a million followers, boosting the overseas profile of TCM.",
-     "detail": "The TCM promotional event held in Egypt attracted attention and coverage from a local blogger with a million followers, becoming a new highlight of cultural exchange.",
-     "impact": "Could raise international awareness of traditional Chinese medicine and open up overseas market and cultural outreach opportunities.",
+     "title": "Yu Minhong Starts 'Selling Courses'",
+     "summary": "News that Yu Minhong has begun 'selling courses' trended online, sparking public discussion over his new move.",
+     "detail": "The development trended on search rankings, prompting discussion about the knowledge-paid content market and the transformation of the education training industry. Specific course content and business plans were not disclosed.",
+     "impact": "May reflect sustained market momentum in knowledge-paid content and vocational education.",
      "importance": "normal",
      "tags": [
-      "Traditional Chinese Medicine",
-      "Cultural Outreach",
-      "International Exchange"
+      "Knowledge-Paid Content",
+      "Vocational Education",
+      "Education and Training"
      ]
     }
    ]

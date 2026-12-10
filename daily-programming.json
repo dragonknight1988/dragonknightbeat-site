@@ -1,38 +1,39 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "contents": [
     {
-      "id": "prog-2026-12-09",
-      "date": "2026-12-09",
-      "title": "Next.js App Router 深度缓存架构：use cache / cacheTag / cacheLife 与按需失效",
-      "summary": "掌握 Next.js 新一代缓存体系，用 use cache 声明式缓存数据、用 cacheTag + revalidateTag 实现毫秒级精确失效，并配合 PPR 与 Suspense 构建高性能混合渲染架构。",
-      "difficulty": "高级",
-      "concept": "在 Next.js App Router 中，「缓存」不是一个开关，而是一套分层体系：Request Memoization（单次请求内去重）、Data Cache（跨请求持久化数据）、Full Route Cache（整条路由的渲染结果）、Router Cache（客户端路由跳转的内存缓存）。过去我们用 `fetch(url, { next: { revalidate } })` 或 `unstable_cache` 来影响这层体系，但它们分别只能缓存「一次 fetch」和「一个任意函数」，粒度和可组合性都不理想，且与构建期静态分析脱钩。\n\n从 Next.js 15/16 起，`'use cache'` 成为官方推荐的数据缓存原语：把它写在任意 async 函数（Server Component、Server Action、工具函数）顶部，编译器就会把这个函数的返回值整体写入 Data Cache，并自动生成稳定的缓存键（基于函数源码 + 参数序列化）。它的价值在于「声明式 + 可组合」：缓存单元就是普通函数，可以互相调用、可以被 import，测试时也能直接跑。\n\n`cacheLife()` 与 `cacheTag()` 是配套的元数据 API。前者用 `stale / revalidate / expire` 三段式（或 `seconds/minutes/hours/days/weeks` 预设）描述新鲜度窗口：stale 之内直接命中，之后进入 SWR 式后台重验证，超过 expire 则必须同步重新生成。后者给缓存打上业务标签，让你能用 `revalidateTag('products-42')` 精确失效，而不是 `revalidatePath('/products')` 那种粗粒度的整页失效。工程上标签命名建议遵循 `资源-子域`（如 `product-${id}`、`orders-user-${id}`），并且标签必须是字面量或在缓存函数内计算后传入，避免调用方遗漏。\n\n注意 `use cache` 函数内部不能使用任何动态请求 API（`cookies()`、`headers()`、`searchParams`、未 await 的 `params`），否则会在构建期报错。正确做法是：在缓存函数外读取动态值，把它作为参数传进去 —— 参数会参与缓存键计算，从而自然形成 `getProducts(category)` 这样的多键缓存。\n\n配合 Partial Prerendering（PPR），你可以把整条路由渲染成「静态壳 + 动态洞」：首字节立刻返回构建好的 HTML 骨架，被 `<Suspense>` 包裹的动态片段随后流式补齐。这是目前电商首页、内容站、Dashboard 类应用的最佳性能架构：TTFB 接近纯静态，同时保持个性化与实时性。",
+      "id": "prog-2026-12-10",
+      "date": "2026-12-10",
+      "title": "Node.js 文件系统入门：用 fs/promises 优雅地读写文件",
+      "summary": "掌握 Node.js 内置 fs 模块的 Promise 版本，学会创建目录、写入、追加、读取、遍历与删除文件，告别回调地狱。",
+      "difficulty": "初级",
+      "concept": "Node.js 最大的魅力之一，就是「不需要任何第三方包就能操作文件」。内置的 `fs`（file system）模块封装了操作系统底层的文件接口，让我们用 JavaScript 就可以创建目录、读写文件、查看文件信息、遍历目录等。几乎所有后端项目——无论是读配置、写日志、处理上传的图片，还是搭一个简单的静态服务器——都离不开它。\n\n早期的 `fs` 模块只提供回调风格的 API，例如 `fs.readFile(path, cb)`，写出来是 `fs.readFile(..., (err, data) => fs.writeFile(..., (err) => {...}))` 这样一层套一层的「回调地狱」。后来 Node.js 提供了 `fs/promises`（也可以通过 `fs.promises` 访问），所有 API 都返回 Promise，可以配合 `async/await` 成直观的顺序代码。**在新项目里，强烈推荐直接使用 `require('node:fs/promises')` 或 `import fs from 'node:fs/promises'`**。\n\n`node:` 前缀是 Node.js 14.18+ / 16+ 持的「内置模块显式标识」，写 `require('node:fs')` 比 `require('fs')` 更明确，能避免和 npm 上同名的第三方包（比如一个叫 fs 的包）混淆。这是工程上一个小而重要的习惯。\n\n文件路径处理一定要用 `path.join()` / `path.resolve()`，不要手写字符串拼接 `'./data/' + name`。原因是不同操作系统的分隔符不同（Windows 是 `\\`，Linux/macOS 是 `/`），而且相对路径 `'./data'` 依赖于进程的 `process.cwd()`（也就是你在哪个目录下执行 `node xxx.js`），很容易在部署环境、定时任务、PM2 中出错。推荐使用 `path.join(__dirname, 'data', 'notes.txt')` 路径锚定到脚本所在目录。\n\n`fs` API 中有几个细节在实际工程里非常容易踩坑：(1) `writeFile` 默认是**覆盖**写，追加内容要用 `appendFile` 或 `writeFile` 的 `{ flag: 'a' }`；(2) `readFile` 不传编码时返回的是 `Buffer` 而不是字符串，需要 `'utf8'` 能得到字符串；(3) `mkdir` 默认在目录已存在时会抛错，加上 `{ recursive: true }` 可以幂等地「目录不存在则创建」；(4) 有 Promise 都要 `catch` 或在 `async` 函数里 `try/catch`，否则未处理的 rejection 会让进程崩溃。\n\n最后记住一条工程经验：**文件 I/O 是异步的、有失败可能的操作**。即使只是「读一个配置文件」，也要考虑文件不存在、无权限、编码不对等情况。养成在入口 `main().catch(...)` 一兜底的习惯，会让你的脚本在生产环境稳定得多。",
       "codeExample": {
-        "language": "TypeScript (TSX)",
-        "code": "// app/products/[category]/page.tsx\nimport { Suspense } from 'react'\nimport { cacheLife, cacheTag } from 'next/cache'\nimport { getCart } from '@/lib/cart'\n\ntype Product = { id: string; name: string }\n\n// 1) 声明式缓存：返回值写入 Data Cache，键 = 函数源码 + category\nasync function getProducts(category: string) {\n  'use cache'\n\n  cacheLife('hours')                 // 1 小时内直接命中，之后 SWR 后台重验证\n  cacheTag(`products-${category}`)   // 打标签，方便精确失效\n\n  const res = await fetch(\n    `https://api.shop.com/products?cat=${category}`,\n    { next: { tags: [`products-${category}`] } }\n  )\n  if (!res.ok) throw new Error('load failed')\n\n  return (await res.json()) as Product[]\n}\n\n// 2) 动态片段：内部调用 cookies()，永远不能被缓存\nasync function CartSummary() {\n  const cart = await getCart()\n  return <aside>购物车 {cart.count} 件</aside>\n}\n\nasync function ProductGrid({ category }: { category: string }) {\n  // 命中缓存时这里几乎零成本；未命中则渲染期流式拉取\n  const products = await getProducts(category)\n  return (\n    <ul>\n      {products.map((p) => (\n        <li key={p.id}>{p.name}</li>\n      ))}\n    </ul>\n  )\n}\n\nexport default async function Page({\n  params,\n}: {\n  params: Promise<{ category: string }>\n}) {\n  const { category } = await params\n\n  return (\n    <main>\n      <h1>{category} 分类</h1>\n\n      {/* PPR：静态壳立即返回，动态洞随后流式补齐 */}\n      <Suspense fallback={<p>加载购物车…</p>}>\n        <CartSummary />\n      </Suspense>\n\n      <ProductGrid category={category} />\n    </main>\n  )\n}\n\n// ---------------------------------------------------------\n// app/admin/actions.ts\n'use server'\n\nimport { revalidateTag } from 'next/cache'\n\nexport async function publishProduct(category: string) {\n  await db.product.create({ /* ... */ })\n\n  // 只失效这一个分类的缓存，其它分类与页面零影响\n  revalidateTag(`products-${category}`)\n}\n",
-        "explanation": "【第 1 段】`async function getProducts(category)` 顶部的 `'use cache'` 让编译器把整个函数的返回值缓存起来。缓存键由函数体源码指纹 + 序列化后的参数 `category` 共同决定，所以 `getProducts('shoes')` 与 `getProducts('bags')` 天然是两条互不干扰的缓存记录。\n\n【cacheLife / cacheTag】`cacheLife('hours')` 等价于 `cacheLife({ stale: 3600, revalidate: 900, expire: 86400 })` 的预设版：1 小时内完全新鲜，之后进入 stale-while-revalidate（先回旧数据，后台更新），超过 expire 才会阻塞重建。`cacheTag('products-shoes')` 允许外部用 tag 主动踢掉这条记录。\n\n【CartSummary】使用了 `cookies()`，属于动态 API。它不被 `use cache` 包裹，而是被 `<Suspense fallback>` 包住 —— 于是它成为静态壳上的一个「洞」，由服务端流式输出补齐，不会拖慢首屏 HTML 的到达。\n\n【params】App Router 中 `params` 是 Promise，必须 `await` 之后才能得到 `category`，并且 await 的位置在组件体内而不是缓存函数内（缓存函数里不能读取动态 params）。\n\n【publishProduct】Server Action 写完数据后调用 `revalidateTag('products-shoes')`。注意参数传入的 tag 必须与缓存函数里 `cacheTag` 的值完全一致，否则不会失效；这也是为什么工程上要抽一个 `productTag(category)` 工具函数来统一构造标签。\n\n【渲染结果】首次构建时静态壳（标题、骨架）被写入 Full Route Cache；用户访问时 TTFB 极低，购物车通过流式响应补入，商品列表来自 Data Cache。"
+        "language": "javascript",
+        "code": "// file-demo.js\n// 运行：node file-demo.js\n// 演示 Node.js 内置 fs/promises 模块的常用文件操作\n\nconst fs = require('node:fs/promises');\nconst path = require('node:path');\n\nasync function main() {\n  // 目录锚定到脚本所在目录，避免受 cwd 影响\n  const dir = path.join(__dirname, 'data');\n  const file = path.join(dir, 'notes.txt');\n\n  // 1. 幂等地创建目录（目录已存在也不会报错）\n  await fs.mkdir(dir, { recursive: true });\n  console.log('目录已就绪:', dir);\n\n  // 2. 写入文件：默认覆盖模式\n  await fs.writeFile(file, '第一行：Hello Node.js\\n', 'utf8');\n\n  // 3. 加内容：使用 appendFile（不会覆盖原有内容）\n  await fs.appendFile(file, '第二行：append 追加的内容\\n', 'utf8');\n  await fs.appendFile(file, '第三行：又是追加\\n', 'utf8');\n\n  // 4. 读取整个文件为字符串（务必指定 'utf8'）\n  const content = await fs.readFile(file, 'utf8');\n  console.log('--- 文件内容 ---');\n  console.log(content);\n\n  // 5. 获取文件元信息\n  const stats = await fs.stat(file);\n  console.log(`大小: ${stats.size} 字节`);\n  console.log(`是普通文件吗? ${stats.isFile()}`);\n  console.log(`最后修改时间: ${stats.mtime.toLocaleString()}`);\n\n  // 6. 遍历目录，拿到带类型信息的目录项\n  const entries = await fs.readdir(dir, { withFileTypes: true });\n  for (const entry of entries) {\n    const type = entry.isDirectory() ? '[目录]' : '[文件]';\n    console.log(`${type} ${entry.name}`);\n  }\n\n  // 7. 清理：先删文件，再删目录\n  await fs.unlink(file);\n  await fs.rmdir(dir);\n  console.log('清理完成 ✅');\n}\n\n// 统一兜底：任何一个 await 抛错都会走到这里\nmain().catch((err) => {\n  console.error('执行出错:', err.message);\n  process.exit(1);\n});\n",
+        "explanation": "第 4-5 行：引入内置模块 `node:fs/promises` 和 `node:path`。注意 `node:` 前缀，能避免与第三方同名包冲突。\n\n第 8-10 行：用 `path.join(__dirname, 'data')` 计算目录路径。`__dirname` 是当前脚本所在目录，这样不管从哪里执行命令，路径都正确。\n\n第 13 行：`fs.mkdir(dir, { recursive: true })` 创建目录。`recursive: true` 有两个作用：一是目录已存在时不抛错（幂等），二是可以一次性创建多层嵌套目录（如 `a/b/c`）。\n\n第 16 ：`writeFile` 入字符串，第三个参数 `'utf8'` 指定编码。**默认是覆盖模式**，如果文件已存在内容会被清空。\n\n第 19-20 行：`appendFile` 在文件末尾追加内容，不会影响已有数据，常用于写日志。\n\n第 23 行：`readFile(file, 'utf8')` 返回字符串。如果不传 `'utf8'`，会返回 `Buffer`（二进制对象），此时 `content.length` 是字节数而不是字符数，且 `console.log` 会打印成 `<Buffer ...>`。\n\n第 29-31 行：`fs.stat()` 返回 `Stats` 对象，`size` 是字数，`isFile()`/`isDirectory()` 判断类型，`mtime` 是最后修改时间。\n\n第 34-38 行：`fs.readdir(dir, { withFileTypes: true })` 返回 `Dirent` 数组，可以直接判断每一项是文件还是目录，不需要额外 `stat` 一次（性能更好）。\n\n第 41-43 行：清理资源。`unlink` 删除文件，`rmdir` 删除空目录；要递归删除非空目录可用 `fs.rm(dir, { recursive: true })`（Node 14.14+）。\n\n第 48-51 行：`main()` 返回 Promise，用 `.catch` 一捕获错误并以非零码退出进程，方便 CI / 容器判断执行是否成功。"
       },
       "keyPoints": [
-        "`'use cache'` 让任意 async 函数成为缓存单元，缓存键 = 函数源码 + 参数，可组合、可测试",
-        "`cacheLife()` 用 stale / revalidate / expire 三段式控制新鲜度，支持 'seconds'...'weeks' 预设",
-        "`cacheTag()` + `revalidateTag()` 提供业务级精确失效，远优于 `revalidatePath` 的整页失效",
-        "缓存函数内禁止使用 cookies()/headers()/searchParams 等动态 API，动态值应作为参数传入",
-        "PPR + Suspense 实现「静态壳 + 动态洞」：静态 TTFB + 流式个性化，是高性能混合渲染的核心架构"
+        "优先使用 `require('node:fs/promises')`，配合 async/await 写出顺序、可读的文件代码，避免回调地狱",
+        "文本读写务必指定 `'utf8'` 编码，否则 `readFile` 返回 Buffer、`writeFile` 能按默认编码写出",
+        "`writeFile` 是覆盖写，追加内容必须用 `appendFile` 或 `writeFile` 的 `{ flag: 'a' }`",
+        "路径拼接必须用 `path.join(__dirname, ...)`，不要手写字符串拼接、也不要依赖 `process.cwd()`",
+        "`mkdir` 加 `{ recursive: true }` 实现幂等创建；递归删除非空目录用 `fs.rm(dir, { recursive: true })`",
+        "所有 Promise 都要有 `.catch` 或 `try/catch`，入口函数统一兜底并 `process.exit(1)`"
       ],
       "exercise": {
-        "description": "为一个 Dashboard 页面实现缓存架构：顶部「今日交易额」来自数据库（每 5 分钟重验证一次，按日期打标签）；右上角「用户头像」必须实时（不可缓存）；下方「最近 10 条订单」按店铺 ID 打标签缓存。要求：整体返回静态壳，用户头像部分流式渲染；当有新订单写入时，通过 Server Action 让对应店铺的列表立即失效，而今日交易额不受影响。",
-        "hint": "把三块数据拆成三个函数：`getDailyVolume(date)` 用 `use cache` + `cacheLife('minutes')` + `cacheTag('volume-' + date)`；`getRecentOrders(shopId)` 用 `use cache` + `cacheTag('orders-' + shopId)`；`getProfile()` 不加 `use cache`，直接调用 `cookies()`。页面外层不需要 `force-dynamic`，用 `<Suspense>` 包住头像即可。Server Action 里只调用 `revalidateTag('orders-' + shopId)`。",
+        "description": "写一个 `word-count.js` 脚本：1) 在脚本同级目录下创建 `logs` 文件夹；2) 在其中创建 `app.log`，每次运行都追加一行 `[时间] 运行一次`；3) 读取 `app.log` 部内容，统计它一共有多少行、多少字节；4) 最后把统计结果打印出来。要求使用 `node:fs/promises` 和 `async/await`，并在 `main().catch(...)` 中统一处理错误。",
+        "hint": "先用 `fs.mkdir(logsDir, { recursive: true })` 确保目录存在；追加一行用 `fs.appendFile(file, line, 'utf8')`，行尾记得加 `\\n`。统计行数可以 `content.trim().split('\\n').length`；字节数可以用 `(await fs.stat(file)).size`，或者用 `Buffer.byteLength(content, 'utf8')`。时间戳用 `new Date().toISOString()` 生成。",
         "challenges": [
           {
             "id": "ch-1",
             "type": "fillBlank",
-            "question": "补全代码：让函数结果被缓存，并在写入新订单后仅失效对应店铺的订单列表。",
-            "codeContext": "async function getRecentOrders(shopId: string) {\n  /* (1) */\n  cacheTag(`orders-${shopId}`)\n  return db.order.findMany({ where: { shopId }, take: 10 })\n}\n\nexport async function createOrder(shopId: string) {\n  await db.order.create({ /* ... */ })\n  /* (2) */\n}",
+            "question": "补全代码：让 mkdir 在目录已存在时不报错，并支持一次创建多层目录。",
+            "codeContext": "const fs = require('node:fs/promises');\nconst path = require('node:path');\n\nasync function ensureDir(dirPath) {\n  await fs.mkdir(dirPath, { ______ });\n}\n\nensureDir(path.join(__dirname, 'a', 'b', 'c')).then(() => console.log('ok'));",
             "segments": [
               {
                 "type": "text",
-                "content": "async function getRecentOrders(shopId: string) {\n  '",
+                "content": "await fs.mkdir(dirPath, { ",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -42,71 +43,54 @@
                 "content": null,
                 "placeholder": "[选择]",
                 "options": [
-                  "use cache",
-                  "use server",
-                  "use client"
+                  "recursive: true",
+                  "force: true",
+                  "existOk: true",
+                  "mkdirp: true"
                 ],
-                "correctAnswer": "use cache"
+                "correctAnswer": "recursive: true"
               },
               {
                 "type": "text",
-                "content": "'\n  cacheTag(`orders-${shopId}`)\n  return db.order.findMany({ where: { shopId }, take: 10 })\n}\n\nexport async function createOrder(shopId: string) {\n  await db.order.create({ /* ... */ })\n  ",
-                "placeholder": null,
-                "options": null,
-                "correctAnswer": null
-              },
-              {
-                "type": "blank",
-                "content": null,
-                "placeholder": "[选择]",
-                "options": [
-                  "revalidatePath('/dashboard')",
-                  "revalidateTag(`orders-${shopId}`)",
-                  "router.refresh()"
-                ],
-                "correctAnswer": "revalidateTag(`orders-${shopId}`)"
-              },
-              {
-                "type": "text",
-                "content": "\n}",
+                "content": " });",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
               }
             ],
             "options": null,
-            "correctAnswer": "use cache",
-            "explanation": "函数体需要被写入 Data Cache，因此必须使用 `'use cache'` 指令（`'use server'` 是暴露 Server Action、`'use client'` 是客户端边界，都不做数据缓存）。失效时用 `revalidateTag` 精确踢掉 `orders-${shopId}` 这一条缓存；`revalidatePath('/dashboard')` 会连带失效页面上所有缓存，包括今日交易额，粒度过大；`router.refresh()` 只是客户端重新请求，服务端缓存仍在，属于「看起来刷新了其实还是旧数据」的典型坑。"
+            "correctAnswer": "recursive: true",
+            "explanation": "`fs.mkdir` 的 `recursive: true` 时实现两个效果：一是目录已存在时不抛 ENOENT/EEXIST 错误（幂等），二是可以递归创建多层嵌套目录如 `a/b/c`。`force` 是 `fs.rm` 的选项，`existOk` / `mkdirp` 不是 Node.js 的合法选项（mkdirp 是一个第三方包的名字）。"
           },
           {
             "id": "ch-2",
             "type": "multipleChoice",
-            "question": "关于 `'use cache'` 函数，下列说法错误的是？",
-            "codeContext": "async function getReport(userId: string) {\n  'use cache'\n  const uid = (await cookies()).get('uid')?.value\n  return db.report.findFirst({ where: { userId: uid ?? userId } })\n}",
+            "question": "下面哪种写法可以在不覆盖原内容的情况下，把一行文本追加到文件末尾？",
+            "codeContext": "const fs = require('node:fs/promises');\n// 文件 app.log 原内容: 'AAAA\\n'",
             "segments": null,
             "options": [
-              "它会在构建期报错，因为内部使用了动态 API cookies()",
-              "它的缓存键由函数源码和参数共同决定，与调用位置无关",
-              "可以把 userId 从外部读取后作为参数传入，从而正常使用缓存",
-              "它必须写在文件顶部的 Server Component 中，不能写在普通工具函数里"
+              "await fs.writeFile('app.log', 'BBBB\\n', 'utf8')",
+              "await fs.appendFile('app.log', 'BBBB\\n', 'utf8')",
+              "await fs.readFile('app.log', 'utf8')",
+              "await fs.copyFile('app.log', 'backup.log')"
             ],
-            "correctAnswer": "它必须写在文件顶部的 Server Component 中，不能写在普通工具函数里",
-            "explanation": "`'use cache'` 不限于 Server Component，任何 async 函数（包括 lib 目录下的纯工具函数、Server Action 内部调用的函数）都可以使用，这正是它相比 `unstable_cache` 的可组合优势。选项 A 正确：缓存函数内出现 `cookies()`/`headers()` 会破坏「结果只依赖参数」的假设，构建期会报 `Route ... used ... outside a Server Component` 或动态 API 相关错误；B、C 也是正确的使用姿势。"
+            "correctAnswer": "await fs.appendFile('app.log', 'BBBB\\n', 'utf8')",
+            "explanation": "`appendFile` 专门用于在文件末尾追加内容，是写日志最常用的 API。选项 1 的 `writeFile` 默认是覆盖模式，会把 `AAAA` 清掉；也可以写成 `fs.writeFile('app.log', data, { flag: 'a', encoding: 'utf8' })` 到同样效果。选项 3 是读取，选项 4 是复制文件，都不能写入内容。"
           },
           {
             "id": "ch-3",
             "type": "codePrediction",
-            "question": "下面的代码在生产环境中被连续访问两次（两个独立用户、相隔 3 秒），控制台总共会输出多少行 'DB QUERY'？",
-            "codeContext": "// app/stats/page.tsx\nasync function getStats() {\n  'use cache'\n  cacheLife('hours')\n  console.log('DB QUERY')\n  return { views: 42 }\n}\n\nexport default async function Page() {\n  const stats = await getStats()\n  return <p>{stats.views}</p>\n}",
+            "question": "以下代码执行后，控制台输出什么？",
+            "codeContext": "const fs = require('node:fs/promises');\n\nasync function main() {\n  await fs.writeFile('a.txt', 'abc', 'utf8');\n  const buf = await fs.readFile('a.txt');   // 注意：没传编码\n  console.log(typeof buf, buf.length);\n\n  const str = await fs.readFile('a.txt', 'utf8');\n  console.log(typeof str, str.length);\n}\nmain();",
             "segments": null,
             "options": [
-              "0 行",
-              "1 行",
-              "2 行",
-              "4 行"
+              "object 3 / string 3",
+              "string 3 / string 3",
+              "object 3 / object 3",
+              "Buffer 3 / string 3"
             ],
-            "correctAnswer": "1 行",
-            "explanation": "第一次访问时缓存未命中，执行函数体并打印一次 'DB QUERY'，结果写入 Data Cache（有效期按 `cacheLife('hours')` 计）。第二次访问命中缓存，函数体根本不会执行，因此不再打印。注意两点：一是 Data Cache 跨请求持久化（不止内存中的 Router Cache），所以独立用户也能命中；二是若把 `cacheLife` 改成 `expire` 很短的值或调用 `revalidateTag`，则第二次访问会重新执行并再打印一次。"
+            "correctAnswer": "object 3 / string 3",
+            "explanation": "`readFile` 不传编码时返回 `Buffer`。`typeof buffer` 的结果是 `'object'`（不是 `'Buffer'`，Buffer 是构造函数名，`typeof` 永远不会返回它），其 `.length` 是字节数 3。传入 `'utf8'` 返回字符串，`typeof` 为 `'string'`，长度是字符数 3。注意：对于多字节字符（如中文），Buffer 的 `.length` 是字节数，会大于字符串的 `.length`。"
           }
         ]
       }
