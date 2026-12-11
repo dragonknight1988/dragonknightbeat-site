@@ -1,39 +1,38 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "contents": [
     {
-      "id": "prog-2026-12-10",
-      "date": "2026-12-10",
-      "title": "Node.js 文件系统入门：用 fs/promises 优雅地读写文件",
-      "summary": "掌握 Node.js 内置 fs 模块的 Promise 版本，学会创建目录、写入、追加、读取、遍历与删除文件，告别回调地狱。",
-      "difficulty": "初级",
-      "concept": "Node.js 最大的魅力之一，就是「不需要任何第三方包就能操作文件」。内置的 `fs`（file system）模块封装了操作系统底层的文件接口，让我们用 JavaScript 就可以创建目录、读写文件、查看文件信息、遍历目录等。几乎所有后端项目——无论是读配置、写日志、处理上传的图片，还是搭一个简单的静态服务器——都离不开它。\n\n早期的 `fs` 模块只提供回调风格的 API，例如 `fs.readFile(path, cb)`，写出来是 `fs.readFile(..., (err, data) => fs.writeFile(..., (err) => {...}))` 这样一层套一层的「回调地狱」。后来 Node.js 提供了 `fs/promises`（也可以通过 `fs.promises` 访问），所有 API 都返回 Promise，可以配合 `async/await` 成直观的顺序代码。**在新项目里，强烈推荐直接使用 `require('node:fs/promises')` 或 `import fs from 'node:fs/promises'`**。\n\n`node:` 前缀是 Node.js 14.18+ / 16+ 持的「内置模块显式标识」，写 `require('node:fs')` 比 `require('fs')` 更明确，能避免和 npm 上同名的第三方包（比如一个叫 fs 的包）混淆。这是工程上一个小而重要的习惯。\n\n文件路径处理一定要用 `path.join()` / `path.resolve()`，不要手写字符串拼接 `'./data/' + name`。原因是不同操作系统的分隔符不同（Windows 是 `\\`，Linux/macOS 是 `/`），而且相对路径 `'./data'` 依赖于进程的 `process.cwd()`（也就是你在哪个目录下执行 `node xxx.js`），很容易在部署环境、定时任务、PM2 中出错。推荐使用 `path.join(__dirname, 'data', 'notes.txt')` 路径锚定到脚本所在目录。\n\n`fs` API 中有几个细节在实际工程里非常容易踩坑：(1) `writeFile` 默认是**覆盖**写，追加内容要用 `appendFile` 或 `writeFile` 的 `{ flag: 'a' }`；(2) `readFile` 不传编码时返回的是 `Buffer` 而不是字符串，需要 `'utf8'` 能得到字符串；(3) `mkdir` 默认在目录已存在时会抛错，加上 `{ recursive: true }` 可以幂等地「目录不存在则创建」；(4) 有 Promise 都要 `catch` 或在 `async` 函数里 `try/catch`，否则未处理的 rejection 会让进程崩溃。\n\n最后记住一条工程经验：**文件 I/O 是异步的、有失败可能的操作**。即使只是「读一个配置文件」，也要考虑文件不存在、无权限、编码不对等情况。养成在入口 `main().catch(...)` 一兜底的习惯，会让你的脚本在生产环境稳定得多。",
+      "id": "prog-2026-12-11",
+      "date": "2026-12-11",
+      "title": "Go context 包：超时、取消与请求级元数据的工程实践",
+      "summary": "掌握 context.Context 的取消/超时传播机制，并用它写出可控、可中断、不会泄漏 goroutine 的并发代码。",
+      "difficulty": "中级",
+      "concept": "context.Context 是 Go 官方提供的、用于在 API 边界之间传递「截止时间、取消信号和请求级元数据」的标准方式。它本质上是一个接口（Deadline / Done / Err / Value），其中 Done() 返回一个会在 context 结束时被关闭的 channel，这就是所有阻塞操作感知取消的统一信号源。理解 context 的关键不在于接口本身，而在于「传播」：父 context 被取消或超时时，所有由它派生的子 context 都会同时结束，形成一棵可控的调用树。\n\n在实际工程中，context 主要有三类用途。第一是超时控制：对外部依赖（数据库、HTTP、RPC）的调用必须带 deadline，否则一个慢请求会拖垮整条链路甚至耗尽连接池。第二是取消传播：当 HTTP 请求被客户端断开、gRPC 调用被中断、任务队列收到 shutdown 信号时，我们希望正在执行的下游操作能尽快退出，而不是白白浪费 CPU 和内存。第三是元数据透传：trace_id、request_id、鉴权信息等可以在调用链中随 context 流动。\n\n写 context 代码时，工程规范几乎是「强制性」的：context.Context 应当是函数的第一个参数，且命名为 ctx，不要把它塞进结构体字段里长期持有；不要传 nil context，如果确实不需要，传 context.Background()；由 context.WithCancel、WithTimeout、WithValue 等创建出的 cancel 函数必须被调用，通常写成 defer cancel()，否则会导致 context 泄漏（内部的 timer 和引用链无法被回收）。\n\ncontext.WithValue 的使用要格外克制。key 推荐使用未导出的自定义类型（type ctxKey struct{}），避免不同包之间 key 碰撞；value 只放请求作用域的数据，不要拿它替代函数参数传递业务参数。如果发现自己频繁用 Value 传数据，通常说明接口设计有问题。另外要注意：context 是并发安全的，但通过它取出的 value 本身未必线程安全。\n\n最后一个容易被忽视的点是 select 的正确用法。当你的函数既要等待任务结果又要响应取消时，标准写法是 select 同时监听业务 channel 与 ctx.Done()。如果只是简单地调用阻塞函数而不监听 ctx.Done()，那么即使 context 超时了，goroutine 依然会卡住——这正是线上 goroutine 泄漏最常见的来源之一。编写并发任务时，永远假设慢下游会出现，用 context 把「等待」变成可中断的。",
       "codeExample": {
-        "language": "javascript",
-        "code": "// file-demo.js\n// 运行：node file-demo.js\n// 演示 Node.js 内置 fs/promises 模块的常用文件操作\n\nconst fs = require('node:fs/promises');\nconst path = require('node:path');\n\nasync function main() {\n  // 目录锚定到脚本所在目录，避免受 cwd 影响\n  const dir = path.join(__dirname, 'data');\n  const file = path.join(dir, 'notes.txt');\n\n  // 1. 幂等地创建目录（目录已存在也不会报错）\n  await fs.mkdir(dir, { recursive: true });\n  console.log('目录已就绪:', dir);\n\n  // 2. 写入文件：默认覆盖模式\n  await fs.writeFile(file, '第一行：Hello Node.js\\n', 'utf8');\n\n  // 3. 加内容：使用 appendFile（不会覆盖原有内容）\n  await fs.appendFile(file, '第二行：append 追加的内容\\n', 'utf8');\n  await fs.appendFile(file, '第三行：又是追加\\n', 'utf8');\n\n  // 4. 读取整个文件为字符串（务必指定 'utf8'）\n  const content = await fs.readFile(file, 'utf8');\n  console.log('--- 文件内容 ---');\n  console.log(content);\n\n  // 5. 获取文件元信息\n  const stats = await fs.stat(file);\n  console.log(`大小: ${stats.size} 字节`);\n  console.log(`是普通文件吗? ${stats.isFile()}`);\n  console.log(`最后修改时间: ${stats.mtime.toLocaleString()}`);\n\n  // 6. 遍历目录，拿到带类型信息的目录项\n  const entries = await fs.readdir(dir, { withFileTypes: true });\n  for (const entry of entries) {\n    const type = entry.isDirectory() ? '[目录]' : '[文件]';\n    console.log(`${type} ${entry.name}`);\n  }\n\n  // 7. 清理：先删文件，再删目录\n  await fs.unlink(file);\n  await fs.rmdir(dir);\n  console.log('清理完成 ✅');\n}\n\n// 统一兜底：任何一个 await 抛错都会走到这里\nmain().catch((err) => {\n  console.error('执行出错:', err.message);\n  process.exit(1);\n});\n",
-        "explanation": "第 4-5 行：引入内置模块 `node:fs/promises` 和 `node:path`。注意 `node:` 前缀，能避免与第三方同名包冲突。\n\n第 8-10 行：用 `path.join(__dirname, 'data')` 计算目录路径。`__dirname` 是当前脚本所在目录，这样不管从哪里执行命令，路径都正确。\n\n第 13 行：`fs.mkdir(dir, { recursive: true })` 创建目录。`recursive: true` 有两个作用：一是目录已存在时不抛错（幂等），二是可以一次性创建多层嵌套目录（如 `a/b/c`）。\n\n第 16 ：`writeFile` 入字符串，第三个参数 `'utf8'` 指定编码。**默认是覆盖模式**，如果文件已存在内容会被清空。\n\n第 19-20 行：`appendFile` 在文件末尾追加内容，不会影响已有数据，常用于写日志。\n\n第 23 行：`readFile(file, 'utf8')` 返回字符串。如果不传 `'utf8'`，会返回 `Buffer`（二进制对象），此时 `content.length` 是字节数而不是字符数，且 `console.log` 会打印成 `<Buffer ...>`。\n\n第 29-31 行：`fs.stat()` 返回 `Stats` 对象，`size` 是字数，`isFile()`/`isDirectory()` 判断类型，`mtime` 是最后修改时间。\n\n第 34-38 行：`fs.readdir(dir, { withFileTypes: true })` 返回 `Dirent` 数组，可以直接判断每一项是文件还是目录，不需要额外 `stat` 一次（性能更好）。\n\n第 41-43 行：清理资源。`unlink` 删除文件，`rmdir` 删除空目录；要递归删除非空目录可用 `fs.rm(dir, { recursive: true })`（Node 14.14+）。\n\n第 48-51 行：`main()` 返回 Promise，用 `.catch` 一捕获错误并以非零码退出进程，方便 CI / 容器判断执行是否成功。"
+        "language": "Go",
+        "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"math/rand\"\n\t\"time\"\n)\n\ntype ctxKey string // 自定义类型作为 context key，避免包间冲突\n\nconst traceKey ctxKey = \"trace_id\"\n\n// fetchUser 模拟一个耗时的下游调用（DB / HTTP / RPC）\nfunc fetchUser(ctx context.Context, id int) (string, error) {\n\tdelay := time.Duration(300+rand.Intn(500)) * time.Millisecond // 300~800ms\n\n\tselect {\n\tcase <-time.After(delay):\n\t\treturn fmt.Sprintf(\"user-%d\", id), nil\n\tcase <-ctx.Done():\n\t\t// ctx.Err() 返回 context.Canceled 或 context.DeadlineExceeded\n\t\treturn \"\", ctx.Err()\n\t}\n}\n\nfunc doWork(ctx context.Context) (string, error) {\n\ttype result struct {\n\t\tuser string\n\t\terr  error\n\t}\n\tch := make(chan result, 1) // 带缓冲，避免 goroutine 在发送时阻塞\n\n\tgo func() {\n\t\tu, err := fetchUser(ctx, 42)\n\t\tch <- result{u, err}\n\t}()\n\n\tselect {\n\tcase r := <-ch:\n\t\treturn r.user, r.err\n\tcase <-ctx.Done():\n\t\t// 超时/取消时立即返回，让调用方尽快释放资源\n\t\treturn \"\", ctx.Err()\n\t}\n}\n\nfunc main() {\n\trand.Seed(time.Now().UnixNano())\n\n\t// 1. 创建 500ms 超时的 context；cancel 必须调用，defer 保证执行\n\tctx, cancel := context.WithTimeout(context.Background(), 500*time.Millisecond)\n\tdefer cancel()\n\n\t// 2. 用 WithValue 附加请求级元数据（trace_id）\n\tctx = context.WithValue(ctx, traceKey, \"abc-123\")\n\tfmt.Println(\"trace_id =\", ctx.Value(traceKey))\n\n\tuser, err := doWork(ctx)\n\tif err != nil {\n\t\tswitch {\n\t\tcase errors.Is(err, context.DeadlineExceeded):\n\t\t\tfmt.Println(\"下游超时，走降级逻辑:\", err)\n\t\tcase errors.Is(err, context.Canceled):\n\t\t\tfmt.Println(\"请求被取消:\", err)\n\t\tdefault:\n\t\t\tfmt.Println(\"其他错误:\", err)\n\t\t}\n\t\treturn\n\t}\n\tfmt.Println(\"got:\", user)\n}",
+        "explanation": "【类型定义】type ctxKey string + const traceKey：使用自定义类型作为 context key，避免与其他包的 string key 碰撞。\n【fetchUser】用 select 同时监听 time.After(耗时) 与 ctx.Done()：一旦 context 超时/取消，立刻返回 ctx.Err()，而不是死等。\n【doWork】把任务放到 goroutine 中执行，主 goroutine 用 select 等待业务结果或 ctx.Done()；ch 声明为带缓冲 1 的 channel，即使主流程已经放弃等待，goroutine 也不会因为发送阻塞而泄漏。\n【WithTimeout】创建 500ms 截止时间的派生 context，同时返回 cancel 函数；defer cancel() 无论成功失败都会释放内部 timer 与引用。\n【WithValue】往 context 里附加 trace_id，只放请求作用域的元数据，不放业务参数。\n【main 的错误分支】用 errors.Is 判断是 DeadlineExceeded（超时，可走降级）还是 Canceled（客户端主动断开），分别处理。"
       },
       "keyPoints": [
-        "优先使用 `require('node:fs/promises')`，配合 async/await 写出顺序、可读的文件代码，避免回调地狱",
-        "文本读写务必指定 `'utf8'` 编码，否则 `readFile` 返回 Buffer、`writeFile` 能按默认编码写出",
-        "`writeFile` 是覆盖写，追加内容必须用 `appendFile` 或 `writeFile` 的 `{ flag: 'a' }`",
-        "路径拼接必须用 `path.join(__dirname, ...)`，不要手写字符串拼接、也不要依赖 `process.cwd()`",
-        "`mkdir` 加 `{ recursive: true }` 实现幂等创建；递归删除非空目录用 `fs.rm(dir, { recursive: true })`",
-        "所有 Promise 都要有 `.catch` 或 `try/catch`，入口函数统一兜底并 `process.exit(1)`"
+        "context.Context 必须是函数的第一个参数并命名为 ctx，不要存储在 struct 中长期持有",
+        "所有 WithCancel/WithTimeout/WithTimeout 返回的 cancel 都必须调用（通常 defer cancel()），否则造成 timer 与 goroutine 泄漏",
+        "阻塞操作要用 select 同时监听 ctx.Done()，才能真正做到可中断",
+        "context.WithValue 的 key 用未导出自定义类型，只传请求级元数据（trace_id、鉴权），不传业务参数",
+        "判断取消原因用 errors.Is(err, context.DeadlineExceeded) / context.Canceled，便于超时降级与取消区分"
       ],
       "exercise": {
-        "description": "写一个 `word-count.js` 脚本：1) 在脚本同级目录下创建 `logs` 文件夹；2) 在其中创建 `app.log`，每次运行都追加一行 `[时间] 运行一次`；3) 读取 `app.log` 部内容，统计它一共有多少行、多少字节；4) 最后把统计结果打印出来。要求使用 `node:fs/promises` 和 `async/await`，并在 `main().catch(...)` 中统一处理错误。",
-        "hint": "先用 `fs.mkdir(logsDir, { recursive: true })` 确保目录存在；追加一行用 `fs.appendFile(file, line, 'utf8')`，行尾记得加 `\\n`。统计行数可以 `content.trim().split('\\n').length`；字节数可以用 `(await fs.stat(file)).size`，或者用 `Buffer.byteLength(content, 'utf8')`。时间戳用 `new Date().toISOString()` 生成。",
+        "description": "实现一个函数 func FetchAll(ctx context.Context, ids []int) ([]string, error)：并发抓取多个用户，最多同时 3 个并发（用带缓冲 channel 做信号量），整体受 ctx 控制。要求：任一任务出错立即返回该错误；ctx 被取消/超时时所有在途任务能尽快退出；函数返回前不遗留 goroutine。",
+        "hint": "用 buffered channel（容量 3）作为信号量控制并发度；用 sync.WaitGroup 等待全部任务；用带缓冲的结果 channel 接收结果避免 goroutine 阻塞；主流程里用 select 同时监听结果 channel 与 ctx.Done()，一旦 ctx 结束就立即返回 ctx.Err()。注意在任务内部调用 fetchUser 时传入 ctx。",
         "challenges": [
           {
             "id": "ch-1",
             "type": "fillBlank",
-            "question": "补全代码：让 mkdir 在目录已存在时不报错，并支持一次创建多层目录。",
-            "codeContext": "const fs = require('node:fs/promises');\nconst path = require('node:path');\n\nasync function ensureDir(dirPath) {\n  await fs.mkdir(dirPath, { ______ });\n}\n\nensureDir(path.join(__dirname, 'a', 'b', 'c')).then(() => console.log('ok'));",
+            "question": "补全代码，正确创建并释放带超时的 context。",
+            "codeContext": "ctx, cancel := context.WithTimeout(context.Background(), 500*time.Millisecond)\n// 补全这一行\n\nresp, err := callDownstream(ctx)",
             "segments": [
               {
                 "type": "text",
-                "content": "await fs.mkdir(dirPath, { ",
+                "content": "ctx, cancel := context.WithTimeout(context.Background(), 500*time.Millisecond)\n",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -43,54 +42,53 @@
                 "content": null,
                 "placeholder": "[选择]",
                 "options": [
-                  "recursive: true",
-                  "force: true",
-                  "existOk: true",
-                  "mkdirp: true"
+                  "defer cancel()",
+                  "defer ctx.Cancel()",
+                  "cancel()"
                 ],
-                "correctAnswer": "recursive: true"
+                "correctAnswer": "defer cancel()"
               },
               {
                 "type": "text",
-                "content": " });",
+                "content": "\nresp, err := callDownstream(ctx)",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
               }
             ],
             "options": null,
-            "correctAnswer": "recursive: true",
-            "explanation": "`fs.mkdir` 的 `recursive: true` 时实现两个效果：一是目录已存在时不抛 ENOENT/EEXIST 错误（幂等），二是可以递归创建多层嵌套目录如 `a/b/c`。`force` 是 `fs.rm` 的选项，`existOk` / `mkdirp` 不是 Node.js 的合法选项（mkdirp 是一个第三方包的名字）。"
+            "correctAnswer": "defer cancel()",
+            "explanation": "WithTimeout 返回的 cancel 函数必须被调用，否则 context 内部的 timer 和引用链无法释放，长期累积会造成内存泄漏。用 defer cancel() 无论函数在哪条路径返回都会执行。ctx.Cancel() 并不存在（context 是接口，没有 Cancel 方法）。"
           },
           {
             "id": "ch-2",
             "type": "multipleChoice",
-            "question": "下面哪种写法可以在不覆盖原内容的情况下，把一行文本追加到文件末尾？",
-            "codeContext": "const fs = require('node:fs/promises');\n// 文件 app.log 原内容: 'AAAA\\n'",
+            "question": "关于 context.WithValue 的 key，下列哪种做法最符合 Go 工程规范？",
+            "codeContext": "type ctxKey struct{}\nctx := context.WithValue(parent, ctxKey{}, \"abc\")\n\n// 或\nctx2 := context.WithValue(parent, \"trace_id\", \"abc\")",
             "segments": null,
             "options": [
-              "await fs.writeFile('app.log', 'BBBB\\n', 'utf8')",
-              "await fs.appendFile('app.log', 'BBBB\\n', 'utf8')",
-              "await fs.readFile('app.log', 'utf8')",
-              "await fs.copyFile('app.log', 'backup.log')"
+              "使用未导出的自定义类型作为 key，避免不同包之间 key 冲突",
+              "使用 string 作为 key，可读性最好",
+              "使用 int 作为 key，比较速度快",
+              "使用任何类型都可以，Go 运行时会自动去重"
             ],
-            "correctAnswer": "await fs.appendFile('app.log', 'BBBB\\n', 'utf8')",
-            "explanation": "`appendFile` 专门用于在文件末尾追加内容，是写日志最常用的 API。选项 1 的 `writeFile` 默认是覆盖模式，会把 `AAAA` 清掉；也可以写成 `fs.writeFile('app.log', data, { flag: 'a', encoding: 'utf8' })` 到同样效果。选项 3 是读取，选项 4 是复制文件，都不能写入内容。"
+            "correctAnswer": "使用未导出的自定义类型作为 key，避免不同包之间 key 冲突",
+            "explanation": "官方建议 key 使用不导出的自定义类型（如 type ctxKey struct{}），既避免了不同包使用相同字符串导致的覆盖冲突，也让取值只能通过本包提供的封装函数进行，形成良好的 API 边界。string/int 等基础类型作为 key 有很高的碰撞风险。"
           },
           {
             "id": "ch-3",
             "type": "codePrediction",
-            "question": "以下代码执行后，控制台输出什么？",
-            "codeContext": "const fs = require('node:fs/promises');\n\nasync function main() {\n  await fs.writeFile('a.txt', 'abc', 'utf8');\n  const buf = await fs.readFile('a.txt');   // 注意：没传编码\n  console.log(typeof buf, buf.length);\n\n  const str = await fs.readFile('a.txt', 'utf8');\n  console.log(typeof str, str.length);\n}\nmain();",
+            "question": "以下代码的输出是什么？",
+            "codeContext": "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc main() {\n\tctx, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)\n\tdefer cancel()\n\n\tch := make(chan string)\n\tgo func() {\n\t\ttime.Sleep(200 * time.Millisecond)\n\t\tch <- \"done\"\n\t}()\n\n\tselect {\n\tcase v := <-ch:\n\t\tfmt.Println(v)\n\tcase <-ctx.Done():\n\t\tfmt.Println(\"timeout:\", ctx.Err())\n\t}\n}",
             "segments": null,
             "options": [
-              "object 3 / string 3",
-              "string 3 / string 3",
-              "object 3 / object 3",
-              "Buffer 3 / string 3"
+              "done",
+              "timeout: context.DeadlineExceeded",
+              "timeout: context.Canceled",
+              "程序 panic，因为 ch 未带缓冲"
             ],
-            "correctAnswer": "object 3 / string 3",
-            "explanation": "`readFile` 不传编码时返回 `Buffer`。`typeof buffer` 的结果是 `'object'`（不是 `'Buffer'`，Buffer 是构造函数名，`typeof` 永远不会返回它），其 `.length` 是字节数 3。传入 `'utf8'` 返回字符串，`typeof` 为 `'string'`，长度是字符数 3。注意：对于多字节字符（如中文），Buffer 的 `.length` 是字节数，会大于字符串的 `.length`。"
+            "correctAnswer": "timeout: context.DeadlineExceeded",
+            "explanation": "goroutine 需要 200ms 才能往 ch 发送数据，而 context 的截止时间是 100ms。select 会先收到 ctx.Done() 关闭的信号，ctx.Err() 返回 context.DeadlineExceeded，因此打印 timeout: context.DeadlineExceeded。注意这里由于 ch 无缓冲，那个后台 goroutine 仍会阻塞在 ch <- \"done\" 上直到程序结束——这是典型的 goroutine 泄漏，正确做法是把 ch 改为带缓冲容量 1 的 channel。"
           }
         ]
       }
