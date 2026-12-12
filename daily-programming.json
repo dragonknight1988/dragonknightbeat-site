@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "contents": [
     {
-      "id": "prog-2026-12-11",
-      "date": "2026-12-11",
-      "title": "Go context 包：超时、取消与请求级元数据的工程实践",
-      "summary": "掌握 context.Context 的取消/超时传播机制，并用它写出可控、可中断、不会泄漏 goroutine 的并发代码。",
+      "id": "prog-2026-12-12",
+      "date": "2026-12-12",
+      "title": "Rust 中级错误处理：自定义 Error、From 转换与错误链",
+      "summary": "学会用一个自定义错误枚举统一库内错误、用 From + `?` 自动转换、用 source() 输出完整错误链，并了解 anyhow/thiserror 在工程中的分工。",
       "difficulty": "中级",
-      "concept": "context.Context 是 Go 官方提供的、用于在 API 边界之间传递「截止时间、取消信号和请求级元数据」的标准方式。它本质上是一个接口（Deadline / Done / Err / Value），其中 Done() 返回一个会在 context 结束时被关闭的 channel，这就是所有阻塞操作感知取消的统一信号源。理解 context 的关键不在于接口本身，而在于「传播」：父 context 被取消或超时时，所有由它派生的子 context 都会同时结束，形成一棵可控的调用树。\n\n在实际工程中，context 主要有三类用途。第一是超时控制：对外部依赖（数据库、HTTP、RPC）的调用必须带 deadline，否则一个慢请求会拖垮整条链路甚至耗尽连接池。第二是取消传播：当 HTTP 请求被客户端断开、gRPC 调用被中断、任务队列收到 shutdown 信号时，我们希望正在执行的下游操作能尽快退出，而不是白白浪费 CPU 和内存。第三是元数据透传：trace_id、request_id、鉴权信息等可以在调用链中随 context 流动。\n\n写 context 代码时，工程规范几乎是「强制性」的：context.Context 应当是函数的第一个参数，且命名为 ctx，不要把它塞进结构体字段里长期持有；不要传 nil context，如果确实不需要，传 context.Background()；由 context.WithCancel、WithTimeout、WithValue 等创建出的 cancel 函数必须被调用，通常写成 defer cancel()，否则会导致 context 泄漏（内部的 timer 和引用链无法被回收）。\n\ncontext.WithValue 的使用要格外克制。key 推荐使用未导出的自定义类型（type ctxKey struct{}），避免不同包之间 key 碰撞；value 只放请求作用域的数据，不要拿它替代函数参数传递业务参数。如果发现自己频繁用 Value 传数据，通常说明接口设计有问题。另外要注意：context 是并发安全的，但通过它取出的 value 本身未必线程安全。\n\n最后一个容易被忽视的点是 select 的正确用法。当你的函数既要等待任务结果又要响应取消时，标准写法是 select 同时监听业务 channel 与 ctx.Done()。如果只是简单地调用阻塞函数而不监听 ctx.Done()，那么即使 context 超时了，goroutine 依然会卡住——这正是线上 goroutine 泄漏最常见的来源之一。编写并发任务时，永远假设慢下游会出现，用 context 把「等待」变成可中断的。",
+      "concept": "Rust 没有异常机制，错误处理完全靠类型系统表达。初学者通常只用 `unwrap()` 或到处 `map_err(|e| e.to_string())`，一旦进入真实项目就会发现两个问题：一是字符串化的错误丢失了原始类型信息（无法按错误种类做恢复处理），二是调用方无法知道错误的\"根因\"。中级阶段的核心能力，就是设计一个能表达\"错误种类 + 错误链 + 上下文\"的错误类型。\n\n最通用的做法是定义一个 `enum AppError`，把项目里可能出现的错误都收拢进去：IO 错误、解析错误、业务校验失败等。每个变体尽量保留原始错误（例如 `Io(std::io::Error)`），而不是立刻转成 String。接着实现 `Display`（给用户看的可读消息）和 `std::error::Error`（给生态用的标准 trait）。`Error` trait 里最重要的方法是 `source()`，它返回\"被包装的底层错误\"，形成一条链，`anyhow`、`color-eyre`、`tracing` 等库都是靠它把多层原因打印出来的。\n\n真正让代码变清爽的是 `From` 转换配合 `?` 运算符。只要为 `AppError` 实现 `impl From<std::io::Error> for AppError`，那么 `fs::read_to_string(path)?` 就能自动把 `io::Error` 转成 `AppError`，函数体里完全不需要 `map_err`。规则很简单：`?` 会调用 `From::from` 把底层错误转成函数声明的返回错误类型。因此在库代码里，为每个被包装的错误类型实现 `From` 是标准写法。\n\n工程上还要区分\"库\"和\"应用\"两种角色。库（会被别人依赖）应当定义具体的错误 enum，通常用 `thiserror` 的 derive 宏减少样板代码，并让使用者能 `match`；应用（最终二进制）则更关心快速堆叠上下文，用 `anyhow::Result` + `anyhow::Context`（`.context(\"读取配置文件\")`）最合适。二者混用也是常见做法：库返回 `MyError`，应用里用 `?` 直接转成 `anyhow::Error`（`anyhow` 能包装任何 `std::error::Error`）。\n\n还有几条实战经验：一、`Display` 里写\"发生了什么\"，`source()` 里放\"为什么发生\"，不要在 Display 里重复底层消息；二、业务错误（比如\"余额不足\"）不一定是 Error，有时用枚举返回值更清晰，别把所有控制流都塞进 Err；三、在错误变体里携带上下文数据（如 `Invalid { field: String, reason: String }`）比携带纯字符串更好排查；四、`Box<dyn Error + Send + Sync + 'static>` 是快速原型的通用错误类型，但到了中期就该换成自定义 enum，否则上层无法做分类处理。",
       "codeExample": {
-        "language": "Go",
-        "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"math/rand\"\n\t\"time\"\n)\n\ntype ctxKey string // 自定义类型作为 context key，避免包间冲突\n\nconst traceKey ctxKey = \"trace_id\"\n\n// fetchUser 模拟一个耗时的下游调用（DB / HTTP / RPC）\nfunc fetchUser(ctx context.Context, id int) (string, error) {\n\tdelay := time.Duration(300+rand.Intn(500)) * time.Millisecond // 300~800ms\n\n\tselect {\n\tcase <-time.After(delay):\n\t\treturn fmt.Sprintf(\"user-%d\", id), nil\n\tcase <-ctx.Done():\n\t\t// ctx.Err() 返回 context.Canceled 或 context.DeadlineExceeded\n\t\treturn \"\", ctx.Err()\n\t}\n}\n\nfunc doWork(ctx context.Context) (string, error) {\n\ttype result struct {\n\t\tuser string\n\t\terr  error\n\t}\n\tch := make(chan result, 1) // 带缓冲，避免 goroutine 在发送时阻塞\n\n\tgo func() {\n\t\tu, err := fetchUser(ctx, 42)\n\t\tch <- result{u, err}\n\t}()\n\n\tselect {\n\tcase r := <-ch:\n\t\treturn r.user, r.err\n\tcase <-ctx.Done():\n\t\t// 超时/取消时立即返回，让调用方尽快释放资源\n\t\treturn \"\", ctx.Err()\n\t}\n}\n\nfunc main() {\n\trand.Seed(time.Now().UnixNano())\n\n\t// 1. 创建 500ms 超时的 context；cancel 必须调用，defer 保证执行\n\tctx, cancel := context.WithTimeout(context.Background(), 500*time.Millisecond)\n\tdefer cancel()\n\n\t// 2. 用 WithValue 附加请求级元数据（trace_id）\n\tctx = context.WithValue(ctx, traceKey, \"abc-123\")\n\tfmt.Println(\"trace_id =\", ctx.Value(traceKey))\n\n\tuser, err := doWork(ctx)\n\tif err != nil {\n\t\tswitch {\n\t\tcase errors.Is(err, context.DeadlineExceeded):\n\t\t\tfmt.Println(\"下游超时，走降级逻辑:\", err)\n\t\tcase errors.Is(err, context.Canceled):\n\t\t\tfmt.Println(\"请求被取消:\", err)\n\t\tdefault:\n\t\t\tfmt.Println(\"其他错误:\", err)\n\t\t}\n\t\treturn\n\t}\n\tfmt.Println(\"got:\", user)\n}",
-        "explanation": "【类型定义】type ctxKey string + const traceKey：使用自定义类型作为 context key，避免与其他包的 string key 碰撞。\n【fetchUser】用 select 同时监听 time.After(耗时) 与 ctx.Done()：一旦 context 超时/取消，立刻返回 ctx.Err()，而不是死等。\n【doWork】把任务放到 goroutine 中执行，主 goroutine 用 select 等待业务结果或 ctx.Done()；ch 声明为带缓冲 1 的 channel，即使主流程已经放弃等待，goroutine 也不会因为发送阻塞而泄漏。\n【WithTimeout】创建 500ms 截止时间的派生 context，同时返回 cancel 函数；defer cancel() 无论成功失败都会释放内部 timer 与引用。\n【WithValue】往 context 里附加 trace_id，只放请求作用域的元数据，不放业务参数。\n【main 的错误分支】用 errors.Is 判断是 DeadlineExceeded（超时，可走降级）还是 Canceled（客户端主动断开），分别处理。"
+        "language": "Rust",
+        "code": "// 不依赖第三方 crate 的自定义错误类型 + `?` 自动转换 + 错误链演示\nuse std::error::Error;\nuse std::fmt;\nuse std::fs;\nuse std::num::ParseIntError;\n\n/// 应用级错误：把所有可能出错的操作收拢到一个枚举里\n#[derive(Debug)]\nenum AppError {\n    Io(std::io::Error),\n    Parse(ParseIntError),\n    Invalid(String),\n}\n\n/// Display：给用户看的\"发生了什么\"\nimpl fmt::Display for AppError {\n    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {\n        match self {\n            AppError::Io(_) => write!(f, \"IO error\"),\n            AppError::Parse(_) => write!(f, \"parse error\"),\n            AppError::Invalid(msg) => write!(f, \"invalid data: {}\", msg),\n        }\n    }\n}\n\n/// Error：用 source() 暴露被包装的底层错误，形成错误链\nimpl Error for AppError {\n    fn source(&self) -> Option<&(dyn Error + 'static)> {\n        match self {\n            AppError::Io(e) => Some(e),\n            AppError::Parse(e) => Some(e),\n            AppError::Invalid(_) => None,\n        }\n    }\n}\n\n/// 关键：实现 From，让 `?` 能自动转换错误类型\nimpl From<std::io::Error> for AppError {\n    fn from(e: std::io::Error) -> Self {\n        AppError::Io(e)\n    }\n}\n\nimpl From<ParseIntError> for AppError {\n    fn from(e: ParseIntError) -> Self {\n        AppError::Parse(e)\n    }\n}\n\n/// 把文本按行解析并求和；内部的 `?` 无需手动 map_err\nfn parse_sum(text: &str) -> Result<i64, AppError> {\n    let mut total: i64 = 0;\n    for line in text.lines().filter(|l| !l.trim().is_empty()) {\n        let n: i64 = line.trim().parse()?; // ParseIntError --From--> AppError\n        total += n;\n    }\n    if total < 0 {\n        return Err(AppError::Invalid(format!(\"sum should not be negative: {}\", total)));\n    }\n    Ok(total)\n}\n\n/// 读文件再解析；read_to_string 的 io::Error 通过 From 自动转换\nfn read_sum(path: &str) -> Result<i64, AppError> {\n    let text = fs::read_to_string(path)?; // io::Error --From--> AppError\n    parse_sum(&text)\n}\n\n/// 打印完整错误链：最外层错误 -> 一层层根因\nfn report(err: &AppError) {\n    eprintln!(\"error: {}\", err);\n    let mut src = err.source();\n    while let Some(s) = src {\n        eprintln!(\"  caused by: {}\", s);\n        src = s.source();\n    }\n}\n\nfn main() {\n    // 先写一个临时文件，保证示例可以直接运行\n    let path = \"numbers.txt\";\n    let _ = fs::write(path, \"10\\n20\\n12\\n\");\n\n    match read_sum(path) {\n        Ok(v) => println!(\"sum = {}\", v),\n        Err(e) => report(&e),\n    }\n\n    // 文件不存在：展示 io 错误链\n    match read_sum(\"missing.txt\") {\n        Ok(v) => println!(\"sum = {}\", v),\n        Err(e) => report(&e),\n    }\n\n    // 数据非法：展示 parse 错误链\n    match parse_sum(\"1\\nabc\") {\n        Ok(v) => println!(\"sum = {}\", v),\n        Err(e) => report(&e),\n    }\n}",
+        "explanation": "1) `enum AppError` 三个变体分别对应 IO、解析、业务校验三类失败，且 Io/Parse 保留了原始错误类型，方便后续恢复处理。\n2) `impl fmt::Display for AppError` 只描述\"发生了什么\"，不重复底层细节，避免错误链里出现重复信息。\n3) `impl Error for AppError` 的 `source()` 把被包装的错误返回出去，`while let Some(s) = src` 循环就能一层层打印根因。\n4) 两个 `From` 实现是 `?` 自动转换的关键：`line.trim().parse()?` 和 `fs::read_to_string(path)?` 都不需要写 `map_err`。\n5) `parse_sum` 展示了业务错误的抛出方式：直接构造 `AppError::Invalid(...)` 并 `Err` 返回。\n6) `main` 中三段 match 分别演示成功、文件缺失、数据非法三种情况，`report` 统一打印错误链，可直接运行观察输出。"
       },
       "keyPoints": [
-        "context.Context 必须是函数的第一个参数并命名为 ctx，不要存储在 struct 中长期持有",
-        "所有 WithCancel/WithTimeout/WithTimeout 返回的 cancel 都必须调用（通常 defer cancel()），否则造成 timer 与 goroutine 泄漏",
-        "阻塞操作要用 select 同时监听 ctx.Done()，才能真正做到可中断",
-        "context.WithValue 的 key 用未导出自定义类型，只传请求级元数据（trace_id、鉴权），不传业务参数",
-        "判断取消原因用 errors.Is(err, context.DeadlineExceeded) / context.Canceled，便于超时降级与取消区分"
+        "库代码定义具体的错误 enum 并保留原始错误类型，应用代码可用 anyhow 快速堆叠上下文",
+        "`?` 会调用 `From::from` 把底层错误转换成函数声明的返回错误类型，实现 From 后可省去大量 map_err",
+        "`Error::source()` 用于返回被包装的底层错误，是构建多层错误链的标准方式（Display 不要重复 source 的内容）",
+        "为枚举实现 Display 与 Error 时，推荐用 thiserror 的 derive 宏减少样板代码",
+        "业务校验失败可用 `.context(\"...\")` 或带字段的变体记录上下文，比裸字符串更利于线上排障"
       ],
       "exercise": {
-        "description": "实现一个函数 func FetchAll(ctx context.Context, ids []int) ([]string, error)：并发抓取多个用户，最多同时 3 个并发（用带缓冲 channel 做信号量），整体受 ctx 控制。要求：任一任务出错立即返回该错误；ctx 被取消/超时时所有在途任务能尽快退出；函数返回前不遗留 goroutine。",
-        "hint": "用 buffered channel（容量 3）作为信号量控制并发度；用 sync.WaitGroup 等待全部任务；用带缓冲的结果 channel 接收结果避免 goroutine 阻塞；主流程里用 select 同时监听结果 channel 与 ctx.Done()，一旦 ctx 结束就立即返回 ctx.Err()。注意在任务内部调用 fetchUser 时传入 ctx。",
+        "description": "实现一个迷你配置加载器：定义 `ConfigError` 枚举（Io / Parse / MissingField），包含读取文件、解析 `key=value` 行、校验必填字段 `host` 与 `port` 三个步骤。要求：所有底层错误通过 `From` 自动转换；`ConfigError` 实现 `Display`、`Error`（含 `source()`）；最后在 main 中打印一条包含三层根因的错误链（文件存在 -> 端口值非法 -> 且缺少 host 时也能正确报错）。",
+        "hint": "先定义 `Config { host: String, port: u16 }` 与 `ConfigError` 枚举，为 `std::io::Error` 与 `ParseIntError` 实现 `From`；解析函数返回 `Result<Config, ConfigError>`，逐行 split_once('=')，遇到不认识的 key 可以忽略，遇到缺失字段返回 `MissingField(\"host\")`。用 `?` 串起读文件与解析，最后用 `err.source()` 循环打印错误链。",
         "challenges": [
           {
             "id": "ch-1",
             "type": "fillBlank",
-            "question": "补全代码，正确创建并释放带超时的 context。",
-            "codeContext": "ctx, cancel := context.WithTimeout(context.Background(), 500*time.Millisecond)\n// 补全这一行\n\nresp, err := callDownstream(ctx)",
+            "question": "补全 From 实现，使 `?` 能把 io::Error 自动转换为 AppError。",
+            "codeContext": "impl From<std::io::Error> for AppError {\n    fn from(err: std::io::Error) -> Self {\n        AppError::???(err)\n    }\n}",
             "segments": [
               {
                 "type": "text",
-                "content": "ctx, cancel := context.WithTimeout(context.Background(), 500*time.Millisecond)\n",
+                "content": "impl From<std::io::Error> for AppError {\n    fn from(err: std::io::Error) -> Self {\n        AppError::",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -42,53 +42,54 @@
                 "content": null,
                 "placeholder": "[选择]",
                 "options": [
-                  "defer cancel()",
-                  "defer ctx.Cancel()",
-                  "cancel()"
+                  "Io",
+                  "Parse",
+                  "Invalid",
+                  "from"
                 ],
-                "correctAnswer": "defer cancel()"
+                "correctAnswer": "Io"
               },
               {
                 "type": "text",
-                "content": "\nresp, err := callDownstream(ctx)",
+                "content": "(err)\n    }\n}",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
               }
             ],
             "options": null,
-            "correctAnswer": "defer cancel()",
-            "explanation": "WithTimeout 返回的 cancel 函数必须被调用，否则 context 内部的 timer 和引用链无法释放，长期累积会造成内存泄漏。用 defer cancel() 无论函数在哪条路径返回都会执行。ctx.Cancel() 并不存在（context 是接口，没有 Cancel 方法）。"
+            "correctAnswer": "Io",
+            "explanation": "io::Error 被包装在 AppError::Io 变体中，From 的实现就是构造对应变体，这样 `?` 才能完成类型转换。"
           },
           {
             "id": "ch-2",
             "type": "multipleChoice",
-            "question": "关于 context.WithValue 的 key，下列哪种做法最符合 Go 工程规范？",
-            "codeContext": "type ctxKey struct{}\nctx := context.WithValue(parent, ctxKey{}, \"abc\")\n\n// 或\nctx2 := context.WithValue(parent, \"trace_id\", \"abc\")",
+            "question": "在自定义错误类型上实现 std::error::Error 时，应通过哪个方法返回被包装的底层错误，从而形成错误链？",
+            "codeContext": "impl std::error::Error for AppError {\n    fn ???(&self) -> Option<&(dyn std::error::Error + 'static)> {\n        match self {\n            AppError::Io(e) => Some(e),\n            AppError::Parse(e) => Some(e),\n            AppError::Invalid(_) => None,\n        }\n    }\n}",
             "segments": null,
             "options": [
-              "使用未导出的自定义类型作为 key，避免不同包之间 key 冲突",
-              "使用 string 作为 key，可读性最好",
-              "使用 int 作为 key，比较速度快",
-              "使用任何类型都可以，Go 运行时会自动去重"
+              "description()",
+              "source()",
+              "cause()",
+              "backtrace()"
             ],
-            "correctAnswer": "使用未导出的自定义类型作为 key，避免不同包之间 key 冲突",
-            "explanation": "官方建议 key 使用不导出的自定义类型（如 type ctxKey struct{}），既避免了不同包使用相同字符串导致的覆盖冲突，也让取值只能通过本包提供的封装函数进行，形成良好的 API 边界。string/int 等基础类型作为 key 有很高的碰撞风险。"
+            "correctAnswer": "source()",
+            "explanation": "`source()` 是当前标准库中表达\"底层原因\"的方法；`cause()` 已被废弃，`description()` 已被废弃，`backtrace()` 与错误链无关。anyhow 等库正是靠 source() 打印完整的 caused by 链。"
           },
           {
             "id": "ch-3",
             "type": "codePrediction",
-            "question": "以下代码的输出是什么？",
-            "codeContext": "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc main() {\n\tctx, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)\n\tdefer cancel()\n\n\tch := make(chan string)\n\tgo func() {\n\t\ttime.Sleep(200 * time.Millisecond)\n\t\tch <- \"done\"\n\t}()\n\n\tselect {\n\tcase v := <-ch:\n\t\tfmt.Println(v)\n\tcase <-ctx.Done():\n\t\tfmt.Println(\"timeout:\", ctx.Err())\n\t}\n}",
+            "question": "这段代码的输出是什么？",
+            "codeContext": "fn main() {\n    let res: Result<i32, String> = \"41\"\n        .parse::<i32>()\n        .map_err(|e| e.to_string())\n        .and_then(|n| {\n            if n > 40 {\n                Ok(n + 1)\n            } else {\n                Err(\"too small\".to_string())\n            }\n        });\n\n    match res {\n        Ok(v) => println!(\"ok: {}\", v),\n        Err(e) => println!(\"err: {}\", e),\n    }\n}",
             "segments": null,
             "options": [
-              "done",
-              "timeout: context.DeadlineExceeded",
-              "timeout: context.Canceled",
-              "程序 panic，因为 ch 未带缓冲"
+              "ok: 42",
+              "ok: 41",
+              "err: too small",
+              "编译错误：类型不匹配"
             ],
-            "correctAnswer": "timeout: context.DeadlineExceeded",
-            "explanation": "goroutine 需要 200ms 才能往 ch 发送数据，而 context 的截止时间是 100ms。select 会先收到 ctx.Done() 关闭的信号，ctx.Err() 返回 context.DeadlineExceeded，因此打印 timeout: context.DeadlineExceeded。注意这里由于 ch 无缓冲，那个后台 goroutine 仍会阻塞在 ch <- \"done\" 上直到程序结束——这是典型的 goroutine 泄漏，正确做法是把 ch 改为带缓冲容量 1 的 channel。"
+            "correctAnswer": "ok: 42",
+            "explanation": "`\"41\".parse::<i32>()` 得到 Ok(41)，`map_err` 不生效；`and_then` 中 41 > 40 成立，返回 Ok(41 + 1) = Ok(42)，因此打印 `ok: 42`。注意 `and_then` 的闭包必须返回与外层相同错误类型（这里是 String），否则会类型不匹配。"
           }
         ]
       }
