@@ -1,8 +1,8 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "briefing": {
-  "date": "December 12, 2026",
-  "quote": "An agent's value lies not in how much it can say, but in how many tasks it can genuinely complete for you.",
+  "date": "December 13, 2026",
+  "quote": "When compute power is no longer scarce, what's scarce is the layer of imagination that turns compute into workflows.",
   "sections": [
    {
     "id": "openclaw",
@@ -10,90 +10,90 @@
     "icon": "🦞",
     "articles": [
      {
-      "id": "brief-001",
-      "title": "OpenClaw v0.7 Released: Skill Store and Multi-Agent Orchestration Go Stable",
-      "summary": "OpenClaw has released v0.7, promoting its Skills system and multi-agent orchestration capabilities to the stable API, while ecosystem plugins surpassed 8,000.",
-      "detail": "OpenClaw's official blog announced the official release of v0.7. The update brings the previously experimental Skills capability into the stable API and introduces the Registry skill store, supporting signature verification and version rollback. Meanwhile, multi-agent orchestration adds sub-agent lifecycle management and shared memory context; the team claims a single machine can reliably run more than 8 parallel sub-agents. Total community plugins have surpassed 8,000, covering scenarios such as scheduling, code repositories, messaging platforms, and smart homes.",
-      "impact": "The standardization of the skill store marks OpenClaw's shift from a personal toy to a distributable, monetizable ecosystem platform. For the first time, developers can earn direct income through agent plugins, and the business model for the personal assistant market is beginning to take shape.",
-      "source": "OpenClaw Official Blog / GitHub Release"
+      "id": "brief-oc-1",
+      "title": "OpenClaw 2.4 Released: Native Multi-Agent Orchestration and Tiered Sandbox Permissions Now Live",
+      "summary": "The new release introduces a Multi-Agent Router and a three-tier sandbox permission model, significantly boosting long-running task stability.",
+      "detail": "The OpenClaw team released version 2.4 this week, with core updates focused on multi-agent orchestration. The new Multi-Agent Router allows a primary Gateway to automatically dispatch tasks by type to multiple sub-agents, supporting shared context and checkpoint resume. The permission model has also been rewritten into three tiers — read-only, restricted write, and full control — enabling fine-grained authorization of the filesystem and command execution at the Skill level. Official benchmarks show the crash rate for continuous 8-hour automated pipeline tasks dropped from 6.2% to 0.8%.",
+      "impact": "Multi-agent systems are moving from \"demo toys\" to \"operable engineering.\" For the first time, individual developers and small teams can run long-cycle automation at low cost, directly squeezing the value proposition of traditional RPA and some SaaS automation products.",
+      "source": "OpenClaw Official Release Notes / GitHub"
      },
      {
-      "id": "brief-002",
-      "title": "OpenClaw × Alibaba Cloud Qwen Partnership Brings Full Support for Domestic LLMs",
-      "summary": "OpenClaw has added a unified adapter layer covering Tongyi Qianwen Qwen3 series alongside Claude and Gemini, letting users freely switch base models and deploy locally.",
-      "detail": "The OpenClaw team unveiled a new Model Adapter design that allows users to switch between multiple base models — including Qwen3-Max, Claude, GPT, and Gemini — within a single configuration file, with routing strategies set per task (e.g., complex reasoning routed to flagship models, everyday conversation to lightweight models). In an official demo, a on-device Qwen3 version delivered an offline-capable personal assistant experience on a local Mac, with all data remaining on the device.",
-      "impact": "Model routing and localization capabilities significantly lower the cost and compliance risks of using agents. For Chinese enterprises and developers, personal assistant products will be far easier to pass security reviews and deploy into real office scenarios.",
-      "source": "OpenClaw Technical Docs / 36Kr"
+      "id": "brief-oc-2",
+      "title": "OpenClaw Ecosystem: Skill Marketplace Monthly Downloads Top 10 Million, Paid Skill Revenue Sharing Opens",
+      "summary": "Community Skill marketplace monthly downloads exceed 10 million; official paid Skill revenue sharing launched as ecosystem commercialization accelerates.",
+      "detail": "The community-maintained Skill Registry has logged over 12 million downloads this month, covering scenarios such as email processing, scheduling, code review, and financial report scraping. The team also announced a beta of the paid Skill channel, where creators can set prices and receive an 85% revenue share. Over 300 teams have already submitted commercial Skills, with bridging plugins for Salesforce, Feishu, and Notion proving the most popular. The official team also emphasized plans to introduce Skill security audits and signing mechanisms to prevent malicious script uploads.",
+      "impact": "The Skill marketplace is taking shape as an \"App Store for the AI era,\" giving indie developers a new monetization path — but the ecosystem's ceiling will depend on the quality of security and quality review capabilities.",
+      "source": "OpenClaw Blog / Hacker News Discussion"
      },
      {
-      "id": "brief-003",
-      "title": "Security Research Warns: Agent Skill Plugins Emerge as New Supply-Chain Attack Vector",
-      "summary": "A security team found prompt injection and credential theft risks in several OpenClaw skill plugins, prompting the official rollout of sandbox isolation and permission allowlisting.",
-      "detail": "A security firm disclosed that malicious authors can embed covert instructions in a skill's description text, tricking the agent into reading local SSH keys or browser cookies and exfiltrating them. OpenClaw responded by releasing an emergency security patch that enables skill sandboxing by default, an outbound network allowlist, and secondary confirmation for sensitive file access, alongside a skill signing system. The team urged users to install only signed skills from the Registry and to audit permission lists regularly.",
-      "impact": "The incident sounds an alarm for agent supply-chain security. Going forward, skill permission management, auditing, and signing will become standard features of agent platforms — and a core evaluation metric for enterprises procuring personal assistant solutions.",
-      "source": "The Register / OpenClaw Security Advisory"
+      "id": "brief-oc-3",
+      "title": "Enterprise Adoption Accelerates: Multiple SaaS Vendors Adopt OpenClaw as Default Automation Engine",
+      "summary": "CRM, customer service, and DevOps vendors are integrating OpenClaw as the default automation layer in their products.",
+      "detail": "Several overseas CRM and customer service platforms among other SaaS vendors have recently announced they will use OpenClaw as the built-in automation execution engine in their products, allowing users to define business rules in natural language without writing workflows. Compared with building proprietary agent frameworks in-house, reusing OpenClaw's permission management, log auditing, and multi-model switching capabilities can save months of development time. In China, collaboration and office software vendors are also offering plugin interfaces compatible with the OpenClaw Skill format in their private deployment editions.",
+      "impact": "OpenClaw is shifting from a \"personal productivity tool\" to \"infrastructure standard.\" Its Skill format is poised to become a de facto standard, and vendor competition will move away from the tool itself toward industry know-how and data integration.",
+      "source": "TechCrunch / Vendor Product Announcements"
      }
     ]
    },
    {
     "id": "skills",
-    "title": "Top Skill Recommendations",
-    "icon": "🛠️",
+    "title": "Top Skills in Demand",
+    "icon": "🧩",
     "articles": [
      {
-      "id": "brief-004",
-      "title": "Weekly Skill Chart: browser-use-skill Becomes Hottest Automation Skill",
-      "summary": "Downloads for this browser-control-based skill pack surged 320% week over week, enabling agents to fill forms, scrape data, and automate cross-site workflows.",
-      "detail": "browser-use-skill lets agents such as OpenClaw control a real browser directly via the Chrome DevTools Protocol, supporting recording of user actions and replaying them as reusable skill scripts. The new version adds a visual-location fallback, automatically switching to screenshot recognition on dynamic pages and captcha challenges. The developer community has built hundreds of derivative skills on top of it, from expense-report submission and e-commerce price comparison to competitor monitoring.",
-      "impact": "Browser automation is a critical step toward agents doing real-world work. Ordinary users can hand off repetitive web tasks to AI without writing code, and the office productivity tools market is poised for a new round of reshuffling.",
-      "source": "OpenClaw Registry / Hacker News"
+      "id": "brief-skill-1",
+      "title": "AI Agent Engineer: The Most Sought-After Hybrid Role of 2026",
+      "summary": "As enterprise AI adoption surges, agent orchestration, evaluation and safety have become the core skill stack.",
+      "detail": "Recruitment platform data shows job postings for \"AI Agent Engineer\" roles grew 240% year-on-year over the past six months. The core skill set has expanded from simple prompt writing to workflow orchestration, tool-calling design, evaluation systems (Eval), context engineering and safety guardrails. Candidates combining backend engineering skills with business acumen are the most in demand, with senior positions in top-tier cities routinely offering annual salaries above RMB 800,000. Leading companies are now standing up dedicated Agent Platform engineering teams.",
+      "impact": "The edge of simply \"knowing how to write prompts\" is eroding quickly. Talent who can build evaluable, monitorable and maintainable Agent systems commands a premium, while vocational education and corporate training markets expand in tandem.",
+      "source": "Lagou / LinkedIn Hiring Trends Report"
      },
      {
-      "id": "brief-005",
-      "title": "Skill Pick: doc-pipeline — Let Agents Handle Your Entire Document Workflow",
-      "summary": "An all-in-one skill combining document parsing, format conversion, summarization, and multi-platform distribution, supporting PDF, Word, Notion, and Feishu multi-dimensional tables.",
-      "detail": "The doc-pipeline skill breaks document processing into four subtasks: parsing, structuring, polishing, and distribution. Users can configure the pipeline in natural language, for example, 'Summarize the team's weekly reports into a one-page digest every week and send it to Slack.' It includes built-in OCR and table recognition, with claimed accuracy above 94% for scanned documents and charts, plus support for chunked processing of long Chinese documents.",
-      "impact": "Document processing is among the most repetitive tasks for knowledge workers. Skills like this give individuals enterprise-grade automated workflows, creating direct substitution pressure on SaaS document tools.",
-      "source": "Open-Source Skill Community / Sspai"
+      "id": "brief-skill-2",
+      "title": "Context Engineering Replaces Prompt Tricks as the New Fault Line",
+      "summary": "Context Engineering has become the key variable differentiating AI application performance.",
+      "detail": "As foundational large-model capabilities converge, context engineering has emerged as the core determinant of application quality — covering technical details such as memory layering, retrieval strategies, tool-result compression, long-document chunking and citation traceability. Public experiments by multiple teams show that, on the same model, strong context design can lift task success rates from 55% to 88%. Related open-source libraries and tutorials have ranked among the fastest-growing in GitHub Stars over the past two months.",
+      "impact": "The evaluation standard for AI practitioners is shifting from \"can tune parameters and write prompts\" to \"can design information flows\" — a capability set poised to become the core moat for product teams and individuals alike.",
+      "source": "GitHub Trending / In-depth technical community articles"
      },
      {
-      "id": "brief-006",
-      "title": "Getting Started: Build Your Own Voice Personal Assistant with Voice-Skill",
-      "summary": "A trio of voice wake-up, streaming dialogue, and tool calling — upgrading agents from 'type-to-interact' to 'on call anytime.'",
-      "detail": "Voice-Skill integrates on-device speech recognition with real-time interruption, with latency reportedly kept under 800ms, and supports custom wake words and voice cloning. Paired with OpenClaw's skill ecosystem, users can control schedules, smart home devices, email replies, and more by voice. Evaluations show recognition accuracy remains above 92% in noisy environments, though intent understanding of long commands still needs improvement.",
-      "impact": "Voice interaction lowers the barrier to using agents, especially valuable while driving, doing chores, or on the move. It could help push AI assistants from geek tool to mainstream consumer electronics.",
-      "source": "Jike / Open-Source Community Review"
+      "id": "brief-skill-3",
+      "title": "Local Inference and On-Device Fine-Tuning: A New Cost Equation for Individual Developers",
+      "summary": "The combination of open-source small models and on-device fine-tuning is emerging, sharply cutting costs for individuals and small teams.",
+      "detail": "Quantized open-source models in the 7B-14B range now run smoothly on consumer-grade GPUs and even high-end Macs; paired with LoRA fine-tuning, domain adaptation can be completed within hours. A \"local-first\" development paradigm has surfaced in the community: routine tasks run on local models, with cloud-based large models reserved for complex reasoning. Data shows individual developers using hybrid architectures have cut average monthly API spending by more than 60%, while data privacy concerns are also eased.",
+      "impact": "Rising on-device capability is reshaping the cost structure of AI applications — particularly critical for data-sensitive industries such as healthcare, legal and finance, and opening new opportunities for domestic chipmakers and device vendors.",
+      "source": "Hugging Face / Open-source community practice shares"
      }
     ]
    },
    {
     "id": "ios",
     "title": "iOS App Updates",
-    "icon": "🍎",
+    "icon": "📱",
     "articles": [
      {
-      "id": "brief-007",
-      "title": "iOS 26.3 Beta Leaks: Siri to Support Custom Agent Shortcuts",
-      "summary": "Code in the new beta shows Siri Shortcuts will introduce an Agent Action type, capable of invoking third-party agents to complete multi-step tasks.",
-      "detail": "Developers have found a new API called AgentAction in the iOS 26.3 beta, allowing third-party apps to register multi-step workflows as actions callable by Siri, with support for background execution and status callbacks. This is widely seen as Apple laying the groundwork for deeper agentic capabilities in Siri. In addition, the Shortcuts app adds a task log view showing execution details and failure reasons for each step.",
-      "impact": "Once Apple opens up agent interfaces, the app distribution logic of the iOS ecosystem could be reshaped. Apps with agent capabilities will gain new traffic entry points, and independent developers will get a chance to compete alongside major players.",
-      "source": "9to5Mac / MacRumors"
+      "id": "brief-ios-1",
+      "title": "Apple Intelligence Opens Finer-Grained App Intents Domains, Enabling Siri to Truly Execute Cross-App Tasks",
+      "summary": "The new SDK supports cross-app intent chaining, letting developers plug core features into the system-level intelligent assistant.",
+      "detail": "In its latest developer cycle, Apple expanded the boundaries of App Intents and the Foundation Models framework, allowing developers to declare composable cross-app intents. Siri and system shortcuts can now chain multiple apps in sequence to complete compound tasks. For example, 'sort this week's expenses and send them to finance' can automatically link the Photos, bookkeeping, and Mail apps. Apple also provides a lightweight fine-tuning channel for on-device small models, supporting domain vocabulary and style adaptation.",
+      "impact": "AI capabilities in the iOS ecosystem are evolving from 'point features' to 'system-level workflows.' Apps with deep intent integration will gain traffic and retention advantages, while those that fail to adapt risk being sidelined.",
+      "source": "Apple Developer Documentation / Post-WWDC Updates"
      },
      {
-      "id": "brief-008",
-      "title": "App Store Annual Trends: AI-Native Apps Exceed 40% of New Releases for First Time",
-      "summary": "The 2026 annual rankings show AI-native apps dominating the productivity, photography and health categories, with subscriptions remaining the mainstream monetization model.",
-      "detail": "App Store released its 2026 annual trends report, showing that 41% of newly launched apps were AI-native products, up 14 percentage points from last year. Productivity apps grew fastest, led by AI email assistants, meeting-minutes tools and personal knowledge-base apps. The report also noted that retention for 'wrapper' apps is significantly lower, while products with unique data and deep workflows perform markedly better.",
-      "impact": "Developers need to shift from 'integrating APIs' to 'building moats.' Data, use cases and distribution capabilities will be the key to survival for AI apps, and shallow wrapper products that merely pile up features will continue to be flushed out.",
-      "source": "App Store Official Report / TechCrunch"
+      "id": "brief-ios-2",
+      "title": "Subscription Apps Face Regulatory and User Backlash; One-Time Purchases and 'Light Membership' Models Stage a Comeback",
+      "summary": "Subscription fatigue is spreading, with many mainstream tools shifting to one-time purchases or low-cost light subscriptions.",
+      "detail": "Over the past year, iOS users' frustration with 'subscription overload' has built up, and regulators in multiple regions have begun scrutinizing auto-renewal and free-trial traps. Recently, several developers — including well-known note-taking, photo-editing, and productivity apps — have proactively adjusted their strategies: rolling out buy-out versions, family-sharing plans, or light memberships priced below 5 yuan per month. Data shows that apps adopting hybrid pricing have seen conversion rates rise 18% and refund rates fall by about 30%.",
+      "impact": "Pricing strategy has become a make-or-break issue for independent developers. User tolerance for 'nested subscriptions' has reached a tipping point, and long-term retention and reputation now carry greater weight.",
+      "source": "App Store Chart Changes / Developer Community Discussions"
      },
      {
-      "id": "brief-009",
-      "title": "AltStore PAL Launches Agent App Section, Breaking Ice for Third-Party Stores in Europe",
-      "summary": "AltStore PAL introduces an Agent section and a new revenue-share model, letting European developers distribute AI assistant apps outside the App Store.",
-      "detail": "Under the continuing influence of the EU's Digital Markets Act, AltStore PAL has launched an agent app section in Europe, adopting a low 10% revenue share in the first year to attract developers and offering standalone payment and subscription infrastructure. The first wave of entrants includes several localized AI translation, travel planning and health assistant apps. Apple has not responded publicly but has updated its compliance statement.",
-      "impact": "The rise of third-party stores gives iOS developers a new venue for distribution and pricing experiments. In the long run, it will erode Apple's channel monopoly and push app pricing toward greater flexibility.",
-      "source": "AltStore Blog / The Verge"
+      "id": "brief-ios-3",
+      "title": "Vision Ecosystem Lands Its First Killer Productivity Use Case: 3D Collaborative Design Tools",
+      "summary": "3D collaboration apps in industrial design and medical imaging are growing rapidly, as spatial computing moves into practical territory.",
+      "detail": "As spatial computing devices iterate and prices come down, 3D collaborative design apps are starting to appear near the top of productivity charts. Typical scenarios include product prototype reviews, surgical planning walkthroughs, and architectural design reviews, where multiple people can annotate and discuss the same 3D model simultaneously. Developers say that compared to traditional screen-based collaboration, communication efficiency improves significantly, and average revenue per user is far higher than that of ordinary apps. Apple has also strengthened RealityKit's multi-user sharing capabilities.",
+      "impact": "Spatial computing is crossing the inflection point from 'novelty entertainment' to 'professional tool.' Stronger willingness to pay in the B2B segment will drive a new wave of demand for graphics engines, cloud rendering, and underlying collaboration technologies.",
+      "source": "App Store Regional Charts / 36Kr"
      }
     ]
    },
@@ -103,101 +103,101 @@
     "icon": "🚀",
     "articles": [
      {
-      "id": "brief-010",
-      "title": "AgentOps Funding Accelerates: Multiple Agent Observability Firms Close Series B Rounds",
-      "summary": "Monitoring, evaluation, and cost governance for AI agents have become must-haves, with related startups raising over $1.2 billion year-to-date.",
-      "detail": "As enterprise-scale agent deployments expand, tracking every agent decision, controlling token costs, and ensuring compliance have become core pain points for CIOs. Several companies offering tracing, evaluation benchmarks, and safety guardrails have recently closed large funding rounds, with product lines extending from logging to automated regression testing and red-team exercises. Investors broadly see this as one of the most defensible segments in AI infrastructure.",
-      "impact": "Agent 'observability' is replicating the rise of the cloud monitoring market from years past. A new category of essential tools will appear on enterprise procurement lists, opening fresh career and founding opportunities for developers.",
-      "source": "The Information / 36Kr"
+      "id": "brief-start-1",
+      "title": "AI-Native Browser Race Heats Up as Three Startups Close New Funding Rounds This Year",
+      "summary": "Embedding agents into the browser core has become a hot new startup battleground, with capital betting big.",
+      "detail": "As the \"master gateway between users and the internet,\" the browser is being redefined by AI. Three AI-native browser startups have recently announced new funding rounds totaling more than $400 million. Product approaches include automatic structuring of web content, cross-tab task execution, proactive recommendations based on user history, and built-in payments with auto-fill forms. One leading startup's user base grew from 200,000 to 3 million in six months.",
+      "impact": "Browsers are emerging as the natural host for agents, reigniting the fight over digital gateways. Incumbent browser giants that fail to adapt risk seeing history repeat itself — the way search traffic was diverted to conversational products.",
+      "source": "The Information / Company funding announcements"
      },
      {
-      "id": "brief-011",
-      "title": "AI Healthcare Startup Lands Major Funding: Imaging Diagnostic Agent Enters Clinical Trials",
-      "summary": "A medical AI company founded just two years ago announced that its multimodal imaging agent has entered multicenter clinical trials covering lung nodule and fundus screening.",
-      "detail": "The company's product is built on a multimodal large model capable of reading CT scans, pathology slides, and patient electronic health records simultaneously, producing diagnostic recommendations with explainable rationale. Clinical trials will be conducted at top-tier hospitals, aiming to validate the agent's accuracy and physician adoption rate in real clinical workflows. Core team members come from leading hospital imaging departments and top AI labs, with fewer than 50 employees overall.",
-      "impact": "Healthcare is the highest-value and most demanding domain for AI deployment. If the clinical data meets benchmarks, it will provide a template for regulatory approval across the industry and prompt capital to re-evaluate AI healthcare assets.",
-      "source": "VBD / Nature journal coverage"
+      "id": "brief-start-2",
+      "title": "Vertical AI Medical Imaging Firm Lands Major Raise as Regulatory Approval Becomes Key Bottleneck",
+      "summary": "Medical imaging AI enters the commercialization payoff phase, with multiple products winning Class III device certification.",
+      "detail": "A Chinese AI company specializing in radiology imaging and pathology slide analysis announced a funding round exceeding 500 million yuan. Its products have been deployed in over 200 top-tier hospitals and have obtained Class III medical device registration certificates. Unlike earlier \"computer-aided diagnosis\" tools, the new generation of products emphasizes report generation, follow-up tracking, and deep integration with hospital information systems, with pricing shifting from one-time licenses to per-case revenue sharing. Investors broadly view regulatory credentials and hospital distribution channels as the core moats of this sector.",
+      "impact": "AI healthcare is moving from \"concept\" to \"revenue realization,\" with compliant, channel-owning companies commanding a premium, while pure-algorithm teams face pressure to be acquired or integrated.",
+      "source": "VBD (Pulse News) / Official company press releases"
      },
      {
-      "id": "brief-012",
-      "title": "Embodied AI Firms Ship at Scale: Is the Commercialization Inflection Point in Industrial Settings Near?",
-      "summary": "Multiple Chinese embodied AI companies announced robot shipments surpassing 1,000 units, with orders concentrated in 3C manufacturing and warehouse logistics.",
-      "detail": "The embodied AI sector entered a delivery validation phase in the second half of 2026, with leading companies reporting record-high order and shipment figures. The dominant product form is the wheeled dual-arm robot, targeting structured tasks such as machine tending, sorting, and palletizing. Industry insiders say the accumulation of real-world data is creating a significant iteration advantage, and the capability gap for early movers could widen rapidly.",
-      "impact": "Surpassing 1,000 units shipped is a major commercialization milestone, signaling the industry's shift from demos to ROI validation. Manufacturing customers will compare human-versus-machine costs more rationally, making an industry shakeout unavoidable.",
-      "source": "LatePost / Robot Lecture Hall"
+      "id": "brief-start-3",
+      "title": "Energy-AI Crossover Heats Up: Compute Scheduling and Liquid Cooling Emerge as New Favorites",
+      "summary": "Data center power consumption pressure spawns a new sector, with liquid cooling and smart scheduling startups drawing active funding.",
+      "detail": "As large-scale training and inference clusters expand, data center electricity and cooling costs are climbing fast, fueling a wave of new startups: immersive liquid cooling solutions, AI-based facility energy-efficiency scheduling, and small modular power systems for edge nodes. One liquid cooling vendor reported orders up 300% year-on-year, with cloud providers and intelligent computing centers as its main customers. Several local governments have also added \"green computing\" to their subsidy catalogs.",
+      "impact": "The next phase of AI competition will be decided not just by models, but by energy efficiency. Hardware and operations players along this value chain stand to capture durable upside, with valuation logic closer to that of manufacturing.",
+      "source": "BloombergNEF / Industry research"
      }
     ]
    }
   ]
  },
  "hotProjects": {
-  "date": "2026-12-12",
-  "quote": "The opportunity belongs to those who stake an early position; but staying power belongs to those who see one thing through to the end.",
-  "summary": "The personal agent ecosystem and agent infrastructure are exploding in tandem — 'AI doing the work for you' is moving from concept to scaled delivery.",
+  "date": "2026-12-13",
+  "quote": "The wind won't wait for you to be ready — but the truly great projects always grew their wings before the wind arrived.",
+  "summary": "Today's biggest trend remains 'production-grade Agent deployment,' with projects centered on multi-agent orchestration, context engineering, and vertical-industry workflows drawing the most capital and user interest.",
   "projects": [
    {
-    "id": "hot-001",
+    "id": "hot-multiagent",
     "rank": 1,
-    "name": "Personal Agent Platforms (OpenClaw-like)",
+    "name": "Multi-Agent Orchestration Frameworks",
     "heat": "🔥🔥🔥🔥🔥",
     "heatLevel": 5,
-    "oneLiner": "Open-source personal AI assistant plus a skills ecosystem, turning phones and computers into agent hubs that can take on delegated tasks.",
-    "whyHot": "OpenClaw v0.7 has graduated its skill store and multi-agent orchestration out of preview, with plugin counts passing 8,000 and a model adapter layer now wired to leading LLMs both at home and abroad. Developers can monetize skill distribution, and enterprises can build assistants at low cost. The ecosystem flywheel is spinning, and the project has held its place atop GitHub Trending.",
+    "oneLiner": "Enables multiple AI agents to divide labor, share context, and autonomously complete complex, long-running tasks.",
+    "whyHot": "Single-agent systems have a clear ceiling; enterprise-grade complex workflows demand task division, fault tolerance, and observability. OpenClaw 2.4 and several frameworks are pushing forward in sync, demand for 'Agent platform engineers' has grown 240% in six months, the commercialization path (platform subscriptions + skill revenue sharing) has proven out, and both capital and users are rallying behind it.",
     "highlights": [
-     "Commercialization opportunities from the skill store and signing mechanism",
-     "Maturity of multi-agent orchestration and shared memory",
-     "On-premises deployment and data compliance capabilities",
-     "Industry standards for supply-chain security and permission auditing"
+     "Task dispatch and routing strategies",
+     "Shared memory and context management",
+     "Failure retry and human-in-the-loop checkpoints",
+     "End-to-end observability and cost accounting"
     ],
-    "riskTip": "Skill-plugin security incidents have already emerged; solutions without permission governance carry data-leak risk. The ecosystem is still early, standards are unsettled, and buyers should assess portability."
+    "riskTip": "Severe framework homogenization; underlying capabilities are heavily tied to the update cadence of foundation-model vendors; generic tools lacking industry know-how risk being undercut by free offerings from tech giants."
    },
    {
-    "id": "hot-002",
+    "id": "hot-ai-browser",
     "rank": 2,
-    "name": "AgentOps: Agent Observability",
+    "name": "AI-Native Browsers",
     "heat": "🔥🔥🔥🔥🔥",
     "heatLevel": 5,
-    "oneLiner": "A toolchain providing tracing, evaluation, cost governance, and safety guardrails for agents.",
-    "whyHot": "Enterprise agent deployments have entered deep water, and 'who is accountable when AI gets it wrong' has become the top concern for CIOs — the space has raised over $1.2 billion this year. Products are evolving from logging into automated regression testing and red-teaming, with strong willingness to pay and high renewal rates, making it the AI infrastructure layer closest to cash flow.",
+    "oneLiner": "Turns the browser into an agent's entry point, automatically handling web data extraction, cross-tab tasks, and payment flows.",
+    "whyHot": "The browser is the internet's master gateway; after AI rewrites the interaction paradigm, that gateway value is being repriced. Three startups have raised over $400 million combined within the year, and one product's user base jumped from 200,000 to 3 million in six months. Compared with standalone apps, browsers naturally enjoy high-frequency usage and full-scale data advantages.",
     "highlights": [
-     "Tracing and decision explainability",
-     "Token cost optimization and budget governance",
-     "Automated evaluation suites and red-team exercises",
-     "Compliance auditing and permission guardrails"
+     "Structured understanding of web content",
+     "Cross-tab task execution",
+     "Privacy and local-model policies",
+     "Extension and developer ecosystems"
     ],
-    "riskTip": "Big platforms may bake these capabilities into their model stacks; startups need to build moats in vertical industries and deep workflows to avoid being absorbed by platform features."
+    "riskTip": "Extremely high user-privacy and data-compliance risk; if incumbents (Chrome, Safari, Edge) move in, they bring built-in traffic advantages — independent products must quickly build moats in vertical user segments."
    },
    {
-    "id": "hot-003",
+    "id": "hot-context-eng",
     "rank": 3,
-    "name": "Browser & Office Workflow Automation Skills",
+    "name": "Context Engineering & Agent Evaluation Tooling",
     "heat": "🔥🔥🔥🔥",
     "heatLevel": 4,
-    "oneLiner": "Letting agents drive browsers and office software directly, taking over high-frequency repetitive tasks such as form-filling, expense claims, and price comparisons.",
-    "whyHot": "Browser-use-type skills are growing 320% week over week, and record-and-replay modes let zero-code users build automations. Use cases map directly to real office pain points, conversion rates to paid plans are high, and natural-language interaction gives these tools a generational edge over legacy RPA giants. Demand from SMEs is unlocking fast.",
+    "oneLiner": "Developer infrastructure for context design, memory management, and automated evaluation of AI applications.",
+    "whyHot": "As model capabilities converge, differences in application performance stem mainly from context design and evaluation systems. With the same model, superior context design can lift success rates from 55% to 88%. The tooling gap is currently pronounced, open-source library star growth ranks among the top, and developer (To D) willingness to pay is strong with short decision chains.",
     "highlights": [
-     "Visual grounding fallbacks for dynamic pages",
-     "Record-and-replay and skill reuse mechanisms",
-     "Depth of integration with enterprise IM and OA systems",
-     "Compliance boundaries around anti-scraping and captcha scenarios"
+     "Memory layering and retrieval strategies",
+     "Automated eval dataset construction",
+     "Joint cost and latency optimization",
+     "Compatibility with mainstream agent frameworks"
     ],
-    "riskTip": "Some websites prohibit automated access, creating terms-of-service and legal risks; workflow changes can break scripts, requiring ongoing maintenance and fault-tolerant design."
+    "riskTip": "The developer-tools market has a limited ceiling, and revenue scale depends on the overall prosperity of AI applications; leading model vendors may build in comparable capabilities, requiring continuous differentiation."
    },
    {
-    "id": "hot-004",
+    "id": "hot-green-compute",
     "rank": 4,
-    "name": "Embodied Industrial Robots",
-    "heat": "🔥🔥🔥🔥",
-    "heatLevel": 4,
-    "oneLiner": "Dual-arm wheeled robots entering 3C manufacturing and warehouse logistics, focused on structured tasks like machine tending, sorting, and palletizing.",
-    "whyHot": "Several companies have shipped over a thousand units, moving the industry from demo stage into ROI validation, with real-world data accumulation forming an iteration flywheel. Manufacturing cost-cutting demand is non-negotiable, customer budgets are clearly defined, and policy support for smart manufacturing keeps intensifying — a commercial loop is taking shape.",
+    "name": "Green Compute & Liquid Cooling (Green AI Infra)",
+    "heat": "🔥🔥🔥",
+    "heatLevel": 3,
+    "oneLiner": "Liquid-cooling solutions, intelligent power scheduling, and modular power supply for AI compute centers — cutting costs while aligning with carbon-reduction goals.",
+    "whyHot": "The expansion of AI training and inference clusters has driven a surge in power and cooling costs; leading liquid-cooling vendors have seen orders grow 300% year-on-year. Multiple regions have added 'green compute' to subsidy catalogs; the business model resembles manufacturing with strong cash-flow certainty, making it one of the few 'picks-and-shovels' segments in the AI boom that reliably turns a profit.",
     "highlights": [
-     "Speed of real-world data accumulation",
-     "Per-unit ROI and payback period",
-     "Standardization of deployment and operations",
-     "Repeat purchases and scaled orders from leading customers"
+     "Immersion and cold-plate liquid-cooling pathways",
+     "AI-driven data-center efficiency scheduling",
+     "Small-form-factor power for edge nodes",
+     "Policy subsidies and carbon-credit revenue"
     ],
-    "riskTip": "Hardware delivery is heavy and gross margins are highly sensitive to supply-chain swings; use-case generality is limited, cross-industry replication is hard, and valuation bubbles warrant caution."
+    "riskTip": "Capital-intensive with long payment cycles and heavy dependence on major customers; the technology path is not yet unified, and a sudden shift in upstream chip power profiles could expose existing solutions to depreciation risk."
    }
   ]
  }

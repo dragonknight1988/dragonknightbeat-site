@@ -1,38 +1,44 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "contents": [
     {
-      "id": "prog-2026-12-12",
-      "date": "2026-12-12",
-      "title": "Rust 中级错误处理：自定义 Error、From 转换与错误链",
-      "summary": "学会用一个自定义错误枚举统一库内错误、用 From + `?` 自动转换、用 source() 输出完整错误链，并了解 anyhow/thiserror 在工程中的分工。",
-      "difficulty": "中级",
-      "concept": "Rust 没有异常机制，错误处理完全靠类型系统表达。初学者通常只用 `unwrap()` 或到处 `map_err(|e| e.to_string())`，一旦进入真实项目就会发现两个问题：一是字符串化的错误丢失了原始类型信息（无法按错误种类做恢复处理），二是调用方无法知道错误的\"根因\"。中级阶段的核心能力，就是设计一个能表达\"错误种类 + 错误链 + 上下文\"的错误类型。\n\n最通用的做法是定义一个 `enum AppError`，把项目里可能出现的错误都收拢进去：IO 错误、解析错误、业务校验失败等。每个变体尽量保留原始错误（例如 `Io(std::io::Error)`），而不是立刻转成 String。接着实现 `Display`（给用户看的可读消息）和 `std::error::Error`（给生态用的标准 trait）。`Error` trait 里最重要的方法是 `source()`，它返回\"被包装的底层错误\"，形成一条链，`anyhow`、`color-eyre`、`tracing` 等库都是靠它把多层原因打印出来的。\n\n真正让代码变清爽的是 `From` 转换配合 `?` 运算符。只要为 `AppError` 实现 `impl From<std::io::Error> for AppError`，那么 `fs::read_to_string(path)?` 就能自动把 `io::Error` 转成 `AppError`，函数体里完全不需要 `map_err`。规则很简单：`?` 会调用 `From::from` 把底层错误转成函数声明的返回错误类型。因此在库代码里，为每个被包装的错误类型实现 `From` 是标准写法。\n\n工程上还要区分\"库\"和\"应用\"两种角色。库（会被别人依赖）应当定义具体的错误 enum，通常用 `thiserror` 的 derive 宏减少样板代码，并让使用者能 `match`；应用（最终二进制）则更关心快速堆叠上下文，用 `anyhow::Result` + `anyhow::Context`（`.context(\"读取配置文件\")`）最合适。二者混用也是常见做法：库返回 `MyError`，应用里用 `?` 直接转成 `anyhow::Error`（`anyhow` 能包装任何 `std::error::Error`）。\n\n还有几条实战经验：一、`Display` 里写\"发生了什么\"，`source()` 里放\"为什么发生\"，不要在 Display 里重复底层消息；二、业务错误（比如\"余额不足\"）不一定是 Error，有时用枚举返回值更清晰，别把所有控制流都塞进 Err；三、在错误变体里携带上下文数据（如 `Invalid { field: String, reason: String }`）比携带纯字符串更好排查；四、`Box<dyn Error + Send + Sync + 'static>` 是快速原型的通用错误类型，但到了中期就该换成自定义 enum，否则上层无法做分类处理。",
+      "id": "prog-2026-12-13",
+      "date": "2026-12-13",
+      "title": "Kotlin Flow 深度实践：冷流/热流模型、背压策略与共享状态架构",
+      "summary": "掌握 Flow 的冷热语义、buffer/conflate 背压丢弃策略，以及用 StateFlow/SharedFlow 设计高性能可测试的共享状态层。",
+      "difficulty": "高级",
+      "concept": "Kotlin Flow 看起来只是\"可挂起的序列\"，但在真实项目里它决定了整个数据层的并发模型。第一个必须吃透的概念是**冷流（Cold Flow）与热流（Hot Flow）的语义差异**：`flow { }` 构建器产生的是冷流，它本质上是一段「协程代码的延迟描述」，只有在 `collect` 时才真正启动生产者协程，且每个收集者都会触发一份独立的生产过程。这一点在做\"一个数据源被多个页面订阅\"时是致命的——你会无意中启动 N 个网络请求 / N 个数据库游标。热流（`StateFlow`、`SharedFlow`、`Channel`）则是\"一直在跑的值源\"，订阅者接入时生产早已开始，多个收集者共享同一份上游。选错冷热模型，往往就是内存泄漏、重复请求、电量异常的根因。\n\n第二个核心是**背压（Backpressure）**：生产快于消费时数据往哪去？Kotlin 的默认策略是「不丢、不缓冲，靠挂起让生产者等待」——生产者被 `suspend` 在 `emit` 上，天然节流，但代价是采样延迟不断累积。在 UI 渲染、传感器上报、埋点上报这类\"旧值没有价值\"的场景里，正确做法是显式声明丢弃策略：`buffer(capacity, onBufferOverflow = DROP_OLDEST / DROP_LATEST)` 或直接用 `conflate()`（等价于容量为 1、丢弃旧值的缓冲区）。`conflate()` 与 `collectLatest { }` 常被混淆：前者丢的是**队列里的旧值**，正在处理的任务不会被打断；后者则会**取消正在执行的处理逻辑**，只处理最后一次，非常适合\"搜索联想\"这种可取消任务。\n\n第三个概念是**变换算子的并发语义**。`map` 是顺序的；`flatMapConcat` 保持顺序但会\"排队\"；`flatMapMerge` 并发展开但乱序；`flatMapLatest` 取消前一个内层流。做实时搜索时必须用 `debounce(300) + flatMapLatest`，否则用户快速输入 5 个字符会并发打出 5 个请求并在乱序返回后覆盖正确结果——这是我在代码评审中见过最多的线上 Bug 之一。\n\n第四，在架构层面，**`StateFlow` 是唯一适合承载 UI 状态的类型**：它必须有初始值、天然 `distinctUntilChanged`、新订阅者立刻拿到当前值（粘性），这正好对应 Android/Compose 的 State 语义。而 `SharedFlow` 适合一次性事件（Toast、导航），需要你显式配置 `replay`（重放给新订阅者的值数量）和 `extraBufferValues`。一个常见的架构反模式是把事件塞进 `StateFlow<Event>`，导致旋转屏幕后 Toast 重复弹出——根因就是把「粘性状态」用在了「一次性事件」上。\n\n最后是工程经验：不要在 Flow 链里随意 `flowOn(Dispatchers.IO)`，它会创建一个 Channel 并切换整条上游的调度器，位置放错会导致昂贵操作被放到主线程；长链路里尽早 `filter` / `map` 减少下游处理量；对热上游永远加 `distinctUntilChanged()` 避免无效重组；测试时用 `Turbine` 做 Flow 的时序断言，比 `runBlocking + toList` 可靠得多。",
       "codeExample": {
-        "language": "Rust",
-        "code": "// 不依赖第三方 crate 的自定义错误类型 + `?` 自动转换 + 错误链演示\nuse std::error::Error;\nuse std::fmt;\nuse std::fs;\nuse std::num::ParseIntError;\n\n/// 应用级错误：把所有可能出错的操作收拢到一个枚举里\n#[derive(Debug)]\nenum AppError {\n    Io(std::io::Error),\n    Parse(ParseIntError),\n    Invalid(String),\n}\n\n/// Display：给用户看的\"发生了什么\"\nimpl fmt::Display for AppError {\n    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {\n        match self {\n            AppError::Io(_) => write!(f, \"IO error\"),\n            AppError::Parse(_) => write!(f, \"parse error\"),\n            AppError::Invalid(msg) => write!(f, \"invalid data: {}\", msg),\n        }\n    }\n}\n\n/// Error：用 source() 暴露被包装的底层错误，形成错误链\nimpl Error for AppError {\n    fn source(&self) -> Option<&(dyn Error + 'static)> {\n        match self {\n            AppError::Io(e) => Some(e),\n            AppError::Parse(e) => Some(e),\n            AppError::Invalid(_) => None,\n        }\n    }\n}\n\n/// 关键：实现 From，让 `?` 能自动转换错误类型\nimpl From<std::io::Error> for AppError {\n    fn from(e: std::io::Error) -> Self {\n        AppError::Io(e)\n    }\n}\n\nimpl From<ParseIntError> for AppError {\n    fn from(e: ParseIntError) -> Self {\n        AppError::Parse(e)\n    }\n}\n\n/// 把文本按行解析并求和；内部的 `?` 无需手动 map_err\nfn parse_sum(text: &str) -> Result<i64, AppError> {\n    let mut total: i64 = 0;\n    for line in text.lines().filter(|l| !l.trim().is_empty()) {\n        let n: i64 = line.trim().parse()?; // ParseIntError --From--> AppError\n        total += n;\n    }\n    if total < 0 {\n        return Err(AppError::Invalid(format!(\"sum should not be negative: {}\", total)));\n    }\n    Ok(total)\n}\n\n/// 读文件再解析；read_to_string 的 io::Error 通过 From 自动转换\nfn read_sum(path: &str) -> Result<i64, AppError> {\n    let text = fs::read_to_string(path)?; // io::Error --From--> AppError\n    parse_sum(&text)\n}\n\n/// 打印完整错误链：最外层错误 -> 一层层根因\nfn report(err: &AppError) {\n    eprintln!(\"error: {}\", err);\n    let mut src = err.source();\n    while let Some(s) = src {\n        eprintln!(\"  caused by: {}\", s);\n        src = s.source();\n    }\n}\n\nfn main() {\n    // 先写一个临时文件，保证示例可以直接运行\n    let path = \"numbers.txt\";\n    let _ = fs::write(path, \"10\\n20\\n12\\n\");\n\n    match read_sum(path) {\n        Ok(v) => println!(\"sum = {}\", v),\n        Err(e) => report(&e),\n    }\n\n    // 文件不存在：展示 io 错误链\n    match read_sum(\"missing.txt\") {\n        Ok(v) => println!(\"sum = {}\", v),\n        Err(e) => report(&e),\n    }\n\n    // 数据非法：展示 parse 错误链\n    match parse_sum(\"1\\nabc\") {\n        Ok(v) => println!(\"sum = {}\", v),\n        Err(e) => report(&e),\n    }\n}",
-        "explanation": "1) `enum AppError` 三个变体分别对应 IO、解析、业务校验三类失败，且 Io/Parse 保留了原始错误类型，方便后续恢复处理。\n2) `impl fmt::Display for AppError` 只描述\"发生了什么\"，不重复底层细节，避免错误链里出现重复信息。\n3) `impl Error for AppError` 的 `source()` 把被包装的错误返回出去，`while let Some(s) = src` 循环就能一层层打印根因。\n4) 两个 `From` 实现是 `?` 自动转换的关键：`line.trim().parse()?` 和 `fs::read_to_string(path)?` 都不需要写 `map_err`。\n5) `parse_sum` 展示了业务错误的抛出方式：直接构造 `AppError::Invalid(...)` 并 `Err` 返回。\n6) `main` 中三段 match 分别演示成功、文件缺失、数据非法三种情况，`report` 统一打印错误链，可直接运行观察输出。"
+        "language": "Kotlin",
+        "code": "import kotlinx.coroutines.*\nimport kotlinx.coroutines.flow.*\n\n// ========== 1. 冷流（Cold Flow）：collect 才执行，且各收集者完全独立 ==========\nfun sensorStream(): Flow<Int> = flow {\n    println(\">> 传感器协程启动\")          // 每个收集者都会各自打印一次\n    for (i in 1..3) {\n        emit(i)                         // 逐个发射采样值\n        delay(50)                       // 模拟硬件采样间隔\n    }\n}\n\n// ========== 2. 背压：慢消费者只关心\"最新值\" ==========\nfun latestSample(): Flow<Int> = sensorStream().conflate()\n\nsuspend fun main() = coroutineScope {\n\n    // A. 两个收集者 => 生产者被启动两次（冷流特性，注意成本！）\n    println(\"== A. 冷流的独立性 ==\")\n    val a = async { sensorStream().toList() }\n    val b = async { sensorStream().toList() }\n    println(\"collector1 = ${a.await()}\")\n    println(\"collector2 = ${b.await()}\")\n\n    // B. 慢消费者：conflate 只保留最新值，输出大概率为 1 和 3（时序相关）\n    println(\"== B. conflate 背压 ==\")\n    latestSample().collect {\n        delay(120)                      // 消费速度 < 生产速度\n        println(\"conflated -> $it\")\n    }\n\n    // C. StateFlow：热流 + 当前值 + 自动去重，适合承载 UI 状态\n    println(\"== C. StateFlow 共享状态 ==\")\n    val uiState = MutableStateFlow(0)\n    val producer = launch {\n        sensorStream().collect { uiState.value = it }\n    }\n    // 订阅者随时接入都拿到最新值；相同值不会重复通知（distinctUntilChanged）\n    val job = launch {\n        uiState.collect { println(\"UI render = $it\") }\n    }\n    delay(200)\n    job.cancel()\n    producer.cancel()\n}\n",
+        "explanation": {
+          "sensorStream()": "用 `flow { }` 构建器定义冷流。`emit` 只能在 `flow { }` 的 lambda 内调用，`delay` 表示真实的挂起点——Flow 会通过挂起机制把背压传递给生产者。",
+          "latestSample()": "`conflate()` 在上游与下游之间插入一个容量为 1、溢出时丢弃旧值的缓冲区。消费不过来时旧采样值被直接丢弃，只保留最新值，避免延迟无限累积。",
+          "A 段": "`async { sensorStream().toList() }` 各自触发一次独立的生产过程，因此 `>> 传感器协程启动` 会打印两次。这正是\"一个 Flow 被多页面订阅导致重复网络请求\"的最小复现。",
+          "B 段": "生产节奏 50ms、消费节奏 120ms。conflate 后，多余的中间值被覆盖，输出大约为 `1` 与 `3`（具体取决于调度时序）。",
+          "C 段": "`MutableStateFlow(0)` 必须有初始值，`uiState.value = it` 更新状态，`collect` 立刻收到当前值后再收增量。因为它是热流，producer 与 UI 收集者共享同一个上游，且相同值会被自动去重。"
+        }
       },
       "keyPoints": [
-        "库代码定义具体的错误 enum 并保留原始错误类型，应用代码可用 anyhow 快速堆叠上下文",
-        "`?` 会调用 `From::from` 把底层错误转换成函数声明的返回错误类型，实现 From 后可省去大量 map_err",
-        "`Error::source()` 用于返回被包装的底层错误，是构建多层错误链的标准方式（Display 不要重复 source 的内容）",
-        "为枚举实现 Display 与 Error 时，推荐用 thiserror 的 derive 宏减少样板代码",
-        "业务校验失败可用 `.context(\"...\")` 或带字段的变体记录上下文，比裸字符串更利于线上排障"
+        "冷流 `flow { }` 在每次 collect 时才执行且互不影响；热流 `StateFlow/SharedFlow` 是常驻值源，多收集者共享同一上游",
+        "背压策略必须显式选择：默认挂起等待、`buffer(DROP_OLDEST)` 丢旧、`conflate()` 保最新、`collectLatest` 取消正在执行的处理",
+        "`StateFlow` 有初始值 + 自动去重 + 粘性，适合 UI 状态；`SharedFlow` 可配 replay/extraBuffer，适合一次性事件",
+        "实时搜索等场景必须使用 `debounce + distinctUntilChanged + flatMapLatest`，否则会并发请求并乱序覆盖结果",
+        "`flowOn()` 会创建 Channel 并切换整条上游的调度器，位置错误会让昂贵计算落到主线程；配合 Turbine 做 Flow 的时序测试"
       ],
       "exercise": {
-        "description": "实现一个迷你配置加载器：定义 `ConfigError` 枚举（Io / Parse / MissingField），包含读取文件、解析 `key=value` 行、校验必填字段 `host` 与 `port` 三个步骤。要求：所有底层错误通过 `From` 自动转换；`ConfigError` 实现 `Display`、`Error`（含 `source()`）；最后在 main 中打印一条包含三层根因的错误链（文件存在 -> 端口值非法 -> 且缺少 host 时也能正确报错）。",
-        "hint": "先定义 `Config { host: String, port: u16 }` 与 `ConfigError` 枚举，为 `std::io::Error` 与 `ParseIntError` 实现 `From`；解析函数返回 `Result<Config, ConfigError>`，逐行 split_once('=')，遇到不认识的 key 可以忽略，遇到缺失字段返回 `MissingField(\"host\")`。用 `?` 串起读文件与解析，最后用 `err.source()` 循环打印错误链。",
+        "description": "实现一个\"实时搜索建议\"数据层：暴露一个 `StateFlow<SearchUiState>`，内部监听用户输入的 `MutableSharedFlow<String>`，要求：1) 输入停止 300ms 后才发起请求；2) 输入变化时取消上一个未完成请求；3) 相同关键字不重复请求；4) 请求期间状态为 Loading，结果为空时显示 Empty。并用 Turbine 或手工断言测试\"快速连续输入只触发最后一次请求\"。",
+        "hint": "把输入流 `debounce(300).distinctUntilChanged().flatMapLatest { query -> flow { emit(Loading); emit(repo.search(query)) } }`，然后 `.onEach { _state.value = it }.launchIn(viewModelScope)`。注意 `flatMapLatest` 会取消内层 flow，这正是取消过期请求的关键；状态容器用 `MutableStateFlow` 保证 UI 总能拿到最新状态。",
         "challenges": [
           {
             "id": "ch-1",
             "type": "fillBlank",
-            "question": "补全 From 实现，使 `?` 能把 io::Error 自动转换为 AppError。",
-            "codeContext": "impl From<std::io::Error> for AppError {\n    fn from(err: std::io::Error) -> Self {\n        AppError::???(err)\n    }\n}",
+            "question": "在慢消费者场景下，若只希望保留最新一次采样值、丢弃积压的旧值，应把下面代码中的空缺替换为哪个操作符？",
+            "codeContext": "sensorStream()\n    .____\n    .collect { render(it) }",
             "segments": [
               {
                 "type": "text",
-                "content": "impl From<std::io::Error> for AppError {\n    fn from(err: std::io::Error) -> Self {\n        AppError::",
+                "content": "sensorStream()\n    .",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -40,56 +46,56 @@
               {
                 "type": "blank",
                 "content": null,
-                "placeholder": "[选择]",
+                "placeholder": "[选择操作符]",
                 "options": [
-                  "Io",
-                  "Parse",
-                  "Invalid",
-                  "from"
+                  "buffer(64)",
+                  "conflate()",
+                  "flatMapConcat()",
+                  "retry(3)"
                 ],
-                "correctAnswer": "Io"
+                "correctAnswer": "conflate()"
               },
               {
                 "type": "text",
-                "content": "(err)\n    }\n}",
+                "content": "\n    .collect { render(it) }",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
               }
             ],
             "options": null,
-            "correctAnswer": "Io",
-            "explanation": "io::Error 被包装在 AppError::Io 变体中，From 的实现就是构造对应变体，这样 `?` 才能完成类型转换。"
+            "correctAnswer": "conflate()",
+            "explanation": "`conflate()` 等价于容量为 1、溢出丢弃旧值的缓冲（`buffer(CONFLATED)` 语义），消费者处理不过来时中间值被覆盖，只保留最新值。`buffer(64)` 只是扩大缓冲、不丢值，会让延迟继续累积；`flatMapConcat` 与背压无关；`retry` 是异常重试。"
           },
           {
             "id": "ch-2",
             "type": "multipleChoice",
-            "question": "在自定义错误类型上实现 std::error::Error 时，应通过哪个方法返回被包装的底层错误，从而形成错误链？",
-            "codeContext": "impl std::error::Error for AppError {\n    fn ???(&self) -> Option<&(dyn std::error::Error + 'static)> {\n        match self {\n            AppError::Io(e) => Some(e),\n            AppError::Parse(e) => Some(e),\n            AppError::Invalid(_) => None,\n        }\n    }\n}",
+            "question": "关于 `StateFlow` 与 `SharedFlow`，下列说法正确的是？",
+            "codeContext": "private val _state = MutableStateFlow(UiState.Idle)\nval state: StateFlow<UiState> = _state.asStateFlow()\n\nprivate val _events = MutableSharedFlow<Event>(extraBufferCapacity = 1)\nval events: SharedFlow<Event> = _events.asSharedFlow()",
             "segments": null,
             "options": [
-              "description()",
-              "source()",
-              "cause()",
-              "backtrace()"
+              "StateFlow 是热流，必须提供初始值，且相同值不会被重复发射",
+              "StateFlow 是冷流，每次 collect 都会重新执行生产者",
+              "SharedFlow 只有设置 replay > 0 才能被多个收集者共享",
+              "StateFlow 会缓存完整历史值，新订阅者可以收到所有历史值"
             ],
-            "correctAnswer": "source()",
-            "explanation": "`source()` 是当前标准库中表达\"底层原因\"的方法；`cause()` 已被废弃，`description()` 已被废弃，`backtrace()` 与错误链无关。anyhow 等库正是靠 source() 打印完整的 caused by 链。"
+            "correctAnswer": "StateFlow 是热流，必须提供初始值，且相同值不会被重复发射",
+            "explanation": "`StateFlow` 是热流，构造时必须给初始值，并内置 `distinctUntilChanged`，新订阅者只拿到**当前值**而非全部历史。`SharedFlow` 本身就是共享热流，`replay` 只决定新订阅者能收到多少个历史值，默认 0 也可被多个收集者共享。把一次性事件放进 StateFlow 是常见反模式，会导致旋转屏幕后事件重放。"
           },
           {
             "id": "ch-3",
             "type": "codePrediction",
-            "question": "这段代码的输出是什么？",
-            "codeContext": "fn main() {\n    let res: Result<i32, String> = \"41\"\n        .parse::<i32>()\n        .map_err(|e| e.to_string())\n        .and_then(|n| {\n            if n > 40 {\n                Ok(n + 1)\n            } else {\n                Err(\"too small\".to_string())\n            }\n        });\n\n    match res {\n        Ok(v) => println!(\"ok: {}\", v),\n        Err(e) => println!(\"err: {}\", e),\n    }\n}",
+            "question": "以下代码最终的输出包含什么？",
+            "codeContext": "fun counter(): Flow<Int> = flow {\n    println(\"start\")\n    emit(1)\n    emit(2)\n}\n\nsuspend fun main() = coroutineScope {\n    val f = counter()\n    launch { f.collect { println(\"A$it\") } }\n    launch { f.collect { println(\"B$it\") } }\n}",
             "segments": null,
             "options": [
-              "ok: 42",
-              "ok: 41",
-              "err: too small",
-              "编译错误：类型不匹配"
+              "\"start\" 打印 1 次，A1 A2 B1 B2 共享同一次生产",
+              "\"start\" 打印 2 次，A 与 B 各自独立收到 1 和 2",
+              "\"start\" 打印 2 次，但只有先 collect 的一方能收到值",
+              "编译错误：冷流不能被 collect 两次"
             ],
-            "correctAnswer": "ok: 42",
-            "explanation": "`\"41\".parse::<i32>()` 得到 Ok(41)，`map_err` 不生效；`and_then` 中 41 > 40 成立，返回 Ok(41 + 1) = Ok(42)，因此打印 `ok: 42`。注意 `and_then` 的闭包必须返回与外层相同错误类型（这里是 String），否则会类型不匹配。"
+            "correctAnswer": "\"start\" 打印 2 次，A 与 B 各自独立收到 1 和 2",
+            "explanation": "`flow { }` 产生的是冷流，`f` 只是一段\"待执行的生产者描述\"。每次 `collect` 都会启动一份全新的生产过程，因此 `start` 打印两次，A、B 都完整收到 1、2，互不影响。若想共享同一份上游，应改用 `SharedFlow`/`StateFlow` 或 `shareIn(viewModelScope, SharingStarted.WhileSubscribed())`。"
           }
         ]
       }

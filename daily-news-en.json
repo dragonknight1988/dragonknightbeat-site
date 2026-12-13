@@ -1,263 +1,267 @@
 {
- "date": "2026-12-12",
- "weekday": "Saturday",
- "overview": "The Central Economic Work Conference set the policy direction for next year's economic push, capital markets received policy backing, and overseas semiconductor stocks led a strong rally.",
+ "date": "2026-12-13",
+ "weekday": "Sunday",
+ "overview": "The G20 Summit and China's macro policy guidance converge in the same period, with fiscal stimulus, consumption expansion and industrial expansion overseas emerging as the key themes for the year-end close.",
  "trendingTopics": [
-  "Fiscal policy",
-  "Capital market stability",
-  "Humanoid robots",
-  "Semiconductor rally",
-  "Consumer rights",
-  "Cold wave weather",
-  "Middle East situation"
+  "G20 Summit",
+  "fiscal policy",
+  "ultra-long-term special treasury bonds",
+  "consumer product quality",
+  "winter tourism consumption",
+  "power battery expansion overseas",
+  "quantum communication",
+  "food security"
  ],
  "sections": [
   {
    "id": "domestic",
-   "title": "China Politics",
+   "title": "Domestic Politics",
    "icon": "🇨🇳",
    "articles": [
     {
      "id": "news-001",
-     "title": "Central Economic Work Conference Sets Tone for 2027 Economic Agenda",
-     "summary": "The Central Economic Work Conference has laid out priorities for 2027 economic work, stressing stronger confidence and improved expectations.",
-     "detail": "Multiple media outlets have offered interpretations of how the economy will be steered in 2027 under the Central Economic Work Conference. Reports say the country is at a critical stage of transformational development, and the meeting called for addressing several major issues. The conference also emphasized boosting confidence and improving expectations.",
-     "impact": "Sets the tone for next year's macroeconomic policy, stabilizing market and social expectations and channeling efforts toward development.",
-     "importance": "hot",
+     "title": "Xinhua Commentary: Stepping Up the \"Four Stabilizations\" to Strengthen High-Quality Growth",
+     "summary": "A Xinhua commentary calls for intensified implementation of the \"Four Stabilizations\" requirements to further shore up the foundation and substance of high-quality development.",
+     "detail": "Xinhua published a commentary elaborating on stepping up the \"Four Stabilizations,\" stressing that stabilizing relevant work will give high-quality development greater value. The article sets the focus for current economic work.",
+     "impact": "Sets the tone for the next phase of policy direction, helping to stabilize market expectations and build consensus on development.",
+     "importance": "important",
      "tags": [
-      "Macroeconomy",
-      "Policy Direction",
-      "Domestic Demand"
+      "Macro Policy",
+      "High-Quality Development",
+      "Economic Work"
      ]
     },
     {
      "id": "news-002",
-     "title": "Three Key Points That Matter to You",
-     "summary": "Media outlets break down three key takeaways from the Central Economic Work Conference that directly affect everyday people.",
-     "detail": "Several financial programs ran features titled \"Three Key Points That Matter to You,\" interpreting signals from the Central Economic Work Conference. Reports also analyzed \"where next year's money will flow,\" mapping shifts in capital allocation.",
-     "impact": "Helps the public understand how macro policy links to personal income, consumption, and investment.",
+     "title": "\"Livelihood Buzzwords\" Center on Jobs, Pensions and Births",
+     "summary": "A report reviews livelihood buzzwords such as employment, pensions and childbirth, with related policy moves closely tied to everyday life.",
+     "detail": "The article focuses on hot-button livelihood topics including employment, pensions and childbirth, outlining key policy priorities. These issues directly affect residents' vital interests and are a focal point of public concern.",
+     "impact": "A concentrated rollout of livelihood policy direction helps stabilize household expectations and boost consumer confidence.",
      "importance": "important",
      "tags": [
-      "Policy Analysis",
-      "Livelihood Economy",
-      "Personal Finance"
+      "Livelihood Security",
+      "Employment Policy",
+      "Population Development"
      ]
     },
     {
      "id": "news-003",
-     "title": "After the Harvest, Income Must Grow: Two Major Issues for Farmers",
-     "summary": "Reports focus on how to boost farmers' incomes after a bumper harvest, highlighting two issues closely tied to rural communities.",
-     "detail": "Related coverage stresses that \"after the harvest, income growth matters even more,\" pointing to two major issues closely connected to farmers. Attention is also drawn to the strong results delivered by the country's \"great granary.\"",
-     "impact": "Points to the link between stable grain output and higher farmer incomes, touching on rural revitalization and expanded domestic demand.",
+     "title": "China Rolls Out a Wave of Breakthrough Results This Week",
+     "summary": "China achieved a series of firsts across multiple fields this week, with hard-hitting sci-tech results continuing to roll out.",
+     "detail": "The report reviews a number of landmark results China achieved this week, covering multiple breakthroughs at the level of \"first ever, first vessel, first time.\" The dense stream of releases highlights ongoing progress in innovation and industrial upgrading.",
+     "impact": "The rapid delivery of landmark results will boost confidence in sci-tech self-reliance and drive upgrades along related industrial chains.",
      "importance": "important",
      "tags": [
-      "Rural Issues",
-      "Food Security",
-      "Farmer Income"
+      "Sci-Tech Innovation",
+      "High-End Manufacturing",
+      "Industrial Upgrading"
      ]
     },
     {
      "id": "news-004",
-     "title": "Officials Issue Statement on Sudden Death of Student at School in Yanshan, Yunnan",
-     "summary": "Authorities have issued a statement regarding the sudden death of a middle school student on campus in Yanshan, Yunnan.",
-     "detail": "A middle school student died suddenly on campus in Yanshan, Yunnan, prompting an official statement in response to public concern.",
-     "impact": "Raises questions over campus safety management and the protection of minors; follow-up handling of the case is being watched closely.",
+     "title": "Three Perspectives on the 1.44 Trillion Jin Grain Harvest",
+     "summary": "A report interprets the national grain output of 1.44 trillion jin from three perspectives, reinforcing the fundamentals of agriculture, rural areas and farmers.",
+     "detail": "The article reads the significance of grain output reaching 1.44 trillion jin from three perspectives, arguing that shoring up the fundamentals of agriculture, rural areas and farmers strengthens confidence and momentum for development. Stable grain production and supply provide solid support for the broader economy.",
+     "impact": "A bumper grain harvest lays the groundwork for stable prices and expectations, underpinning the economy's continued recovery.",
      "importance": "important",
      "tags": [
-      "Campus Safety",
-      "Protection of Minors"
+      "Food Security",
+      "Agricultural Development",
+      "Rural Revitalization"
      ]
     },
     {
      "id": "news-005",
-     "title": "Claim of \"No Cap on Parking Fees in Urumqi, Xinjiang\" Is False",
-     "summary": "A joint internet rumor-refutation platform responded that the claim of \"no cap on parking fees in Urumqi, Xinjiang\" is untrue.",
-     "detail": "The joint internet rumor-refutation platform addressed rumors that parking fees in Urumqi, Xinjiang are uncapped, saying the claim is false.",
-     "impact": "Swiftly clarifies a livelihood-related rumor, helping maintain order in parking charges and a healthy public discussion environment.",
+     "title": "Hubei Activates Level IV Emergency Response for Low Temperatures, Rain, Snow and Ice",
+     "summary": "In response to widespread rain and snow, Hubei has activated a Level IV emergency response for low-temperature, rain, snow and ice disasters, prioritizing safety and supply.",
+     "detail": "Hubei's flood control and disaster reduction offices activated a Level IV emergency response for low-temperature, rain, snow and ice disasters at 4 p.m. on the 12th. Local authorities are carrying out prevention and response work with a focus on ensuring safety.",
+     "impact": "Preparedness against extreme weather is being stepped up in parallel, reminding regions to ready transport, energy and livelihood support.",
      "importance": "normal",
      "tags": [
-      "Online Fact-Check",
-      "Public Services"
+      "Disaster Prevention and Mitigation",
+      "Emergency Response",
+      "Winter Supply"
      ]
     }
    ]
   },
   {
    "id": "international",
-   "title": "World Politics",
+   "title": "World & Politics",
    "icon": "🌍",
    "articles": [
     {
      "id": "news-006",
-     "title": "Xi Offers Prescriptions for Global Economic Governance",
-     "summary": "President Xi Jinping has set out a direction for improving global economic governance, offering prescriptions for the system.",
-     "detail": "Coverage focuses on Xi's prescriptions for global economic governance, outlining proposals to strengthen governance amid global economic shifts.",
-     "impact": "Helps build consensus on global governance and adds certainty to multilateral cooperation.",
+     "title": "G20 Summit Kicks Off, China's Voice Spotlights Development",
+     "summary": "As the G20 Summit convenes, China's proposals and positions draw broad international attention, with development at the focus.",
+     "detail": "Coverage highlights China's voice during 'G20 time,' stressing that China's proposals center on development and cooperation. A prior analysis article used the metaphor of a bridge to explain the G20's connectivity significance. International observers are watching China's role in injecting stability into global development.",
+     "impact": "China's positions at multilateral forums could provide greater certainty for global economic governance and cooperation.",
      "importance": "hot",
-     "tags": [
-      "Global Economic Governance",
-      "Multilateral Cooperation",
-      "International Economy"
-     ]
-    },
-    {
-     "id": "news-007",
-     "title": "Trump on China's Attendance at the G20 Summit",
-     "summary": "Former President Trump commented on China's participation in the upcoming G20 summit.",
-     "detail": "Amid preparations for the G20 summit, Trump's remarks on China's attendance have drawn attention.",
-     "impact": "Interactions among major economies shape the global multilateral agenda and market expectations.",
-     "importance": "important",
      "tags": [
       "Global Economic Governance",
       "International Cooperation"
      ]
     },
     {
+     "id": "news-007",
+     "title": "Explosion at Serbian Arms Factory Injures Staff of Chinese-Invested Firms",
+     "summary": "An explosion at a Serbian arms factory left a large number of people injured, including more than 20 Chinese employees at two nearby Chinese-invested enterprises.",
+     "detail": "On local time October 12, Serbia's caretaker government reported that an explosion at a military factory in the Belgrade suburbs had left 1,772 people injured. China's embassy to Serbia confirmed that more than 20 Chinese employees at the two affected Chinese-invested firms were injured, with no fatalities. Russia said it was prepared to provide necessary assistance to Serbia.",
+     "impact": "The safety of Chinese personnel at overseas firms is under scrutiny, raising demand for overseas risk prevention and consular protection.",
+     "importance": "hot",
+     "tags": [
+      "Overseas Safety",
+      "Workplace Safety"
+     ]
+    },
+    {
      "id": "news-008",
-     "title": "Demonstrating Major-Country Responsibility in Upholding WTO Rules",
-     "summary": "Reports set out positions and actions on demonstrating major-country responsibility in maintaining and developing WTO rules.",
-     "detail": "Related articles stress upholding and developing WTO rules, reflecting major-country responsibility through concrete action.",
-     "impact": "Helps stabilize the multilateral trading system and provides institutional certainty for global trade.",
+     "title": "Russian Forces Strike Ukrainian Transport and Energy Infrastructure",
+     "summary": "The Russian Defense Ministry reported that the military hit Ukrainian transport and energy facilities and sea vessels with drones, striking its targets.",
+     "detail": "Russia's Defense Ministry announced on October 12 that its forces used drones overnight to strike Ukrainian transport and energy facilities and sea vessels used by the Ukrainian military, hitting multiple targets. The conflict continues.",
+     "impact": "Damage to energy and transport infrastructure could continue to disrupt regional supply chains and energy markets.",
      "importance": "important",
      "tags": [
-      "Multilateral Trading System",
-      "International Trade",
-      "Global Governance"
+      "Geopolitical Conflict",
+      "Energy Infrastructure",
+      "Defense Updates"
      ]
     },
     {
      "id": "news-009",
-     "title": "Israel's New Government Holds First Cabinet Meeting",
-     "summary": "Israel's new prime minister convened the first cabinet meeting of the 38th government, saying the new administration takes office during a period of tension.",
-     "detail": "Israel's new government held its first cabinet meeting, with newly appointed Prime Minister Eisenkot saying the government took office in a 'very tense' period.",
-     "impact": "The region's trajectory is closely tied to the new government's policy direction, with implications for the Middle East security landscape.",
-     "importance": "important",
+     "title": "Drone Attack Hits Yemeni Coast Guard Headquarters",
+     "summary": "A drone attack on the coast guard headquarters in Aden, Yemen, killed four people and left two missing.",
+     "detail": "According to local government authorities, the Yemeni coast guard headquarters in Aden was hit in a drone attack, killing four people and leaving two others missing. Further details are still being confirmed.",
+     "impact": "Regional security remains volatile, and shipping and security risks in the Red Sea corridor warrant attention.",
+     "importance": "normal",
      "tags": [
-      "Middle East Situation",
-      "Regional Security"
+      "Regional Security",
+      "Red Sea Situation",
+      "Defense Updates"
      ]
     },
     {
      "id": "news-010",
-     "title": "US Continues Iran Blockade as 170 Commercial Ships Rerouted",
-     "summary": "US Central Command says it is continuing to strictly enforce the blockade of Iran and has directed 170 commercial vessels to change course.",
-     "detail": "US Central Command forces continue to strictly enforce the blockade of Iran, having directed 170 commercial ships to reroute by December 11 to ensure compliance.",
-     "impact": "An escalating blockade disrupts international shipping and energy supply, pushing up geopolitical risk premiums.",
-     "importance": "hot",
+     "title": "Belgian King Accepts Prime Minister's Resignation",
+     "summary": "Belgian King Philippe accepted the resignation of Prime Minister De Wever after the PM stepped down following failed budget negotiations.",
+     "detail": "The Belgian royal palace issued a statement on October 12 saying King Philippe decided to accept the resignation of Prime Minister Bart De Wever. The prime minister submitted his resignation after budget talks collapsed, and the king accepted it.",
+     "impact": "The political change may affect the country's budget and economic policy agenda, raising political and economic uncertainty in Europe.",
+     "importance": "normal",
      "tags": [
-      "Middle East Situation",
-      "International Shipping"
+      "European Politics",
+      "Fiscal Budget",
+      "Multi-Country Governance"
      ]
     }
    ]
   },
   {
    "id": "finance",
-   "title": "Finance Updates",
+   "title": "Finance",
    "icon": "📈",
    "articles": [
     {
      "id": "news-011",
-     "title": "How to Read Next Year's Fiscal Policy Direction: Key Changes to Watch",
-     "summary": "An analysis of next year's fiscal policy direction, highlighting several key changes to watch.",
-     "detail": "Multiple reports focus on \"how to understand next year's fiscal policy direction,\" outlining key changes. Coverage emphasizes that the country is at a critical stage of economic transformation and must handle major issues carefully.",
-     "impact": "Shifts in fiscal policy direction will directly affect funding for infrastructure, livelihoods and consumption.",
+     "title": "Finance Ministry: Ultra-Long-Term Special Treasury Bonds to Be Issued Next Year",
+     "summary": "The Ministry of Finance confirmed it will issue ultra-long-term special treasury bonds next year to support major national projects and equipment renewal initiatives.",
+     "detail": "The Ministry of Finance said on the 12th that it will implement a more proactive and effective fiscal policy next year, maintaining an appropriate fiscal deficit, debt scale and level of fiscal spending. It will also issue ultra-long-term special treasury bonds, with priority support for major national projects and equipment renewal programs.",
+     "impact": "The ultra-long-term special bonds will provide long-term funding for major infrastructure projects and equipment upgrades, driving effective investment.",
      "importance": "hot",
      "tags": [
       "Fiscal Policy",
-      "Macroeconomy",
-      "Policy Analysis"
+      "Special Treasury Bonds",
+      "Domestic Demand"
      ]
     },
     {
      "id": "news-012",
-     "title": "PBOC Vows to Safeguard Stable Operation of Stocks and Other Markets",
-     "summary": "The central bank pledged to firmly maintain stable operations in the stock market and beyond.",
-     "detail": "The People's Bank of China said it will firmly support the stable functioning of stock and other markets, sending a signal of steadying expectations to the market.",
-     "impact": "Helps stabilize capital market sentiment and improve investor risk appetite.",
+     "title": "Finance Ministry Sets Tone: Livelihood Support, Consumption Boost, Sustained Momentum",
+     "summary": "The Ministry of Finance said it will pursue a more proactive and effective fiscal policy with greater focus on improving livelihoods, boosting consumption and sustaining growth momentum.",
+     "detail": "The Ministry of Finance issued fresh remarks on fiscal policy and other hot-button issues, emphasizing the maintenance of an appropriate fiscal deficit, debt scale and fiscal spending intensity. The policy orientation places greater emphasis on livelihood support, consumption promotion and sustained momentum, while international observers are also paying attention to the policy's stabilizing role for global development.",
+     "impact": "A shift in fiscal spending toward livelihoods and consumption is expected to lift household spending appetite and brighten related sectors.",
      "importance": "hot",
      "tags": [
-      "Monetary Policy",
-      "Capital Markets",
-      "Financial Stability"
+      "Fiscal Policy",
+      "Consumption Promotion",
+      "Livelihood Economy"
      ]
     },
     {
      "id": "news-013",
-     "title": "China's CSRC Hits Hard with 110 Million Yuan Fine",
-     "summary": "China's securities regulator issued 110 million yuan in fines, stepping up capital market enforcement.",
-     "detail": "The China Securities Regulatory Commission handed down 110 million yuan in penalties, using forceful enforcement to uphold market order.",
-     "impact": "Signals a stricter regulatory stance, raises the cost of violations and protects investor rights.",
+     "title": "Outlook for Brokerage Sector in 2026: Light-Asset Model Accelerates Stratification",
+     "summary": "Institutions forecasting the brokerage sector's 2026 results see the light-asset model gaining pace, with a clear trend of industry stratification.",
+     "detail": "Analysts say light-asset businesses at brokerages are expanding rapidly and the industry is stratifying faster, with institutions issuing forecasts for 2026 net profit growth. Structural differences in profit growth will become a key variable driving divergence among brokerages.",
+     "impact": "Heightening industry divergence will favor leading firms with balanced business structures and stronger resilience to cycles.",
      "importance": "important",
      "tags": [
-      "Securities Regulation",
+      "Securities Industry",
       "Capital Markets",
-      "Financial Rule of Law"
+      "Financial Regulation"
      ]
     },
     {
      "id": "news-014",
-     "title": "China, the \"Super Buyer,\" Is Placing Bigger Orders",
-     "summary": "Reports say China, acting as a \"super buyer,\" is ramping up its purchases.",
-     "detail": "Coverage notes that China is increasing orders, drawing market attention to its role as a \"super buyer.\"",
-     "impact": "Step-up purchasing is expected to drive demand across related supply chains and shift trade flows.",
+     "title": "New Tea Drinks Hit by 'Viral Blockbuster Anxiety'",
+     "summary": "The 'apple candy' trend topped search charts as new tea beverage brands collectively face anxiety over reliance on viral hits and mounting innovation pressure.",
+     "detail": "Topics related to 'apple candy' trended on search charts, sparking debate over the viral-blockbuster-driven model in the new tea beverage industry. Reports indicate brands are widely gripped by anxiety over viral hits, with pressure on product iteration and traffic acquisition continuing to intensify.",
+     "impact": "Tea beverage brands lacking sustained innovation capability face the risk of plateauing traffic dividends and intensifying homogeneous competition.",
      "importance": "important",
      "tags": [
-      "Foreign Trade",
-      "International Trade",
-      "Market Demand"
+      "New Tea Beverages",
+      "Consumer Trends",
+      "Brand Marketing"
      ]
     },
     {
      "id": "news-015",
-     "title": "Where Will Next Year's Money Flow?",
-     "summary": "Financial analysis examines next year's capital flows and where the money is headed.",
-     "detail": "A report titled \"Where Will Next Year's Money Flow\" analyzes possible directions for capital allocation, echoing the priorities set at the Central Economic Work Conference.",
-     "impact": "Assessing capital flows helps identify opportunities across stocks, bonds and real-economy investment.",
-     "importance": "important",
+     "title": "'Prize Invoices + Ticket Receipt Linkage' Fuels Consumption Cycle",
+     "summary": "Multiple regions are rolling out prize-invoice and ticket-receipt linkage policies in quick succession, using fiscal funds to spur a sustained consumption cycle.",
+     "detail": "'Prize invoices + ticket receipt linkage' has been implemented densely across multiple regions, using fiscal funds as a lever to drive circulation through the consumption chain. The approach is seen as an experiment in unlocking large-scale consumption with small investments.",
+     "impact": "This innovative use of fiscal funds to guide consumption is expected to be rolled out more broadly and unlock consumer potential.",
+     "importance": "normal",
      "tags": [
-      "Asset Allocation",
-      "Investment",
-      "Capital Flows"
+      "Consumption Promotion",
+      "Fiscal and Tax Policy",
+      "Consumption Scenarios"
      ]
     },
     {
      "id": "news-016",
-     "title": "315 Exposé Questions Tinghua Liquor's Anti-Tumor Claims",
-     "summary": "A 315 consumer-rights exposé raised doubts about Tinghua liquor's claims of anti-tumor and immunity-boosting effects.",
-     "detail": "The 315 exposé targeted Tinghua liquor, questioning claims including anti-tumor and immunity-enhancing benefits.",
-     "impact": "Pushes for compliance in liquor marketing and warns against false health-claim advertising.",
-     "importance": "normal",
+     "title": "National Subsidy Policies 'Still in Place but Changed'",
+     "summary": "Trade-in and other national subsidy programs continue, but subsidy methods and rules have been adjusted.",
+     "detail": "Reports focus on the latest changes to national subsidy policies, noting that subsidies are still being implemented but their specific forms and rules have been adjusted. Both consumers and companies need to pay attention to the new application and enforcement standards.",
+     "impact": "Changes to subsidy rules will affect the pace of replacement purchases in home appliances, automobiles and other categories, requiring companies to adapt quickly.",
+     "importance": "important",
      "tags": [
-      "Consumer Rights",
-      "Baijiu Industry",
-      "Advertising Compliance"
+      "Trade-In Program",
+      "Consumption Subsidies",
+      "Policy Implementation"
      ]
     },
     {
      "id": "news-017",
-     "title": "What Underpins China's Economic \"Stability\"?",
-     "summary": "An analysis of where China's economic stability comes from amid the interplay of \"disorder\" and \"governance.\"",
-     "detail": "Drawing a contrast between \"disorder\" and \"governance,\" the report examines the sources of China's economic stability and notes that the country is at a critical stage of transformation.",
-     "impact": "Helps explain the resilience of China's economy, bolstering confidence in long-term investment and consumption.",
-     "importance": "important",
+     "title": "Winter Travel Heats Up as Airfares Fall to 10% of Face Value",
+     "summary": "The boom in ice-and-snow tourism is driving booking growth, with some routes seeing 'higher volumes, lower prices' and airfares as low as 10% off.",
+     "detail": "The civil aviation market entered its traditional off-season in December, yet ice-and-snow tourism is heating up, with popular routes showing a trend of rising volumes and falling prices. Bookings have doubled in many regions, airfares have dropped to as low as 10% of full price, and snow-chasing routes are drawing strong interest.",
+     "impact": "The ice-and-snow economy is driving off-season travel spending, benefiting aviation, tourism, hotels and destination travel industry chains.",
+     "importance": "normal",
      "tags": [
-      "Macroeconomy",
-      "Economic Transformation",
-      "Economic Resilience"
+      "Winter Tourism",
+      "Ice-and-Snow Economy",
+      "Civil Aviation"
      ]
     },
     {
      "id": "news-018",
-     "title": "9.9-Yuan Viral Toys Become a \"Money Shredder\" for Workers",
-     "summary": "A 9.9-yuan viral toy has gone viral, jokingly dubbed a \"money shredder\" for working people.",
-     "detail": "Low-priced viral toys at 9.9 yuan are attracting large numbers of young consumers, earning the nickname \"money shredder\" for working people.",
-     "impact": "Reflects the popularity of budget collectible-toy spending and shifting consumption habits among the young.",
+     "title": "Market Asks: What Is SF Express's Real Problem?",
+     "summary": "Public discussion is focusing on the real issues facing SF Express's development, sparking debate over the competitive landscape of the express delivery and logistics industry.",
+     "detail": "The market is analyzing and debating SF Express's 'real problems' amid questions about its operations and competitive position. The discussion reflects the ongoing tussle in the express delivery and logistics industry over pricing, service quality and growth models.",
+     "impact": "Strategic choices by leading express delivery companies will shape the industry's competitive ecosystem and profit levels.",
      "importance": "normal",
      "tags": [
-      "Collectible Toy Spending",
-      "Consumption Trends",
-      "Youth Consumption"
+      "Express Delivery and Logistics",
+      "Corporate Operations",
+      "Industry Competition"
      ]
     }
    ]
@@ -269,211 +273,197 @@
    "articles": [
     {
      "id": "news-019",
-     "title": "Wall Street's Three Major Indices Close Higher",
-     "summary": "The S&P 500 rose 1.01%, the Dow gained 0.63%, and the Nasdaq climbed 1.59%.",
-     "detail": "The S&P 500 rose 1.01% to close at 7,117.980 points, the Dow added 0.63% to 49,460.480 points, and the Nasdaq advanced 1.59% to 23,704.941 points.",
-     "impact": "A stronger US stock market could lift global risk appetite and support sentiment toward growth stocks.",
+     "title": "Bank of America: Four Bear-Market Warning Indicators Now Flashing Red",
+     "summary": "Bank of America says four of its ten bear-market warning indicators have turned red, with risk signals mounting.",
+     "detail": "Bank of America's monitoring shows that four of ten bear-market warning indicators have been triggered. The signal is typically interpreted by markets as a cautionary flag for US equities and global risk assets.",
+     "impact": "Overseas risk appetite may be suppressed; investors should watch for rising volatility and rebalancing of asset allocations.",
      "importance": "hot",
      "tags": [
-      "US Stocks",
-      "Overseas Capital Markets",
-      "Global Equities"
+      "Overseas Markets",
+      "Risk Warning",
+      "Asset Allocation"
      ]
     },
     {
      "id": "news-020",
-     "title": "Philadelphia Semiconductor Index Surges 4%",
-     "summary": "The Philadelphia Semiconductor Index rose 4% intraday, with chip stocks broadly advancing.",
-     "detail": "The Philadelphia Semiconductor Index gained 4.00% intraday to 9,146.78 points; Broadcom rose 7.25%, Micron climbed 7.33%, and Intel advanced 2.58%.",
-     "impact": "The semiconductor sector's leading gains reflect rising expectations for computing power demand, benefiting the global chip supply chain.",
-     "importance": "hot",
+     "title": "India Allows Duty-Free Raw Sugar Imports With No Quantity Caps",
+     "summary": "The Indian government permits duty-free raw sugar imports with no quantity limits; importers must obtain registration certificates.",
+     "detail": "The Indian government issued an order allowing duty-free raw sugar imports with no quantity restrictions, valid through July 31, 2027. Importers are also required to secure registration certificates for duty-free raw sugar imports.",
+     "impact": "Global sugar supply expectations improve, potentially pressuring international sugar prices and domestic sugar producers' earnings.",
+     "importance": "important",
      "tags": [
-      "Semiconductors",
-      "US Stocks",
-      "Chip Industry"
+      "Commodities",
+      "Agricultural Trade",
+      "Global Sugar Market"
      ]
     },
     {
      "id": "news-021",
-     "title": "European Equities Close Lower, Post Weekly Losses",
-     "summary": "Germany's DAX 30 fell 1.5%, while Europe's STOXX 600 dropped 0.88%.",
-     "detail": "Germany's DAX 30 fell a preliminary 1.5% to 25,220.23 points, down about 2.6% for the week; Europe's STOXX 600 slipped 0.88%, falling roughly 2.2% over the week; Italy's benchmark index lost 1.32%.",
-     "impact": "Weakness in European equities signals cautious sentiment in the region, diverging from US markets.",
-     "importance": "important",
+     "title": "ADNOC Sets January Murban Crude Price",
+     "summary": "Abu Dhabi National Oil Company prices January Murban crude at a $3 per barrel premium to Dubai crude.",
+     "detail": "Abu Dhabi National Oil Company announced its pricing, setting January Murban crude at a $3 per barrel premium to Dubai crude. The pricing serves as a key benchmark for Middle East crude markets.",
+     "impact": "Middle East crude premiums affect Asian buyers' procurement costs and serve as a leading indicator for oil price trends.",
+     "importance": "normal",
      "tags": [
-      "European Equities",
-      "Overseas Capital Markets",
-      "Global Equities"
+      "International Energy",
+      "Crude Pricing",
+      "Commodities"
      ]
     },
     {
      "id": "news-022",
-     "title": "Netflix Wins World Cup Broadcast Rights, Deal Valued Near $4 Billion",
-     "summary": "Netflix has secured FIFA World Cup broadcast rights, with the deal valued at $3.75 billion to $4 billion.",
-     "detail": "Netflix won FIFA World Cup broadcast rights in a deal valued between $3.75 billion and $4 billion, outbidding the nearest rival by $700 million.",
-     "impact": "The streaming giant's push into sports rights could reshape the landscape of event broadcasting and advertising markets.",
+     "title": "US Says Trade Deal With India Could Be Announced at G20",
+     "summary": "A senior US official says a trade agreement with India is likely to be announced at the G20 summit.",
+     "detail": "A senior US government official said a trade agreement with India is very likely to be announced at the G20 summit. The official also indicated that no announcement may be made on trade deals with Canada and Mexico.",
+     "impact": "Progress on major economies' trade arrangements will continue to shape global supply chains and tariff expectations.",
      "importance": "important",
      "tags": [
-      "Streaming",
-      "Sports Industry",
-      "Rights Deals"
+      "International Trade",
+      "Tariff Policy",
+      "Trade Negotiations"
      ]
     },
     {
      "id": "news-023",
-     "title": "Traders Nearly Price Out Aggressive Fed Rate Hike Bets",
-     "summary": "Traders have largely scrapped bets on more than two Fed rate hikes in 2027.",
-     "detail": "Traders have largely abandoned bets on the Federal Reserve raising rates more than twice in 2027, with rate expectations cooling notably.",
-     "impact": "Cooling rate-hike expectations could ease global liquidity pressures and support risk assets.",
+     "title": "White House: G20 to Discuss AI and Energy Production",
+     "summary": "The White House says G20 leaders will discuss AI applications while calling for clear commitments to boost energy production.",
+     "detail": "The White House said the US will discuss artificial intelligence applications with world leaders at the G20 summit and is calling on all parties to make explicit commitments to increase energy production. It will also host discussions on economic growth and deregulation.",
+     "impact": "AI and energy have become focal points of multilateral agenda; related industrial policy directions will influence global capital expenditure.",
      "importance": "important",
      "tags": [
-      "Federal Reserve",
-      "Monetary Policy",
-      "Global Liquidity"
-     ]
-    },
-    {
-     "id": "news-024",
-     "title": "JPMorgan Cuts SK Hynix Price Target",
-     "summary": "JPMorgan lowered its price target for SK Hynix from $260 to $175.",
-     "detail": "JPMorgan cut its price target on SK Hynix from $260 to $175.",
-     "impact": "The foreign investment bank's valuation adjustment for the memory chip giant could weigh on semiconductor sector sentiment.",
-     "importance": "normal",
-     "tags": [
-      "Semiconductors",
-      "Memory Chips",
-      "Analyst Ratings"
+      "Artificial Intelligence",
+      "International Energy",
+      "Economic Governance"
      ]
     }
    ]
   },
   {
    "id": "tech",
-   "title": "Tech Frontier",
+   "title": "Technology Frontiers",
    "icon": "💡",
    "articles": [
     {
-     "id": "news-025",
-     "title": "Video of Chinese Humanoid Robot Towing a Car Goes Viral",
-     "summary": "A video of a Chinese humanoid robot pulling a car has gone viral online.",
-     "detail": "A viral video shows a Chinese humanoid robot towing a car, showcasing the machine's strength and engineering capabilities.",
-     "impact": "Boosts attention to the humanoid robot industry and drives expectations for investment and deployment across the related supply chain.",
-     "importance": "hot",
+     "id": "news-024",
+     "title": "China Telecom: Quantum Communication Users Reach 9 Million",
+     "summary": "China Telecom says its quantum communication user base has reached 9 million, and it will accelerate the rollout of \"quantum plus\" applications.",
+     "detail": "At the 2026 Quantum Technology and Industry Conference, China Telecom outlined its progress in the quantum sector, reporting a quantum communication user base of 9 million. The company said it will accelerate the deployment and adoption of integrated \"quantum plus\" applications.",
+     "impact": "The scaling up of commercial quantum communication is gathering pace, which could drive expansion in related equipment and security services markets.",
+     "importance": "important",
      "tags": [
-      "Humanoid Robots",
-      "Smart Manufacturing",
-      "Robotics Industry"
+      "Quantum Technology",
+      "Telecom Industry",
+      "Information Security"
+     ]
+    },
+    {
+     "id": "news-025",
+     "title": "Power Battery Supply Chain Accelerates Global Expansion",
+     "summary": "With exports surpassing the 10-million-vehicle mark, power batteries are carrying the entire supply chain into global markets.",
+     "detail": "The report examines the industrial logic behind power battery exports, noting that large-scale vehicle exports are driving batteries and the upstream and downstream supply chain to go overseas as a whole. Coordinated supply chain expansion has become a defining feature of the globalization of the new energy vehicle industry.",
+     "impact": "A supply chain moving overseas as a whole will strengthen the bargaining power and resilience of domestic new energy supply chains.",
+     "importance": "important",
+     "tags": [
+      "Power Batteries",
+      "New Energy Vehicles",
+      "Supply Chain Going Global"
      ]
     },
     {
      "id": "news-026",
-     "title": "SABI Develops On-Device AI Model for Brain-Computer Interfaces",
-     "summary": "SABI has developed an on-device AI model for brain-computer interfaces, powered by AMD compute.",
-     "detail": "SABI has developed an on-device AI model for brain-computer interfaces, with compute support provided by AMD.",
-     "impact": "Combining on-device AI with brain-computer interfaces could accelerate innovation in healthcare and human-machine interaction.",
-     "importance": "important",
+     "title": "Microsoft Investigating Microsoft 365 Login Failures",
+     "summary": "Microsoft says it is investigating login errors affecting users of the Microsoft 365 desktop client.",
+     "detail": "Microsoft said it is investigating login errors experienced by some users of the Microsoft 365 desktop client. The cause of the outage and the progress of the fix have not yet been disclosed.",
+     "impact": "The stability of cloud-based office services directly affects day-to-day enterprise collaboration, underscoring the importance of redundancy in critical digital services.",
+     "importance": "normal",
      "tags": [
-      "Brain-Computer Interfaces",
-      "On-Device AI",
-      "Chip Compute"
+      "Cloud Computing",
+      "Enterprise Services",
+      "Cybersecurity"
      ]
     },
     {
      "id": "news-027",
-     "title": "California Signs Executive Order to Advance AI Safety Measures",
-     "summary": "California's governor has signed an executive order advancing AI safety measures, including an emergency shutdown mechanism.",
-     "detail": "California Governor Newsom signed an executive order further advancing AI safety measures, including an emergency shutdown mechanism, restrictions on recursive self-improvement, and strengthened encryption requirements.",
-     "impact": "A clear signal of tightening AI regulation that could affect compliance costs and R&D roadmaps for model development.",
-     "importance": "important",
-     "tags": [
-      "Artificial Intelligence",
-      "AI Regulation",
-      "Tech Governance"
-     ]
-    },
-    {
-     "id": "news-028",
-     "title": "AI-Generated Series Sparks Online Attention",
-     "summary": "AI-generated series content has triggered widespread discussion online, with its style described as eerie.",
-     "detail": "Content from an AI-generated series has gone viral on social media, sparking debate over the style and quality of AI-created content.",
-     "impact": "Reflects generative AI's penetration into the content industry while raising aesthetic and quality controversies.",
+     "title": "Defense Research Pushes Into \"Uncharted Territory\"",
+     "summary": "Reports describe defense research teams steadfastly tackling key challenges, advancing into uncharted technological territory and exploring frontier directions.",
+     "detail": "Related reports focus on the exploration of defense research teams in frontier fields, emphasizing a push into technological \"uncharted territory.\" At the same time, a joint training and exercise topic centered on the \"Kunpeng\" background has also drawn attention.",
+     "impact": "Frontier defense technology breakthroughs are expected to drive independent advances in related high-tech fields.",
      "importance": "normal",
      "tags": [
-      "Generative AI",
-      "Digital Content",
-      "Entertainment Tech"
+      "Frontier Technology",
+      "Research Breakthroughs"
      ]
     }
    ]
   },
   {
    "id": "other",
-   "title": "Other Headlines",
+   "title": "Other Top Stories",
    "icon": "📰",
    "articles": [
     {
+     "id": "news-028",
+     "title": "315 Gala Exposes False Claims by Tinghua Liquor",
+     "summary": "The 315 consumer rights gala exposed claims that Tinghua Liquor fights tumors and boosts immunity, raising consumer protection concerns.",
+     "detail": "The 315 exposé found that Tinghua Liquor was marketed as having anti-tumor and immune-boosting effects. Such efficacy claims have sparked debate over compliance in liquor marketing and consumer rights protection.",
+     "impact": "Could tighten advertising regulation for liquor and health-related consumer goods; consumers should scrutinize claims rationally.",
+     "importance": "hot",
+     "tags": [
+      "Consumer Rights",
+      "Food Industry",
+      "Advertising Regulation"
+     ]
+    },
+    {
      "id": "news-029",
-     "title": "Much of China to Feel as Cold as the Depth of Winter",
-     "summary": "Temperatures are set to drop sharply across much of China, bringing a biting chill comparable to the coldest days of winter.",
-     "detail": "Weather data indicate that many parts of China will experience midwinter-level cold. Relevant platforms have issued skiing safety guidelines, urging the public to stay alert during the 'snow holiday' period.",
-     "impact": "The cold wave will drive up heating demand, while travel and health precautions need to be stepped up.",
+     "title": "CCTV Exposes \"Wellness Water\" Scam",
+     "summary": "CCTV exposed a so-called \"wellness water\" scam that misled consumers with health claims.",
+     "detail": "CCTV reports exposed a \"wellness water\" scam, revealing how products wrapped in health concepts mislead consumers. The case again sounds the alarm on health-product fraud.",
+     "impact": "Helps the public spot fake health products and pushes the industry toward standardized practices.",
      "importance": "important",
      "tags": [
-      "Cold Wave",
-      "Weather Services",
-      "Livelihood Support"
+      "Consumer Alert",
+      "Health Products Market",
+      "Public Oversight"
      ]
     },
     {
      "id": "news-030",
-     "title": "Woman Dragged After Clothes Caught in High-Speed Train Door",
-     "summary": "A woman's clothing became trapped in a high-speed train door and she was dragged along, raising concerns about travel safety.",
-     "detail": "A woman had her clothes caught in a high-speed train door and was dragged, sparking public attention to boarding and riding safety.",
-     "impact": "Both railways and passengers are reminded to strengthen platform safety awareness and facility management.",
-     "importance": "hot",
+     "title": "Teen's Suspected Illness After Frequent Plasma Sales Sparks Outrage",
+     "summary": "A 19-year-old reportedly fell ill after selling plasma 16 times in eight months, raising concerns over plasma collection management.",
+     "detail": "An incident involving a 19-year-old who reportedly fell ill after selling plasma 16 times in eight months has drawn public attention. It puts plasma collection frequency, health disclosures and industry regulation under the spotlight.",
+     "impact": "Could drive tighter rules on collection practices and frequency at single-donor plasma stations.",
+     "importance": "important",
      "tags": [
-      "Railway Safety",
-      "Public Transport Safety",
-      "Travel Safety"
-     ]
-    },
-    {
-     "id": "news-031",
-     "title": "Teen's Death After Suspected Repeated Plasma Sales Sparks Outrage",
-     "summary": "A 19-year-old reportedly died after selling plasma 16 times in eight months, drawing widespread concern.",
-     "detail": "A 19-year-old died after reportedly selling plasma 16 times over eight months, prompting debate over plasma collection practices.",
-     "impact": "May spur tighter regulations on plasma collection frequency and better health protections for donors.",
-     "importance": "hot",
-     "tags": [
-      "Blood Products",
+      "Blood Safety",
       "Medical Regulation",
       "Public Health"
      ]
     },
     {
-     "id": "news-032",
-     "title": "Table Tennis Men's Singles: Wang Chuqin Advances to Quarterfinals",
-     "summary": "Wang Chuqin defeated his opponent 4-1 to reach the men's singles quarterfinals.",
-     "detail": "Wang Chuqin won 4-1 against his opponent, successfully advancing to the men's singles quarterfinals.",
-     "impact": "The advance of China's top players boosts interest in the tournament and builds confidence for upcoming matches.",
+     "id": "news-031",
+     "title": "Growing Concern Over Precocious Puberty in Children",
+     "summary": "Reports highlight the rising trend of precocious puberty among Chinese children and its multiple underlying causes.",
+     "detail": "Reports say more Chinese children are experiencing precocious puberty, prompting discussion among parents and society about child development. Diet, environment and lifestyle factors were cited.",
+     "impact": "Rising demand for children's health services; public science-based parenting education needs strengthening.",
      "importance": "normal",
      "tags": [
-      "Table Tennis",
-      "Sports Events",
-      "Competitive Sports"
+      "Child Health",
+      "Public Health",
+      "Parenting Education"
      ]
     },
     {
-     "id": "news-033",
-     "title": "Actress Zhang Meng Hospitalized with Liver Fluke Infection, Fever Lasting Two Weeks",
-     "summary": "Zhang Meng fell ill with a liver fluke infection and a two-week fever, highlighting food hygiene risks.",
-     "detail": "Actress Zhang Meng said she contracted a liver fluke and suffered a fever for two weeks, prompting online discussion about food hygiene.",
-     "impact": "Raises public awareness of parasite risks associated with eating raw seafood.",
+     "id": "news-032",
+     "title": "Post-2000s \"Fastest Female Teacher\" Goes Viral",
+     "summary": "A post-2000s teacher dubbed the \"fastest female teacher\" has gone viral, saying she has no plans to quit her job.",
+     "detail": "The post-2000s teacher known as the \"fastest female teacher\" has drawn wide attention, stating in response that she has no plans to resign. The topic has sparked online discussion about young teachers.",
+     "impact": "Reflects public interest in the image of young professionals; positive stories help strengthen professional identity among teachers.",
      "importance": "normal",
      "tags": [
-      "Health Education",
-      "Food Hygiene",
-      "Public Health"
+      "Education",
+      "Sports & Fitness",
+      "Youth Spotlight"
      ]
     }
    ]
