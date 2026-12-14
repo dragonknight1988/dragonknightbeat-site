@@ -1,44 +1,38 @@
 {
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "contents": [
     {
-      "id": "prog-2026-12-13",
-      "date": "2026-12-13",
-      "title": "Kotlin Flow 深度实践：冷流/热流模型、背压策略与共享状态架构",
-      "summary": "掌握 Flow 的冷热语义、buffer/conflate 背压丢弃策略，以及用 StateFlow/SharedFlow 设计高性能可测试的共享状态层。",
-      "difficulty": "高级",
-      "concept": "Kotlin Flow 看起来只是\"可挂起的序列\"，但在真实项目里它决定了整个数据层的并发模型。第一个必须吃透的概念是**冷流（Cold Flow）与热流（Hot Flow）的语义差异**：`flow { }` 构建器产生的是冷流，它本质上是一段「协程代码的延迟描述」，只有在 `collect` 时才真正启动生产者协程，且每个收集者都会触发一份独立的生产过程。这一点在做\"一个数据源被多个页面订阅\"时是致命的——你会无意中启动 N 个网络请求 / N 个数据库游标。热流（`StateFlow`、`SharedFlow`、`Channel`）则是\"一直在跑的值源\"，订阅者接入时生产早已开始，多个收集者共享同一份上游。选错冷热模型，往往就是内存泄漏、重复请求、电量异常的根因。\n\n第二个核心是**背压（Backpressure）**：生产快于消费时数据往哪去？Kotlin 的默认策略是「不丢、不缓冲，靠挂起让生产者等待」——生产者被 `suspend` 在 `emit` 上，天然节流，但代价是采样延迟不断累积。在 UI 渲染、传感器上报、埋点上报这类\"旧值没有价值\"的场景里，正确做法是显式声明丢弃策略：`buffer(capacity, onBufferOverflow = DROP_OLDEST / DROP_LATEST)` 或直接用 `conflate()`（等价于容量为 1、丢弃旧值的缓冲区）。`conflate()` 与 `collectLatest { }` 常被混淆：前者丢的是**队列里的旧值**，正在处理的任务不会被打断；后者则会**取消正在执行的处理逻辑**，只处理最后一次，非常适合\"搜索联想\"这种可取消任务。\n\n第三个概念是**变换算子的并发语义**。`map` 是顺序的；`flatMapConcat` 保持顺序但会\"排队\"；`flatMapMerge` 并发展开但乱序；`flatMapLatest` 取消前一个内层流。做实时搜索时必须用 `debounce(300) + flatMapLatest`，否则用户快速输入 5 个字符会并发打出 5 个请求并在乱序返回后覆盖正确结果——这是我在代码评审中见过最多的线上 Bug 之一。\n\n第四，在架构层面，**`StateFlow` 是唯一适合承载 UI 状态的类型**：它必须有初始值、天然 `distinctUntilChanged`、新订阅者立刻拿到当前值（粘性），这正好对应 Android/Compose 的 State 语义。而 `SharedFlow` 适合一次性事件（Toast、导航），需要你显式配置 `replay`（重放给新订阅者的值数量）和 `extraBufferValues`。一个常见的架构反模式是把事件塞进 `StateFlow<Event>`，导致旋转屏幕后 Toast 重复弹出——根因就是把「粘性状态」用在了「一次性事件」上。\n\n最后是工程经验：不要在 Flow 链里随意 `flowOn(Dispatchers.IO)`，它会创建一个 Channel 并切换整条上游的调度器，位置放错会导致昂贵操作被放到主线程；长链路里尽早 `filter` / `map` 减少下游处理量；对热上游永远加 `distinctUntilChanged()` 避免无效重组；测试时用 `Turbine` 做 Flow 的时序断言，比 `runBlocking + toList` 可靠得多。",
+      "id": "prog-2026-12-14",
+      "date": "2026-12-14",
+      "title": "Flutter 状态管理入门：StatelessWidget、StatefulWidget 与 setState",
+      "summary": "理解 Flutter 中「状态」的含义，掌握 StatefulWidget 的基本结构，用 setState 驱动界面刷新。",
+      "difficulty": "初级",
+      "concept": "在 Flutter 里，界面是「状态到 UI」的一次函数：UI = f(state)。所谓「状态（State）」就是那些会随时间变化、并且影响界面显示的数据，比如计数器的数值、输入框里的文字、列表是否处于加载中、用户的登录信息等等。只要状态变了，Flutter 就重新调用 build 方法生成新的 Widget 树，再和旧的树做对比，只更新真正发生变化的部分。理解这一点，是学习 Flutter 一切状态管理方案（Provider、Riverpod、Bloc…）的地基。\n\nFlutter 提供了两种最基本的 Widget 类型。StatelessWidget 是「无状态」的：它的所有属性都是 final，创建之后不可变，比如一个纯展示的标题文本、一个图标按钮。它只有 build 方法，没有可以修改的字段。而 StatefulWidget 是「有状态」的：它本身仍然是不可变的（配置信息），真正可变的状态被抽离到一个配套的 State 对象中。调用 createState() 时 Flutter 会创建并持有这个 State 对象，即使 StatefulWidget 被重建（比如父组件刷新），State 对象依然存活，因此数据不会丢失。\n\n一个 StatefulWidget 的写法是固定的三段式：定义 StatefulWidget 类（继承 StatefulWidget），覆写 createState() 返回 State 对象；定义 State 类（继承 State<你的Widget>），在里面声明可变字段和业务方法；覆写 build() 返回界面。工程实践中有一条经验法则：把状态放到「使用它的最低层」组件里。不要把所有状态都堆在根组件，那样任何一个 setState 都会导致整棵子树重建，既浪费性能又难以维护。\n\nsetState 是最朴素的状态更新方式。它接收一个回调函数，在回调里修改状态字段；Flutter 会把这个组件标记为「需要重建」，然后在下一帧重新执行 build。关键细节是：修改状态必须写在 setState 的回调里。如果你在外部直接修改字段（比如 _count++），编译器不会报错，但界面不会刷新，因为 Flutter 不知道数据变了。这是初学者最常见的 Bug，调试时要第一时间检查这一点。\n\n另外要注意 StatefulWidget 的生命周期。常用的回调有 initState（只执行一次，适合初始化数据、订阅流）、didUpdateWidget（父组件重建时调用）、dispose（组件销毁时调用，适合释放资源、取消订阅、关闭控制器）。虽然计数器例子用不到，但从现在就养成「谁创建，谁释放」的习惯，将来写 TextEditingController、AnimationController 时就不会踩内存泄漏的坑。\n\n性能层面也有个小知识：setState 会触发整个 State 对象的 build 方法重新执行，但这不代表整个页面都重新渲染。Flutter 会做 diff，只有真正变化的 Widget 才会更新到渲染树。所以初学阶段不必过度担心性能，先把状态归属和刷新逻辑写对；等组件树变大、列表变长时，再考虑把 setState 拆分到更小的子组件中，或者用 const 构造函数让不变的部分完全跳过重建。",
       "codeExample": {
-        "language": "Kotlin",
-        "code": "import kotlinx.coroutines.*\nimport kotlinx.coroutines.flow.*\n\n// ========== 1. 冷流（Cold Flow）：collect 才执行，且各收集者完全独立 ==========\nfun sensorStream(): Flow<Int> = flow {\n    println(\">> 传感器协程启动\")          // 每个收集者都会各自打印一次\n    for (i in 1..3) {\n        emit(i)                         // 逐个发射采样值\n        delay(50)                       // 模拟硬件采样间隔\n    }\n}\n\n// ========== 2. 背压：慢消费者只关心\"最新值\" ==========\nfun latestSample(): Flow<Int> = sensorStream().conflate()\n\nsuspend fun main() = coroutineScope {\n\n    // A. 两个收集者 => 生产者被启动两次（冷流特性，注意成本！）\n    println(\"== A. 冷流的独立性 ==\")\n    val a = async { sensorStream().toList() }\n    val b = async { sensorStream().toList() }\n    println(\"collector1 = ${a.await()}\")\n    println(\"collector2 = ${b.await()}\")\n\n    // B. 慢消费者：conflate 只保留最新值，输出大概率为 1 和 3（时序相关）\n    println(\"== B. conflate 背压 ==\")\n    latestSample().collect {\n        delay(120)                      // 消费速度 < 生产速度\n        println(\"conflated -> $it\")\n    }\n\n    // C. StateFlow：热流 + 当前值 + 自动去重，适合承载 UI 状态\n    println(\"== C. StateFlow 共享状态 ==\")\n    val uiState = MutableStateFlow(0)\n    val producer = launch {\n        sensorStream().collect { uiState.value = it }\n    }\n    // 订阅者随时接入都拿到最新值；相同值不会重复通知（distinctUntilChanged）\n    val job = launch {\n        uiState.collect { println(\"UI render = $it\") }\n    }\n    delay(200)\n    job.cancel()\n    producer.cancel()\n}\n",
-        "explanation": {
-          "sensorStream()": "用 `flow { }` 构建器定义冷流。`emit` 只能在 `flow { }` 的 lambda 内调用，`delay` 表示真实的挂起点——Flow 会通过挂起机制把背压传递给生产者。",
-          "latestSample()": "`conflate()` 在上游与下游之间插入一个容量为 1、溢出时丢弃旧值的缓冲区。消费不过来时旧采样值被直接丢弃，只保留最新值，避免延迟无限累积。",
-          "A 段": "`async { sensorStream().toList() }` 各自触发一次独立的生产过程，因此 `>> 传感器协程启动` 会打印两次。这正是\"一个 Flow 被多页面订阅导致重复网络请求\"的最小复现。",
-          "B 段": "生产节奏 50ms、消费节奏 120ms。conflate 后，多余的中间值被覆盖，输出大约为 `1` 与 `3`（具体取决于调度时序）。",
-          "C 段": "`MutableStateFlow(0)` 必须有初始值，`uiState.value = it` 更新状态，`collect` 立刻收到当前值后再收增量。因为它是热流，producer 与 UI 收集者共享同一个上游，且相同值会被自动去重。"
-        }
+        "language": "dart",
+        "code": "import 'package:flutter/material.dart';\n\n// 应用入口：runApp 把根 Widget 挂载到屏幕上\nvoid main() {\n  runApp(const MyApp());\n}\n\n// StatelessWidget：没有任何可变状态，属性全部是 final\nclass MyApp extends StatelessWidget {\n  const MyApp({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return MaterialApp(\n      title: 'State 入门',\n      theme: ThemeData(primarySwatch: Colors.blue),\n      home: const CounterPage(),\n    );\n  }\n}\n\n// StatefulWidget：本身只是配置，真正的状态在下面的 State 中\nclass CounterPage extends StatefulWidget {\n  const CounterPage({super.key});\n\n  @override\n  State<CounterPage> createState() => _CounterPageState();\n}\n\n// State 类：保存可变状态 + 业务方法 + 构建界面\nclass _CounterPageState extends State<CounterPage> {\n  int _count = 0; // 可变状态字段（私有，_ 开头）\n\n  @override\n  void initState() {\n    super.initState();\n    // 只会执行一次，适合做初始化、订阅、加载数据\n    debugPrint('initState: 页面初始化');\n  }\n\n  // 业务方法：把状态修改包在 setState 中，UI 才会刷新\n  void _increment() {\n    setState(() {\n      _count++;\n    });\n  }\n\n  // 清零\n  void _reset() {\n    setState(() {\n      _count = 0;\n    });\n  }\n\n  @override\n  Widget build(BuildContext context) {\n    debugPrint('build: 当前计数 $_count');\n    return Scaffold(\n      appBar: AppBar(title: const Text('StatefulWidget 计数器')),\n      body: Center(\n        child: Column(\n          mainAxisAlignment: MainAxisAlignment.center,\n          children: [\n            Text(\n              '当前计数：$_count',\n              style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold),\n            ),\n            const SizedBox(height: 16),\n            Text(\n              _count.isEven ? '偶数' : '奇数',\n              style: const TextStyle(fontSize: 18, color: Colors.grey),\n            ),\n          ],\n        ),\n      ),\n      floatingActionButton: Row(\n        mainAxisAlignment: MainAxisAlignment.end,\n        children: [\n          FloatingActionButton(\n            heroTag: 'reset',\n            onPressed: _reset,\n            child: const Icon(Icons.refresh),\n          ),\n          const SizedBox(width: 12),\n          FloatingActionButton(\n            heroTag: 'add',\n            onPressed: _increment, // 点击时调用方法修改状态\n            child: const Icon(Icons.add),\n          ),\n        ],\n      ),\n    );\n  }\n\n  @override\n  void dispose() {\n    debugPrint('dispose: 页面销毁');\n    // 这里释放资源（Controller.dispose() 等），避免内存泄漏\n    super.dispose();\n  }\n}\n",
+        "explanation": "1. main 函数调用 runApp，把根 Widget MyApp 挂到屏幕上。MyApp 是 StatelessWidget，只负责配置主题和首页。\n2. CounterPage 继承 StatefulWidget，它自己不保存数据，只覆写 createState() 返回 _CounterPageState。注意 createState 必须返回一个全新的 State 对象，不要在这里做耗时操作。\n3. _CounterPageState 继承 State<CounterPage>，内部声明了可变字段 _count = 0。这个字段在 Widget 重建时会一直保留，因为 State 对象的生命周期比 Widget 长。\n4. initState 只在 State 第一次插入组件树时调用一次，适合初始化；对应的 dispose 在组件销毁时调用，成对出现是好习惯。\n5. _increment 和 _reset 两个方法把状态修改包在 setState(() { ... }) 中。setState 会通知框架「这个组件的状态变了，请重新 build」，并在回调执行完后触发重建。\n6. build 方法里用字符串插值 '当前计数：$_count' 显示状态，并根据 _count.isEven 动态显示奇偶。每次 setState 后这里都会重新执行，输出新的界面。\n7. FloatingActionButton 的 onPressed 绑定方法引用（不带括号），点击时才执行；如果写成 onPressed: _increment() 就会在 build 时立即执行，是常见错误。\n8. Row 里给两个按钮设置了不同的 heroTag，否则 Flutter 会因为 Hero 动画标签冲突而报错。"
       },
       "keyPoints": [
-        "冷流 `flow { }` 在每次 collect 时才执行且互不影响；热流 `StateFlow/SharedFlow` 是常驻值源，多收集者共享同一上游",
-        "背压策略必须显式选择：默认挂起等待、`buffer(DROP_OLDEST)` 丢旧、`conflate()` 保最新、`collectLatest` 取消正在执行的处理",
-        "`StateFlow` 有初始值 + 自动去重 + 粘性，适合 UI 状态；`SharedFlow` 可配 replay/extraBuffer，适合一次性事件",
-        "实时搜索等场景必须使用 `debounce + distinctUntilChanged + flatMapLatest`，否则会并发请求并乱序覆盖结果",
-        "`flowOn()` 会创建 Channel 并切换整条上游的调度器，位置错误会让昂贵计算落到主线程；配合 Turbine 做 Flow 的时序测试"
+        "UI = f(state)：界面是状态的函数，状态改变 → build 重新执行 → 局部刷新",
+        "StatelessWidget 属性全为 final、无内部状态；StatefulWidget 把可变状态放在 State 对象中",
+        "修改状态必须写在 setState(() { ... }) 回调里，否则界面不会刷新",
+        "状态应该放在「使用它的最低层」组件，避免根组件 setState 导致大范围重建",
+        "配对使用 initState / dispose 做初始化与资源释放，防止内存泄漏"
       ],
       "exercise": {
-        "description": "实现一个\"实时搜索建议\"数据层：暴露一个 `StateFlow<SearchUiState>`，内部监听用户输入的 `MutableSharedFlow<String>`，要求：1) 输入停止 300ms 后才发起请求；2) 输入变化时取消上一个未完成请求；3) 相同关键字不重复请求；4) 请求期间状态为 Loading，结果为空时显示 Empty。并用 Turbine 或手工断言测试\"快速连续输入只触发最后一次请求\"。",
-        "hint": "把输入流 `debounce(300).distinctUntilChanged().flatMapLatest { query -> flow { emit(Loading); emit(repo.search(query)) } }`，然后 `.onEach { _state.value = it }.launchIn(viewModelScope)`。注意 `flatMapLatest` 会取消内层 flow，这正是取消过期请求的关键；状态容器用 `MutableStateFlow` 保证 UI 总能拿到最新状态。",
+        "description": "动手做一个「点赞按钮」：页面中间显示一个图标和当前点赞数，初始为 0。点击图标点赞数 +1 并把图标变成实心（Icons.favorite，红色）；再次点击点赞数 -1，减到 0 时图标恢复为空心（Icons.favorite_border）。要求用 StatefulWidget + setState 实现，并根据点赞数动态切换图标和颜色。",
+        "hint": "1) 声明一个 int _likes = 0；2) 写一个 _toggleLike() 方法，在 setState 里判断 _likes == 0 就 _likes++ 否则 _likes--（或直接用布尔状态 _liked 控制）；3) 在 build 里用三元表达式选择图标：_likes > 0 ? Icons.favorite : Icons.favorite_border，颜色同理 Colors.red : Colors.grey；4) 把方法绑定到 GestureDetector 或 IconButton 的 onPressed。",
         "challenges": [
           {
             "id": "ch-1",
             "type": "fillBlank",
-            "question": "在慢消费者场景下，若只希望保留最新一次采样值、丢弃积压的旧值，应把下面代码中的空缺替换为哪个操作符？",
-            "codeContext": "sensorStream()\n    .____\n    .collect { render(it) }",
+            "question": "补全代码，使点击按钮后计数器能正确刷新界面。",
+            "codeContext": "void _increment() {\n  ________ {\n    _count++;\n  }\n}",
             "segments": [
               {
                 "type": "text",
-                "content": "sensorStream()\n    .",
+                "content": "void _increment() {\n  ",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -46,56 +40,56 @@
               {
                 "type": "blank",
                 "content": null,
-                "placeholder": "[选择操作符]",
+                "placeholder": "[选择]",
                 "options": [
-                  "buffer(64)",
-                  "conflate()",
-                  "flatMapConcat()",
-                  "retry(3)"
+                  "setState(()",
+                  "build(()",
+                  "updateState(()",
+                  "refresh(()"
                 ],
-                "correctAnswer": "conflate()"
+                "correctAnswer": "setState(()"
               },
               {
                 "type": "text",
-                "content": "\n    .collect { render(it) }",
+                "content": " {\n    _count++;\n  }\n}",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
               }
             ],
             "options": null,
-            "correctAnswer": "conflate()",
-            "explanation": "`conflate()` 等价于容量为 1、溢出丢弃旧值的缓冲（`buffer(CONFLATED)` 语义），消费者处理不过来时中间值被覆盖，只保留最新值。`buffer(64)` 只是扩大缓冲、不丢值，会让延迟继续累积；`flatMapConcat` 与背压无关；`retry` 是异常重试。"
+            "correctAnswer": "setState(()",
+            "explanation": "Flutter 中唯一让 State 触发重建的标准方式就是 setState(() { 修改状态 }). 把 _count++ 写在 setState 回调内部，框架会标记该组件需要重建并在下一帧重新执行 build。如果直接写 _count++;，数据变了但界面不刷新。"
           },
           {
             "id": "ch-2",
             "type": "multipleChoice",
-            "question": "关于 `StateFlow` 与 `SharedFlow`，下列说法正确的是？",
-            "codeContext": "private val _state = MutableStateFlow(UiState.Idle)\nval state: StateFlow<UiState> = _state.asStateFlow()\n\nprivate val _events = MutableSharedFlow<Event>(extraBufferCapacity = 1)\nval events: SharedFlow<Event> = _events.asSharedFlow()",
+            "question": "关于 StatefulWidget 与 State 的关系，下列说法正确的是？",
+            "codeContext": "class CounterPage extends StatefulWidget {\n  const CounterPage({super.key});\n  @override\n  State<CounterPage> createState() => _CounterPageState();\n}",
             "segments": null,
             "options": [
-              "StateFlow 是热流，必须提供初始值，且相同值不会被重复发射",
-              "StateFlow 是冷流，每次 collect 都会重新执行生产者",
-              "SharedFlow 只有设置 replay > 0 才能被多个收集者共享",
-              "StateFlow 会缓存完整历史值，新订阅者可以收到所有历史值"
+              "StatefulWidget 本身保存可变状态，Widget 重建时数据随之丢失",
+              "可变状态保存在 createState() 返回的 State 对象中，Widget 重建时 State 依然存活",
+              "State 类中的字段必须声明为 final",
+              "调用 createState() 后状态对象会被反复销毁重建"
             ],
-            "correctAnswer": "StateFlow 是热流，必须提供初始值，且相同值不会被重复发射",
-            "explanation": "`StateFlow` 是热流，构造时必须给初始值，并内置 `distinctUntilChanged`，新订阅者只拿到**当前值**而非全部历史。`SharedFlow` 本身就是共享热流，`replay` 只决定新订阅者能收到多少个历史值，默认 0 也可被多个收集者共享。把一次性事件放进 StateFlow 是常见反模式，会导致旋转屏幕后事件重放。"
+            "correctAnswer": "可变状态保存在 createState() 返回的 State 对象中，Widget 重建时 State 依然存活",
+            "explanation": "Flutter 的设计是「Widget 不可变、State 可变」。StatefulWidget 只是配置（属性都是 final），真正的可变字段放在 State 对象里。当父组件重建导致 StatefulWidget 重新创建时，Flutter 通过 runtimeType 和 key 找到已有的 State 复用它，因此数据不会丢。State 中的字段恰恰不能是 final，否则无法修改。"
           },
           {
             "id": "ch-3",
             "type": "codePrediction",
-            "question": "以下代码最终的输出包含什么？",
-            "codeContext": "fun counter(): Flow<Int> = flow {\n    println(\"start\")\n    emit(1)\n    emit(2)\n}\n\nsuspend fun main() = coroutineScope {\n    val f = counter()\n    launch { f.collect { println(\"A$it\") } }\n    launch { f.collect { println(\"B$it\") } }\n}",
+            "question": "以下纯 Dart 代码运行后会输出什么？",
+            "codeContext": "class Counter {\n  int value = 0;\n  void increment() => value++;\n}\n\nvoid main() {\n  final counter = Counter();\n  counter.increment();\n  counter.increment();\n  print('count = ${counter.value}');\n  counter.value = 10;\n  print('count = ${counter.value}');\n}",
             "segments": null,
             "options": [
-              "\"start\" 打印 1 次，A1 A2 B1 B2 共享同一次生产",
-              "\"start\" 打印 2 次，A 与 B 各自独立收到 1 和 2",
-              "\"start\" 打印 2 次，但只有先 collect 的一方能收到值",
-              "编译错误：冷流不能被 collect 两次"
+              "count = 2\ncount = 10",
+              "count = 1\ncount = 2",
+              "count = 2\ncount = 2",
+              "编译错误：value 是私有字段不能外部赋值"
             ],
-            "correctAnswer": "\"start\" 打印 2 次，A 与 B 各自独立收到 1 和 2",
-            "explanation": "`flow { }` 产生的是冷流，`f` 只是一段\"待执行的生产者描述\"。每次 `collect` 都会启动一份全新的生产过程，因此 `start` 打印两次，A、B 都完整收到 1、2，互不影响。若想共享同一份上游，应改用 `SharedFlow`/`StateFlow` 或 `shareIn(viewModelScope, SharingStarted.WhileSubscribed())`。"
+            "correctAnswer": "count = 2\ncount = 10",
+            "explanation": "counter 初始化 value = 0，调用两次 increment() 后 value 变为 2，打印 'count = 2'。随后直接给 value 赋值 10（value 没有下划线前缀，是公有字段，且没有 final 修饰），再打印 'count = 10'。这道题在强调：可变状态就是普通的对象字段，能被业务方法或外部代码修改；Flutter 中改完还要靠 setState 通知界面刷新。"
           }
         ]
       }

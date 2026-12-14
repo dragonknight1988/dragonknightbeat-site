@@ -1,8 +1,8 @@
 {
- "date": "2026-12-13",
+ "date": "2026-12-14",
  "briefing": {
-  "date": "December 13, 2026",
-  "quote": "When compute power is no longer scarce, what's scarce is the layer of imagination that turns compute into workflows.",
+  "date": "2026-12-14",
+  "quote": "When agents start making decisions for humans, what becomes truly scarce is not computing power, but judgment that can be trusted.",
   "sections": [
    {
     "id": "openclaw",
@@ -11,58 +11,58 @@
     "articles": [
      {
       "id": "brief-oc-1",
-      "title": "OpenClaw 2.4 Released: Native Multi-Agent Orchestration and Tiered Sandbox Permissions Now Live",
-      "summary": "The new release introduces a Multi-Agent Router and a three-tier sandbox permission model, significantly boosting long-running task stability.",
-      "detail": "The OpenClaw team released version 2.4 this week, with core updates focused on multi-agent orchestration. The new Multi-Agent Router allows a primary Gateway to automatically dispatch tasks by type to multiple sub-agents, supporting shared context and checkpoint resume. The permission model has also been rewritten into three tiers — read-only, restricted write, and full control — enabling fine-grained authorization of the filesystem and command execution at the Skill level. Official benchmarks show the crash rate for continuous 8-hour automated pipeline tasks dropped from 6.2% to 0.8%.",
-      "impact": "Multi-agent systems are moving from \"demo toys\" to \"operable engineering.\" For the first time, individual developers and small teams can run long-cycle automation at low cost, directly squeezing the value proposition of traditional RPA and some SaaS automation products.",
-      "source": "OpenClaw Official Release Notes / GitHub"
+      "title": "OpenClaw Releases v0.32 with Built-in Multi-Agent Orchestration and Persistent Memory",
+      "summary": "OpenClaw updates to v0.32, introducing a multi-agent orchestrator and local persistent memory, enabling complete workflows on a single machine.",
+      "detail": "The OpenClaw project released v0.32 on December 13, adding an Orchestrator module that lets developers define up to 16 sub-agents collaborating in parallel within a single process. Paired with a new SQLite-based persistent memory layer, session context and tool-call history survive restarts. The team also shipped a Workbench visualization panel that displays agent decision paths and token usage in real time, streamlining debugging and cost accounting.",
+      "impact": "For developers, this means long-running tasks can be built without relying on cloud agent platforms. For the industry, it marks a clear leap for open-source agent infrastructure toward \"operable and auditable\" systems, further squeezing the premium of small and mid-sized SaaS agent products.",
+      "source": "OpenClaw GitHub Release Notes"
      },
      {
       "id": "brief-oc-2",
-      "title": "OpenClaw Ecosystem: Skill Marketplace Monthly Downloads Top 10 Million, Paid Skill Revenue Sharing Opens",
-      "summary": "Community Skill marketplace monthly downloads exceed 10 million; official paid Skill revenue sharing launched as ecosystem commercialization accelerates.",
-      "detail": "The community-maintained Skill Registry has logged over 12 million downloads this month, covering scenarios such as email processing, scheduling, code review, and financial report scraping. The team also announced a beta of the paid Skill channel, where creators can set prices and receive an 85% revenue share. Over 300 teams have already submitted commercial Skills, with bridging plugins for Salesforce, Feishu, and Notion proving the most popular. The official team also emphasized plans to introduce Skill security audits and signing mechanisms to prevent malicious script uploads.",
-      "impact": "The Skill marketplace is taking shape as an \"App Store for the AI era,\" giving indie developers a new monetization path — but the ecosystem's ceiling will depend on the quality of security and quality review capabilities.",
-      "source": "OpenClaw Blog / Hacker News Discussion"
+      "title": "OpenClaw Plugin Ecosystem Passes 10,000; Skill Marketplace Weekly Active Developers Top 50,000",
+      "summary": "OpenClaw's plugin marketplace has surpassed 10,000 skill packages, with weekly active developers exceeding 50,000 as the community ecosystem rapidly takes shape.",
+      "detail": "Community data shows OpenClaw's official plugin repository crossed 10,000 skill packages this week, covering code generation, office automation, data analytics, hardware control and more. Weekly active contributors topped 50,000, roughly 30% of them from non-English-speaking communities. Officials announced a \"Certified Skill\" program to security-audit plugins involving credential handling and external API calls.",
+      "impact": "Economies of scale in the ecosystem are emerging, but so is pressure on security governance. Enterprise users will weigh trusted plugin sources more heavily when choosing platforms, and certification mechanisms are set to become a key competitive battleground for open-source agent platforms in the next phase.",
+      "source": "OpenClaw Official Community Blog"
      },
      {
       "id": "brief-oc-3",
-      "title": "Enterprise Adoption Accelerates: Multiple SaaS Vendors Adopt OpenClaw as Default Automation Engine",
-      "summary": "CRM, customer service, and DevOps vendors are integrating OpenClaw as the default automation layer in their products.",
-      "detail": "Several overseas CRM and customer service platforms among other SaaS vendors have recently announced they will use OpenClaw as the built-in automation execution engine in their products, allowing users to define business rules in natural language without writing workflows. Compared with building proprietary agent frameworks in-house, reusing OpenClaw's permission management, log auditing, and multi-model switching capabilities can save months of development time. In China, collaboration and office software vendors are also offering plugin interfaces compatible with the OpenClaw Skill format in their private deployment editions.",
-      "impact": "OpenClaw is shifting from a \"personal productivity tool\" to \"infrastructure standard.\" Its Skill format is poised to become a de facto standard, and vendor competition will move away from the tool itself toward industry know-how and data integration.",
-      "source": "TechCrunch / Vendor Product Announcements"
+      "title": "OpenClaw Integrates with Home Assistant, Bringing Smart Home Scenarios to Life",
+      "summary": "The community has released an official bridge plugin, allowing OpenClaw agents to directly control whole-home devices via Home Assistant.",
+      "detail": "The OpenClaw community merged the Home Assistant Bridge plugin this week. Agents can now read sensor states and execute device commands through the local REST API, with support for intent recognition and scheduled task orchestration. Example scenarios include \"automatically adjusting room temperature based on your calendar\" and \"detecting abnormal power usage and raising alerts.\" The plugin runs on the local network by default, with no external access enabled.",
+      "impact": "Extending agent capabilities from the desktop into physical space is a key step toward shipping personal-assistant products. It also raises privacy and security concerns: once a local agent is invoked beyond its permissions, the risk is far greater than in pure software scenarios.",
+      "source": "Home Assistant Community Forum"
      }
     ]
    },
    {
     "id": "skills",
     "title": "Top Skills in Demand",
-    "icon": "🧩",
+    "icon": "📚",
     "articles": [
      {
-      "id": "brief-skill-1",
-      "title": "AI Agent Engineer: The Most Sought-After Hybrid Role of 2026",
-      "summary": "As enterprise AI adoption surges, agent orchestration, evaluation and safety have become the core skill stack.",
-      "detail": "Recruitment platform data shows job postings for \"AI Agent Engineer\" roles grew 240% year-on-year over the past six months. The core skill set has expanded from simple prompt writing to workflow orchestration, tool-calling design, evaluation systems (Eval), context engineering and safety guardrails. Candidates combining backend engineering skills with business acumen are the most in demand, with senior positions in top-tier cities routinely offering annual salaries above RMB 800,000. Leading companies are now standing up dedicated Agent Platform engineering teams.",
-      "impact": "The edge of simply \"knowing how to write prompts\" is eroding quickly. Talent who can build evaluable, monitorable and maintainable Agent systems commands a premium, while vocational education and corporate training markets expand in tandem.",
-      "source": "Lagou / LinkedIn Hiring Trends Report"
+      "id": "brief-sk-1",
+      "title": "AI Agent Engineering Skills Become the Hottest in 2027",
+      "summary": "Recruitment platform data shows engineers with experience in Agent orchestration, evaluation, and observability command salary premiums of over 45%.",
+      "detail": "December data from major recruitment platforms shows that positions related to \"AI Agent Engineer\" have grown 210% year over year. Candidates with experience in prompt orchestration, tool-calling design, Agent behavior evaluation (Evals), and observability infrastructure earn a median salary more than 45% higher than traditional backend engineers. Employers generally require candidates to have launched and iterated on at least one complete Agent product.",
+      "impact": "For practitioners, simply \"knowing how to use large models\" is no longer enough; mastering evaluation systems, cost control, and troubleshooting is the real long-term competitive edge. Training providers and university curricula will quickly follow suit.",
+      "source": "LinkedIn / Lagou December Job Trends Report"
      },
      {
-      "id": "brief-skill-2",
-      "title": "Context Engineering Replaces Prompt Tricks as the New Fault Line",
-      "summary": "Context Engineering has become the key variable differentiating AI application performance.",
-      "detail": "As foundational large-model capabilities converge, context engineering has emerged as the core determinant of application quality — covering technical details such as memory layering, retrieval strategies, tool-result compression, long-document chunking and citation traceability. Public experiments by multiple teams show that, on the same model, strong context design can lift task success rates from 55% to 88%. Related open-source libraries and tutorials have ranked among the fastest-growing in GitHub Stars over the past two months.",
-      "impact": "The evaluation standard for AI practitioners is shifting from \"can tune parameters and write prompts\" to \"can design information flows\" — a capability set poised to become the core moat for product teams and individuals alike.",
-      "source": "GitHub Trending / In-depth technical community articles"
+      "id": "brief-sk-2",
+      "title": "Local-First Development Returns to the Mainstream",
+      "summary": "As on-device models mature, demand is surging for developers skilled in local storage, offline sync, and on-device inference.",
+      "detail": "Apple Intelligence, Gemini Nano, and next-generation NPU chips are driving the adoption of on-device inference, bringing Local-First architecture back into the spotlight. Skills such as CRDT conflict merging, on-device vector retrieval, and model quantization deployment have been placed in the \"Trial\" stage of technology radars at several leading internet companies. Subscriptions to related open-source courses grew nearly 3x month over month in December.",
+      "impact": "Twin demands for user data sovereignty and low-latency experience are pushing Local-First architecture to land first in privacy-sensitive industries (healthcare, finance, government and enterprise), making talent in this area increasingly scarce.",
+      "source": "ThoughtWorks Technology Radar / GitHub Trending"
      },
      {
-      "id": "brief-skill-3",
-      "title": "Local Inference and On-Device Fine-Tuning: A New Cost Equation for Individual Developers",
-      "summary": "The combination of open-source small models and on-device fine-tuning is emerging, sharply cutting costs for individuals and small teams.",
-      "detail": "Quantized open-source models in the 7B-14B range now run smoothly on consumer-grade GPUs and even high-end Macs; paired with LoRA fine-tuning, domain adaptation can be completed within hours. A \"local-first\" development paradigm has surfaced in the community: routine tasks run on local models, with cloud-based large models reserved for complex reasoning. Data shows individual developers using hybrid architectures have cut average monthly API spending by more than 60%, while data privacy concerns are also eased.",
-      "impact": "Rising on-device capability is reshaping the cost structure of AI applications — particularly critical for data-sensitive industries such as healthcare, legal and finance, and opening new opportunities for domestic chipmakers and device vendors.",
-      "source": "Hugging Face / Open-source community practice shares"
+      "id": "brief-sk-3",
+      "title": "\"AI Product Manager\" Roles Split: Evaluation Skills Become the Hard Bar",
+      "summary": "Hiring for AI product managers is segmenting, with those skilled in Eval design and data flywheel methodologies more sought after.",
+      "detail": "Several major tech firms revised their AI product manager job descriptions in December, adding requirements such as \"designing model evaluation systems,\" \"building user feedback data flywheels,\" and \"defining product fallback strategies under uncertainty.\" Pure requirements-document PMs face intense competition, while product managers who can collaborate with algorithm teams to define Reward and Eval metrics are in clear short supply.",
+      "impact": "Product roles are shifting from \"defining features\" to \"defining the boundaries of intelligent behavior\" — a change that will shape university curricula and corporate training priorities.",
+      "source": "Maimai / Liepin December Hiring Watch"
      }
     ]
    },
@@ -73,27 +73,27 @@
     "articles": [
      {
       "id": "brief-ios-1",
-      "title": "Apple Intelligence Opens Finer-Grained App Intents Domains, Enabling Siri to Truly Execute Cross-App Tasks",
-      "summary": "The new SDK supports cross-app intent chaining, letting developers plug core features into the system-level intelligent assistant.",
-      "detail": "In its latest developer cycle, Apple expanded the boundaries of App Intents and the Foundation Models framework, allowing developers to declare composable cross-app intents. Siri and system shortcuts can now chain multiple apps in sequence to complete compound tasks. For example, 'sort this week's expenses and send them to finance' can automatically link the Photos, bookkeeping, and Mail apps. Apple also provides a lightweight fine-tuning channel for on-device small models, supporting domain vocabulary and style adaptation.",
-      "impact": "AI capabilities in the iOS ecosystem are evolving from 'point features' to 'system-level workflows.' Apps with deep intent integration will gain traffic and retention advantages, while those that fail to adapt risk being sidelined.",
-      "source": "Apple Developer Documentation / Post-WWDC Updates"
+      "title": "iOS 26.3 Rolls Out: Siri On-Device Contextual Memory Fully Opened to Developers",
+      "summary": "The iOS 26.3 final release is rolling out, opening Siri's on-device contextual memory API so apps can draw on users' long-term preferences.",
+      "detail": "Apple pushed iOS 26.3 to all users on December 12, headlining the release with Siri's on-device contextual memory framework. Authorized apps can now read users' long-term preferences — such as frequently visited places, typical usage windows, and habitual actions — to deliver personalized services. All data processing happens on-device, and users can grant or revoke permissions on a per-app basis in Settings.",
+      "impact": "Personalized experiences enter the era of \"trusted AI,\" forcing developers to redesign privacy prompts and consent flows. At the same time, differences in on-device model capability will widen the experience gap between newer and older devices.",
+      "source": "Apple Official Release Notes"
      },
      {
       "id": "brief-ios-2",
-      "title": "Subscription Apps Face Regulatory and User Backlash; One-Time Purchases and 'Light Membership' Models Stage a Comeback",
-      "summary": "Subscription fatigue is spreading, with many mainstream tools shifting to one-time purchases or low-cost light subscriptions.",
-      "detail": "Over the past year, iOS users' frustration with 'subscription overload' has built up, and regulators in multiple regions have begun scrutinizing auto-renewal and free-trial traps. Recently, several developers — including well-known note-taking, photo-editing, and productivity apps — have proactively adjusted their strategies: rolling out buy-out versions, family-sharing plans, or light memberships priced below 5 yuan per month. Data shows that apps adopting hybrid pricing have seen conversion rates rise 18% and refund rates fall by about 30%.",
-      "impact": "Pricing strategy has become a make-or-break issue for independent developers. User tolerance for 'nested subscriptions' has reached a tipping point, and long-term retention and reputation now carry greater weight.",
-      "source": "App Store Chart Changes / Developer Community Discussions"
+      "title": "App Store Adjusts Subscription Rules: Introduces \"Dormant Subscription\" Auto-Reminders",
+      "summary": "New App Store rules require subscription apps to proactively push renewal reminders, expected to affect a large share of subscription-based revenue.",
+      "detail": "Apple announced that starting in January 2027 it will roll out a \"dormant subscription reminder\" policy across multiple markets: if a subscription app has not been opened for six consecutive months, the system will send users a downgrade or cancellation reminder seven days before renewal. A new subscription health metric has been added to the developer console to help identify users at high risk of churn.",
+      "impact": "A direct blow to business models that rely on users forgetting to cancel, pressuring products to return to delivering real value. In the long run, it should bolster the App Store ecosystem's reputation and user trust.",
+      "source": "Apple Developer News"
      },
      {
       "id": "brief-ios-3",
-      "title": "Vision Ecosystem Lands Its First Killer Productivity Use Case: 3D Collaborative Design Tools",
-      "summary": "3D collaboration apps in industrial design and medical imaging are growing rapidly, as spatial computing moves into practical territory.",
-      "detail": "As spatial computing devices iterate and prices come down, 3D collaborative design apps are starting to appear near the top of productivity charts. Typical scenarios include product prototype reviews, surgical planning walkthroughs, and architectural design reviews, where multiple people can annotate and discuss the same 3D model simultaneously. Developers say that compared to traditional screen-based collaboration, communication efficiency improves significantly, and average revenue per user is far higher than that of ordinary apps. Apple has also strengthened RealityKit's multi-user sharing capabilities.",
-      "impact": "Spatial computing is crossing the inflection point from 'novelty entertainment' to 'professional tool.' Stronger willingness to pay in the B2B segment will drive a new wave of demand for graphics engines, cloud rendering, and underlying collaboration technologies.",
-      "source": "App Store Regional Charts / 36Kr"
+      "title": "Vision Pro Ecosystem Rebounds: Spatial Work App Downloads Hit Yearly High",
+      "summary": "Buoyed by price cuts on the new Vision Pro and updated productivity features, spatial app downloads rebounded sharply in December.",
+      "detail": "With Vision Pro 2 receiving price cuts in multiple countries and visionOS 3.2 introducing multi-display collaboration updates, downloads of spatial productivity apps hit a yearly high in December. Multiple apps support seamless streaming with the Mac, with virtual large-screen writing, code collaboration, and 3D data visualization emerging as the main use cases. Developers report paid conversion rates roughly double those of the first half of the year.",
+      "impact": "A signal that the XR ecosystem is at an inflection point, shifting from a novelty toy to a productivity tool — though content supply and wearing comfort remain bottlenecks to mass adoption.",
+      "source": "Appfigures / visionOS Developer Community"
      }
     ]
    },
@@ -103,101 +103,101 @@
     "icon": "🚀",
     "articles": [
      {
-      "id": "brief-start-1",
-      "title": "AI-Native Browser Race Heats Up as Three Startups Close New Funding Rounds This Year",
-      "summary": "Embedding agents into the browser core has become a hot new startup battleground, with capital betting big.",
-      "detail": "As the \"master gateway between users and the internet,\" the browser is being redefined by AI. Three AI-native browser startups have recently announced new funding rounds totaling more than $400 million. Product approaches include automatic structuring of web content, cross-tab task execution, proactive recommendations based on user history, and built-in payments with auto-fill forms. One leading startup's user base grew from 200,000 to 3 million in six months.",
-      "impact": "Browsers are emerging as the natural host for agents, reigniting the fight over digital gateways. Incumbent browser giants that fail to adapt risk seeing history repeat itself — the way search traffic was diverted to conversational products.",
-      "source": "The Information / Company funding announcements"
+      "id": "brief-st-1",
+      "title": "Startup HaloGrid Raises $120M Series B for Edge AI Chips",
+      "summary": "HaloGrid raised $120 million to develop ultra-low-power edge AI chips targeting industrial and robotics applications.",
+      "detail": "Founded in 2023, HaloGrid announced a $120 million Series B round. Its core product is an ultra-low-power inference chip for industrial IoT and robotics, billed as offering milliwatt-level standby power and real-time visual inference. The company has secured design-in agreements with several leading robotics manufacturers and plans to begin mass production in mid-2027.",
+      "impact": "The surge in on-device compute demand is creating niche opportunities, with edge AI chips poised to become the second growth curve after cloud GPUs.",
+      "source": "TechCrunch"
      },
      {
-      "id": "brief-start-2",
-      "title": "Vertical AI Medical Imaging Firm Lands Major Raise as Regulatory Approval Becomes Key Bottleneck",
-      "summary": "Medical imaging AI enters the commercialization payoff phase, with multiple products winning Class III device certification.",
-      "detail": "A Chinese AI company specializing in radiology imaging and pathology slide analysis announced a funding round exceeding 500 million yuan. Its products have been deployed in over 200 top-tier hospitals and have obtained Class III medical device registration certificates. Unlike earlier \"computer-aided diagnosis\" tools, the new generation of products emphasizes report generation, follow-up tracking, and deep integration with hospital information systems, with pricing shifting from one-time licenses to per-case revenue sharing. Investors broadly view regulatory credentials and hospital distribution channels as the core moats of this sector.",
-      "impact": "AI healthcare is moving from \"concept\" to \"revenue realization,\" with compliant, channel-owning companies commanding a premium, while pure-algorithm teams face pressure to be acquired or integrated.",
-      "source": "VBD (Pulse News) / Official company press releases"
+      "id": "brief-st-2",
+      "title": "Enterprise Knowledge Agent Platform Verba Lands Joint Investment from NVIDIA and Others",
+      "summary": "Verba completed a $45 million Series A round, focusing on internal enterprise knowledge agents and access governance.",
+      "detail": "Singapore-headquartered Verba announced a $45 million Series A round with investors including NVentures, NVIDIA's venture arm. Its product connects internal documents, code repositories and ticketing systems to build trusted knowledge agents, enforcing fine-grained permission controls at the retrieval layer to address enterprises' top concern: unauthorized data access.",
+      "impact": "The biggest barrier to enterprise AI adoption is shifting from model capability to permissions and compliance, making governance middleware a new value frontier.",
+      "source": "Bloomberg"
      },
      {
-      "id": "brief-start-3",
-      "title": "Energy-AI Crossover Heats Up: Compute Scheduling and Liquid Cooling Emerge as New Favorites",
-      "summary": "Data center power consumption pressure spawns a new sector, with liquid cooling and smart scheduling startups drawing active funding.",
-      "detail": "As large-scale training and inference clusters expand, data center electricity and cooling costs are climbing fast, fueling a wave of new startups: immersive liquid cooling solutions, AI-based facility energy-efficiency scheduling, and small modular power systems for edge nodes. One liquid cooling vendor reported orders up 300% year-on-year, with cloud providers and intelligent computing centers as its main customers. Several local governments have also added \"green computing\" to their subsidy catalogs.",
-      "impact": "The next phase of AI competition will be decided not just by models, but by energy efficiency. Hardware and operations players along this value chain stand to capture durable upside, with valuation logic closer to that of manufacturing.",
-      "source": "BloombergNEF / Industry research"
+      "id": "brief-st-3",
+      "title": "Chinese Startup MoSuan Technology Releases Open-Source Multimodal Time-Series Model",
+      "summary": "MoSuan Technology open-sourced its time-series foundation model MoS-T, targeting industrial forecasting and energy dispatch, topping multiple benchmarks.",
+      "detail": "Chinese startup MoSuan Technology open-sourced MoS-T, a multimodal time-series foundation model that jointly models sensor, text and image data, setting new records on benchmarks for equipment fault prediction and power load dispatch. The team comprises researchers with Tsinghua University and Chinese University of Hong Kong backgrounds; less than a year after founding, it has completed two funding rounds and serves leading power and manufacturing enterprises.",
+      "impact": "Time-series data is the hidden asset of industrial settings; mature domain-specific foundation models will accelerate AI penetration into traditional sectors such as energy and manufacturing.",
+      "source": "Machine Heart (jiqizhixin.com)"
      }
     ]
    }
   ]
  },
  "hotProjects": {
-  "date": "2026-12-13",
-  "quote": "The wind won't wait for you to be ready — but the truly great projects always grew their wings before the wind arrived.",
-  "summary": "Today's biggest trend remains 'production-grade Agent deployment,' with projects centered on multi-agent orchestration, context engineering, and vertical-industry workflows drawing the most capital and user interest.",
+  "date": "2026-12-14",
+  "quote": "You don't chase a trend — you build your product into users' daily routines while everyone else is still hesitating.",
+  "summary": "On-device intelligence and trusted Agent governance emerged as the week's hottest trends, with capital and developers accelerating in from both sides.",
   "projects": [
    {
-    "id": "hot-multiagent",
+    "id": "hot-1",
     "rank": 1,
-    "name": "Multi-Agent Orchestration Frameworks",
+    "name": "OpenClaw Multi-Agent Orchestration Ecosystem",
     "heat": "🔥🔥🔥🔥🔥",
     "heatLevel": 5,
-    "oneLiner": "Enables multiple AI agents to divide labor, share context, and autonomously complete complex, long-running tasks.",
-    "whyHot": "Single-agent systems have a clear ceiling; enterprise-grade complex workflows demand task division, fault tolerance, and observability. OpenClaw 2.4 and several frameworks are pushing forward in sync, demand for 'Agent platform engineers' has grown 240% in six months, the commercialization path (platform subscriptions + skill revenue sharing) has proven out, and both capital and users are rallying behind it.",
+    "oneLiner": "Open-source Agent infrastructure is entering an operable, auditable enterprise-grade phase.",
+    "whyHot": "v0.32 introduced multi-agent orchestration and persistent memory, pushing plugin count past 10,000 and weekly active developers above 50,000 — community ecosystem and enterprise demand are scaling in tandem. Compared with closed-source Agent platforms, its local deployment and auditability features are becoming the preferred option for SMEs.",
     "highlights": [
-     "Task dispatch and routing strategies",
-     "Shared memory and context management",
-     "Failure retry and human-in-the-loop checkpoints",
-     "End-to-end observability and cost accounting"
+     "Orchestrator multi-agent collaboration and visual debugging panel",
+     "Local persistent memory and session replay capability",
+     "Certified Skill security certification framework",
+     "Integration with physical-world ecosystems like Home Assistant"
     ],
-    "riskTip": "Severe framework homogenization; underlying capabilities are heavily tied to the update cadence of foundation-model vendors; generic tools lacking industry know-how risk being undercut by free offerings from tech giants."
+    "riskTip": "The plugin ecosystem is expanding faster than security governance. Enterprises should carefully evaluate credential handling and external call permissions in third-party skill packages before adoption."
    },
    {
-    "id": "hot-ai-browser",
+    "id": "hot-2",
     "rank": 2,
-    "name": "AI-Native Browsers",
+    "name": "On-Device AI Inference Chips (led by HaloGrid)",
     "heat": "🔥🔥🔥🔥🔥",
     "heatLevel": 5,
-    "oneLiner": "Turns the browser into an agent's entry point, automatically handling web data extraction, cross-tab tasks, and payment flows.",
-    "whyHot": "The browser is the internet's master gateway; after AI rewrites the interaction paradigm, that gateway value is being repriced. Three startups have raised over $400 million combined within the year, and one product's user base jumped from 200,000 to 3 million in six months. Compared with standalone apps, browsers naturally enjoy high-frequency usage and full-scale data advantages.",
+    "oneLiner": "Low-power edge inference chips competing for the compute entry point in robotics and industrial IoT.",
+    "whyHot": "The spread of on-device models and NPUs has fueled explosive demand for milliwatt-level inference. HaloGrid's $120 million funding round set a record for the sector and has already secured design-ins with multiple robotics makers. As cloud compute spills over, edge is seen as the second growth curve.",
     "highlights": [
-     "Structured understanding of web content",
-     "Cross-tab task execution",
-     "Privacy and local-model policies",
-     "Extension and developer ecosystems"
+     "Milliwatt-level standby plus real-time visual inference",
+     "Adoption by leading industrial and robotics customers",
+     "Clear mass production timeline for 2027",
+     "Supply chain and foundry partnerships taking shape"
     ],
-    "riskTip": "Extremely high user-privacy and data-compliance risk; if incumbents (Chrome, Safari, Edge) move in, they bring built-in traffic advantages — independent products must quickly build moats in vertical user segments."
+    "riskTip": "The chip sector has long cycles and high capital barriers. Mass production yields and customer ramp-up pace remain uncertain, and near-term valuations look rich."
    },
    {
-    "id": "hot-context-eng",
+    "id": "hot-3",
     "rank": 3,
-    "name": "Context Engineering & Agent Evaluation Tooling",
+    "name": "Enterprise Knowledge Agents and Access Governance Platforms",
     "heat": "🔥🔥🔥🔥",
     "heatLevel": 4,
-    "oneLiner": "Developer infrastructure for context design, memory management, and automated evaluation of AI applications.",
-    "whyHot": "As model capabilities converge, differences in application performance stem mainly from context design and evaluation systems. With the same model, superior context design can lift success rates from 55% to 88%. The tooling gap is currently pronounced, open-source library star growth ranks among the top, and developer (To D) willingness to pay is strong with short decision chains.",
+    "oneLiner": "Solving enterprises' access-control and compliance pain points — governance middleware for the AI era.",
+    "whyHot": "Verba's investment from an NVIDIA-linked fund validated the \"trusted knowledge Agent\" thesis. Enterprise buying criteria have shifted from model capability to data over-privilege risk, with platforms offering fine-grained permissions and auditing winning flagship customer orders first.",
     "highlights": [
-     "Memory layering and retrieval strategies",
-     "Automated eval dataset construction",
-     "Joint cost and latency optimization",
-     "Compatibility with mainstream agent frameworks"
+     "Fine-grained access control with retrieval-level compliance",
+     "Unified connectivity to documents, code repos, and ticketing data",
+     "Backing from industrial capital including NVIDIA",
+     "Subscription business model under validation"
     ],
-    "riskTip": "The developer-tools market has a limited ceiling, and revenue scale depends on the overall prosperity of AI applications; leading model vendors may build in comparable capabilities, requiring continuous differentiation."
+    "riskTip": "Foundation model vendors may internalize basic permission capabilities. Startups need to build moats around industry know-how and private deployment delivery."
    },
    {
-    "id": "hot-green-compute",
+    "id": "hot-4",
     "rank": 4,
-    "name": "Green Compute & Liquid Cooling (Green AI Infra)",
-    "heat": "🔥🔥🔥",
-    "heatLevel": 3,
-    "oneLiner": "Liquid-cooling solutions, intelligent power scheduling, and modular power supply for AI compute centers — cutting costs while aligning with carbon-reduction goals.",
-    "whyHot": "The expansion of AI training and inference clusters has driven a surge in power and cooling costs; leading liquid-cooling vendors have seen orders grow 300% year-on-year. Multiple regions have added 'green compute' to subsidy catalogs; the business model resembles manufacturing with strong cash-flow certainty, making it one of the few 'picks-and-shovels' segments in the AI boom that reliably turns a profit.",
+    "name": "Time-Series Foundation Models (MoS-T et al.)",
+    "heat": "🔥🔥🔥🔥",
+    "heatLevel": 4,
+    "oneLiner": "Time-series foundation models for industry and energy, unlocking the value of dormant sensor data.",
+    "whyHot": "InkCalc Technology's open-source MoS-T topped benchmarks in fault prediction and power dispatch, with customers covering leading power utilities and manufacturers. Industrial data is vast but has long lacked a general-purpose model; time-series foundation models are seen as the prelude to a \"GPT moment\" for vertical industries.",
     "highlights": [
-     "Immersion and cold-plate liquid-cooling pathways",
-     "AI-driven data-center efficiency scheduling",
-     "Small-form-factor power for edge nodes",
-     "Policy subsidies and carbon-credit revenue"
+     "Multimodal joint time-series modeling capability",
+     "Open-source strategy rapidly attracting community and talent",
+     "Deployment cases with leading energy and manufacturing customers",
+     "Strong funding momentum for the startup team"
     ],
-    "riskTip": "Capital-intensive with long payment cycles and heavy dependence on major customers; the technology path is not yet unified, and a sudden shift in upstream chip power profiles could expose existing solutions to depreciation risk."
+    "riskTip": "Industry data is highly proprietary; model generalization and delivery cost are the core challenges to scaling."
    }
   ]
  }
