@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "contents": [
     {
-      "id": "prog-2026-12-14",
-      "date": "2026-12-14",
-      "title": "Flutter 状态管理入门：StatelessWidget、StatefulWidget 与 setState",
-      "summary": "理解 Flutter 中「状态」的含义，掌握 StatefulWidget 的基本结构，用 setState 驱动界面刷新。",
-      "difficulty": "初级",
-      "concept": "在 Flutter 里，界面是「状态到 UI」的一次函数：UI = f(state)。所谓「状态（State）」就是那些会随时间变化、并且影响界面显示的数据，比如计数器的数值、输入框里的文字、列表是否处于加载中、用户的登录信息等等。只要状态变了，Flutter 就重新调用 build 方法生成新的 Widget 树，再和旧的树做对比，只更新真正发生变化的部分。理解这一点，是学习 Flutter 一切状态管理方案（Provider、Riverpod、Bloc…）的地基。\n\nFlutter 提供了两种最基本的 Widget 类型。StatelessWidget 是「无状态」的：它的所有属性都是 final，创建之后不可变，比如一个纯展示的标题文本、一个图标按钮。它只有 build 方法，没有可以修改的字段。而 StatefulWidget 是「有状态」的：它本身仍然是不可变的（配置信息），真正可变的状态被抽离到一个配套的 State 对象中。调用 createState() 时 Flutter 会创建并持有这个 State 对象，即使 StatefulWidget 被重建（比如父组件刷新），State 对象依然存活，因此数据不会丢失。\n\n一个 StatefulWidget 的写法是固定的三段式：定义 StatefulWidget 类（继承 StatefulWidget），覆写 createState() 返回 State 对象；定义 State 类（继承 State<你的Widget>），在里面声明可变字段和业务方法；覆写 build() 返回界面。工程实践中有一条经验法则：把状态放到「使用它的最低层」组件里。不要把所有状态都堆在根组件，那样任何一个 setState 都会导致整棵子树重建，既浪费性能又难以维护。\n\nsetState 是最朴素的状态更新方式。它接收一个回调函数，在回调里修改状态字段；Flutter 会把这个组件标记为「需要重建」，然后在下一帧重新执行 build。关键细节是：修改状态必须写在 setState 的回调里。如果你在外部直接修改字段（比如 _count++），编译器不会报错，但界面不会刷新，因为 Flutter 不知道数据变了。这是初学者最常见的 Bug，调试时要第一时间检查这一点。\n\n另外要注意 StatefulWidget 的生命周期。常用的回调有 initState（只执行一次，适合初始化数据、订阅流）、didUpdateWidget（父组件重建时调用）、dispose（组件销毁时调用，适合释放资源、取消订阅、关闭控制器）。虽然计数器例子用不到，但从现在就养成「谁创建，谁释放」的习惯，将来写 TextEditingController、AnimationController 时就不会踩内存泄漏的坑。\n\n性能层面也有个小知识：setState 会触发整个 State 对象的 build 方法重新执行，但这不代表整个页面都重新渲染。Flutter 会做 diff，只有真正变化的 Widget 才会更新到渲染树。所以初学阶段不必过度担心性能，先把状态归属和刷新逻辑写对；等组件树变大、列表变长时，再考虑把 setState 拆分到更小的子组件中，或者用 const 构造函数让不变的部分完全跳过重建。",
+      "id": "prog-2026-12-15",
+      "date": "2026-12-15",
+      "title": "Git Hooks 与 CI 协同：构建本地-远端一致的质量门禁（Quality Gate）",
+      "summary": "用 pre-commit / pre-push 钩子把 lint、密钥扫描与单测前移到开发机，并与 CI 流水线形成同一套质量标准，杜绝“本地能过、CI 挂掉”。",
+      "difficulty": "中级",
+      "concept": "在真实工程里，代码质量问题发现得越晚，修复成本越高。CI 上的 lint / test / security scan 虽然权威，但反馈周期通常要几分钟到十几分钟；如果开发者每次 push 后才知道自己少写了分号，团队吞吐量会被严重拖累。Git Hooks 提供了一种在“本地事件”触发脚本的机制：pre-commit 在暂存区快照被写入 commit 之前运行，pre-push 在 ref 更新被发送到远端之前运行，commit-msg 则可以校验提交信息格式（例如 Conventional Commits）。把高频、廉价的检查下沉到本地，把重量级、权威性的检查留在 CI，是 DevOps 中经典的“左移（Shift-Left）”实践。\n\n不过有一个关键前提：`.git/hooks/` 目录**不会**被 Git 跟踪，也不会随 `git clone` 分发。这意味着每台开发机的钩子状态都可能不一致，新人克隆仓库后默认没有任何钩子。行业通行的解决方案有两种：一是把钩子脚本放在仓库内的 `githooks/` 或 `.githooks/` 目录，再通过 `git config core.hooksPath githooks` 显式指向；二是使用 `pre-commit.com` 这类框架（配置写进 `.pre-commit-config.yaml`，用 `pre-commit install` 一键安装），它自带缓存、并行执行、按文件类型过滤等能力，比手写 Bash 更适合团队推广。无论哪种，团队都需要在 README 或 bootstrap 脚本里把这一步写清楚。\n\n第二条经验是：**钩子可以被绕过，CI 才是门禁的最终防线**。`git commit --no-verify` 会跳过 pre-commit 与 commit-msg，`git push --no-verify` 会跳过 pre-push。紧急修复时这确实是合法逃生通道，但如果你把安全扫描只写在钩子里，就等于把锁挂在了门把手上。因此正确的分层是：钩子里放“快速、可跳过、只影响开发者本人”的检查（格式化、快速 lint、增量单测），CI 里放“慢速、不可跳过、影响团队与生产”的检查（全量测试、依赖漏洞扫描、密钥扫描、许可证合规）。两者的规则版本必须一致，否则会出现“本地过了 CI 却红”的摩擦。\n\n第三条是工程细节：钩子必须**快**。pre-commit 的目标反馈时间是 2 秒以内，理想情况不超过 5 秒。实践技巧包括：只检查 `git diff --cached` 中被暂存的文件而不是整个仓库；用 `git stash --keep-index` 隔离未暂存的改动；对单测只跑增量相关的子集；把耗时检查挪到 pre-push。另外钩子脚本要 `set -euo pipefail`，退出码非 0 才会拦截提交，任何打印之外的逻辑都必须显式 `exit 1`。\n\n第四条，钩子的可维护性常被忽略。手写 Bash 钩子最好支持一个环境变量开关（如 `SKIP_HOOKS=1 git commit ...`）作为逃生舱；钩子本身也要有测试；团队成员切换分支后，如果钩子目录内容变了，最好在 `post-checkout` 或 bootstrap 脚本里自动重新执行 `git config core.hooksPath`。把这些细节做好，钩子才会从“烦人的拦路虎”变成开发者愿意保留的工具。",
       "codeExample": {
-        "language": "dart",
-        "code": "import 'package:flutter/material.dart';\n\n// 应用入口：runApp 把根 Widget 挂载到屏幕上\nvoid main() {\n  runApp(const MyApp());\n}\n\n// StatelessWidget：没有任何可变状态，属性全部是 final\nclass MyApp extends StatelessWidget {\n  const MyApp({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return MaterialApp(\n      title: 'State 入门',\n      theme: ThemeData(primarySwatch: Colors.blue),\n      home: const CounterPage(),\n    );\n  }\n}\n\n// StatefulWidget：本身只是配置，真正的状态在下面的 State 中\nclass CounterPage extends StatefulWidget {\n  const CounterPage({super.key});\n\n  @override\n  State<CounterPage> createState() => _CounterPageState();\n}\n\n// State 类：保存可变状态 + 业务方法 + 构建界面\nclass _CounterPageState extends State<CounterPage> {\n  int _count = 0; // 可变状态字段（私有，_ 开头）\n\n  @override\n  void initState() {\n    super.initState();\n    // 只会执行一次，适合做初始化、订阅、加载数据\n    debugPrint('initState: 页面初始化');\n  }\n\n  // 业务方法：把状态修改包在 setState 中，UI 才会刷新\n  void _increment() {\n    setState(() {\n      _count++;\n    });\n  }\n\n  // 清零\n  void _reset() {\n    setState(() {\n      _count = 0;\n    });\n  }\n\n  @override\n  Widget build(BuildContext context) {\n    debugPrint('build: 当前计数 $_count');\n    return Scaffold(\n      appBar: AppBar(title: const Text('StatefulWidget 计数器')),\n      body: Center(\n        child: Column(\n          mainAxisAlignment: MainAxisAlignment.center,\n          children: [\n            Text(\n              '当前计数：$_count',\n              style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold),\n            ),\n            const SizedBox(height: 16),\n            Text(\n              _count.isEven ? '偶数' : '奇数',\n              style: const TextStyle(fontSize: 18, color: Colors.grey),\n            ),\n          ],\n        ),\n      ),\n      floatingActionButton: Row(\n        mainAxisAlignment: MainAxisAlignment.end,\n        children: [\n          FloatingActionButton(\n            heroTag: 'reset',\n            onPressed: _reset,\n            child: const Icon(Icons.refresh),\n          ),\n          const SizedBox(width: 12),\n          FloatingActionButton(\n            heroTag: 'add',\n            onPressed: _increment, // 点击时调用方法修改状态\n            child: const Icon(Icons.add),\n          ),\n        ],\n      ),\n    );\n  }\n\n  @override\n  void dispose() {\n    debugPrint('dispose: 页面销毁');\n    // 这里释放资源（Controller.dispose() 等），避免内存泄漏\n    super.dispose();\n  }\n}\n",
-        "explanation": "1. main 函数调用 runApp，把根 Widget MyApp 挂到屏幕上。MyApp 是 StatelessWidget，只负责配置主题和首页。\n2. CounterPage 继承 StatefulWidget，它自己不保存数据，只覆写 createState() 返回 _CounterPageState。注意 createState 必须返回一个全新的 State 对象，不要在这里做耗时操作。\n3. _CounterPageState 继承 State<CounterPage>，内部声明了可变字段 _count = 0。这个字段在 Widget 重建时会一直保留，因为 State 对象的生命周期比 Widget 长。\n4. initState 只在 State 第一次插入组件树时调用一次，适合初始化；对应的 dispose 在组件销毁时调用，成对出现是好习惯。\n5. _increment 和 _reset 两个方法把状态修改包在 setState(() { ... }) 中。setState 会通知框架「这个组件的状态变了，请重新 build」，并在回调执行完后触发重建。\n6. build 方法里用字符串插值 '当前计数：$_count' 显示状态，并根据 _count.isEven 动态显示奇偶。每次 setState 后这里都会重新执行，输出新的界面。\n7. FloatingActionButton 的 onPressed 绑定方法引用（不带括号），点击时才执行；如果写成 onPressed: _increment() 就会在 build 时立即执行，是常见错误。\n8. Row 里给两个按钮设置了不同的 heroTag，否则 Flutter 会因为 Hero 动画标签冲突而报错。"
+        "language": "Bash",
+        "code": "#!/usr/bin/env bash\n# 文件位置: githooks/pre-commit （提交到仓库，再用 core.hooksPath 指向它）\n# 作用: 提交前的本地质量门禁 —— 密钥扫描 + 增量 lint + 快速单测\nset -euo pipefail\n\n# 0) 逃生舱：SKIP_HOOKS=1 git commit -m \"hotfix\" 可跳过所有本地检查\nif [[ \"${SKIP_HOOKS:-0}\" == \"1\" ]]; then\n  echo \"⚠️  已通过 SKIP_HOOKS=1 跳过本地质量门禁（CI 仍会强制执行）\"\n  exit 0\nfi\n\n# 1) 取出本次被暂存且需要提交的文件（A=新增 C=复制 M=修改）\nSTAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM)\nif [[ -z \"$STAGED_FILES\" ]]; then\n  echo \"没有暂存文件，跳过检查\"\n  exit 0\nfi\n\n# 2) 密钥泄漏扫描：比对暂存区 diff 内容，命中即拦截\nif git diff --cached --no-color \\\n   | grep -Eq 'BEGIN (RSA|OPENSSH|EC|PGP) PRIVATE KEY|AKIA[0-9A-Z]{16}|AWS_SECRET_ACCESS_KEY[[:space:]]*='; then\n  echo \"❌ 检测到疑似密钥/凭证泄漏，已阻止提交，请改用环境变量或密钥管理服务\"\n  exit 1\nfi\n\n# 3) 只对暂存的 Python 文件执行 lint，控制耗时\nPY_FILES=$(printf '%s\\n' \"$STAGED_FILES\" | grep -E '\\.py$' || true)\nif [[ -n \"$PY_FILES\" ]]; then\n  echo \"▶ flake8 检查 $(printf '%s\\n' \"$PY_FILES\" | wc -l) 个文件...\"\n  # shellcheck disable=SC2086\n  flake8 --max-line-length=100 $PY_FILES || {\n    echo \"❌ Lint 未通过，请修复后再提交\"\n    exit 1\n  }\nfi\n\n# 4) 快速单元测试（只跑 unit 目录，集成测试留给 CI）\necho \"▶ 运行快速单元测试...\"\npytest tests/unit -q --maxfail=1 -x || {\n  echo \"❌ 单元测试失败\"\n  exit 1\n}\n\necho \"✅ 本地质量门禁通过，允许提交\"\nexit 0\n\n# ------------------------------------------------------------------\n# 配套步骤（在仓库根目录执行一次即可）:\n#   git config core.hooksPath githooks\n#   chmod +x githooks/pre-commit\n# 配套的 CI 门禁（.github/workflows/quality.yml）应复用同一套规则，\n# 例如在 CI 中执行: flake8 . && pytest tests/ --cov=src\n# 保证 \"本地能过 == CI 能过\"。",
+        "explanation": "第 0 段是逃生舱：读取环境变量 SKIP_HOOKS，等于 1 时直接退出码 0（放行）。这让紧急 hotfix 有退路，但记得 CI 仍是强制门禁。\n\n第 1 段用 `git diff --cached --name-only --diff-filter=ACM` 拿到暂存区里新增/复制/修改的文件列表。关键在于只检查“真正会进入这次 commit”的内容，避免对未暂存的半成品代码做 lint，这是控制钩子耗时的核心技巧。\n\n第 2 段是密钥扫描：`git diff --cached` 输出本次提交的补丁文本，`grep -Eq` 用正则匹配 PEM 私钥头、AWS AccessKey 形态等。一旦命中就 `exit 1`，Git 会中止提交。注意正则里的 `{16}` 在某些 grep 中需要 `-E` 才生效，所以这里用了 `-E`。\n\n第 3 段把文件列表按 `.py` 后缀过滤，只把 Python 文件喂给 flake8。`|| true` 是为了在没有匹配文件时不因 grep 返回码 1 而被 `set -e` 杀掉。`flake8 ... || { ...; exit 1; }` 保证 lint 失败时退出码非 0，从而拦截 commit。\n\n第 4 段跑 `pytest tests/unit -q --maxfail=1 -x`，`-x` 让第一个失败立即停止，进一步压缩反馈时间。完整测试套件放在 CI 中执行。\n\n最后的注释给出了安装命令：`git config core.hooksPath githooks` 把钩子目录从默认的 `.git/hooks` 切换到仓库内的 `githooks/`，从而让钩子可以被版本控制、可以被 `git clone` 分发（仍需每个开发者执行一次该 config 命令，或写入 bootstrap 脚本）。"
       },
       "keyPoints": [
-        "UI = f(state)：界面是状态的函数，状态改变 → build 重新执行 → 局部刷新",
-        "StatelessWidget 属性全为 final、无内部状态；StatefulWidget 把可变状态放在 State 对象中",
-        "修改状态必须写在 setState(() { ... }) 回调里，否则界面不会刷新",
-        "状态应该放在「使用它的最低层」组件，避免根组件 setState 导致大范围重建",
-        "配对使用 initState / dispose 做初始化与资源释放，防止内存泄漏"
+        "`.git/hooks/` 不被 Git 跟踪，团队应把钩子放在仓库内（如 `githooks/`），用 `git config core.hooksPath githooks` 统一分发。",
+        "`git commit --no-verify` 会跳过 pre-commit 与 commit-msg，因此钩子只是体验优化，CI 才是强制质量门禁。",
+        "钩子内只做“快速检查”：限定在 `git diff --cached` 的暂存文件上，把全量测试、依赖漏洞扫描留给 CI，pre-commit 目标耗时 < 5 秒。",
+        "钩子脚本必须 `set -euo pipefail` 并用非零退出码拦截，同时提供 `SKIP_HOOKS=1` 这样的显式逃生舱。",
+        "本地与 CI 必须复用同一份规则版本（同一 flake8 配置、同一 pytest marker），否则会频繁出现“本地绿、CI 红”的信任崩塌。"
       ],
       "exercise": {
-        "description": "动手做一个「点赞按钮」：页面中间显示一个图标和当前点赞数，初始为 0。点击图标点赞数 +1 并把图标变成实心（Icons.favorite，红色）；再次点击点赞数 -1，减到 0 时图标恢复为空心（Icons.favorite_border）。要求用 StatefulWidget + setState 实现，并根据点赞数动态切换图标和颜色。",
-        "hint": "1) 声明一个 int _likes = 0；2) 写一个 _toggleLike() 方法，在 setState 里判断 _likes == 0 就 _likes++ 否则 _likes--（或直接用布尔状态 _liked 控制）；3) 在 build 里用三元表达式选择图标：_likes > 0 ? Icons.favorite : Icons.favorite_border，颜色同理 Colors.red : Colors.grey；4) 把方法绑定到 GestureDetector 或 IconButton 的 onPressed。",
+        "description": "为你的仓库搭建一套最小可用的本地质量门禁：① 新建 `githooks/` 目录，编写 `pre-commit` 钩子，要求实现“密钥扫描 + 对暂存的 Markdown 文件检查行尾空白”；② 编写 `pre-push` 钩子，运行全量测试并允许失败时打印友好提示；③ 提供 `make setup-hooks` 目标（或一个 bootstrap.sh），一键执行 `git config core.hooksPath githooks` 并赋予可执行权限；④ 验证：故意提交一个包含 `AKIA` 开头假密钥的文件，确认提交被拦截；再用 `SKIP_HOOKS=1 git commit --allow-empty -m test` 确认逃生舱生效。",
+        "hint": "Markdown 行尾空白检测可以用 `grep -nE ' +$'` 找出带尾随空格的行号；记得只检查暂存的 `.md` 文件。pre-push 中若要跑测试，注意钩子的 stdin 里是 Git 传入的 ref 信息，读取时要小心不要把测试脚本的 stdin 抢占掉（可用 `</dev/null` 运行测试命令）。另外钩子文件必须 `chmod +x`，否则 Git 会静默跳过执行。",
         "challenges": [
           {
             "id": "ch-1",
             "type": "fillBlank",
-            "question": "补全代码，使点击按钮后计数器能正确刷新界面。",
-            "codeContext": "void _increment() {\n  ________ {\n    _count++;\n  }\n}",
+            "question": "为了让钩子脚本可以被 git clone 分发并纳入版本控制，我们通常把钩子放在仓库内的 githooks/ 目录，并通过哪条命令让 Git 使用它？",
+            "codeContext": "# 假设仓库结构为:\n#   myrepo/\n#     githooks/pre-commit\n#     githooks/pre-push\n#     src/...\n\n# 团队 bootstrap 脚本中需要填入的命令:\ngit config ________ githooks",
             "segments": [
               {
                 "type": "text",
-                "content": "void _increment() {\n  ",
+                "content": "git config ",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -40,56 +40,56 @@
               {
                 "type": "blank",
                 "content": null,
-                "placeholder": "[选择]",
+                "placeholder": "[选择配置项]",
                 "options": [
-                  "setState(()",
-                  "build(()",
-                  "updateState(()",
-                  "refresh(()"
+                  "core.hooksPath",
+                  "hooks.dir",
+                  "core.hooksdir",
+                  "init.templateDir"
                 ],
-                "correctAnswer": "setState(()"
+                "correctAnswer": "core.hooksPath"
               },
               {
                 "type": "text",
-                "content": " {\n    _count++;\n  }\n}",
+                "content": " githooks",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
               }
             ],
             "options": null,
-            "correctAnswer": "setState(()",
-            "explanation": "Flutter 中唯一让 State 触发重建的标准方式就是 setState(() { 修改状态 }). 把 _count++ 写在 setState 回调内部，框架会标记该组件需要重建并在下一帧重新执行 build。如果直接写 _count++;，数据变了但界面不刷新。"
+            "correctAnswer": "core.hooksPath",
+            "explanation": "`core.hooksPath` 是 Git 官方提供的配置项，用于覆盖默认的 `.git/hooks` 目录。设置为相对路径 `githooks` 后，Git 会从仓库根目录下的 `githooks/` 查找 pre-commit、pre-push 等脚本。注意配置项名是 `core.hooksPath`（大写 P），`core.hooksdir` 并不存在；`init.templateDir` 是另一个用途（初始化新仓库时拷贝模板，含 .git/hooks 模板文件），`hooks.dir` 不是合法配置项。"
           },
           {
             "id": "ch-2",
             "type": "multipleChoice",
-            "question": "关于 StatefulWidget 与 State 的关系，下列说法正确的是？",
-            "codeContext": "class CounterPage extends StatefulWidget {\n  const CounterPage({super.key});\n  @override\n  State<CounterPage> createState() => _CounterPageState();\n}",
+            "question": "关于本地 Git 钩子与 CI 门禁的关系，下列说法正确的是？",
+            "codeContext": "开发者执行:\n  git commit -m \"feat: add api\" --no-verify\n  git push origin feature/api\n\nCI 中执行:\n  flake8 . && pytest tests/ --cov=src",
             "segments": null,
             "options": [
-              "StatefulWidget 本身保存可变状态，Widget 重建时数据随之丢失",
-              "可变状态保存在 createState() 返回的 State 对象中，Widget 重建时 State 依然存活",
-              "State 类中的字段必须声明为 final",
-              "调用 createState() 后状态对象会被反复销毁重建"
+              "`--no-verify` 只跳过 pre-commit，commit-msg 仍会执行",
+              "`--no-verify` 会跳过 pre-commit 与 commit-msg，但远端的 CI 仍会强制执行检查",
+              "`--no-verify` 会同时跳过本地钩子与远端 CI 的全部检查",
+              "本地钩子通过后，CI 中的同名检查会被 Git 自动跳过"
             ],
-            "correctAnswer": "可变状态保存在 createState() 返回的 State 对象中，Widget 重建时 State 依然存活",
-            "explanation": "Flutter 的设计是「Widget 不可变、State 可变」。StatefulWidget 只是配置（属性都是 final），真正的可变字段放在 State 对象里。当父组件重建导致 StatefulWidget 重新创建时，Flutter 通过 runtimeType 和 key 找到已有的 State 复用它，因此数据不会丢。State 中的字段恰恰不能是 final，否则无法修改。"
+            "correctAnswer": "`--no-verify` 会跳过 pre-commit 与 commit-msg，但远端的 CI 仍会强制执行检查",
+            "explanation": "`git commit --no-verify`（或 `-n`）会跳过 pre-commit 与 commit-msg 这两个客户端钩子，但不会影响 push 阶段的 pre-push 之外的东西，更不会影响服务端的 CI。CI 由服务端（GitHub Actions / GitLab CI 等）在收到 push 后独立触发，客户端无法禁用它。因此安全、合规、全量测试必须放在 CI 中，本地钩子只作为加速反馈的体验层。选项 A 错在 commit-msg 也会被跳过；选项 C 错在客户端无法禁用服务端行为；选项 D 无任何依据。"
           },
           {
             "id": "ch-3",
             "type": "codePrediction",
-            "question": "以下纯 Dart 代码运行后会输出什么？",
-            "codeContext": "class Counter {\n  int value = 0;\n  void increment() => value++;\n}\n\nvoid main() {\n  final counter = Counter();\n  counter.increment();\n  counter.increment();\n  print('count = ${counter.value}');\n  counter.value = 10;\n  print('count = ${counter.value}');\n}",
+            "question": "下面这个 githooks/pre-commit 钩子被执行后，屏幕上会出现什么输出？（仓库中暂无任何被暂存的文件，开发者随后执行 `git commit -m \"chore\" --allow-empty`）",
+            "codeContext": "#!/usr/bin/env bash\nset -euo pipefail\n\nSTAGED=$(git diff --cached --name-only --diff-filter=ACM)\nif [[ -z \"$STAGED\" ]]; then\n  echo \"SKIP\"\n  exit 0\nfi\necho \"CHECK\"\nexit 0",
             "segments": null,
             "options": [
-              "count = 2\ncount = 10",
-              "count = 1\ncount = 2",
-              "count = 2\ncount = 2",
-              "编译错误：value 是私有字段不能外部赋值"
+              "SKIP",
+              "CHECK",
+              "SKIP 然后 CHECK",
+              "钩子报错，提交被中止"
             ],
-            "correctAnswer": "count = 2\ncount = 10",
-            "explanation": "counter 初始化 value = 0，调用两次 increment() 后 value 变为 2，打印 'count = 2'。随后直接给 value 赋值 10（value 没有下划线前缀，是公有字段，且没有 final 修饰），再打印 'count = 10'。这道题在强调：可变状态就是普通的对象字段，能被业务方法或外部代码修改；Flutter 中改完还要靠 setState 通知界面刷新。"
+            "correctAnswer": "SKIP",
+            "explanation": "`git diff --cached --name-only --diff-filter=ACM` 在没有暂存任何文件时输出空字符串，`[[ -z \"$STAGED\" ]]` 成立，于是只打印 SKIP 并 `exit 0` 放行。之后的 `echo \"CHECK\"` 因为前面 `exit 0` 而根本不会执行。由于退出码是 0，`git commit --allow-empty` 能成功创建空提交，且不会报错。这也解释了为什么钩子必须显式 `exit`：`set -e` 只会让“命令失败”时中止，不会自动放行或拦截。"
           }
         ]
       }
