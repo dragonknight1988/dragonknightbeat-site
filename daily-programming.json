@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "contents": [
     {
-      "id": "prog-2026-12-15",
-      "date": "2026-12-15",
-      "title": "Git Hooks 与 CI 协同：构建本地-远端一致的质量门禁（Quality Gate）",
-      "summary": "用 pre-commit / pre-push 钩子把 lint、密钥扫描与单测前移到开发机，并与 CI 流水线形成同一套质量标准，杜绝“本地能过、CI 挂掉”。",
+      "id": "prog-2026-12-16",
+      "date": "2026-12-16",
+      "title": "SwiftUI 状态管理三剑客：@StateObject、@ObservedObject 与 @EnvironmentObject",
+      "summary": "搞清楚三个属性包装器的生命周期差异，避免视图重建导致的重复初始化与状态丢失 bug。",
       "difficulty": "中级",
-      "concept": "在真实工程里，代码质量问题发现得越晚，修复成本越高。CI 上的 lint / test / security scan 虽然权威，但反馈周期通常要几分钟到十几分钟；如果开发者每次 push 后才知道自己少写了分号，团队吞吐量会被严重拖累。Git Hooks 提供了一种在“本地事件”触发脚本的机制：pre-commit 在暂存区快照被写入 commit 之前运行，pre-push 在 ref 更新被发送到远端之前运行，commit-msg 则可以校验提交信息格式（例如 Conventional Commits）。把高频、廉价的检查下沉到本地，把重量级、权威性的检查留在 CI，是 DevOps 中经典的“左移（Shift-Left）”实践。\n\n不过有一个关键前提：`.git/hooks/` 目录**不会**被 Git 跟踪，也不会随 `git clone` 分发。这意味着每台开发机的钩子状态都可能不一致，新人克隆仓库后默认没有任何钩子。行业通行的解决方案有两种：一是把钩子脚本放在仓库内的 `githooks/` 或 `.githooks/` 目录，再通过 `git config core.hooksPath githooks` 显式指向；二是使用 `pre-commit.com` 这类框架（配置写进 `.pre-commit-config.yaml`，用 `pre-commit install` 一键安装），它自带缓存、并行执行、按文件类型过滤等能力，比手写 Bash 更适合团队推广。无论哪种，团队都需要在 README 或 bootstrap 脚本里把这一步写清楚。\n\n第二条经验是：**钩子可以被绕过，CI 才是门禁的最终防线**。`git commit --no-verify` 会跳过 pre-commit 与 commit-msg，`git push --no-verify` 会跳过 pre-push。紧急修复时这确实是合法逃生通道，但如果你把安全扫描只写在钩子里，就等于把锁挂在了门把手上。因此正确的分层是：钩子里放“快速、可跳过、只影响开发者本人”的检查（格式化、快速 lint、增量单测），CI 里放“慢速、不可跳过、影响团队与生产”的检查（全量测试、依赖漏洞扫描、密钥扫描、许可证合规）。两者的规则版本必须一致，否则会出现“本地过了 CI 却红”的摩擦。\n\n第三条是工程细节：钩子必须**快**。pre-commit 的目标反馈时间是 2 秒以内，理想情况不超过 5 秒。实践技巧包括：只检查 `git diff --cached` 中被暂存的文件而不是整个仓库；用 `git stash --keep-index` 隔离未暂存的改动；对单测只跑增量相关的子集；把耗时检查挪到 pre-push。另外钩子脚本要 `set -euo pipefail`，退出码非 0 才会拦截提交，任何打印之外的逻辑都必须显式 `exit 1`。\n\n第四条，钩子的可维护性常被忽略。手写 Bash 钩子最好支持一个环境变量开关（如 `SKIP_HOOKS=1 git commit ...`）作为逃生舱；钩子本身也要有测试；团队成员切换分支后，如果钩子目录内容变了，最好在 `post-checkout` 或 bootstrap 脚本里自动重新执行 `git config core.hooksPath`。把这些细节做好，钩子才会从“烦人的拦路虎”变成开发者愿意保留的工具。",
+      "concept": "SwiftUI 的视图是「值类型 + 结构体」，body 会在任意时刻被频繁重建。当我们要持有引用类型的可观察对象（ObservableObject）时，「谁创建、谁持有、谁观察」这三个问题，直接决定了该用 @StateObject、@ObservedObject 还是 @EnvironmentObject。用错其中一个，轻则状态丢失，重则每次刷新都重建 ViewModel、触发昂贵的网络请求，性能问题极难排查。\n\n@StateObject 用于「本视图拥有该对象」的场景。它由 SwiftUI 代为管理生命周期：只有在视图首次插入时创建一次，之后即使父视图刷新导致子视图结构体重建，对象也会被保留。2021 年之前大家普遍用 @StateObject 的前身 @State + ObservableObject，会遇到对象被反复初始化的问题；@StateObject 就是为解决这一点而生的。凡是用 `= SomeModel()` 这种「初始化表达式」创建对象的地方，几乎都应该用 @StateObject。\n\n@ObservedObject 用于「本视图只是观察别人传进来的对象」的场景。它不拥有对象，只是订阅其 objectWillChange。常见误区是：在子视图里写 `@ObservedObject var store = Store()`，这样每次父视图刷新都会重新执行初始化表达式，新建一个 Store，导致网络请求重复发出、滚动位置重置。正确做法是把创建权交给父视图，用 @StateObject 持有，再通过构造函数注入子视图。\n\n@EnvironmentObject 用于「跨多层传递同一个对象」的场景，本质是依赖注入。它要求祖先视图中必须有 `.environmentObject(obj)`，否则运行时直接 crash（注意：不是编译错误，是 fatalError）。工程实践中，它适合放全局单例级别的东西，比如 AppSession、ThemeManager、FeatureFlag；而页面级状态仍建议用构造函数显式传参，这样可测性、可读性都更好，重构时编译器能帮你发现所有调用点。\n\n性能层面还有一个经验：@Published 属性的粒度越细越好。把整个大数组塞进一个 @Published，任何一行变动都会让所有订阅者刷新。可以拆成多个 @Published，或用 `Observable` 宏（iOS 17+）配合 @Observable 做到字段级追踪。另外，注意 objectWillChange 是在值改变「之前」发出的，这与 Combine 的 sink 顺序相关，做调试日志时要特别留意。",
       "codeExample": {
-        "language": "Bash",
-        "code": "#!/usr/bin/env bash\n# 文件位置: githooks/pre-commit （提交到仓库，再用 core.hooksPath 指向它）\n# 作用: 提交前的本地质量门禁 —— 密钥扫描 + 增量 lint + 快速单测\nset -euo pipefail\n\n# 0) 逃生舱：SKIP_HOOKS=1 git commit -m \"hotfix\" 可跳过所有本地检查\nif [[ \"${SKIP_HOOKS:-0}\" == \"1\" ]]; then\n  echo \"⚠️  已通过 SKIP_HOOKS=1 跳过本地质量门禁（CI 仍会强制执行）\"\n  exit 0\nfi\n\n# 1) 取出本次被暂存且需要提交的文件（A=新增 C=复制 M=修改）\nSTAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM)\nif [[ -z \"$STAGED_FILES\" ]]; then\n  echo \"没有暂存文件，跳过检查\"\n  exit 0\nfi\n\n# 2) 密钥泄漏扫描：比对暂存区 diff 内容，命中即拦截\nif git diff --cached --no-color \\\n   | grep -Eq 'BEGIN (RSA|OPENSSH|EC|PGP) PRIVATE KEY|AKIA[0-9A-Z]{16}|AWS_SECRET_ACCESS_KEY[[:space:]]*='; then\n  echo \"❌ 检测到疑似密钥/凭证泄漏，已阻止提交，请改用环境变量或密钥管理服务\"\n  exit 1\nfi\n\n# 3) 只对暂存的 Python 文件执行 lint，控制耗时\nPY_FILES=$(printf '%s\\n' \"$STAGED_FILES\" | grep -E '\\.py$' || true)\nif [[ -n \"$PY_FILES\" ]]; then\n  echo \"▶ flake8 检查 $(printf '%s\\n' \"$PY_FILES\" | wc -l) 个文件...\"\n  # shellcheck disable=SC2086\n  flake8 --max-line-length=100 $PY_FILES || {\n    echo \"❌ Lint 未通过，请修复后再提交\"\n    exit 1\n  }\nfi\n\n# 4) 快速单元测试（只跑 unit 目录，集成测试留给 CI）\necho \"▶ 运行快速单元测试...\"\npytest tests/unit -q --maxfail=1 -x || {\n  echo \"❌ 单元测试失败\"\n  exit 1\n}\n\necho \"✅ 本地质量门禁通过，允许提交\"\nexit 0\n\n# ------------------------------------------------------------------\n# 配套步骤（在仓库根目录执行一次即可）:\n#   git config core.hooksPath githooks\n#   chmod +x githooks/pre-commit\n# 配套的 CI 门禁（.github/workflows/quality.yml）应复用同一套规则，\n# 例如在 CI 中执行: flake8 . && pytest tests/ --cov=src\n# 保证 \"本地能过 == CI 能过\"。",
-        "explanation": "第 0 段是逃生舱：读取环境变量 SKIP_HOOKS，等于 1 时直接退出码 0（放行）。这让紧急 hotfix 有退路，但记得 CI 仍是强制门禁。\n\n第 1 段用 `git diff --cached --name-only --diff-filter=ACM` 拿到暂存区里新增/复制/修改的文件列表。关键在于只检查“真正会进入这次 commit”的内容，避免对未暂存的半成品代码做 lint，这是控制钩子耗时的核心技巧。\n\n第 2 段是密钥扫描：`git diff --cached` 输出本次提交的补丁文本，`grep -Eq` 用正则匹配 PEM 私钥头、AWS AccessKey 形态等。一旦命中就 `exit 1`，Git 会中止提交。注意正则里的 `{16}` 在某些 grep 中需要 `-E` 才生效，所以这里用了 `-E`。\n\n第 3 段把文件列表按 `.py` 后缀过滤，只把 Python 文件喂给 flake8。`|| true` 是为了在没有匹配文件时不因 grep 返回码 1 而被 `set -e` 杀掉。`flake8 ... || { ...; exit 1; }` 保证 lint 失败时退出码非 0，从而拦截 commit。\n\n第 4 段跑 `pytest tests/unit -q --maxfail=1 -x`，`-x` 让第一个失败立即停止，进一步压缩反馈时间。完整测试套件放在 CI 中执行。\n\n最后的注释给出了安装命令：`git config core.hooksPath githooks` 把钩子目录从默认的 `.git/hooks` 切换到仓库内的 `githooks/`，从而让钩子可以被版本控制、可以被 `git clone` 分发（仍需每个开发者执行一次该 config 命令，或写入 bootstrap 脚本）。"
+        "language": "swift",
+        "code": "import SwiftUI\n\n// MARK: - 1. ObservableObject：应用状态的持有者\nfinal class TaskStore: ObservableObject {\n    // @Published：任何改动都会广播 objectWillChange\n    @Published var tasks: [String] = [\"学习 SwiftUI\", \"写单元测试\"]\n    @Published var filter: String = \"\"\n\n    // 计算属性不会触发刷新，只依赖上面两个 @Published\n    var filtered: [String] {\n        filter.isEmpty ? tasks : tasks.filter { $0.localizedCaseInsensitiveContains(filter) }\n    }\n\n    func add(_ title: String) {\n        guard !title.trimmingCharacters(in: .whitespaces).isEmpty else { return }\n        tasks.append(title)\n    }\n}\n\n// MARK: - 2. 子视图：只是「观察」，不创建对象 -> @ObservedObject\nstruct TaskRow: View {\n    @ObservedObject var store: TaskStore\n    let title: String\n\n    var body: some View {\n        HStack {\n            Image(systemName: \"checkmark.circle\")\n                .foregroundStyle(.tint)\n            Text(title)\n            Spacer()\n            Button(role: .destructive) {\n                store.tasks.removeAll { $0 == title }\n            } label: {\n                Image(systemName: \"trash\")\n            }\n            .buttonStyle(.borderless)\n        }\n    }\n}\n\n// MARK: - 3. 根视图：「拥有」对象 -> @StateObject\nstruct TaskListView: View {\n    // 关键：对象在这里被创建一次并长期持有，父视图刷新不会重新初始化\n    @StateObject private var store = TaskStore()\n    // @Environment：读取系统环境值（不是 EnvironmentObject）\n    @Environment(\\.dynamicTypeSize) private var typeSize\n    @State private var newTask: String = \"\"\n\n    var body: some View {\n        NavigationStack {\n            VStack(spacing: 12) {\n                TextField(\"筛选任务\", text: $store.filter)   // $store 绑定到 @Published\n                    .textFieldStyle(.roundedBorder)\n                    .padding(.horizontal)\n\n                HStack {\n                    TextField(\"新任务\", text: $newTask)\n                        .textFieldStyle(.roundedBorder)\n                    Button(\"添加\") {\n                        store.add(newTask)\n                        newTask = \"\"\n                    }\n                    .buttonStyle(.borderedProminent)\n                    .disabled(newTask.isEmpty)\n                }\n                .padding(.horizontal)\n\n                List(store.filtered, id: \\.self) { title in\n                    // 通过构造函数注入，子视图只观察不创建\n                    TaskRow(store: store, title: title)\n                }\n                .listStyle(.insetGrouped)\n\n                if typeSize.isAccessibilitySize {\n                    Text(\"当前为无障碍字号，已切换紧凑布局\")\n                        .font(.footnote)\n                        .foregroundStyle(.secondary)\n                }\n            }\n            .navigationTitle(\"任务列表（\\(store.tasks.count)）\")\n        }\n    }\n}\n\n#Preview {\n    TaskListView()\n}",
+        "explanation": "第 1 段：TaskStore 遵循 ObservableObject，内部 @Published 的任务数组和筛选词是「被观察的可变状态」；filtered 是计算属性，只在依赖的 @Published 变化后由视图重算。\n\n第 2 段：TaskRow 用 @ObservedObject 接收外部传入的 store，它自己不创建对象，因此必须在初始化时由外部注入。删除按钮直接修改 store，会自动触发整行与列表刷新。\n\n第 3 段：TaskListView 用 `@StateObject private var store = TaskStore()`，这里带初始化表达式，是「拥有者」的典型标志。SwiftUI 保证该对象只创建一次，即使 TaskListView 的 body 重算几十次。@Environment(\\.dynamicTypeSize) 展示了系统环境值的读法，注意它与 @EnvironmentObject 是两回事。\n\n绑定语法 `$store.filter` 产生 Binding<String>，交给 TextField 双向绑定；用户输入即写回 @Published，进而广播刷新。整个示例可直接粘贴进 Xcode 15+ 的 iOS App 工程运行。"
       },
       "keyPoints": [
-        "`.git/hooks/` 不被 Git 跟踪，团队应把钩子放在仓库内（如 `githooks/`），用 `git config core.hooksPath githooks` 统一分发。",
-        "`git commit --no-verify` 会跳过 pre-commit 与 commit-msg，因此钩子只是体验优化，CI 才是强制质量门禁。",
-        "钩子内只做“快速检查”：限定在 `git diff --cached` 的暂存文件上，把全量测试、依赖漏洞扫描留给 CI，pre-commit 目标耗时 < 5 秒。",
-        "钩子脚本必须 `set -euo pipefail` 并用非零退出码拦截，同时提供 `SKIP_HOOKS=1` 这样的显式逃生舱。",
-        "本地与 CI 必须复用同一份规则版本（同一 flake8 配置、同一 pytest marker），否则会频繁出现“本地绿、CI 红”的信任崩塌。"
+        "带初始化表达式（= SomeModel()）时用 @StateObject，否则视图重建会导致对象被反复初始化",
+        "从外部接收已有对象时用 @ObservedObject，它不管理生命周期，只负责订阅",
+        "@EnvironmentObject 依赖祖先视图的 .environmentObject(_:)，缺失时运行时 crash 而非编译报错",
+        "@Published 在值改变「之前」发出 objectWillChange，调试 Combine 订阅时要注意顺序",
+        "iOS 17+ 可改用 @Observable 宏 + @State/@Bindable 实现字段级追踪，减少不必要的刷新"
       ],
       "exercise": {
-        "description": "为你的仓库搭建一套最小可用的本地质量门禁：① 新建 `githooks/` 目录，编写 `pre-commit` 钩子，要求实现“密钥扫描 + 对暂存的 Markdown 文件检查行尾空白”；② 编写 `pre-push` 钩子，运行全量测试并允许失败时打印友好提示；③ 提供 `make setup-hooks` 目标（或一个 bootstrap.sh），一键执行 `git config core.hooksPath githooks` 并赋予可执行权限；④ 验证：故意提交一个包含 `AKIA` 开头假密钥的文件，确认提交被拦截；再用 `SKIP_HOOKS=1 git commit --allow-empty -m test` 确认逃生舱生效。",
-        "hint": "Markdown 行尾空白检测可以用 `grep -nE ' +$'` 找出带尾随空格的行号；记得只检查暂存的 `.md` 文件。pre-push 中若要跑测试，注意钩子的 stdin 里是 Git 传入的 ref 信息，读取时要小心不要把测试脚本的 stdin 抢占掉（可用 `</dev/null` 运行测试命令）。另外钩子文件必须 `chmod +x`，否则 Git 会静默跳过执行。",
+        "description": "实现一个「用户设置」模块：创建 UserSettings: ObservableObject（包含 @Published 的 isDarkMode: Bool 与 fontSize: Double），在根视图用 @StateObject 持有并通过 .environmentObject 注入环境；新建一个深两层的子视图 SettingsDetailView，用 @EnvironmentObject 读取并修改这两个属性，观察根视图外观是否同步变化。最后尝试把 @StateObject 误改为 @ObservedObject，重现「每次输入都重置」的 bug。",
+        "hint": "先在根视图写 `@StateObject private var settings = UserSettings()`，然后 `.environmentObject(settings)`。子视图只声明 `@EnvironmentObject var settings: UserSettings`，不需要传参。验证 bug 时，把某个 @Published 换成带副作用的 init（比如 print(\"init\")），观察控制台打印次数。",
         "challenges": [
           {
             "id": "ch-1",
             "type": "fillBlank",
-            "question": "为了让钩子脚本可以被 git clone 分发并纳入版本控制，我们通常把钩子放在仓库内的 githooks/ 目录，并通过哪条命令让 Git 使用它？",
-            "codeContext": "# 假设仓库结构为:\n#   myrepo/\n#     githooks/pre-commit\n#     githooks/pre-push\n#     src/...\n\n# 团队 bootstrap 脚本中需要填入的命令:\ngit config ________ githooks",
+            "question": "补全属性包装器，使子视图正确接收父视图创建的可观察对象。",
+            "codeContext": "struct ParentView: View {\n    @StateObject private var store = TaskStore()\n    var body: some View {\n        ChildView(store: store)\n    }\n}\n\nstruct ChildView: View {\n    ________ var store: TaskStore\n    var body: some View {\n        Text(store.tasks.first ?? \"空\")\n    }\n}",
             "segments": [
               {
                 "type": "text",
-                "content": "git config ",
+                "content": "struct ChildView: View {\n    ",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -40,56 +40,56 @@
               {
                 "type": "blank",
                 "content": null,
-                "placeholder": "[选择配置项]",
+                "placeholder": "[选择属性包装器]",
                 "options": [
-                  "core.hooksPath",
-                  "hooks.dir",
-                  "core.hooksdir",
-                  "init.templateDir"
+                  "@ObservedObject",
+                  "@StateObject",
+                  "@State",
+                  "@EnvironmentObject"
                 ],
-                "correctAnswer": "core.hooksPath"
+                "correctAnswer": "@ObservedObject"
               },
               {
                 "type": "text",
-                "content": " githooks",
+                "content": " var store: TaskStore\n    var body: some View { Text(store.tasks.first ?? \"空\") }\n}",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
               }
             ],
             "options": null,
-            "correctAnswer": "core.hooksPath",
-            "explanation": "`core.hooksPath` 是 Git 官方提供的配置项，用于覆盖默认的 `.git/hooks` 目录。设置为相对路径 `githooks` 后，Git 会从仓库根目录下的 `githooks/` 查找 pre-commit、pre-push 等脚本。注意配置项名是 `core.hooksPath`（大写 P），`core.hooksdir` 并不存在；`init.templateDir` 是另一个用途（初始化新仓库时拷贝模板，含 .git/hooks 模板文件），`hooks.dir` 不是合法配置项。"
+            "correctAnswer": "@ObservedObject",
+            "explanation": "对象由 ParentView 用 @StateObject 创建并通过构造函数注入，ChildView 只负责观察，因此用 @ObservedObject。若写成 @StateObject 会重复创建对象且与外部注入冲突；@EnvironmentObject 无法接收构造函数参数；@State 用于值类型。"
           },
           {
             "id": "ch-2",
             "type": "multipleChoice",
-            "question": "关于本地 Git 钩子与 CI 门禁的关系，下列说法正确的是？",
-            "codeContext": "开发者执行:\n  git commit -m \"feat: add api\" --no-verify\n  git push origin feature/api\n\nCI 中执行:\n  flake8 . && pytest tests/ --cov=src",
+            "question": "关于 @StateObject 与 @ObservedObject，下列说法正确的是？",
+            "codeContext": "struct RowView: View {\n    @ObservedObject var model = RowModel()   // 情况 A\n    var body: some View { Text(model.title) }\n}",
             "segments": null,
             "options": [
-              "`--no-verify` 只跳过 pre-commit，commit-msg 仍会执行",
-              "`--no-verify` 会跳过 pre-commit 与 commit-msg，但远端的 CI 仍会强制执行检查",
-              "`--no-verify` 会同时跳过本地钩子与远端 CI 的全部检查",
-              "本地钩子通过后，CI 中的同名检查会被 Git 自动跳过"
+              "情况 A 完全正确，@ObservedObject 会自动保证 model 只初始化一次",
+              "情况 A 有问题：每次父视图刷新都会重新执行 RowModel()，应改为 @StateObject 或由外部注入",
+              "情况 A 有问题：@ObservedObject 不能用于 class，只能用于 struct",
+              "@StateObject 和 @ObservedObject 在性能上完全等价，可以互换"
             ],
-            "correctAnswer": "`--no-verify` 会跳过 pre-commit 与 commit-msg，但远端的 CI 仍会强制执行检查",
-            "explanation": "`git commit --no-verify`（或 `-n`）会跳过 pre-commit 与 commit-msg 这两个客户端钩子，但不会影响 push 阶段的 pre-push 之外的东西，更不会影响服务端的 CI。CI 由服务端（GitHub Actions / GitLab CI 等）在收到 push 后独立触发，客户端无法禁用它。因此安全、合规、全量测试必须放在 CI 中，本地钩子只作为加速反馈的体验层。选项 A 错在 commit-msg 也会被跳过；选项 C 错在客户端无法禁用服务端行为；选项 D 无任何依据。"
+            "correctAnswer": "情况 A 有问题：每次父视图刷新都会重新执行 RowModel()，应改为 @StateObject 或由外部注入",
+            "explanation": "@ObservedObject 不拥有对象、不管理生命周期，初始化表达式会随视图结构体的重建而重复执行，导致状态丢失和副作用重复。带初始化表达式时应使用 @StateObject，或把创建权上移给拥有者。"
           },
           {
             "id": "ch-3",
             "type": "codePrediction",
-            "question": "下面这个 githooks/pre-commit 钩子被执行后，屏幕上会出现什么输出？（仓库中暂无任何被暂存的文件，开发者随后执行 `git commit -m \"chore\" --allow-empty`）",
-            "codeContext": "#!/usr/bin/env bash\nset -euo pipefail\n\nSTAGED=$(git diff --cached --name-only --diff-filter=ACM)\nif [[ -z \"$STAGED\" ]]; then\n  echo \"SKIP\"\n  exit 0\nfi\necho \"CHECK\"\nexit 0",
+            "question": "以下 Swift 代码在控制台的输出顺序是什么？",
+            "codeContext": "import Combine\n\nfinal class Counter: ObservableObject {\n    @Published var value = 0\n    func bump() { value += 1 }\n}\n\nlet c = Counter()\nlet sub = c.objectWillChange.sink { _ in print(\"willChange\") }\nc.bump()\nprint(c.value)\n_ = sub",
             "segments": null,
             "options": [
-              "SKIP",
-              "CHECK",
-              "SKIP 然后 CHECK",
-              "钩子报错，提交被中止"
+              "willChange 然后 1",
+              "1 然后 willChange",
+              "只输出 1",
+              "只输出 willChange"
             ],
-            "correctAnswer": "SKIP",
-            "explanation": "`git diff --cached --name-only --diff-filter=ACM` 在没有暂存任何文件时输出空字符串，`[[ -z \"$STAGED\" ]]` 成立，于是只打印 SKIP 并 `exit 0` 放行。之后的 `echo \"CHECK\"` 因为前面 `exit 0` 而根本不会执行。由于退出码是 0，`git commit --allow-empty` 能成功创建空提交，且不会报错。这也解释了为什么钩子必须显式 `exit`：`set -e` 只会让“命令失败”时中止，不会自动放行或拦截。"
+            "correctAnswer": "willChange 然后 1",
+            "explanation": "@Published 的包装器在赋值「之前」发出 objectWillChange（因此命名为 willChange），随后值才真正被写入并触发 didSet。所以 sink 中的 print 先执行，最后才打印 c.value 的新值 1。调试刷新时序问题时，牢记这个先后顺序。"
           }
         ]
       }
