@@ -1,8 +1,8 @@
 {
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "briefing": {
-  "date": "December 16, 2026",
-  "quote": "As agents move from 'chatting well' to 'getting work done,' the real barrier is no longer model capability, but how many real systems they can reach.",
+  "date": "2026-12-17",
+  "quote": "Competition in the agentic era is no longer about who has the biggest model, but about who can truly get things done on behalf of people.",
   "sections": [
    {
     "id": "openclaw",
@@ -10,59 +10,59 @@
     "icon": "🦞",
     "articles": [
      {
-      "id": "brief-openclaw-001",
-      "title": "OpenClaw v2026.12 Released: Native Multi-Agent Collaboration and Local MCP Gateway Go Live",
-      "summary": "The new release introduces multi-agent task orchestration and a local MCP gateway, giving personal AI assistants team collaboration capabilities for the first time.",
-      "detail": "OpenClaw officially released the 2026.12 stable version this week. Key updates include: 1) Multi-Agent Orchestration, which supports breaking complex tasks down and executing them in parallel across sub-agents; 2) a local MCP gateway that lets users centrally manage tool connections for files, databases, browsers and more without exposing their internal network; and 3) an upgraded memory system with layered long-term memory supporting project-level retrieval. The team claims memory usage dropped by about 30%, allowing basic orchestration to run smoothly even on Raspberry Pi-class devices.",
-      "impact": "Personal AI assistants are moving from single-point Q&A to task pipelines. Small and mid-sized businesses can now build automated workflows without purchasing enterprise-grade Agent platforms, creating direct substitution pressure on RPA and low-code automation vendors.",
-      "source": "OpenClaw Official Release Notes"
+      "id": "brief-oc-01",
+      "title": "OpenClaw Releases v3.2 'Long-Horizon Orchestration' with Cross-Session Project Memory",
+      "summary": "The new release introduces a project-level memory graph and checkpoint-based task resumption, significantly improving the stability of long-running Agent workflows.",
+      "detail": "The OpenClaw team officially released v3.2 this week, headlined by its 'Long-Horizon Orchestration' capability. Agents can break down complex multi-day tasks into persistent task graphs and resume execution from the latest checkpoint after power loss, restarts, or device switches. A new Project Memory Graph also consolidates fragmented sessions into a structured project knowledge base, cutting rework by roughly 40% in tested scenarios such as multi-file refactoring and research report writing. The team also opened orchestration-layer plugin interfaces, allowing third parties to plug in their own schedulers.",
+      "impact": "For developers, Agents move beyond one-off Q&A tools toward genuine 'delegable digital colleagues,' making it far more viable for individuals and small teams to take on long-cycle outsourcing projects. For enterprise IT, repetitive processes such as operations inspections and weekly report generation can be handed off to resident Agents.",
+      "source": "OpenClaw Official Release Notes / GitHub"
      },
      {
-      "id": "brief-openclaw-002",
-      "title": "OpenClaw Skill Ecosystem Surpasses 5,000; Community Launches Skill Quality Certification Program",
-      "summary": "The official skill marketplace has surpassed 5,000 entries, and a security audit and quality tiering initiative has launched to curb malicious skills.",
-      "detail": "As OpenClaw's user base grows rapidly, the number of third-party Skills has surpassed 5,000, covering scenarios such as email processing, schedule management, data analysis and smart home control. However, the community has repeatedly reported skills overstepping permissions to read local files. In response, the official team, together with several security companies, launched the \"ClawCert\" certification program, which performs static code scans, permission declaration checks and sandbox behavior tests on skills, grading them into three tiers: S, A and B. Uncertified skills will be blocked by default configuration.",
-      "impact": "Standardizing the skill marketplace is a key step toward mainstream adoption of the open-source Agent ecosystem, and also opens new startup and employment opportunities in security auditing and Agent governance tools.",
-      "source": "OpenClaw Community Announcement / Hacker News Discussion"
+      "id": "brief-oc-02",
+      "title": "OpenClaw Ecosystem Weekly: Community Skills Marketplace Tops 12,000, Top Skill Passes One Million Monthly Downloads",
+      "summary": "Marketplace size and downloads both hit record highs, led by office automation, code operations, and content production.",
+      "detail": "According to OpenClaw community statistics, the official Skills Marketplace now hosts more than 12,000 third-party skill packages, with around 600 added weekly. The top 10 downloads concentrate on Excel/Feishu spreadsheet automation, browser use, PR code review, and Xiaohongshu/video script generation. Early signs of 'skill commercialization' are emerging: several developers have packaged enterprise-grade skills as subscriptions, with the top single item generating over $50,000 in monthly revenue. Officials announced plans to launch a skill quality certification and revenue-sharing program next quarter.",
+      "impact": "Commercialization channels for the skill ecosystem are opening up, giving indie developers a third wave of 'Agent skill dividends' after mini-programs and the plugin economy. Commanding scenario know-how now offers greater monetization potential than mastering underlying models.",
+      "source": "OpenClaw Community Digest"
      },
      {
-      "id": "brief-openclaw-003",
-      "title": "Multiple NAS Vendors Ship OpenClaw Preinstalled; Home Private Agents Become a New Selling Point",
-      "summary": "Synology, Zspace and others announce new models with OpenClaw preinstalled, marketed as a \"private assistant that keeps data inside the home.\"",
-      "detail": "Following routers and mini PCs, NAS vendors have become the next front for OpenClaw hardware deployments. Vendors integrate OpenClaw with native services such as photo albums, file management and downloads through containerized deployments, enabling users to perform tasks in natural language such as \"find last year's travel photos and make an album\" or \"organize invoices in the downloads folder into a spreadsheet.\" Some models offer NPU acceleration options, supporting medium-sized open-source models running locally.",
-      "impact": "The combination of private deployment and local data hits a key privacy concern for home users and could reshape the NAS category's value proposition, shifting it from \"storage device\" to \"home intelligence hub.\"",
-      "source": "Vendor Press Releases / Tech Media Roundup"
+      "id": "brief-oc-03",
+      "title": "Security Firms Warn of Rising Agent Over-Privilege Risks; OpenClaw Introduces Tiered Sandbox Permissions",
+      "summary": "As Agents proliferate, prompt injection and unauthorized action incidents are climbing; the new version enables a four-tier permission sandbox and operation logging by default.",
+      "detail": "Several security organizations recently disclosed a marked year-on-year increase in indirect prompt injection attacks targeting AI agents, in which malicious webpages or documents use hidden instructions to trick Agents into reading local files or sending emails. OpenClaw v3.2 enables a four-tier permission sandbox by default (read-only / restricted write / network / full access) and mandates secondary confirmation and audit logs for sensitive operations such as file deletion and external sends. Officials recommend that enterprises disable full-access mode during deployment and integrate internal approval workflows.",
+      "impact": "Permission governance is set to become the 'entry threshold' for Agents in the enterprise, with security auditing and permission orchestration tools poised to emerge as a new adjacent market. Individual users should beware of granting Agents direct access to high-risk credentials such as email and payment accounts.",
+      "source": "Security Reference / OpenClaw Security Bulletin"
      }
     ]
    },
    {
     "id": "skills",
-    "title": "Trending Skill Picks",
+    "title": "Top Skill Picks",
     "icon": "🧩",
     "articles": [
      {
-      "id": "brief-skill-001",
-      "title": "Skill of the Week: paper-trail — Automated Academic Literature Tracking and Summaries",
-      "summary": "Subscribes to arXiv and PubMed keywords and generates personalized summary cards daily; researcher downloads up 400% week over week.",
-      "detail": "The paper-trail skill lets users set research keywords, authors, and journal sources. The agent fetches new papers daily, produces four-part summaries in a standardized format — research question, method, conclusion, reproducibility — and pushes them to note-taking apps. Its standout feature is citation-graph construction, which automatically identifies consecutive work by the same team and links it into a timeline. The skill has already been adopted into daily literature workflows by research groups at multiple universities.",
-      "impact": "Literature review, a high-value intellectual task, has been dramatically compressed, freeing researchers to focus on experiment design and deep reading. It also sets a new functional benchmark for knowledge-management tool vendors.",
-      "source": "OpenClaw Skill Marketplace Weekly Chart"
+      "id": "brief-sk-01",
+      "title": "Weekly Skills Chart: Browser Use + Spreadsheet Automation Become the Office Power Duo",
+      "summary": "Pairing browser-operation skills with spreadsheet-processing skills covers high-frequency, repetitive tasks such as expense claims, reconciliation and data collection.",
+      "detail": "Skills marketplace data shows that Browser Use (browser control) and SheetPilot (spreadsheet automation) have ranked in the top five of the download chart for three consecutive weeks. Typical combo workflow: Agent auto-logs into backend and exports data → cleans and deduplicates → generates pivot tables and flags anomalies → auto-sends to corporate IM. Community users report that month-end reconciliation work was cut from four hours to 20 minutes. Consider versions that support a human-confirmation checkpoint to avoid errors from full automation.",
+      "impact": "Routine work in finance, operations, HR and similar roles will be sharply reduced; practitioners need to shift their time to anomaly judgment and business decisions. Knowing how to combine Agent skills is becoming a new line item on resumes.",
+      "source": "OpenClaw Skills Marketplace Weekly Chart"
      },
      {
-      "id": "brief-skill-002",
-      "title": "inbox-zero-ops: Unify Email, IM, and Tickets into a Single Inbox",
-      "summary": "Aggregates to-dos across Gmail, Slack, Feishu, and Jira; auto-classifies, drafts replies, and sorts by priority.",
-      "detail": "inbox-zero-ops aggregates messages from multiple channels via MCP connectors, using rules plus an LLM to assess urgency and ownership, auto-generating reply drafts with confidence scores. The new version adds \"quiet hours\" and \"meeting context awareness,\" automatically deferring non-urgent notifications while the user is in a meeting. Tests show that mid-sized teams cut daily response time by about 35%.",
-      "impact": "Information overload is one of the biggest pain points for knowledge workers. Orchestration skills like this are pushing agents from \"tools\" toward \"digital colleagues,\" and will pressure IM and email vendors to open up more APIs.",
-      "source": "Community Test Posts / Product Blog"
+      "id": "brief-sk-02",
+      "title": "Skill Development 101: From Writing Prompts to Writing Tools — The 2026 Watershed",
+      "summary": "Knowing how to write prompts alone is no longer a moat; skill developers who can package reusable tool functions command a clear premium.",
+      "detail": "A recent community survey found that developers with Python/TypeScript packaging skills who can wrap internal corporate system APIs into Agent Tools charge 2–4 times the rate of pure prompt engineers. Suggested learning path: start from the official Skill CLI template to create a skeleton → define the tool schema and permission declarations → add sample conversations and failure-fallback logic → list on the marketplace and collect usage feedback. The official docs added \"12 Rules of Skill Design,\" emphasizing idempotency and reversible operations.",
+      "impact": "Skill development is shifting from \"knowing how to chat\" to \"knowing how to engineer\"; programming fundamentals are once again becoming a core competitiveness in the AI era. Training providers and universities have begun adding Agent tool development modules to short courses.",
+      "source": "Developer Community Survey / OpenClaw Docs"
      },
      {
-      "id": "brief-skill-003",
-      "title": "Security Skills Gain Traction: vault-guard Adds an Approval Layer for Agent Actions",
-      "summary": "Enforces human confirmation before sensitive agent operations such as deletions, transfers, and outbound file sharing — now a must-have for team deployments.",
-      "detail": "vault-guard provides a configurable risk-rule engine that grades agent tool calls by sensitivity: read-only operations pass automatically, writes require second confirmation, and high-risk actions (bulk deletion, outbound sending, payments) must go through an approval workflow with an audit trail. It supports integration with enterprise IM approval cards, letting administrators approve or roll back with one tap on their phones. Several enterprise pilots have recently listed it as a deployment prerequisite.",
-      "impact": "Permissions and auditing are the final gate for agents entering core enterprise workflows. This kind of \"safety-guardrail\" skill is poised to become a standard middleware category in the agent era.",
-      "source": "Security Community / Skill Author Interviews"
+      "id": "brief-sk-03",
+      "title": "Rise of Internal Skill Libraries: Surge in Demand for Private Skill Hosting Solutions",
+      "summary": "More companies are turning internal SOPs into private Agent skills, driving rapid growth in demand for secure hosting and permission isolation.",
+      "detail": "Enterprise-facing private skill registries have become a recent hot topic. Companies are packaging internal knowledge—customer service scripts, contract review checkpoints, operations troubleshooting manuals—into skills callable only on the intranet, paired with SSO and audit logs. Multiple cloud vendors have launched hosting solutions that support staged rollouts and rollbacks of skill versions. Practice shows that such private skill libraries can halve the onboarding time for new hires and significantly reduce the risk of experienced employees taking institutional knowledge with them when they leave.",
+      "impact": "Knowledge management is evolving from \"documented assets\" to \"executable assets.\" The boundary between enterprise knowledge-base vendors and Agent platforms is converging, and HR and IT departments need to jointly define ownership and update mechanisms for skill assets.",
+      "source": "Enterprise Digitalization Watch"
      }
     ]
    },
@@ -72,132 +72,124 @@
     "icon": "📱",
     "articles": [
      {
-      "id": "brief-ios-001",
-      "title": "iOS 26.3 Beta Expands 'App Intents + On-Device Model' Permissions, Letting Developers Register System-Level Intents",
-      "summary": "Apple eases restrictions on on-device model calls, allowing third-party app intents to be orchestrated directly by system-level agents.",
-      "detail": "In the latest beta, Apple further opens up the App Intents framework, enabling developers to register high-frequency features as system-recognizable intents and declare the data and device capabilities they require. Alongside updates to the on-device foundation models, Siri and system automations can now call these intents across apps to complete multi-step tasks. A new 'Intent Execution Log' also lets users view data flow at each step, making privacy prompts more transparent.",
-      "impact": "Apple is using on-device intelligence plus an intent framework to build a closed but controllable agent ecosystem, taking a differentiated path from open third-party protocols. Developers will need to rethink how they design feature entry points and acquire traffic.",
-      "source": "Developer documentation update / Tech media"
+      "id": "brief-ios-01",
+      "title": "iOS 27 Beta Reveals System-Level Agent Intent Framework; Apps Can Register Capabilities for Siri",
+      "summary": "The new framework lets developers declare app functions as intents callable by the system agent, enabling seamless cross-app automation.",
+      "detail": "Developers discovered an extension framework called App Intents Ext in the latest iOS 27 beta, allowing apps to declare \"operations executable by the system agent\" in a structured way, including parameters, preconditions, and rollback strategies. Compared with the legacy SiriKit, the new framework supports multi-step task orchestration and context passing — for example, \"add the itinerary from this email to the calendar and book a ride\" can be completed across three apps: Mail, Calendar, and a ride-hailing app. Apple also updated its privacy labels, requiring disclosure of which intents may be invoked in the background.",
+      "impact": "The iOS ecosystem is set for a third wave of gatekeeping battles after the App Store and widgets: apps that can be smoothly invoked by the system agent will gain traffic advantages, and indie developers should audit their apps' intent-ready feature lists as early as possible.",
+      "source": "Developer Forums / 9to5Mac"
      },
      {
-      "id": "brief-ios-002",
-      "title": "Indie Developer's 'AI Bookkeeping + Auto Expense Reimbursement' App Tops Bestseller Charts in Multiple Countries",
-      "summary": "A bookkeeping app focused on receipt recognition and auto-categorization has gone viral, tripling revenue in two weeks.",
-      "detail": "The app lets users capture receipts with a single camera shot, automatically recognizing merchant, amount and tax rate before filing them into projects, and exports reports compliant with tax and accounting standards in multiple jurisdictions. Its edge lies in turning 'capture — recognize — categorize — generate expense report' into a fully automated pipeline, with integrations into corporate reimbursement systems. User reviews focus on recognition accuracy and hassle-free export formats, and its subscription conversion rate is significantly higher than comparable products.",
-      "impact": "As on-device recognition matures, the moat for utility apps shifts from 'algorithms' to 'workflow depth and domain understanding,' and vertical fintech and tax scenarios still offer considerable paid-user potential.",
-      "source": "App Store charts / Developer retrospective post"
+      "id": "brief-ios-02",
+      "title": "App Store Annual Trends: AI-Native Apps Outperform Traditional Tools in Paid Conversion",
+      "summary": "Subscription-based AI apps post strong conversion and retention figures, with \"Camera + Agent\" and \"Recording + Minutes\" emerging as the two fastest-growing segments.",
+      "detail": "Annual reports from multiple data firms show that AI-native apps were the fastest-growing category on the App Store in 2026. Apps centered on real-time translation, meeting minutes, and visual search shopping post subscription conversion rates roughly 1.8 times those of traditional utility apps, with 7-day retention 20 percentage points higher. Notably, the \"hardware capability + on-device model\" combination — such as using the camera or microphone for instant understanding — earns the highest user satisfaction, while pure chat apps have seen growth slow markedly.",
+      "impact": "The opportunity for iOS developers lies in embedding AI into specific scenarios rather than building a generic chat box; on-device inference has become the key differentiator, while model-call costs and subscription pricing must be planned for balance early on.",
+      "source": "Appfigures / Sensor Tower Annual Reports"
      },
      {
-      "id": "brief-ios-003",
-      "title": "Health Apps Embrace New APIs: Sleep Stages and Emotional Trend Data Open to Third Parties for the First Time",
-      "summary": "Apple's health framework adds fine-grained sleep and mood trend interfaces, letting developers build continuous health insights.",
-      "detail": "In the latest health framework update, third-party apps can read more granular sleep stage and emotional trend data with user consent, and write back self-reported data to close the loop. Some developers have already shipped an 'energy management' app built on long-term trends, combining sleep, exercise and schedule density to suggest daily planning. Apple has also strengthened data minimization and permission revocation processes.",
-      "impact": "More granular access to health data opens space for 'preventive health management' products, but compliance and data security thresholds rise in tandem. Smaller teams will need to build privacy compliance capabilities early.",
-      "source": "Post-WWDC documentation / Health tech media"
+      "id": "brief-ios-03",
+      "title": "Apple Tightens On-Device Privacy Rules: Tiered User Consent Required for Personal Context Data",
+      "summary": "Updated review guidelines require apps to provide tiered authorization and purpose explanations when accessing sensitive context such as Photos, Health, and Location.",
+      "detail": "As on-device large models can aggregate multidimensional user data to deliver personalized services, Apple has updated the App Store Review Guidelines to require tiered consent for the use of \"personalized context\": basic functionality, enhanced recommendations, and cross-scenario linkage each require separate user approval, with the option to revoke at any time in Settings. Several apps marketed as \"personal AI assistants\" have already been asked to make revisions over unclear consent descriptions. Apple also recommends using a device-encrypted personal knowledge index solution.",
+      "impact": "Privacy compliance costs are rising, but they also serve as a differentiator: transparent consent mechanisms can significantly boost user trust. Developers targeting overseas markets must also track disclosure requirements for high-risk scenarios under the EU AI Act.",
+      "source": "Apple Developer News"
      }
     ]
    },
    {
     "id": "startups",
-    "title": "Tech Startups",
+    "title": "Emerging Startups",
     "icon": "🚀",
     "articles": [
      {
-      "id": "brief-startup-001",
-      "title": "Agent Governance Platform Startup Raises Series A, Targeting 'Agent Auditing and Compliance'",
-      "summary": "A startup focused on agent behavior auditing announced new funding, with investors betting on strong demand at the governance layer.",
-      "detail": "The company offers agent call-chain visualization, permission policy management, sensitive data masking, and automated compliance reporting, helping enterprises meet internal control and regulatory requirements as they adopt AI automation. The founding team comes from the cloud security and auditing industries and already serves early customers in heavily regulated sectors such as finance and healthcare. Its business model is a subscription based on agent count and usage volume.",
-      "impact": "As AI automation moves into core business operations, 'who watches the AI' has become a new question. Agent governance looks poised to replicate the growth path of cloud security and emerge as an independent product category.",
-      "source": "Investor press release"
+      "id": "brief-st-01",
+      "title": "AI Infrastructure Trends: Inference Costs Drop Another Order of Magnitude, 'Agent-Specific Chips' Emerge as a Funding Hotspot",
+      "summary": "Several startups are focusing on long-context and multi-step reasoning optimization, with falling per-token inference costs driving large-scale deployment of Agent applications.",
+      "detail": "A cluster of infrastructure companies that recently closed funding rounds have converged on 'Agent inference optimization': through tiered KV cache reuse, speculative decoding and purpose-built schedulers, they have cut inference costs in multi-turn tool-calling scenarios by 60%-90%. Capital markets are paying a clear premium to teams with in-house acceleration stacks, and early-stage round sizes are broadly higher than a year ago. Analysts argue that lower inference costs are the key precondition for Agents shifting from a novelty toy to an enterprise standard.",
+      "impact": "Application-layer companies see their gross-margin headroom open up, allowing more free tiers and lower-priced subscriptions; teams with full-stack hardware-software capabilities gain a stronger long-term competitive edge, while pure API-wrapper projects face mounting survival pressure.",
+      "source": "TechCrunch / Industry funding database"
      },
      {
-      "id": "brief-startup-002",
-      "title": "Embodied AI Startup Unveils Mass-Production Warehouse Sorting Robot, Orders Booked Through Mid-Next Year",
-      "summary": "The next-generation sorting robot uses a general-purpose grasping model to handle mixed-category sorting, cutting costs by nearly 40% versus its predecessor.",
-      "detail": "The team combines a vision-language-action model with lightweight robotic arms to perform mixed sorting, box packing, and labeling in e-commerce warehouses with frequently changing SKUs — no per-category reprogramming required. The mass-production version has been specifically optimized for reliability and maintenance costs, and has already secured orders from multiple third-party logistics providers. The team emphasizes that its data flywheel comes from continuous feedback loops on real production lines.",
-      "impact": "General-purpose grasping is the key bottleneck for scaling warehouse automation. A breakthrough would accelerate the transformation of labor structures across logistics and boost demand for upstream sensors and edge computing.",
-      "source": "Company launch event / Industry media"
-     },
-     {
-      "id": "brief-startup-003",
-      "title": "Open-Source Vector Database Team Pivots to 'AI Memory Infrastructure', Wins Over Developer Community",
-      "summary": "The project has added session memory, knowledge graphs, and a retrieval fusion layer, positioning itself as the long-term memory foundation for the agent era.",
-      "detail": "The project built its early reputation on high-performance vector search and has recently shifted focus toward agent memory needs, providing a unified interface for short-term session memory, long-term factual memory, and relational memory, along with support for conflict resolution and memory decay strategies. Its open-source version has ranked on GitHub Trending for several consecutive days, and multiple leading agent frameworks have shipped official connectors.",
-      "impact": "Memory is the core capability that turns agents from tools into assistants. Storing, updating, and forgetting memories will spawn a new layer of infrastructure opportunities.",
-      "source": "GitHub / Tech community"
+      "id": "brief-st-02",
+      "title": "Vertical Industry Agent Companies Win Favor: Legal, Healthcare and Manufacturing Emerge as New Blue Oceans",
+      "summary": "Vertical Agent teams holding industry data and compliance credentials are raising above-average rounds, as horizontal competition turns into a red ocean.",
+      "detail": "Investor preference is shifting from general-purpose assistants to deep verticals: startups working on legal contract review, medical imaging report structuring, and production-line quality inspection scheduling saw brisk funding activity this quarter. What these deals share is a team of domain experts, access to proprietary data, and POCs already co-built with customers. Some companies are replacing subscriptions with per-item billing, tying revenue to the cost savings customers actually realize, which has noticeably lifted renewal rates.",
+      "impact": "For founders, the value of industry know-how and channel resources is once again in the spotlight; for enterprise buyers, vertical solutions clear compliance reviews faster, but they must also weigh vendor lock-in and data-ownership clauses.",
+      "source": "Venture Weekly / 36Kr"
      }
     ]
    }
   ]
  },
  "hotProjects": {
-  "date": "2026-12-16",
-  "quote": "The edge isn't chasing hot topics — it's building a usable product where others are still watching, before the trend takes shape.",
-  "summary": "Today's biggest wave: personal and enterprise AI Agents are moving from \"can converse\" to \"orchestrable, auditable, deployable,\" with governance and memory infrastructure taking off alongside.",
+  "date": "2026-12-17",
+  "quote": "Opportunities belong to those who stake their claim early; dividends belong to those who build products with depth.",
+  "summary": "Today's biggest trend: Agents are shifting wholesale from \"conversational tools\" to \"delegatable, billable, auditable digital labor,\" with the supporting skills ecosystem and inference infrastructure booming in tandem.",
   "projects": [
    {
-    "id": "hot-001",
+    "id": "hot-01",
     "rank": 1,
-    "name": "OpenClaw Multi-Agent Orchestration Ecosystem",
+    "name": "Agent Skills Marketplace Ecosystem",
     "heat": "🔥🔥🔥🔥🔥",
     "heatLevel": 5,
-    "oneLiner": "Open-source personal AI assistants are entering an explosion of multi-Agent collaboration and skill marketplaces.",
-    "whyHot": "The new release natively supports multi-Agent orchestration and a local MCP gateway, with skill count surpassing 5,000 and quality certification launched; NAS and other hardware makers have begun preinstalling it, forming a three-tier \"software — skills — hardware\" ecosystem loop as community activity keeps climbing.",
+    "oneLiner": "Packaging industry expertise into reusable, sellable Agent skill bundles.",
+    "whyHot": "Official marketplace skills have surpassed 12,000, top developers earn over $50,000 a month, and a commercial revenue-share program is launching soon. Compared with the high barrier of the model layer, the skills layer only requires domain understanding to enter, making it the highest-value entry point for individual developers and small teams right now.",
     "highlights": [
-     "Multi-Agent task orchestration and parallel execution",
-     "Secure intranet connectivity via the local MCP gateway",
-     "Skill marketplace certification system and commercialization potential",
-     "Deployment scenarios in NAS / mini-PC and other hardware"
+     "Skill packaging and tooling engineering",
+     "Standardization of vertical-scenario SOPs",
+     "Subscription and per-use pricing design",
+     "Skill quality certification and anti-abuse mechanisms"
     ],
-    "riskTip": "Skill security and privilege-escalation risks still warrant attention — uncertified skills may cause data leaks; rapid ecosystem expansion also brings version compatibility and stability issues."
+    "riskTip": "Homogeneous skills will quickly drive prices down, so unique data and scenario moats are essential; also watch out for liability arising from malicious skill invocations."
    },
    {
-    "id": "hot-002",
+    "id": "hot-02",
     "rank": 2,
-    "name": "Agent Governance & Safety Guardrail Tools",
+    "name": "Agent Inference Cost Optimization Infrastructure",
     "heat": "🔥🔥🔥🔥🔥",
     "heatLevel": 5,
-    "oneLiner": "A middleware category providing permission approval, behavior auditing and compliance reporting for AI automation.",
-    "whyHot": "As enterprises embed Agents into core workflows, \"who supervises the AI\" has become a key procurement criterion. Related startups are drawing heavy investor interest, vault-guard-type skill downloads have surged, and heavily regulated industries now treat auditing capability as a deployment prerequisite.",
+    "oneLiner": "Inference acceleration and scheduling solutions built for multi-step tool-calling workloads.",
+    "whyHot": "Multi-turn Agent tasks consume more than 10 times the tokens of ordinary chat, making cost the biggest bottleneck to scaling. Several related startups have recently raised significant funding, and solutions that cut inference costs by over 60% are in short supply — a classic \"picks and shovels\" opportunity.",
     "highlights": [
-     "Call-chain visualization with human approval for sensitive operations",
-     "Automated data masking and compliance report generation",
-     "Subscription pricing by number of Agents / volume of calls",
-     "Mission-critical demand in finance, healthcare and other heavily regulated sectors"
+     "KV cache reuse and long-context optimization",
+     "Agent task scheduling and concurrency control",
+     "Software-hardware co-acceleration",
+     "Cost observability and usage governance"
     ],
-    "riskTip": "The category is still early-stage; standards and regulations have not converged, products must continuously track compliance requirements, and customer education costs are high."
+    "riskTip": "Big tech may build optimization capabilities directly into their model services; startups need to anchor to specific architectures or vertical workloads to stay differentiated."
    },
    {
-    "id": "hot-003",
+    "id": "hot-03",
     "rank": 3,
-    "name": "Agent Long-Term Memory Infrastructure",
+    "name": "Enterprise Private Skill Libraries and Agent Permission Governance",
     "heat": "🔥🔥🔥🔥",
     "heatLevel": 4,
-    "oneLiner": "A unified storage layer for AI Agents covering conversational memory, factual memory and relational memory.",
-    "whyHot": "Memory capability determines whether an Agent can evolve from a tool into an assistant. Vector database vendors are pivoting to a \"memory infrastructure\" positioning, mainstream Agent frameworks now ship built-in connectors, and developer interest is rising fast.",
+    "oneLiner": "Helping enterprises turn internal knowledge into executable skills and keep Agent permissions in check.",
+    "whyHot": "The biggest barrier to Agents entering core enterprise workflows is security and compliance. Private skill hosting, four-tier permission sandboxes, and auditable operation logs are becoming procurement must-haves, and IT and knowledge-management budgets are shifting accordingly — a window of \"strong willingness to pay, insufficient competition.\"",
     "highlights": [
-     "Unified interface for layered memory (short-term / long-term / relational)",
-     "Memory conflict resolution and decay strategies",
-     "Native integration with mainstream Agent frameworks",
-     "Hybrid retrieval combining search + knowledge graphs"
+     "Private skill registration and canary rollouts",
+     "Tiered permissions and confirmation for sensitive operations",
+     "Audit logs and compliance reporting",
+     "Integration with SSO/OA systems"
     ],
-    "riskTip": "The technical approach has yet to converge; mishandled memory accuracy and \"forgetting\" mechanisms can cause Agents to output wrong or outdated information."
+    "riskTip": "Enterprise sales cycles are long and decision chains complex — prepare POCs and security white papers; legal clauses on data ownership and liability allocation remain unresolved."
    },
    {
-    "id": "hot-004",
+    "id": "hot-04",
     "rank": 4,
-    "name": "Embodied AI Warehouse Sorting Robots",
+    "name": "iOS System-Level Agent Intent Ecosystem",
     "heat": "🔥🔥🔥",
     "heatLevel": 3,
-    "oneLiner": "Multi-category mixed-sorting robots built on general-purpose grasping models are entering mass production and deployment.",
-    "whyHot": "Vision-language-action models let robots adapt to SKU changes without per-category programming; production-version costs have dropped sharply and logistics orders are coming in, while real production-line data is feeding back to create a flywheel effect.",
+    "oneLiner": "Making apps callable by system Agents to capture the new cross-app automation entry point.",
+    "whyHot": "The intent framework revealed in iOS 27 will turn \"being callable by Agents\" into a new traffic allocation rule. Apps that complete intentification first stand to gain system-level recommendations — a low-cost land-grab for indie developers, following widgets.",
     "highlights": [
-     "General grasping models handling multi-category mixed sorting",
-     "Mass-production viability driven by cost and maintainability gains",
-     "Production-line data flywheel",
-     "Scaled demand from e-commerce warehouses and third-party logistics"
+     "Intent declarations and schema design for app features",
+     "Precondition handling for multi-step cross-app tasks",
+     "Compliant reworking of layered privacy consent",
+     "On-device model calls and performance tuning"
     ],
-    "riskTip": "Hardware delivery and after-sales chains are long, gross margins are highly sensitive to upstream component costs, and customer validation cycles are lengthy — watch cash flow and order fulfillment pace."
+    "riskTip": "The framework is still in testing and APIs may change significantly; over-reliance on system distribution also means traffic risk whenever the rules shift."
    }
   ]
  }
