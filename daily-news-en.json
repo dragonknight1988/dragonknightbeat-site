@@ -1,15 +1,16 @@
 {
- "date": "2026-12-17",
- "weekday": "Thursday",
- "overview": "Central Economic Work Conference sets the tone for next year's economic agenda, multilateral cooperation gains consensus, while cold waves and consumer rights protection draw parallel attention",
+ "date": "2026-12-19",
+ "weekday": "Saturday",
+ "overview": "Major policy decisions on rural affairs, agricultural development and healthcare reform, AI models iterating at pace, volatility across overseas monetary and energy markets, and rising holiday spending momentum.",
  "trendingTopics": [
-  "Consumption tax reform",
-  "Ice and snow economy",
-  "Extreme snowfall weather",
-  "Artificial intelligence governance",
-  "Commodity prices",
-  "Consumer rights protection",
-  "Blood safety"
+  "Rural affairs work",
+  "Earthquake disaster prevention",
+  "Public hospital reform",
+  "Real estate policy",
+  "Artificial intelligence",
+  "Global monetary policy",
+  "International energy",
+  "Holiday economy"
  ],
  "sections": [
   {
@@ -19,218 +20,233 @@
    "articles": [
     {
      "id": "news-001",
-     "title": "中央经济工作会议解读：新动能新在哪",
-     "summary": "围绕中央经济工作会议展开解读，重点分析新动能“新”在何处，为明年经济工作提供观察视角。",
-     "detail": "报道围绕中央经济工作会议进行解读，聚焦新动能的内涵与方向展开分析。",
-     "impact": "为理解明年经济政策走向和产业布局提供参考。",
-     "importance": "important",
+     "title": "Central Rural Work Conference Signals Deeper Strategic Shift",
+     "summary": "Three charts decode the Central Rural Work Conference, revealing a deeper shift in priorities from \"stabilizing\" to \"bolstering.\"",
+     "detail": "The report interprets the Central Rural Work Conference through three charts, noting that the relevant deployments reflect a deeper shift from stabilizing to bolstering. The conference's tone has drawn market and public attention to the next phase of work on agriculture, rural areas and farmers.",
+     "impact": "Changes in the policy tone on agriculture, rural areas and farmers will influence policy direction and resource allocation in grain production, rural revitalization and other areas.",
+     "importance": "hot",
      "tags": [
-      "宏观经济",
-      "经济政策",
-      "产业发展"
+      "Agriculture, Rural Areas and Farmers",
+      "Food Security",
+      "Rural Revitalization"
      ]
     },
     {
      "id": "news-002",
-     "title": "中央定调明年经济工作主线 三类群体迎利好",
-     "summary": "中央定调明年经济工作主线，明确三类群体将迎民生利好，成为舆论关注焦点。",
-     "detail": "报道指出，中央定调明年经济工作主线，并提出三类群体将迎来民生利好。",
-     "impact": "相关群体的民生预期有望改善，体现政策对民生的倾斜。",
+     "title": "Life Rescue Underway in Huining, Gansu After Earthquake in Wind and Snow",
+     "summary": "Following the earthquake in Huining, Gansu, rescue teams continue life-saving operations in freezing wind and snow, searching urgently for trapped residents.",
+     "detail": "Xinhua's Spotlight report covers the earthquake-hit area in Huining, Gansu, where life rescue operations are underway amid wind, snow and severe cold. Low temperatures combined with rain and snow have posed significant difficulties for rescue efforts and the resettlement of affected residents.",
+     "impact": "Extreme weather in the quake zone tests emergency response and livelihood support systems, while underscoring the urgency of strengthening disaster prevention and reduction capabilities.",
      "importance": "hot",
      "tags": [
-      "宏观经济",
-      "民生保障",
-      "经济政策"
+      "Earthquake Rescue",
+      "Emergency Management",
+      "Disaster Prevention and Reduction"
      ]
     },
     {
      "id": "news-003",
-     "title": "消费税征收环节调整释放消费潜能",
-     "summary": "消费税征收环节迎来调整，意在释放消费潜能，激发市场活力，成为财税领域关注点。",
-     "detail": "报道指出，消费税征收环节进行调整，目的是释放消费潜能。",
-     "impact": "有助于扩大内需、促进消费增长。",
+     "title": "Regions Coordinate to Battle Snow and Rain, Keep Vegetable Supply Steady",
+     "summary": "Facing widespread rain and snow, multiple regions have coordinated to strengthen sourcing and transport, ensuring uninterrupted market supply of fresh vegetables.",
+     "detail": "Regions are coordinating responses to rain and snow weather, combining efforts across production, transportation and sales to keep the market supply of vegetables and other agricultural products stable and prices broadly steady.",
+     "impact": "Smooth operation of livelihood supply mechanisms helps stabilize price expectations and maintain residents' daily lives through winter.",
      "importance": "important",
      "tags": [
-      "财税改革",
-      "消费市场",
-      "扩大内需"
+      "Livelihood Supply",
+      "Extreme Weather",
+      "Agricultural Product Distribution"
      ]
     },
     {
      "id": "news-004",
-     "title": "近2万件救灾物资调出会宁县 现场直击",
-     "summary": "记者直击会宁县救灾物资调运现场，近2万件救灾物资调出，用于受灾地区保障工作。",
-     "detail": "记者实地直击会宁县物资调运现场，近2万件救灾物资被调出，运往受灾地区。",
-     "impact": "救灾物资的快速调配有助于受灾群众安置与生活保障。",
-     "importance": "important",
+     "title": "Xinhua's \"The Great River, Ever Steady\" Draws Lessons from Beijing-Tianjin-Hebei Water Governance",
+     "summary": "Xinhua has released \"The Great River, Ever Steady: Lessons from Beijing-Tianjin-Hebei Cooperative Water Governance,\" summarizing practical experience in cross-regional collaborative management of water ecosystems.",
+     "detail": "The report uses the Yongding River basin as a case study, tracing the course and practices of cooperative water governance across Beijing, Tianjin and Hebei, and distilling lessons for integrated basin management and regional coordination.",
+     "impact": "Experience in collaborative basin governance can serve as a reference for other cross-regional ecological governance efforts and support high-quality regional development.",
+     "importance": "normal",
      "tags": [
-      "应急救灾",
-      "物资保障",
-      "社会保障"
+      "Basin Governance",
+      "Beijing-Tianjin-Hebei Coordination",
+      "Water Resource Protection"
      ]
     },
     {
      "id": "news-005",
-     "title": "国防部迎来第二位80后发言人",
-     "summary": "国防部出现第二位80后发言人，相关新闻发布安排引发舆论关注。",
-     "detail": "报道关注国防部第二位80后发言人的出现。",
-     "impact": "体现新闻发布队伍年轻化的趋势。",
-     "importance": "normal",
+     "title": "One Year After Hainan's Customs Closure, Consumption Hub Construction Accelerates",
+     "summary": "One year into Hainan's customs closure operations, construction of an international tourism and consumption hub has accelerated, with related functions and consumption scenarios continuing to improve.",
+     "detail": "The report reviews progress in Hainan over the year since the customs closure took effect, noting that construction of the international tourism and consumption hub is accelerating, with consumption appeal and opening-up functions further enhanced.",
+     "impact": "The dividend of Hainan's opening-up policies is expected to drive growth in duty-free shopping, cultural tourism consumption and related industry chains.",
+     "importance": "important",
      "tags": [
-      "新闻发布",
-      "公共传播"
+      "Hainan Free Trade Port",
+      "Cultural Tourism Consumption",
+      "Duty-Free Economy"
      ]
     }
    ]
   },
   {
    "id": "international",
-   "title": "International Politics",
+   "title": "World & Politics",
    "icon": "🌍",
    "articles": [
     {
      "id": "news-006",
-     "title": "习近平圆满结束出席二十国集团峰会",
-     "summary": "习近平主席圆满结束出席二十国集团领导人第二十一次峰会行程，相关活动受到广泛关注。",
-     "detail": "习近平主席圆满结束出席二十国集团领导人第二十一次峰会的行程。另有报道称，习主席为全球增长提供重要指引。",
-     "impact": "为多边合作与全球经济增长注入动力。",
+     "title": "Magnitude 7.2 Earthquake Strikes Hokkaido, Japan",
+     "summary": "A magnitude 7.2 earthquake hit Hokkaido, Japan, with surveillance footage capturing violent shaking that lasted nearly 30 seconds.",
+     "detail": "A magnitude 7.2 earthquake struck Hokkaido, Japan. Surveillance footage circulating online shows indoor objects and building structures shaking violently, with the tremors lasting nearly 30 seconds. No further damage reports have been provided in the available material.",
+     "impact": "The strong quake may affect local transportation, energy supplies and industrial chains; attention should be paid to aftershocks and rescue operations.",
      "importance": "hot",
      "tags": [
-      "全球经济治理",
-      "国际合作"
+      "Earthquake Preparedness",
+      "Natural Disasters"
      ]
     },
     {
      "id": "news-007",
-     "title": "二十国集团多国领导人呼吁合作破除发展障碍",
-     "summary": "二十国集团与会多国领导人呼吁以合作破除发展障碍，共促全球发展，海外侨胞关注中国方案。",
-     "detail": "综述指出，二十国集团与会多国领导人呼吁以合作破除发展障碍。海外侨胞关注峰会，认为中国方案为全球经济增长添动力。",
-     "impact": "反映国际社会对以合作促发展的共识。",
+     "title": "Wang Yi Holds Talks with Tajikistan Foreign Minister",
+     "summary": "Wang Yi, member of the Political Bureau of the CPC Central Committee and foreign minister, held talks with Tajik Foreign Minister Mukhriddin in Beijing on October 18.",
+     "detail": "Wang Yi welcomed Mukhriddin's visit to China and his attendance at the China-Central Asia foreign ministers' meeting. The two sides exchanged views on bilateral relations and issues of common interest.",
+     "impact": "High-level exchanges help consolidate the China-Central Asia cooperation mechanism and deepen practical cooperation under the Belt and Road Initiative framework.",
      "importance": "important",
      "tags": [
-      "国际合作",
-      "全球发展"
+      "China-Central Asia Cooperation"
      ]
     },
     {
      "id": "news-008",
-     "title": "特朗普罕见点名台湾地区领导人",
-     "summary": "特朗普罕见点名台湾地区领导人，相关表态迅速引发各方关注。",
-     "detail": "报道关注特朗普罕见点名台湾地区领导人的举动。",
-     "impact": "可能牵动台海局势并引发相关方反应。",
+     "title": "Russian Chief of General Staff Says NATO Boosting Arctic Military Presence",
+     "summary": "Gerasimov, chief of the Russian Armed Forces' General Staff, said in Moscow that NATO is strengthening its military presence in the Arctic region.",
+     "detail": "Gerasimov made the remarks at a briefing held on October 18. The available material provides no further details.",
+     "impact": "Rising military tensions in the Arctic could intensify strategic competition among major powers in high-latitude regions.",
      "importance": "important",
      "tags": [
-      "台海局势",
-      "中美关系"
+      "Arctic Geopolitics",
+      "European Security"
      ]
     },
     {
      "id": "news-009",
-     "title": "特朗普特意设晚宴 传递什么信号",
-     "summary": "特朗普特意设置晚宴，此举传递何种信号引发外界解读与讨论。",
-     "detail": "报道关注特朗普特意设晚宴这一安排背后的信号含义。",
-     "impact": "或反映其外交姿态与互动方式的调整。",
-     "importance": "normal",
+     "title": "Foreign Ministers' Joint Statement Calls for Protection of Civilian Facilities",
+     "summary": "Foreign ministers from multiple countries issued a joint statement calling for an end to attacks on civilian infrastructure and merchant ships, and raising concerns over disruptions to maritime shipping lanes.",
+     "detail": "In a joint statement, foreign ministers from several countries, including Germany, said all parties recognize that disruptions to maritime shipping lanes threaten security and prosperity, and called for an end to attacks on civilian targets.",
+     "impact": "Shipping lane security is vital to global trade and supply chain stability; changes in the situation could feed through to shipping and energy prices.",
+     "importance": "important",
      "tags": [
-      "高层交往"
+      "Shipping Security",
+      "International Maritime Affairs",
+      "Geopolitical Conflict"
      ]
     },
     {
      "id": "news-010",
-     "title": "联合国秘书长：完成加沙和平两阶段至关重要",
-     "summary": "联合国秘书长古特雷斯表示，完成加沙和平计划两个阶段至关重要。",
-     "detail": "联合国秘书长古特雷斯强调，完成加沙和平计划的两个阶段至关重要。",
-     "impact": "加沙和平进程的推进仍受国际社会高度关注。",
-     "importance": "important",
+     "title": "Germany Says Ready to Help Secure Hormuz Strait Transit",
+     "summary": "Germany's foreign minister said Europe is deeply concerned about maritime security in the Black Sea, that Iran must not threaten freedom of navigation, and that Germany is prepared to help ensure passage through the Strait of Hormuz.",
+     "detail": "Germany's foreign minister commented on navigation safety in the relevant waters, stressing that freedom of navigation should not be threatened, and said Germany is willing to help safeguard the security of passage through the Strait of Hormuz.",
+     "impact": "Security of key waterways directly concerns international energy transport; developments could affect crude oil supplies and freight rates.",
+     "importance": "normal",
      "tags": [
-      "中东局势",
-      "国际组织",
-      "和平进程"
+      "Middle East Situation",
+      "Energy Transport",
+      "Shipping Security"
      ]
     }
    ]
   },
   {
    "id": "finance",
-   "title": "Financial News",
+   "title": "Finance",
    "icon": "📈",
    "articles": [
     {
      "id": "news-011",
-     "title": "China Delivers Strong, High-Quality Growth in Opening Year of 15th Five-Year Plan",
-     "summary": "In the opening year of the 15th Five-Year Plan, China's economy posted new, optimized and positive growth results, drawing wide attention from observers.",
-     "detail": "The report examines China's economic performance in the opening year of the 15th Five-Year Plan across three dimensions: innovation, quality and momentum.",
-     "impact": "Provides an important window for gauging medium- and long-term economic trends.",
+     "title": "State Council Executive Meeting Deploys Deeper Public Hospital Reform",
+     "summary": "The State Council executive meeting called for further deepening public hospital reform, optimizing the structure of fiscal input, and improving the efficiency of medical services.",
+     "detail": "The State Council executive meeting laid out plans for public hospital reform, explicitly calling for an optimized structure of fiscal input. The move aims to drive a more rational allocation of medical resources and deliver higher-quality healthcare to the public.",
+     "impact": "Deepening healthcare reform will reshape the landscape of pharmaceuticals, medical devices and healthcare services; the direction of fiscal input restructuring merits close attention.",
      "importance": "hot",
      "tags": [
-      "Macroeconomy",
-      "Economic Development",
-      "Industrial Upgrading"
+      "Public Hospital Reform",
+      "Healthcare",
+      "Fiscal Policy"
      ]
     },
     {
      "id": "news-012",
-     "title": "Consumption Market Trends Told in Data",
-     "summary": "A data-driven look at new trends in the consumer market, highlighting the latest shifts and patterns in consumption.",
-     "detail": "The report breaks down new movements in the consumer market using key data indicators.",
-     "impact": "Offers a data reference for assessing consumption trends.",
-     "importance": "normal",
+     "title": "New Property Rules Institutionalize 'Quality Homes' Standard",
+     "summary": "The 'August 28 new rules' are reshaping industry benchmarks, driving the institutionalization of 'quality homes' as property competition shifts gradually toward long-term operations.",
+     "detail": "The new policies set a fresh industry benchmark for residential quality, moving the 'quality homes' concept from idea to institution. The competitive logic of property developers is shifting from scale expansion to quality and long-term operations.",
+     "impact": "Higher quality thresholds will accelerate industry differentiation, favoring companies with strong product capabilities and operational strength.",
+     "importance": "important",
      "tags": [
-      "Consumer Market",
-      "Economic Data",
-      "Domestic Demand"
+      "Property Policy",
+      "Housing Quality",
+      "Real Estate Regulation"
      ]
     },
     {
      "id": "news-013",
-     "title": "Behind the Ice-Snow Smile Curve: China's Approach to the Ice and Snow Economy",
-     "summary": "Behind the so-called ice-snow smile curve lies China's approach to developing the ice and snow economy, offering fresh ideas for industry growth.",
-     "detail": "Using the ice-snow smile curve as an entry point, the report introduces China's model for developing the ice and snow economy.",
-     "impact": "Offers a reference path for ice-snow industry development and expanding winter consumption.",
+     "title": "China's Imports Top RMB 20 Trillion for First Time",
+     "summary": "China's import volume has surpassed RMB 20 trillion for the first time, drawing market attention to which sectors and players have become 'super buyers'.",
+     "detail": "Imports reached a new milestone, reflecting sustained release of domestic market demand and underscoring the role of China's vast market in driving global trade.",
+     "impact": "Strong import growth creates opportunities for global exporters and confirms the role of domestic demand in supporting economic growth.",
      "importance": "important",
      "tags": [
-      "Ice and Snow Economy",
-      "Culture and Tourism Spending",
-      "Sports Industry"
+      "Foreign Trade",
+      "Import Market",
+      "Domestic Consumption"
      ]
     },
     {
      "id": "news-014",
-     "title": "Huayi Brothers Shares Fall Below 1 Yuan",
-     "summary": "Huayi Brothers' shares dropped below 1 yuan, drawing attention from the market and investors.",
-     "detail": "The report shows that Huayi Brothers' share price has fallen below 1 yuan.",
-     "impact": "Reflects pressure on film companies' operations and market confidence.",
-     "importance": "normal",
+     "title": "Meituan's Acquisition of Maiyatian Receives Conditional Approval",
+     "summary": "Meituan's acquisition of Maiyatian has been given conditional clearance, seen as a strategic battle in the niche supporting services track of instant retail.",
+     "detail": "Regulators approved the deal after attaching restrictive conditions. Reports suggest the merger reflects intensifying competition and consolidation in the relevant niche segment.",
+     "impact": "The conditional approval sets boundaries for platform mergers and may accelerate consolidation in instant-retail supporting services.",
+     "importance": "important",
      "tags": [
-      "Film and TV Industry",
-      "Capital Markets",
-      "Listed Companies"
+      "Platform Economy",
+      "Antitrust",
+      "Instant Retail"
      ]
     },
     {
      "id": "news-015",
-     "title": "Pangdonglai Founder Says Janitors Earn 8,000–9,000 Yuan",
-     "summary": "Yu Donglai said janitorial staff at Pangdonglai can earn 8,000 to 9,000 yuan a month, sparking broad discussion on pay levels.",
-     "detail": "Yu Donglai stated in a public remark that Pangdonglai janitors earn around 8,000 to 9,000 yuan.",
-     "impact": "Draws public attention to corporate pay practices and employment models.",
+     "title": "New Year Holiday Travel and Culture Bookings Keep Climbing",
+     "summary": "Around-the-clock New Year's Eve spending is on the rise, with holiday travel and culture product bookings continuing to climb and the consumer market warming up early.",
+     "detail": "The extended New Year's Eve spending window is driving growth in bookings for dining, accommodation and travel, bringing the holiday economy effect forward.",
+     "impact": "Holiday spending momentum is expected to boost service consumption, injecting impetus into domestic demand at year-end and the start of the new year.",
      "importance": "normal",
      "tags": [
-      "Retail Sector",
-      "Labor Compensation",
-      "Corporate Management"
+      "Holiday Economy",
+      "Travel and Culture Spending",
+      "New Year's Eve Spending"
      ]
     },
     {
      "id": "news-016",
-     "title": "Hongguo's Free Model Allegedly Losing Its Way",
-     "summary": "Hongguo's free-access model stands accused of straying from its original intent, prompting industry discussion on how free content platforms operate.",
-     "detail": "The report examines changes in Hongguo's free-content model.",
-     "impact": "Could influence the direction of business models among free content platforms.",
+     "title": "A Look at 2026's High-Quality Energy Development Results",
+     "summary": "In 2026, the energy sector ensured strong supply and accelerated its green transition, drawing attention to its high-quality development report card.",
+     "detail": "The report reviews the achievements of high-quality energy development in 2026 along two main threads: energy supply security and green transition.",
+     "impact": "An approach balancing supply security and transition will continue to guide adjustments in energy investment structures and industrial technology routes.",
      "importance": "normal",
      "tags": [
-      "Content Platforms",
-      "Digital Entertainment",
-      "Business Models"
+      "Energy Supply",
+      "Green Transition",
+      "Energy Industry"
+     ]
+    },
+    {
+     "id": "news-017",
+     "title": "Guangdong Provincial Financial System Work Conference Held",
+     "summary": "The Guangdong provincial financial system work conference was held in Guangzhou to study and deploy the next phase of financial work.",
+     "detail": "The conference took place in Guangzhou, focusing on arrangements for key financial system tasks. The source material did not provide further details on specific agenda items.",
+     "impact": "Local financial work deployments may influence regional credit allocation and the direction of financial services supporting the real economy.",
+     "importance": "normal",
+     "tags": [
+      "Local Finance",
+      "Financial Services",
+      "Regional Economy"
      ]
     }
    ]
@@ -241,225 +257,238 @@
    "icon": "🌐",
    "articles": [
     {
-     "id": "news-017",
-     "title": "Dollar Index Breaks Above 106, Up 0.65% on the Day",
-     "summary": "The dollar index broke above the 106 level, rising 0.65% intraday, drawing attention to currency market volatility.",
-     "detail": "The dollar index broke above 106, posting an intraday gain of 0.65%.",
-     "impact": "A stronger dollar could pressure commodity prices and emerging markets.",
-     "importance": "important",
-     "tags": [
-      "Forex Market",
-      "Dollar Index",
-      "International Finance"
-     ]
-    },
-    {
      "id": "news-018",
-     "title": "New York Silver Futures Fall 4% to $41.60/oz",
-     "summary": "New York silver futures fell 4% intraday to $41.60 per ounce, as short-term volatility in precious metals intensified.",
-     "detail": "New York silver futures fell 4% intraday to $41.60 per ounce.",
-     "impact": "Precious metals volatility is picking up as market sentiment turns cautious.",
-     "importance": "important",
+     "title": "All Three US Index Futures Rise More Than 1%",
+     "summary": "Futures on all three major US stock indexes advanced collectively, with Dow futures up 1.45%, Nasdaq futures up 1.01%, and S&P 500 futures gaining more than 1%.",
+     "detail": "Market data showed Dow futures at 50082.260 points and Nasdaq futures at 27946.250 points, while S&P 500 futures rose in tandem, with all three index futures posting gains of over 1%.",
+     "impact": "The broad rally in index futures reflects a recovery in risk appetite and may have a positive spillover effect on opening sentiment in Asia-Pacific and A-share markets.",
+     "importance": "hot",
      "tags": [
-      "Precious Metals",
-      "Commodities",
-      "Futures Market"
+      "US Equities",
+      "Global Capital Markets",
+      "Risk Assets"
      ]
     },
     {
      "id": "news-019",
-     "title": "London Aluminum Falls to $2,640/Ton, Hitting a Fresh Low",
-     "summary": "LME three-month aluminum fell to $2,640 per ton, its lowest since September 2025, dropping 1.2%.",
-     "detail": "LME three-month aluminum fell to $2,640 per ton, its lowest level since September 2025, with a latest decline of 1.2%.",
-     "impact": "Signals of weakening industrial metal demand expectations are becoming clearer.",
+     "title": "US Treasuries Post Worst Relative Performance in Over 40 Years",
+     "summary": "US Treasuries have once again underperformed cash this year, set for their fifth annual shortfall in six years — the worst multi-year relative performance in more than four decades.",
+     "detail": "According to data compiled by Bloomberg and Bank of America, Treasuries continue to lag cash assets, forming the worst multi-year pattern in decades.",
+     "impact": "Weakening appeal of US Treasuries could influence global asset allocation trends and have long-term implications for dollar liquidity pricing.",
      "importance": "important",
      "tags": [
-      "Base Metals",
-      "Commodities",
-      "Industrial Metals"
+      "US Treasuries",
+      "Fixed Income",
+      "Global Rates"
      ]
     },
     {
      "id": "news-020",
-     "title": "Anthropic in Talks for $17 Billion Chip Debt Financing",
-     "summary": "Market sources say Anthropic is negotiating about $17 billion in financing to purchase chips from Nvidia, with Goldman Sachs and Apollo among those involved in discussions.",
-     "detail": "Goldman Sachs, Apollo and other institutions are in talks to arrange a chip debt financing deal of about $17 billion for Anthropic, with funds to be used for purchases from Nvidia.",
-     "impact": "Highlights the continued expansion of artificial intelligence compute investment.",
-     "importance": "hot",
+     "title": "Turkey's Central Bank Releases 2027 Monetary Policy Report",
+     "summary": "Turkey's central bank released its 2027 monetary policy report, maintaining the current exchange rate regime and inflation target while continuing to build international reserves.",
+     "detail": "The report stated that the existing foreign exchange framework will be maintained in 2027, with one-week repo auctions remaining the main tool; as long as it does not conflict with the disinflation process, the strategy of increasing international reserves will continue, and arrangements to revise credit growth limits will be retained.",
+     "impact": "Policy continuity helps stabilize lira expectations, while emerging market fund flows remain influenced by Turkey's inflation path.",
+     "importance": "normal",
      "tags": [
-      "Artificial Intelligence",
-      "Chip Industry",
-      "Tech Financing"
+      "Monetary Policy",
+      "Foreign Exchange Markets",
+      "Emerging Markets"
      ]
     },
     {
      "id": "news-021",
-     "title": "Imperial Brands Receives £38/Share Bid from Altria and JTI",
-     "summary": "British tobacco company Imperial Brands has received a £38-per-share acquisition proposal from Altria and Japan Tobacco.",
-     "detail": "Altria Group said it has jointly submitted a £38-per-share acquisition proposal with Japan Tobacco International for British tobacco company Imperial Brands.",
-     "impact": "Expectations of consolidation in the global tobacco industry are heating up.",
+     "title": "Peru's Central Bank Cuts Growth Outlook, Forecasts Inflation Decline",
+     "summary": "Peru's central bank expects GDP growth of 3% in 2026 and year-end inflation of 6.8%; growth of 3.0% in 2027, with year-end inflation easing to 2%.",
+     "detail": "Peru's central bank said inflation will return to the 1% to 3% target range by the end of 2027, and the fiscal deficit is expected to account for a smaller share of GDP than previously estimated.",
+     "impact": "Growth expectations for the Latin American economy are moderate, and the disinflation path provides room for monetary policy.",
      "importance": "normal",
      "tags": [
-      "Tobacco Industry",
-      "M&A",
-      "Consumer Goods"
+      "Latin American Economy",
+      "Inflation Expectations",
+      "Emerging Markets"
      ]
     },
     {
      "id": "news-022",
-     "title": "Nvidia Shares Turn Lower After Rising as Much as 3.9%",
-     "summary": "Nvidia shares reversed from gains to losses after rising as much as 3.9% intraday, as chip stock volatility intensified.",
-     "detail": "Nvidia shares turned lower after rising as much as 3.9% intraday.",
-     "impact": "Chip stocks are seeing greater volatility amid fickle market sentiment.",
+     "title": "Russian Diesel Shipments Hit Decade Low",
+     "summary": "Data shows that in the first 14 days of this month, Russia's seaborne diesel and gasoil shipments fell to around 170,000 barrels per day, a ten-year low.",
+     "detail": "According to Vortexa data since early 2016, seaborne shipments of the relevant oil products have declined significantly, falling to a decade-long low.",
+     "impact": "The contraction in refined product exports could disrupt regional supply dynamics and affect international diesel crack spreads and freight rates.",
+     "importance": "important",
+     "tags": [
+      "International Energy",
+      "Refined Product Exports",
+      "Energy Markets"
+     ]
+    },
+    {
+     "id": "news-023",
+     "title": "Coinbase Reports Third-Party Data Security Incident",
+     "summary": "Coinbase said a security incident occurred at third-party identity verification provider AU10TIX, and it has stopped providing data to the firm and notified some customers.",
+     "detail": "Coinbase said the incident was confined to AU10TIX's systems and involved some customer data, with its own systems and customer funds unaffected. The UK's Financial Conduct Authority has separately obtained a court order to wind up Beauforce Corporation Limited.",
+     "impact": "Risks posed by third-party service providers to crypto platforms are drawing renewed attention, with data compliance and outsourcing risk management requirements expected to tighten further.",
      "importance": "normal",
      "tags": [
-      "Semiconductors",
-      "US Stocks",
-      "Artificial Intelligence"
+      "Data Security",
+      "Cryptocurrency Platforms",
+      "Fintech"
      ]
     }
    ]
   },
   {
    "id": "tech",
-   "title": "Tech Frontiers",
+   "title": "Technology Frontier",
    "icon": "💡",
    "articles": [
     {
-     "id": "news-023",
-     "title": "Google Unveils Gemini Titanium Cybersecurity Model",
-     "summary": "Google has launched the Gemini Titanium model for cyber defense and released pricing, with approved partners able to access certain tiers.",
-     "detail": "Google has introduced Gemini Titanium, a frontier-performance cybersecurity model for cyber defense, priced at $6 per million input tokens and $30 per million output tokens; it is available to approved partners through the Fairwind Beacon tier.",
-     "impact": "The convergence of cybersecurity and AI is emerging as a new competitive battleground for tech giants.",
+     "id": "news-024",
+     "title": "Google Unveils Gemini Helium Coding Model",
+     "summary": "Google has launched the Gemini Helium AI model, focused on lowering coding costs for developer use cases.",
+     "detail": "The model's main selling point is reducing coding costs, further expanding Google's footprint in AI coding tools.",
+     "impact": "Falling costs for AI coding tools will accelerate shifts in software development efficiency and intensify competition among large model vendors.",
      "importance": "important",
      "tags": [
       "Artificial Intelligence",
-      "Cybersecurity",
-      "Large Language Models"
-     ]
-    },
-    {
-     "id": "news-024",
-     "title": "Google Gives Schools and Families More Control Over AI Products",
-     "summary": "Based on feedback from educators, parents and policymakers, as well as an agreement with the Federal Trade Commission, Google is granting schools and families greater control.",
-     "detail": "Google says it will give schools and families more control over AI products for students; parents can disable AI features in Google Search via Family Link, and in the coming months K-12 school administrators worldwide can opt for a version of Search that excludes features such as AI Overviews.",
-     "impact": "Sets a model for managing minors' use of AI products.",
-     "importance": "important",
-     "tags": [
-      "AI Governance",
-      "EdTech",
-      "Youth Protection"
+      "Large Language Models",
+      "Coding Tools"
      ]
     },
     {
      "id": "news-025",
-     "title": "US Launches Initiative to Monitor AI's Economic Impact",
-     "summary": "The United States has launched an initiative to track how artificial intelligence is affecting the economy, with the Labor Department partnering with companies including Anthropic and NVIDIA.",
-     "detail": "The US Labor Department will partner with companies including Anthropic and NVIDIA to monitor the economic impact of artificial intelligence.",
-     "impact": "Reflects growing demand for assessing AI's economic impact.",
-     "importance": "normal",
+     "title": "GPT-LIVE-1.2 Becomes OpenAI's Default Voice Model",
+     "summary": "OpenAI says GPT-LIVE-1.2 has become the default voice model for ChatGPT, Codex and Dots, with real-time video support added to the API.",
+     "detail": "The new model is available to Plus, Pro, Business and Enterprise users, while real-time video capabilities have also launched in the API.",
+     "impact": "Voice and real-time video capabilities becoming standard features mark a new stage in the practical rollout of multimodal interaction competition.",
+     "importance": "important",
      "tags": [
       "Artificial Intelligence",
-      "Economic Monitoring",
-      "Tech Policy"
+      "Voice Interaction",
+      "Multimodality"
      ]
     },
     {
      "id": "news-026",
-     "title": "'Replace Your Power Bank Every Year' Trend Sparks Concern",
-     "summary": "The topic 'power bank, replaced annually' has trended online, drawing consumer attention to the lifespan and quality of portable chargers.",
-     "detail": "The topic 'power bank, replaced annually' ranked among the top searches on Baidu.",
-     "impact": "Highlights growing attention to product quality and usage cycles in consumer electronics.",
-     "importance": "normal",
+     "title": "Samsung Electro-Mechanics Starts Sampling NVIDIA Rubin Packaging Substrates",
+     "summary": "Samsung Electro-Mechanics has begun sampling packaging substrates for NVIDIA's Rubin GPUs, with mass production planned for the second half of next year.",
+     "detail": "Samsung Electro-Mechanics said on December 18 that several NVIDIA executives visited its Sejong plant, touring the new factory construction site and reviewing progress on Rubin-related products.",
+     "impact": "Strong demand for advanced packaging in AI chips means substrate capacity planning will shape the high-end chip supply chain landscape.",
+     "importance": "important",
      "tags": [
-      "Consumer Electronics",
-      "Product Quality",
-      "Consumer Rights"
+      "Semiconductor Packaging",
+      "AI Chips",
+      "Supply Chain"
      ]
     },
     {
      "id": "news-027",
-     "title": "'Technology for the People, Tech for Good' Highlights a Major Innovator's Human Touch",
-     "summary": "Coverage highlights practices of 'technology for the people, tech for good,' underscoring how a leading innovator delivers benefits to everyday lives.",
-     "detail": "The report focuses on practices of technology for the people and tech for good, highlighting the human impact of a major innovator.",
-     "impact": "Demonstrates the alignment of tech progress with improvements in quality of life.",
+     "title": "Beijing Hosts Symposium on Humanoid Robot Industry Standard System",
+     "summary": "A special symposium on the National Guide for Building a Humanoid Robot Industry Standard System (2026 Edition) was held in Beijing.",
+     "detail": "The meeting focused on in-depth discussion of the humanoid robot industry standard system guidelines to drive standardized industry development.",
+     "impact": "The standard system is expected to unify industry norms and guide orderly competition and scaled deployment in the humanoid robot sector.",
      "importance": "normal",
      "tags": [
-      "Technology for the People",
-      "Livelihood Tech",
-      "Innovation Development"
+      "Humanoid Robots",
+      "Industry Standards",
+      "Smart Manufacturing"
+     ]
+    },
+    {
+     "id": "news-028",
+     "title": "Jiangsu Releases First List of 47 Token Factories",
+     "summary": "Jiangsu has released its first list of 47 token factories, pushing computing power from resource leasing toward service-based operations.",
+     "detail": "The list aims to upgrade the computing power supply model, enabling computing resources to better support industrial digitalization and AI applications in the form of services.",
+     "impact": "The shift to computing-as-a-service will improve resource utilization efficiency and boost the regional digital economy and AI industry.",
+     "importance": "normal",
+     "tags": [
+      "Computing Power Economy",
+      "AI Infrastructure",
+      "Digital Economy"
      ]
     }
    ]
   },
   {
    "id": "other",
-   "title": "Other Top News",
+   "title": "Other Top Stories",
    "icon": "📰",
    "articles": [
     {
-     "id": "news-028",
-     "title": "Another Blizzard Hits Wuhan as Guangdong Joins the Snowfall Map",
-     "summary": "Wuhan is battered by a second blizzard while Guangdong also sees snow, with low temperatures, rain and snow persisting across multiple regions.",
-     "detail": "Wuhan is hit by another blizzard after the first, pushing the hashtag \"Why Is This Snowfall So Heavy in Wuhan\" onto trending searches; Guangdong has also joined the snowfall. Beijing issued a blue alert for strong winds.",
-     "impact": "Extreme snowfall is disrupting transportation and public services.",
-     "importance": "hot",
-     "tags": [
-      "Extreme Weather",
-      "Meteorological Services",
-      "Public Welfare"
-     ]
-    },
-    {
      "id": "news-029",
-     "title": "19-Year-Old Dies After Suspected Frequent Plasma Sales",
-     "summary": "A 19-year-old has died after reportedly selling plasma 16 times in eight months, drawing public attention to the management of plasma collection.",
-     "detail": "Reports say a 19-year-old died after allegedly selling plasma 16 times over eight months.",
-     "impact": "Raises concerns over plasma collection management and donor protection.",
-     "importance": "hot",
+     "title": "Leukemia Is No Longer an \"Incurable Disease\"",
+     "summary": "Reporting on advances in leukemia diagnosis and treatment notes that with improving therapies, leukemia is no longer considered an \"incurable disease.\"",
+     "detail": "Coverage outlines progress in diagnostic techniques and treatment regimens for leukemia, offering more patients the possibility of long-term survival.",
+     "impact": "Advances in blood disease treatment will improve patient outcomes and drive clinical adoption of related drugs and therapeutic technologies.",
+     "importance": "important",
      "tags": [
-      "Blood Safety",
-      "Public Health",
-      "Industry Regulation"
+      "Hematology Care",
+      "Medical Technology",
+      "Biopharma"
      ]
     },
     {
      "id": "news-030",
-     "title": "Consumer Rights Gala Exposes Tinghua Liquor, Anti-Tumor Claims Questioned",
-     "summary": "China's 315 consumer rights gala exposed Tinghua Liquor, whose claims of \"fighting tumors\" and \"boosting immunity\" have come under scrutiny.",
-     "detail": "The 315 gala exposed Tinghua Liquor, sparking questions over its \"anti-tumor\" and \"immune-boosting\" marketing claims.",
-     "impact": "A wake-up call for marketing practices in the baijiu industry.",
-     "importance": "important",
+     "title": "Rising Cases of Precocious Puberty in Children Spark Concern",
+     "summary": "Reports highlight the growing trend of precocious puberty among children in China, examining its underlying causes and responses.",
+     "detail": "Coverage reflects the phenomenon of early child development and its contributing factors, urging greater attention from families and society.",
+     "impact": "Increased focus on children's growth issues may drive improvements in pediatric screening, public education and health management services.",
+     "importance": "normal",
      "tags": [
-      "Consumer Rights",
-      "Baijiu Industry",
-      "False Advertising"
+      "Child Health",
+      "Pediatrics",
+      "Public Health"
      ]
     },
     {
      "id": "news-031",
-     "title": "Chinese Cuisine Wins UNESCO Listing as Shandong Cuisine's Survival Draws Concern",
-     "summary": "Chinese cuisine has won UNESCO heritage status, but the preservation of Shandong (Lu) cuisine has sparked concern, putting the protection of regional cuisines in the spotlight.",
-     "detail": "Chinese cuisine won heritage recognition, even as discussion pointed to the risk of Shandong cuisine disappearing.",
-     "impact": "Highlights the urgency of safeguarding regional cuisines as intangible cultural heritage.",
+     "title": "315 Gala Exposes False Claims by Tinghua Liquor",
+     "summary": "Tinghua Liquor, which claimed anti-tumor and immunity-boosting effects, was called out by the annual 315 gala over misleading promotional claims.",
+     "detail": "The exposé targets issues in Tinghua Liquor's efficacy claims, sparking discussion about false advertising in liquor and health-related products.",
+     "impact": "The exposé may tighten regulation of liquor and health supplement advertising and push the industry toward compliant marketing practices.",
      "importance": "important",
      "tags": [
-      "Intangible Cultural Heritage",
-      "Dining Culture",
-      "Traditional Culture"
+      "Consumer Rights",
+      "Food & Beverage",
+      "Ad Regulation"
      ]
     },
     {
      "id": "news-032",
-     "title": "Rare 'Ice Butterfly' Phenomenon Appears at Old Summer Palace",
-     "summary": "A rare \"ice butterfly\" phenomenon has appeared at Beijing's Old Summer Palace, drawing the attention of visitors and internet users alike.",
-     "detail": "A rare \"ice butterfly\" phenomenon appeared at the Old Summer Palace in Beijing.",
-     "impact": "Adds a fresh attraction to winter cultural tourism.",
+     "title": "Teenager's Suspected Illness After Selling Plasma 16 Times in 8 Months Sparks Concern",
+     "summary": "A 19-year-old reportedly suffered serious health consequences after allegedly selling plasma 16 times within eight months, drawing public attention to apheresis plasma collection.",
+     "detail": "The case has triggered public debate over plasma collection frequency limits, health screening and industry oversight. No further investigative conclusions were provided.",
+     "impact": "The incident may lead to tighter regulation and stronger health protection measures in the plasma collection process.",
+     "importance": "important",
+     "tags": [
+      "Blood Product Safety",
+      "Public Health",
+      "Medical Regulation"
+     ]
+    },
+    {
+     "id": "news-033",
+     "title": "Domestic Premium Brand Sells 100 Million Yuan in One Hour",
+     "summary": "A Chinese brand hit 100 million yuan in single-hour sales, dubbed the \"Chinese Hermes\" by the market, setting social media abuzz.",
+     "detail": "Sales figures and online buzz indicate that premium domestic brands are gaining wider consumer acceptance and stronger pricing power.",
+     "impact": "The accelerating premiumization of domestic brands is expected to lift brand value and drive upgrades in consumer spending patterns.",
      "importance": "normal",
      "tags": [
-      "Cultural Tourism",
-      "Natural Landscapes",
-      "Winter Travel"
+      "Domestic Brands",
+      "Consumption Upgrade",
+      "Brand Economy"
+     ]
+    },
+    {
+     "id": "news-034",
+     "title": "\"Protein Anxiety\" Sparks Health Debate",
+     "summary": "As more people chase high-protein diets, a phenomenon of \"protein anxiety\" has emerged, prompting debate over nutritional intake.",
+     "detail": "Reporting reflects the herd mentality and anxiety among consumers amid the high-protein trend, urging a rational view of nutritional supplements.",
+     "impact": "Amid the health consumption boom, nutrition education and food labeling standards are becoming increasingly important.",
+     "importance": "normal",
+     "tags": [
+      "Health Consumption",
+      "Food & Beverage",
+      "Nutrition & Health"
      ]
     }
    ]

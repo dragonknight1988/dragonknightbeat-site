@@ -1,39 +1,38 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "contents": [
     {
-      "id": "prog-2026-12-17",
-      "date": "2026-12-17",
-      "title": "Python 异步并发进阶：结构化并发、背压控制与事件循环调度",
-      "summary": "用 TaskGroup + Semaphore + 有界队列构建可控的高并发异步流水线，避免协程洪水与内存爆炸。",
-      "difficulty": "高级",
-      "concept": "Python 的 GIL 决定了线程无法在 CPU 密集任务上获得真正的并行，但在 I/O 密集场景（网络请求、数据库、文件、RPC）中，asyncio 通过单线程协作式调度能以极低的上下文切换成本支撑上万级并发连接。理解的关键在于：协程不是线程，它只在 await 点让出控制权；事件循环维护一个就绪队列，把「等待 I/O」的挂起状态交给 epoll/kqueue 等多路复用器，因此不会像线程那样每个连接占用 8MB 栈空间和内核调度槽位。实践中这意味着：协程体内的任何同步阻塞调用（requests.get、time.sleep、重计算、阻塞的 sqlite3）都会冻住整个事件循环，必须用 asyncio.to_thread 或进程池卸载。\n\n并发编程最难的不是「让很多任务同时跑」，而是「让它们停下来」。早期写法里的 asyncio.gather 在部分任务失败时不会取消其余任务，容易造成资源泄漏和半完成状态。Python 3.11 引入的 asyncio.TaskGroup 实现了结构化并发：作用域结束前所有子任务必须完成，任一子任务抛异常会自动取消兄弟任务，并以 ExceptionGroup 统一抛出。这与 Java 的 StructuredTaskScope、Swift 的 TaskGroup 思想一致，是目前最可靠的异步生命周期管理模式。\n\n背压（backpressure）是高并发系统的生命线。如果生产者永远比消费者快，而你用无界队列或无限制 create_task 去接，结果只有两种：内存被撑爆，或者下游数据库/第三方 API 被打挂然后全线限流。正确做法是把「容量」显式化——用 asyncio.Semaphore(N) 限制同时在飞的请求数，用 asyncio.Queue(maxsize=N) 让生产者在队列满时 await queue.put() 挂起，用信号量 + 异步生成器做分批流式处理。记住一句话：并发数是资源预算，不是越快越好。\n\n工程经验方面有几个高频陷阱。第一，asyncio.Semaphore/Lock/Queue 都不是线程安全的，只能在创建它们的事件循环里用；跨线程要 asyncio.run_coroutine_threadsafe。第二，不要 fire-and-forget 地调用 loop.create_task 而不保存引用，Task 可能被垃圾回收器提前回收，正确姿势是持有集合引用或用 TaskGroup。第三，任何 await 外部世界的调用都要有超时兜底：asyncio.timeout(秒) 或 asyncio.wait_for。第四，与第三方 SDK 集成时优先用官方 AsyncClient（httpx、asyncpg、aiohttp、redis.asyncio），复用连接池比每次新建连接快一个数量级。第五，用 asyncio.as_completed / asyncio.wait 做「谁先回来先处理」的竞速与降级，用 gather 保持结果顺序。\n\n性能调优上，先测量再优化：用 asyncio 时间线工具（如 aiomonitor、py-spy --native）看事件循环是否被阻塞调用卡住；用 Semaphore 的并发值做参数扫描，找到吞吐与下游限流的平衡点；对大批量任务做 chunked 分批提交，避免一次性创建十万个 Task 对象造成内存尖峰。异步代码的真正收益不在单次请求延迟，而在于系统在高负载下仍然可预测、可回压、可优雅降级。",
+      "id": "prog-2026-12-18",
+      "date": "2026-12-18",
+      "title": "数组三剑客：map、filter、reduce 的正确打开方式",
+      "summary": "用 map、filter、reduce 三个方法替代手写 for 循环，完成数据的转换、筛选与汇总。",
+      "difficulty": "初级",
+      "concept": "在日常开发中，我们有 80% 的数组操作可以归为三类：**把每个元素变一变（map）**、**把不要的元素挑出去（filter）**、**把一堆元素合成一个结果（reduce）**。JavaScript 把这三类操作抽象成了数组原型上的三个方法，掌握它们之后，你几乎不再需要手写 for 循环去处理列表数据，代码会变得既短又清晰。\n\n先说 map。`map` 会遍历数组中的每一个元素，执行你传入的回调函数，并把返回值收集起来组成一个**新数组**。关键点在于：新数组的长度一定和原数组一样，它只负责「一对一转换」，不做筛选，也不做汇总。比如把订单对象数组转换成价格数组、把数字数组中的每一项乘以 2，都是 map 的典型场景。如果你发现新数组长度和原数组不一样，那说明你用错了方法。\n\n再说 filter。`filter` 同样会遍历每个元素，但回调函数返回的必须是一个布尔值：返回 `true` 就保留该元素，返回 `false` 就丢弃。最终得到的是**原数组的一个子集**。filter 不会修改元素本身的内容，它只决定「留谁」。筛选出偶数、筛选出状态为已完成的记录、筛选出价格大于 100 的商品，都是 filter 的用武之地。\n\n最后是 reduce，也是三个方法里最灵活的一个。`reduce` 的作用是把整个数组「折叠」成一个值——这个值可以是数字（求和、求积）、可以是对象（分组统计）、甚至可以是另一个数组。它需要两个参数：一个回调函数和一个**初始值**。回调函数的第一个参数叫累加器（accumulator），它会把上一次计算的结果传递到下一次；第二个参数是当前元素。很多初学者觉得 reduce 难，其实只需要记住一句话：**「初始值 + 当前元素 = 下一次的累加器」**，不断迭代下去，最后返回累加器。\n\n在工程实践中，这三者经常被链式调用组合起来，形成一条「数据流水线」：filter 先筛选 → map 再转换 → reduce 最后汇总。这种方式比嵌套 for 循环更容易读懂、更不容易出 bug。同时要养成一个好习惯：**优先使用这些不修改原数组的方法**（它们都返回新数组，属于「不可变」风格），这样可以避免很多因为原数组被意外改动而引发的隐蔽错误。只有在确实需要原地修改、或者数据量极大需要考虑性能时，才考虑传统的 for 循环。",
       "codeExample": {
-        "language": "Python",
-        "code": "\"\"\"\nPython 异步并发进阶：TaskGroup 结构化并发 + Semaphore 背压 + 有界队列流水线\n需要 Python 3.11+（TaskGroup / asyncio.timeout）\n运行: python asyncio_advanced.py\n\"\"\"\nfrom __future__ import annotations\n\nimport asyncio\nimport random\nimport time\nfrom dataclasses import dataclass\n\nrandom.seed(42)\n\n\n@dataclass(slots=True)  # slots=True 减少对象内存占用，高并发下可观测收益\nclass Task:\n    task_id: int\n    url: str\n\n\nasync def fetch(task: Task, sem: asyncio.Semaphore) -> tuple[int, float]:\n    \"\"\"模拟一次带延迟的 I/O 请求；semaphore 限制同时在飞的请求数。\"\"\"\n    async with sem:  # 超限时协程在此挂起，由事件循环调度唤醒\n        start = time.perf_counter()\n        await asyncio.sleep(random.uniform(0.05, 0.2))  # 模拟网络 I/O\n        return task.task_id, time.perf_counter() - start\n\n\nasync def fan_out() -> None:\n    \"\"\"阶段一：结构化并发 + 信号量背压，20 个任务并发上限 5。\"\"\"\n    sem = asyncio.Semaphore(5)  # 并发预算 = 对下游的最大压力\n    tasks = [Task(i, f\"https://api.example.com/item/{i}\") for i in range(20)]\n\n    start = time.perf_counter()\n    async with asyncio.TaskGroup() as tg:  # 任一失败会自动取消兄弟任务\n        jobs = [tg.create_task(fetch(t, sem)) for t in tasks]\n    # 走到这里，所有子任务一定已完成或已失败（ExceptionGroup）\n    results = [j.result() for j in jobs]\n    elapsed = time.perf_counter() - start\n\n    total_io = sum(d for _, d in results)\n    print(f\"[fan_out] 20 任务 / 并发 5，墙钟 {elapsed:.2f}s，累计 I/O {total_io:.2f}s\")\n    print(f\"[fan_out] 加速比 ≈ {total_io / elapsed:.2f}x（理想值 ≤ 5）\")\n\n\nasync def producer(queue: asyncio.Queue[int], total: int) -> None:\n    \"\"\"生产者：队列满时 await put() 挂起 —— 天然背压，不会无限超前。\"\"\"\n    for i in range(total):\n        await queue.put(i)\n    await queue.put(-1)  # 毒丸：通知消费者退出\n\n\nasync def consumer(name: str, queue: asyncio.Queue[int], sink: list[int]) -> None:\n    while True:\n        item = await queue.get()\n        if item == -1:\n            await queue.put(-1)  # 把毒丸广播给其余消费者\n            print(f\"[{name}] 收到退出信号\")\n            return\n        await asyncio.sleep(0.01)  # 模拟处理耗时\n        sink.append(item)\n\n\nasync def pipeline() -> None:\n    \"\"\"阶段二：有界队列流水线，多消费者并行消费。\"\"\"\n    queue: asyncio.Queue[int] = asyncio.Queue(maxsize=8)  # 有界 = 背压\n    sink: list[int] = []\n\n    async with asyncio.TaskGroup() as tg:\n        tg.create_task(producer(queue, 30))\n        for i in range(3):\n            tg.create_task(consumer(f\"worker-{i}\", queue, sink))\n\n    print(f\"[pipeline] 消费 {len(sink)} 条，队列容量 8，消费者 3 个\")\n\n\nasync def main() -> None:\n    await fan_out()\n    await pipeline()\n\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n",
-        "explanation": "1) `@dataclass(slots=True)`：高并发下会创建成千上万个 Task 对象，slots 能显著降低每个实例的内存开销与属性访问时间。2) `fetch()` 中 `async with sem`：Semaphore 的 acquire/release 成对自动完成；当并发达到 5 时，第 6 个协程在 await 点挂起，不占线程、不耗 CPU。3) `async with asyncio.TaskGroup() as tg`：结构化并发边界，块内 create_task 的所有任务必须全部结束才能离开作用域；若任一任务抛异常，其余任务被自动取消，并向 with 外抛出 ExceptionGroup，避免『半完成』状态。4) `producer()` 里的 `await queue.put(i)`：由于 `Queue(maxsize=8)` 有界，队列满时 put 会挂起生产者，使上游自动减速，这就是背压；相比无界队列，它把内存占用控制在常数级。5) 毒丸模式 `-1`：消费者读到后重新 put 回队列，让多个消费者都能收到退出信号后自然结束，配合 TaskGroup 形成干净的生命周期闭环。6) `asyncio.run(main())` 创建事件循环并运行顶层协程，退出时自动关闭循环。",
-        "language_note": "Python 3.11+"
+        "language": "JavaScript",
+        "code": "// ============ 一组订单数据 ============\nconst orders = [\n  { id: 1, product: '键盘', price: 299, count: 1, status: 'paid' },\n  { id: 2, product: '鼠标', price: 99, count: 2, status: 'pending' },\n  { id: 3, product: '显示器', price: 1299, count: 1, status: 'paid' },\n  { id: 4, product: '耳机', price: 199, count: 3, status: 'cancelled' }\n];\n\n// ============ 1. filter：筛选出已支付的订单 ============\nconst paidOrders = orders.filter(function (order) {\n  return order.status === 'paid';\n});\nconsole.log('已支付订单数量:', paidOrders.length); // 2\n\n// ============ 2. map：把订单转换成展示字符串 ============\n// 箭头函数写法更简洁\nconst summaries = paidOrders.map(\n  (order) => `${order.product} x${order.count} = ${order.price * order.count} 元`\n);\nconsole.log(summaries);\n// [ '键盘 x1 = 299 元', '显示器 x1 = 1299 元' ]\n\n// ============ 3. reduce：计算已支付订单的总金额 ============\n// 第二个参数 0 是累加器的初始值，务必写上，避免空数组报错\nconst total = paidOrders.reduce(function (sum, order) {\n  return sum + order.price * order.count;\n}, 0);\nconsole.log('已支付总额:', total, '元'); // 1598 元\n\n// ============ 4. 链式调用：一条流水线搞定 ============\nconst paidTotal = orders\n  .filter((order) => order.status === 'paid') // 保留已支付\n  .reduce((sum, order) => sum + order.price * order.count, 0); // 汇总\nconsole.log('链式计算总额:', paidTotal); // 1598\n\n// ============ 验证：原数组没有被修改（不可变风格） ============\nconsole.log('原数组长度依然为:', orders.length); // 4",
+        "explanation": "【第 1 段】定义了一个订单数组 orders，每个元素是一个对象，包含商品名、单价、数量和状态，这是后端接口中非常常见的数据形态。\n\n【filter 部分】回调函数返回 `order.status === 'paid'`，返回 true 的元素会被保留。结果 paidOrders 是一个全新的数组，只包含 id 为 1 和 3 的两条记录。\n\n【map 部分】使用箭头函数把每个订单对象映射成一个字符串。注意模板字符串 `${}` 中可以直接写表达式 `order.price * order.count` 计算小计。返回的 summaries 长度依然是 2，与 paidOrders 一致。\n\n【reduce 部分】回调的第一个参数 sum 是累加器，初始值是第二个参数 0。每次迭代返回 `sum + order.price * order.count`，最终累加器就是总金额 1598。**务必传入初始值**，否则空数组调用 reduce 会抛出 TypeError。\n\n【链式调用部分】filter 之后直接接 reduce，形成一条处理流水线，一次遍历的语义清晰表达为「先筛选，再汇总」。\n\n【最后一行】打印 orders.length 依然是 4，说明三个方法都没有修改原数组，都返回了新结果，这就是「不可变数据」的好处。"
       },
       "keyPoints": [
-        "Semaphore 是异步并发的『容量闸门』：并发数应由下游承受能力（连接池、限流配额、DB 连接数）决定，而不是机器核数",
-        "TaskGroup（3.11+）实现结构化并发：作用域内任务必须全部收敛，失败自动取消兄弟任务并抛出 ExceptionGroup",
-        "背压 = 有界 Queue(maxsize) + await put()；无界队列 + 无限制 create_task 是内存泄漏与下游雪崩的头号来源",
-        "协程只在 await 点让出控制权，任何同步阻塞调用（requests、time.sleep、重计算）都会冻住整个事件循环",
-        "所有对外部世界的 await 都要配超时（asyncio.timeout / wait_for）；fire-and-forget 的 Task 必须持有引用防止被 GC 回收"
+        "map 用于「一对一转换」，返回的新数组长度永远等于原数组长度",
+        "filter 的回调必须返回布尔值，true 保留、false 丢弃，返回的是原数组的子集",
+        "reduce 把数组折叠成一个值，签名是 reduce((累加器, 当前项) => 新累加器, 初始值)",
+        "永远给 reduce 传初始值（哪怕想求和也写上 0），避免空数组抛出 TypeError",
+        "三者都不修改原数组，返回新结果；链式调用 filter → map → reduce 是最常用的数据处理范式"
       ],
       "exercise": {
-        "description": "实现一个「限流异步下载器」：从 urls 列表并发下载（模拟函数即可），要求：1) 同时在飞的请求数不超过 CONCURRENCY=5；2) 全局每秒最多发起 10 个请求（令牌桶限速）；3) 单个请求失败时最多重试 3 次，采用指数退避（0.1s、0.2s、0.4s）；4) 用 TaskGroup 组织任务，任一 URL 彻底失败（重试耗尽）时打印错误并继续；5) 最终输出成功数、失败数、总耗时与实际平均 QPS。",
-        "hint": "令牌桶可以自己实现：用一个 asyncio.Lock 保护 token 数量，或用 `await asyncio.sleep(max(0, next_time - now))` 记录下一次允许发请求的时刻（更简单也更精确）。Semaphore 控制并发上限，令牌桶控制速率上限，两者叠加才构成完整的流控。重试用 for 循环 + asyncio.sleep(base * 2**attempt)，并捕获具体异常类型而非裸 Exception。",
+        "description": "假设你有一组学生分数数组 scores = [78, 92, 45, 88, 60, 95, 33]。请写一段代码，完成三件事：1) 用 filter 筛选出所有及格（>= 60）的分数；2) 用 map 把及格分数转换成「加 5 分奖励分」的新分数（不超过 100 可先不处理）；3) 用 reduce 计算这些奖励分的平均分（保留 2 位小数）。",
+        "hint": "先 filter 出及格分数得到 passed；再 map 得到 bonus = passed.map(n => n + 5)；最后用 reduce 求和后除以 bonus.length。求平均值时注意除数是数组长度，可以在 reduce 的初始值里用对象 { sum: 0, count: 0 } 来做，也可以求和后单独除。",
         "challenges": [
           {
             "id": "ch-1",
             "type": "fillBlank",
-            "question": "补全代码：用信号量把同时在飞的请求数限制在 5 以内。",
-            "codeContext": "sem = asyncio.Semaphore(5)\n\nasync def fetch(url: str) -> bytes:\n    async with ______:\n        return await do_request(url)",
+            "question": "补全代码：把数组中的每个数字都变成原来的 2 倍。",
+            "codeContext": "const nums = [1, 2, 3, 4];",
             "segments": [
               {
                 "type": "text",
-                "content": "async with ",
+                "content": "const nums = [1, 2, 3, 4];\nconst doubled = nums.",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -41,56 +40,56 @@
               {
                 "type": "blank",
                 "content": null,
-                "placeholder": "[选择]",
+                "placeholder": "[选择方法]",
                 "options": [
-                  "sem",
-                  "asyncio.Lock()",
-                  "asyncio.Event()",
-                  "asyncio.Queue()"
+                  "map",
+                  "filter",
+                  "reduce",
+                  "forEach"
                 ],
-                "correctAnswer": "sem"
+                "correctAnswer": "map"
               },
               {
                 "type": "text",
-                "content": ":\n    return await do_request(url)",
+                "content": "((n) => n * 2);\nconsole.log(doubled); // [2, 4, 6, 8]",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
               }
             ],
             "options": null,
-            "correctAnswer": "sem",
-            "explanation": "Semaphore(n) 允许最多 n 个协程同时进入临界区，超出的协程在 acquire 处挂起等待；async with 保证异常时也能正确 release。Lock 只允许 1 个，Event 用于一次性通知，Queue 用于生产者消费者传递数据，都不能替代并发计数。"
+            "correctAnswer": "map",
+            "explanation": "题目要求把每个元素「一对一」变换成新元素，且输出数组长度与原数组相同（都是 4 个），这正是 map 的职责。filter 用于筛选、reduce 用于汇总成单个值、forEach 无返回值（返回 undefined），都不符合需求。"
           },
           {
             "id": "ch-2",
             "type": "multipleChoice",
-            "question": "关于 `queue: asyncio.Queue[int] = asyncio.Queue(maxsize=8)` 的背压机制，下列说法正确的是？",
-            "codeContext": "queue = asyncio.Queue(maxsize=8)\nawait queue.put(item)   # 生产者\nitem = await queue.get()  # 消费者",
+            "question": "关于 reduce 方法，下列说法正确的是？",
+            "codeContext": "const sum = [1, 2, 3].reduce((acc, cur) => acc + cur, 0);",
             "segments": null,
             "options": [
-              "队列满时 put() 抛出 QueueFull 异常，需要 try/except 处理",
-              "队列满时 await queue.put() 会挂起生产者协程，直到消费者腾出空间后自动恢复",
-              "队列满时新元素会被静默丢弃，保证内存不增长",
-              "maxsize=8 只影响初始容量，队列满后会自动扩容"
+              "reduce 的第二个参数是累加器的初始值，推荐总是显式传入",
+              "reduce 只能用来求和，不能返回数组或对象",
+              "reduce 会修改原数组，把结果写回第一个元素",
+              "如果不传初始值，空数组调用 reduce 会返回 0"
             ],
-            "correctAnswer": "队列满时 await queue.put() 会挂起生产者协程，直到消费者腾出空间后自动恢复",
-            "explanation": "asyncio.Queue 的阻塞式 put()/get() 会挂起协程而非抛异常（put_nowait()/get_nowait() 才会抛 QueueFull/QueueEmpty）。正是这种『挂起等待』形成了背压：上游自动减速，内存占用被 maxsize 约束为常数。"
+            "correctAnswer": "reduce 的第二个参数是累加器的初始值，推荐总是显式传入",
+            "explanation": "reduce 的第二个参数就是初始值，显式传入（比如求和写 0）可以避免空数组抛出 TypeError，是工程中的最佳实践。选项 2 错误：reduce 可以返回任意值，包括对象、数组（常用于分组统计）。选项 3 错误：reduce 不修改原数组。选项 4 错误：空数组且不传初始值时会抛出 TypeError: Reduce of empty array with no initial value。"
           },
           {
             "id": "ch-3",
             "type": "codePrediction",
-            "question": "以下代码的输出是什么？",
-            "codeContext": "import asyncio\n\nasync def worker(i: int, sem: asyncio.Semaphore) -> int:\n    async with sem:\n        await asyncio.sleep(0.1)\n        return i * 2\n\nasync def main() -> None:\n    sem = asyncio.Semaphore(2)\n    results = await asyncio.gather(*(worker(i, sem) for i in range(4)))\n    print(results)\n\nasyncio.run(main())",
+            "question": "请问下面这段代码的输出结果是什么？",
+            "codeContext": "const arr = [1, 2, 3, 4, 5];\nconst result = arr\n  .filter((n) => n % 2 === 1)\n  .map((n) => n * 10)\n  .reduce((sum, n) => sum + n, 0);\nconsole.log(result);",
             "segments": null,
             "options": [
-              "[0, 2, 4, 6]",
-              "[6, 4, 2, 0]",
-              "[2, 0, 6, 4]",
-              "RuntimeError: Semaphore 被并发复用"
+              "90",
+              "60",
+              "150",
+              "45"
             ],
-            "correctAnswer": "[0, 2, 4, 6]",
-            "explanation": "asyncio.gather 保证结果顺序与传入协程的顺序一致，与实际完成顺序无关，因此是 [0,2,4,6]。Semaphore(2) 只影响并发执行的时机（4 个任务分 2 批完成），不影响 gather 的结果排列。若想按完成顺序拿结果，应使用 asyncio.as_completed。"
+            "correctAnswer": "90",
+            "explanation": "逐步执行：filter 筛选出奇数得到 [1, 3, 5]；map 把每个元素乘以 10 得到 [10, 30, 50]；reduce 从初始值 0 开始累加，0 + 10 + 30 + 50 = 90。所以最终输出 90。这类链式调用要一步步拆开看，不要跳步。"
           }
         ]
       }
