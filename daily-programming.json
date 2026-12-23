@@ -1,38 +1,39 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "contents": [
     {
-      "id": "prog-2026-12-22",
-      "date": "2026-12-22",
-      "title": "Rust 所有权与借用：让编译器帮你管理内存",
-      "summary": "掌握 Rust 的所有权三规则与借用机制，写出既不需要手动 free、也不需要 GC 的安全代码。",
-      "difficulty": "初级",
-      "concept": "在 Rust 之前，管理内存大致有两条路线：一条是 C/C++ 的手动 malloc/free，性能极好但极易出现悬垂指针、重复释放、内存泄漏；另一条是 Java / Go / Python 的垃圾回收（GC），开发省心但带来运行时停顿和额外内存开销。Rust 走了第三条路：所有权（Ownership）系统。它在**编译期**就把内存的所有权归属、生命周期确定下来，运行时既没有 free 调用，也没有 GC 线程，代码跑起来和 C 一样快，却获得了 GC 级别的安全性。\n\n所有权只有三条规则，但所有编译器报错都能追溯到它们：(1) Rust 中每一个值都有且仅有一个「所有者」变量；(2) 当所有者离开作用域，值会被自动丢弃（调用 Drop，例如 String 释放堆内存）；(3) 把值赋给另一个变量、传给函数、或从函数返回时，所有权会发生「移动（move）」——原来的变量从此失效，再使用就会编译错误。移动语义是 Rust 区别于其他语言最反直觉的一点，但它保证了「同一份堆数据永远只有一个写入者」。\n\n注意移动只发生在**堆上数据**（String、Vec、HashMap 等）。像 i32、bool、f64、char 以及由它们组成的元组/数组，赋值时是整份复制（实现了 Copy trait），旧变量依然可用。所以 `let y = x;` 对 i32 完全合法，对 String 却会夺走 x 的所有权。理解「栈上 Copy、堆上 move」这个分界，能帮你读懂大部分编译器报错。\n\n当我们只是想读一下数据、不想夺走所有权时，就使用「借用（Borrow）」：`&T` 是不可变借用，可以同时存在多个；`&mut T` 是可变借用，同一时刻只能有一个，而且有可变借用时不能再有任何其他借用。这条规则直接消灭了数据竞争（data race）——多线程里最常见的 Bug 之一，在 Rust 里根本无法编译通过。这也是 Rust 在网络服务、嵌入式、系统编程中被广泛采用的核心原因。\n\n工程实践上，经验法则是：**优先借用，必要时转移**。函数参数默认写 `&T` 或 `&mut T`，只有当你想表达「调用后原数据不再使用」的转移语义时才按值传递；确实需要两份独立数据时显式 `clone()`，并且把 clone 写在代码里，让性能开销可见。需要共享所有权时才引入 `Rc` / `Arc`，需要运行时可变性时才用 `RefCell` / `Mutex`——这些都是在借用规则确实不够用时的最后手段。",
+      "id": "prog-2026-12-23",
+      "date": "2026-12-23",
+      "title": "Kotlin Flow 实战：操作符链、线程调度与异常处理",
+      "summary": "掌握 Flow 的冷流特性、常用操作符组合、flowOn 线程切换以及 catch/retryWhen 的异常处理策略，构建健壮的数据流管道。",
+      "difficulty": "中级",
+      "concept": "Flow 是 Kotlin 协程体系中处理「异步数据流」的核心抽象，可以把它理解为「可以发射多个值的 suspend 函数」。与一次性返回结果的 suspend 函数不同，Flow 能持续产出一系列值（比如数据库变更、WebSocket 消息、分页列表），并且天然支持背压与取消。理解 Flow 的第一步是把握它的「冷流（cold stream）」特性：flow { } 构建器里的代码在有人调用 collect 之前一行都不会执行，每次 collect 都会重新执行一遍。这一点和 RxJava 的 Observable 很像，但和 SharedFlow / StateFlow 这样的「热流」截然不同——热流无论有没有订阅者都会发射数据。工程上选型很清晰：一次性/可重复的请求用 suspend 函数；需要持续观察、可重放的用 StateFlow；需要多播且不丢事件的用 SharedFlow。\n\n操作符链是 Flow 的日常用法核心。常见的 transform 系列包括 map、filter、mapNotNull、distinctUntilChanged、debounce、transform；聚合系列有 toList、first、fold；组合系列有 combine、zip、flatMapConcat、flatMapMerge。要注意：Flow 的操作符绝大多数是「中间操作符」（返回新 Flow，惰性），只有 collect / toList 这类「终端操作符」才会触发执行。同时别忘了「操作符顺序即执行顺序」：filter 放在 map 前面和放在后面，语义和性能都不同，应该尽量把过滤前置、把昂贵转换后置。\n\n线程调度是中级阶段最容易踩坑的地方。flowOn(Dispatchers.IO) 会把它「上游」的所有操作符切换到指定调度器执行，而它「下游」的代码仍然运行在 collect 所在的协程上下文里。换句话说，flowOn 改变的是数据「生产」侧的线程，不是「消费」侧。一个 Flow 链里可以有多个 flowOn，各自作用于它前面的那一段。与之相对，onEach / collect 里的代码运行在收集者的上下文中，如果要在 collect 里做耗时操作，要么自己用 withContext 包裹，要么用 buffer() 让生产和消费并行起来，避免慢消费者拖住快生产者。\n\n异常处理是生产代码的生命线。catch 操作符有一个非常重要的限制：它只能捕获「位于它上游」的异常，也就是它自己链路中它之前的那些操作符抛出的异常。如果你在 collect 的 lambda 里抛异常，catch 是接不住的，必须用 try-catch 或 CoroutineExceptionHandler 包裹。另外，catch 本身不能恢复上游的值，它只是一个「终止 + 降级」的出口。需要恢复时应该用 retry / retryWhen，它们会把上游整条 Flow 重新执行一遍（注意：这意味着 flow { } 里的网络请求会被重新发起，务必在设计 API 时考虑幂等性），配合指数退避（exponential backoff）可以有效抵抗瞬时网络抖动，但要设置最大重试次数避免无限循环。",
       "codeExample": {
-        "language": "Rust",
-        "code": "// 所有权与借用完整示例（可直接 rustc 或 cargo run 运行）\nfn main() {\n    // 1. i32 实现了 Copy：赋值后两个变量都能用\n    let x = 5;\n    let y = x;\n    println!(\"1) x = {}, y = {}\", x, y);\n\n    // 2. String 存在堆上：赋值发生「移动」，s1 失效\n    let s1 = String::from(\"hello\");\n    let s2 = s1; // 所有权从 s1 移动到 s2\n    // println!(\"{}\", s1); // ❌ 编译错误：value used here after move\n    println!(\"2) s2 = {}\", s2);\n\n    // 3. 不可变借用：把 &s 传给函数，函数用完后 s 依然属于 main\n    let greeting = String::from(\"你好，Rust\");\n    let len = calculate_length(&greeting);\n    println!(\"3) 字符串 \\\"{}\\\" 的长度是 {}\", greeting, len);\n\n    // 4. 可变借用：需要修改堆数据时用 &mut，同一时刻只能有一个\n    let mut text = String::from(\"hello\");\n    change(&mut text);\n    println!(\"4) 修改后: {}\", text);\n\n    // 5. 显式 clone：得到一份独立的堆数据副本\n    let original = String::from(\"克隆我\");\n    let copy = original.clone();\n    println!(\"5) original = {}, copy = {}\", original, copy);\n\n    // 6. 所有权转移的典型用法：函数「吞掉」参数并返回一个新的 String\n    let name = String::from(\"Rustacean\");\n    let welcome = make_welcome(name); // name 被移动进函数\n    println!(\"6) {}\", welcome);\n} // 这里 greeting、text、original、copy、welcome 离开作用域，自动 Drop\n\n// 只读访问：用不可变借用 &String，不夺取所有权\nfn calculate_length(s: &String) -> usize {\n    s.len()\n}\n\n// 需要修改调用者的数据：用可变借用 &mut String\nfn change(s: &mut String) {\n    s.push_str(\", world\");\n}\n\n// 按值接收并按值返回：所有权先移动进来，再移动出去\nfn make_welcome(name: String) -> String {\n    format!(\"Welcome, {}!\", name)\n}\n",
-        "explanation": "第 1 段：`let y = x;` 对 i32 是复制（Copy），x 仍然有效，所以能一起打印。\n第 2 段：`let s2 = s1;` 把 String 的所有权（栈上指针+len+cap）移动给 s2，s1 被 Rust 视为失效；取消注释那行会得到 `value used here after move` 的编译错误。\n第 3 段：`calculate_length(&greeting)` 只借用不获取所有权，函数返回后 main 仍可打印 greeting，这是日常写函数最常用的形式。\n第 4 段：`change(&mut text)` 传入可变借用，函数内部 `push_str` 修改堆数据；注意 main 必须把 text 声明为 `mut`，否则连 &mut 都取不出来。\n第 5 段：`original.clone()` 在堆上真正复制了一份数据，两个变量互不影响，代价是 O(n) 的内存拷贝，所以不要在循环里随手 clone。\n第 6 段：`make_welcome(name)` 按值接收，name 的所有权进入函数并随返回值转移出来，main 拿到的是 welcome；如果还想用 name，就需要改成 `make_welcome(&name)` 或 `name.clone()`。\n整体结束时，所有 String 变量离开作用域，Rust 自动插入 Drop 释放堆内存，无需手写 free。"
+        "language": "Kotlin",
+        "code": "import kotlinx.coroutines.*\nimport kotlinx.coroutines.flow.*\n\ndata class User(val id: Int, val name: String, val active: Boolean)\n\nclass UserRepository {\n    // 冷流：每次 collect 都会重新执行 flow 代码块\n    fun observeUsers(): Flow<User> = flow {\n        val users = listOf(\n            User(1, \"Alice\", true),\n            User(2, \"Bob\", false),\n            User(3, \"Carol\", true)\n        )\n        users.forEach {\n            delay(100)   // 模拟网络/磁盘延迟\n            emit(it)     // 发射一条数据\n        }\n    }\n\n    // 模拟一个会失败的接口\n    suspend fun fetchScore(userId: Int): Int {\n        delay(150)\n        require(userId != 2) { \"用户 $userId 的分数服务暂时不可用\" }\n        return userId * 100\n    }\n}\n\nfun main() = runBlocking {\n    val repo = UserRepository()\n\n    println(\"=== 1. 基础操作符链 ===\")\n    repo.observeUsers()\n        .filter { it.active }                    // 过滤：只保留活跃用户\n        .map { \"${it.name.uppercase()}#${it.id}\" } // 转换\n        .distinctUntilChanged()                  // 去重相邻重复项\n        .flowOn(Dispatchers.Default)             // 上游生产侧切换线程\n        .collect { println(\"活跃用户 -> $it\") }\n\n    println(\"=== 2. 重试 + 异常降级 ===\")\n    repo.observeUsers()\n        .map { user -> repo.fetchScore(user.id) to user.name }\n        .retryWhen { cause, retryCount ->\n            // retryWhen 会把上游整条 Flow 重新执行\n            val shouldRetry = retryCount < 2\n            if (shouldRetry) {\n                println(\"第 ${retryCount + 1} 次失败(${cause.message})，300ms 后重试\")\n                delay(300)\n            }\n            shouldRetry\n        }\n        .catch { e -> println(\"最终失败，进入降级逻辑: ${e.message}\") }\n        .collect { (score, name) -> println(\"$name 的分数 = $score\") }\n\n    println(\"=== 3. combine 合并多数据源 ===\")\n    val keywords = flowOf(\"a\", \"al\", \"ali\")\n    combine(\n        repo.observeUsers().map { it.name },\n        keywords\n    ) { names, kw -> names.filter { it.startsWith(kw, ignoreCase = true) } }\n        .collect { println(\"关键字 '$keywords' 搜索结果 -> $it\") }\n}\n",
+        "explanation": "1) UserRepository.observeUsers() 用 flow { } 构建器返回一条冷流，delay(100) 模拟 IO 延迟，emit() 逐条发射 User；由于是冷流，只有被 collect 时才会真正执行。\n2) 第一段演示操作符链：filter 先过滤掉非活跃用户，map 把 User 转成字符串，distinctUntilChanged 去重，flowOn(Dispatchers.Default) 让上游这一整段在 Default 调度器上运行，而 collect 仍运行在 runBlocking 的主线程。\n3) 第二段演示容错：map 中调用 fetchScore，用户 id=2 会抛 IllegalArgumentException；retryWhen 捕获到异常后最多重试 2 次（每次重新订阅上游，observeUsers 会从头再跑一遍），超限后交给 catch 统一降级，最后 collect 正常消费成功的数据。\n4) 第三段 combine 会等待两个 Flow 各自发出第一个值后开始合并，任一上游有新值都会触发一次重新计算，非常适合「搜索框输入 + 远端列表」这类场景。\n5) 注意 collect 的 lambda 中如果抛异常，catch 是接不住的，需要用 try-catch 包裹 collect。"
       },
       "keyPoints": [
-        "三条所有权规则：一个值只有一个所有者、所有者离开作用域自动 Drop、赋值/传参/返回会发生 move",
-        "栈上实现了 Copy 的类型（i32、bool、f64、char 等）赋值是复制，堆上类型（String、Vec 等）赋值是移动",
-        "借用 `&T` 可同时存在多个，可变借用 `&mut T` 同一时刻只能有一个，且与其它借用互斥",
-        "函数参数优先写 `&T` / `&mut T`，只有要表达「转移所有权」时才按值传递",
-        "显式 `clone()` 可获得独立副本，但有 O(n) 开销；共享所有权才用 Rc/Arc，不要用 clone 规避所有权问题"
+        "Flow 是冷流：flow { } 中的代码在 collect 之前不执行，每次 collect 都会重新执行一遍",
+        "flowOn 只改变它「上游」生产侧的线程，下游 collect 仍运行在收集者的协程上下文中",
+        "catch 只能捕获位于它上游的异常，collect lambda 内部的异常需要 try-catch 处理",
+        "retry / retryWhen 会重新执行整条上游 Flow，设计接口时必须考虑幂等性并限制最大重试次数",
+        "操作符顺序即语义：优先 filter 前置、昂贵 map 后置，慢消费者场景用 buffer() 解耦生产与消费",
+        "一次性结果用 suspend 函数，持续观察用 StateFlow，需要多播不丢事件用 SharedFlow"
       ],
       "exercise": {
-        "description": "编写两个函数并在 main 中调用：(1) `describe(s: &String) -> String`，接收不可变借用，返回形如 `内容: xxx，长度: n` 的描述字符串，调用后原字符串必须仍能继续使用；(2) `append_bang(s: &mut String)`，在原字符串末尾追加 `!`。要求 main 中先打印 describe 的结果，再调用 append_bang，最后打印修改后的字符串，全程不允许 clone()。",
-        "hint": "describe 只需要读取，用 `&String` 借用并配合 `format!` 生成新字符串返回；append_bang 需要修改调用者的 String，所以参数写 `&mut String`，函数体内用 `s.push('!')` 或 `s.push_str(\"!\")`。注意 main 中被可变借用的变量要声明为 `mut`，并且不可变借用和可变借用不要同时存在（让 describe 的调用先结束即可）。",
+        "description": "实现一个 UserRepository.searchUsers(keyword: String): Flow<List<User>>，要求：(1) 监听一个输入框关键字的 MutableStateFlow<String>；(2) 使用 debounce(300) 做防抖、map + filter 做本地过滤；(3) 使用 flowOn(Dispatchers.IO) 让过滤在 IO 线程执行；(4) 用 retryWhen 实现「失败重试 1 次，间隔 200ms」；(5) 用 catch 输出错误日志并发射空列表兜底，保证下游永不崩溃。",
+        "hint": "把关键字 StateFlow 作为上游，用 transformLatest 或 flatMapLatest 在关键字变化时取消上一次搜索；debounce 放在 map 之前；降级时在 catch 里 emit(emptyList())（此时需要把返回类型声明为 Flow<List<User>> 而非 Flow<Unit>）；retryWhen 的第二个参数是当前重试次数，从 0 开始。",
         "challenges": [
           {
             "id": "ch-1",
             "type": "fillBlank",
-            "question": "补全代码，让 describe 只借用而不夺取所有权，且 main 中调用后仍能打印 msg。",
-            "codeContext": "fn main() {\n    let msg = String::from(\"Rust\");\n    let desc = describe(______);\n    println!(\"{}\", desc);\n    println!(\"原始字符串仍在: {}\", msg);\n}\n\nfn describe(s: &String) -> String {\n    format!(\"内容: {}，长度: {}\", s, s.len())\n}",
+            "question": "补全代码：让上游操作在 Dispatchers.IO 上执行，并保证 collect 之前能捕获上游异常。",
+            "codeContext": "val result = repository.observeUsers()\n    .map { it.name }\n    [BLANK]\n    .catch { println(\"error: $it\") }\n    .collect { println(it) }",
             "segments": [
               {
                 "type": "text",
-                "content": "let desc = describe(",
+                "content": "val result = repository.observeUsers()\n    .map { it.name }\n    ",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -40,56 +41,56 @@
               {
                 "type": "blank",
                 "content": null,
-                "placeholder": "[选择传参方式]",
+                "placeholder": "[选择]",
                 "options": [
-                  "&msg",
-                  "msg",
-                  "&mut msg",
-                  "msg.clone()"
+                  "flowOn(Dispatchers.IO)",
+                  "withContext(Dispatchers.IO)",
+                  "launch(Dispatchers.IO)",
+                  "runOn(Dispatchers.IO)"
                 ],
-                "correctAnswer": "&msg"
+                "correctAnswer": "flowOn(Dispatchers.IO)"
               },
               {
                 "type": "text",
-                "content": ");\n    println!(\"{}\", desc);\n    println!(\"原始字符串仍在: {}\", msg);",
+                "content": "\n    .catch { println(\"error: $it\") }\n    .collect { println(it) }",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
               }
             ],
             "options": null,
-            "correctAnswer": "&msg",
-            "explanation": "函数签名是 `describe(s: &String)`，只接受不可变借用，因此必须传 `&msg`。传 `msg` 会把所有权移动进函数，后面再打印 msg 就报 `value used here after move`；`&mut msg` 既与参数类型 `&String` 不匹配，也要求 msg 声明为 mut；`msg.clone()` 虽然能跑通，但多了一次堆拷贝，且题目要求禁止 clone。"
+            "correctAnswer": "flowOn(Dispatchers.IO)",
+            "explanation": "Flow 中切换上游线程的专用操作符是 flowOn(Dispatchers.IO)，它作用于其上游的 map/observeUsers 段落。withContext 是协程级别的挂起函数，不能直接作为 Flow 操作符链的一环（会把整条链变成挂起调用）；launch 是启动协程的函数，返回 Job 而非 Flow；runOn 并不存在。注意 flowOn 应放在 catch 之前，这样 catch 仍能捕获上游异常。"
           },
           {
             "id": "ch-2",
             "type": "multipleChoice",
-            "question": "关于 Rust 的借用规则，下列哪一项描述是正确的？",
-            "codeContext": "let mut v = vec![1, 2, 3];\nlet r1 = &v;\nlet r2 = &v;\nprintln!(\"{} {}\", r1, r2);\nlet r3 = &mut v;\nr3.push(4);",
+            "question": "关于 Flow 的 catch 操作符，下列说法正确的是？",
+            "codeContext": "flowOf(1, 2, 3)\n    .map { 10 / (3 - it) }\n    .catch { println(\"caught: $it\") }\n    .collect { println(it) }",
             "segments": null,
             "options": [
-              "同一作用域内可以有多个可变借用，只要都来自同一个变量",
-              "同一作用域内可以有多个不可变借用，或恰好一个可变借用，二者不能同时存在",
-              "不可变借用存在时，依然可以创建一个可变借用",
-              "借用结束后必须手动调用 drop() 释放引用"
+              "catch 能捕获整条链路中任何位置抛出的异常，包括 collect 内部",
+              "catch 只能捕获位于它上游（它之前）的操作符抛出的异常",
+              "catch 会自动重试上游操作并继续发射后续数据",
+              "catch 必须是操作符链中的第一个操作符才能生效"
             ],
-            "correctAnswer": "同一作用域内可以有多个不可变借用，或恰好一个可变借用，二者不能同时存在",
-            "explanation": "Rust 的借用规则是「多个 &T 或一个 &mut T」，且可变借用与任何其它借用互斥，这从编译期就杜绝了数据竞争。示例代码中 r1、r2 是两个同时存在的不可变借用（合法），但在它们最后一次使用之后才创建 r3 = &mut v 才合法；若 r1/r2 在 r3 之后仍被使用，编译器会报 `cannot borrow v as mutable ... also borrowed as immutable`。引用由编译器自动管理生命周期，不需要也不能手动 drop。"
+            "correctAnswer": "catch 只能捕获位于它上游（它之前）的操作符抛出的异常",
+            "explanation": "catch 的实现基于「上游异常终止 Flow」的机制，它只能拦截上游操作符（包括 flow { } 构建器本身）抛出的异常。collect 的 lambda 中抛出的异常发生在下游，catch 无法捕获，必须用 try-catch 包裹 collect。catch 也不会重试，它只是异常的终点出口，重试要用 retry / retryWhen。它也不要求是第一个操作符，但必须在异常可能发生点之后、collect 之前。"
           },
           {
             "id": "ch-3",
             "type": "codePrediction",
-            "question": "下面这段代码编译运行后，控制台会输出什么？",
-            "codeContext": "fn main() {\n    let mut text = String::from(\"Hello\");\n    add_world(&mut text);\n    let copy = text.clone();\n    print_len(&text);\n    println!(\"{} / {}\", text, copy);\n}\n\nfn add_world(s: &mut String) {\n    s.push_str(\", World\");\n}\n\nfn print_len(s: &String) {\n    println!(\"len = {}\", s.len());\n}",
+            "question": "以下代码的输出结果是什么？",
+            "codeContext": "flowOf(1, 2, 3, 4, 5)\n    .filter { it % 2 == 1 }\n    .map { it * 10 }\n    .take(2)\n    .collect { println(it) }",
             "segments": null,
             "options": [
-              "len = 12\nHello, World / Hello, World",
-              "len = 5\nHello / Hello, World",
-              "len = 12\nHello, World / Hello",
-              "编译错误：text 在借用期间被移动"
+              "10\n30",
+              "10\n30\n50",
+              "1\n3\n5",
+              "10 30 50"
             ],
-            "correctAnswer": "len = 12\nHello, World / Hello, World",
-            "explanation": "`add_world(&mut text)` 通过可变借用把 text 改成 \"Hello, World\"（12 个字符），text 本身并未被移动。`text.clone()` 得到一份独立副本 copy，内容同样是 \"Hello, World\"。`print_len(&text)` 借用读取并打印 `len = 12`。最后打印 `Hello, World / Hello, World`。所有借用都在各自语句结束时结束，因此完全合法，不会报错。"
+            "correctAnswer": "10\n30",
+            "explanation": "filter 保留奇数 1、3、5；map 各乘 10 得到 10、30、50；take(2) 只接收前两个元素后就取消上游（50 不会被处理），collect 分两行打印 10 和 30。注意 take 会触发协程取消，上游 flow { } 中若使用 try-finally 做资源清理，此时 finally 会被执行。"
           }
         ]
       }
