@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "contents": [
     {
-      "id": "prog-2026-12-21",
-      "date": "2026-12-21",
-      "title": "Go 高并发性能优化：sync.Pool 与对象复用的正确姿势",
-      "summary": "深入理解 sync.Pool 的 per-P 池化机制、GC 交互与逃逸分析，掌握高频分配场景下的零分配编码实践与常见陷阱。",
-      "difficulty": "高级",
-      "concept": "在高吞吐服务中（消息编解码、HTTP 序列化、日志渲染），真正拖垮尾延迟的往往不是算法复杂度，而是海量小对象分配带来的 GC 压力。Go 的 GC 是三色标记-清除，堆上对象越多，标记阶段 STW 与并发标记的 CPU 开销越大。sync.Pool 是标准库提供的对象复用基础设施，它把“暂不使用的对象”缓存起来，让后续 Get 可以直接复用内存，从而把 allocs/op 降到接近 0，显著降低 GC 频率。\n\nsync.Pool 的核心设计是 per-P 本地池：每个 P（逻辑处理器）持有 private 槽位和 shared 双端队列。Get 时先取本 P 的 private，再取本 P 的 shared，最后才去偷其他 P 的 shared，最后才调用 New；Put 反向写入 private 或 shared。这种无锁（或极低锁）设计使它在多核高并发下依然接近线性扩展，这也是它比“全局 mutex + slice 池”方案快一个数量级的原因。注意：这同时也意味着 Get 到的对象不保证是“你上次 Put 的那个”，也不保证任何顺序。\n\nsync.Pool 与 GC 的关系是面试与生产事故的高发区。每次 GC 都会清空池中的对象（不过 victim cache 会让对象多存活一个 GC 周期以平滑抖动），所以 Pool 里放的对象会被随时回收——它不是连接池或资源池！连接、文件句柄、事务这类“稀缺且需要保活”的资源必须用带健康检查的 channel 池或专门的 pool 实现。另一个陷阱是把 Pool 当缓存用，期待 Get 一定命中，那只会让你的 New 被反复调用，性能更差。\n\n工程上还有两条铁律。第一，归还对象前必须彻底复位状态（bytes.Buffer.Reset、切片 [:0]、map 清空），否则上一次请求的残留数据会泄漏到下一个请求，这类 bug 极难排查，甚至造成安全事故。第二，绝不能把池内对象的引用逃逸出去：如果你 Put 了一个 *[]byte，调用方却拿到了底层底层数组的切片，就会出现数据竞争与脏读，正确做法是拷贝一份（copy 或 string(buf)）再归还。\n\n最后，判断“该不该用 Pool”的唯一标准是压测数据：先用 go test -bench . -benchmem 看 allocs/op，只有当分配确实成为瓶颈且对象可安全复位时才引入。盲用 Pool 会让代码充满类型断言与复位逻辑，反而制造 bug。合理场景是：每秒数十万次的编解码缓冲区、fmt 状态对象、临时结构体；不合理场景：低频调用、对象体积很小、对象持有 goroutine 或 channel。",
+      "id": "prog-2026-12-22",
+      "date": "2026-12-22",
+      "title": "Rust 所有权与借用：让编译器帮你管理内存",
+      "summary": "掌握 Rust 的所有权三规则与借用机制，写出既不需要手动 free、也不需要 GC 的安全代码。",
+      "difficulty": "初级",
+      "concept": "在 Rust 之前，管理内存大致有两条路线：一条是 C/C++ 的手动 malloc/free，性能极好但极易出现悬垂指针、重复释放、内存泄漏；另一条是 Java / Go / Python 的垃圾回收（GC），开发省心但带来运行时停顿和额外内存开销。Rust 走了第三条路：所有权（Ownership）系统。它在**编译期**就把内存的所有权归属、生命周期确定下来，运行时既没有 free 调用，也没有 GC 线程，代码跑起来和 C 一样快，却获得了 GC 级别的安全性。\n\n所有权只有三条规则，但所有编译器报错都能追溯到它们：(1) Rust 中每一个值都有且仅有一个「所有者」变量；(2) 当所有者离开作用域，值会被自动丢弃（调用 Drop，例如 String 释放堆内存）；(3) 把值赋给另一个变量、传给函数、或从函数返回时，所有权会发生「移动（move）」——原来的变量从此失效，再使用就会编译错误。移动语义是 Rust 区别于其他语言最反直觉的一点，但它保证了「同一份堆数据永远只有一个写入者」。\n\n注意移动只发生在**堆上数据**（String、Vec、HashMap 等）。像 i32、bool、f64、char 以及由它们组成的元组/数组，赋值时是整份复制（实现了 Copy trait），旧变量依然可用。所以 `let y = x;` 对 i32 完全合法，对 String 却会夺走 x 的所有权。理解「栈上 Copy、堆上 move」这个分界，能帮你读懂大部分编译器报错。\n\n当我们只是想读一下数据、不想夺走所有权时，就使用「借用（Borrow）」：`&T` 是不可变借用，可以同时存在多个；`&mut T` 是可变借用，同一时刻只能有一个，而且有可变借用时不能再有任何其他借用。这条规则直接消灭了数据竞争（data race）——多线程里最常见的 Bug 之一，在 Rust 里根本无法编译通过。这也是 Rust 在网络服务、嵌入式、系统编程中被广泛采用的核心原因。\n\n工程实践上，经验法则是：**优先借用，必要时转移**。函数参数默认写 `&T` 或 `&mut T`，只有当你想表达「调用后原数据不再使用」的转移语义时才按值传递；确实需要两份独立数据时显式 `clone()`，并且把 clone 写在代码里，让性能开销可见。需要共享所有权时才引入 `Rc` / `Arc`，需要运行时可变性时才用 `RefCell` / `Mutex`——这些都是在借用规则确实不够用时的最后手段。",
       "codeExample": {
-        "language": "go",
-        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"runtime\"\n\t\"sync\"\n\t\"sync/atomic\"\n\t\"time\"\n)\n\n// bufPool 复用 *[]byte，避免每次编码都分配 4KB 缓冲区。\n// 存 *[]byte 而不是 []byte：slice 头是值类型，放进 interface 会复制，无法原地复用。\nvar bufPool = sync.Pool{\n\tNew: func() any {\n\t\tb := make([]byte, 0, 4096) // 预分配容量，杜绝 append 扩容\n\t\treturn &b\n\t},\n}\n\nvar encoded uint64\n\n// encode 模拟高频消息编码：取缓冲 -> 复位 -> 追加 -> 拷贝出去 -> 归还\nfunc encode(msg string) string {\n\tbp := bufPool.Get().(*[]byte) // 类型断言，取出可复用的缓冲区指针\n\tbuf := (*bp)[:0]              // 关键：长度归零但保留容量，实现零分配复用\n\n\tbuf = append(buf, \"MSG:\"...)\n\tbuf = append(buf, msg...)\n\tbuf = append(buf, '\\n')\n\n\tout := string(buf) // 拷贝一份出去，防止池内内存被调用方持有（逃逸泄漏）\n\t*bp = buf          // 把可能被 append 扩容后的新 buf 写回，保持指针指向最新切片\n\tbufPool.Put(bp)    // 归还对象，供其他 goroutine 复用\n\tatomic.AddUint64(&encoded, 1)\n\treturn out\n}\n\nfunc main() {\n\tvar wg sync.WaitGroup\n\tfor i := 0; i < 8; i++ { // 8 个 worker 模拟高并发请求\n\t\twg.Add(1)\n\t\tgo func(id int) {\n\t\t\tdefer wg.Done()\n\t\t\tfor j := 0; j < 1000; j++ {\n\t\t\t\t_ = encode(fmt.Sprintf(\"worker-%d-msg-%d\", id, j))\n\t\t\t}\n\t\t}(i)\n\t}\n\twg.Wait()\n\tfmt.Printf(\"encoded=%d\\n\", atomic.LoadUint64(&encoded))\n\n\t// 展示 sync.Pool 的 GC 语义：GC 后池中对象会被清理（victim cache 仅保留一个周期）\n\truntime.GC()\n\ttime.Sleep(10 * time.Millisecond)\n\tfmt.Println(\"after GC, pool may be empty; New will be called again\")\n\tfmt.Print(encode(\"final\"))\n}\n",
-        "explanation": "第 11-18 行：定义 sync.Pool，New 只在池中无可用对象时被调用，返回 *[]byte。之所以存指针，是因为 slice 是值类型，放进 any 后再取出无法复用同一个底层数组。\n\n第 24 行：Get 后做类型断言得到 *[]byte。类型断言失败会 panic，所以 Put 进去的类型必须与 New 保持一致。\n\n第 25 行：(*bp)[:0] 是对象复用的灵魂——长度清零、容量保留，后续 append 直接写入已有内存，不触发分配。\n\n第 27-29 行：业务逻辑，往缓冲区追加数据。\n\n第 31 行：string(buf) 会复制一份新内存给调用方。若直接返回 buf，池内对象就被外部持有，其他 goroutine 复用时会产生数据竞争与脏数据。\n\n第 32-33 行：写回最新的 slice 头并 Put 归还。注意 append 可能改变底层数组，必须写回 bp 指向的切片头。\n\n第 41-52 行：8 个 goroutine 并发调用 encode，展示多核场景下 per-P 池的高吞吐能力。\n\n第 55-57 行：runtime.GC() 会触发 sync.Pool 的清理逻辑，演示“池中对象会被随时回收”的语义，提醒读者不要把它当缓存或连接池。"
+        "language": "Rust",
+        "code": "// 所有权与借用完整示例（可直接 rustc 或 cargo run 运行）\nfn main() {\n    // 1. i32 实现了 Copy：赋值后两个变量都能用\n    let x = 5;\n    let y = x;\n    println!(\"1) x = {}, y = {}\", x, y);\n\n    // 2. String 存在堆上：赋值发生「移动」，s1 失效\n    let s1 = String::from(\"hello\");\n    let s2 = s1; // 所有权从 s1 移动到 s2\n    // println!(\"{}\", s1); // ❌ 编译错误：value used here after move\n    println!(\"2) s2 = {}\", s2);\n\n    // 3. 不可变借用：把 &s 传给函数，函数用完后 s 依然属于 main\n    let greeting = String::from(\"你好，Rust\");\n    let len = calculate_length(&greeting);\n    println!(\"3) 字符串 \\\"{}\\\" 的长度是 {}\", greeting, len);\n\n    // 4. 可变借用：需要修改堆数据时用 &mut，同一时刻只能有一个\n    let mut text = String::from(\"hello\");\n    change(&mut text);\n    println!(\"4) 修改后: {}\", text);\n\n    // 5. 显式 clone：得到一份独立的堆数据副本\n    let original = String::from(\"克隆我\");\n    let copy = original.clone();\n    println!(\"5) original = {}, copy = {}\", original, copy);\n\n    // 6. 所有权转移的典型用法：函数「吞掉」参数并返回一个新的 String\n    let name = String::from(\"Rustacean\");\n    let welcome = make_welcome(name); // name 被移动进函数\n    println!(\"6) {}\", welcome);\n} // 这里 greeting、text、original、copy、welcome 离开作用域，自动 Drop\n\n// 只读访问：用不可变借用 &String，不夺取所有权\nfn calculate_length(s: &String) -> usize {\n    s.len()\n}\n\n// 需要修改调用者的数据：用可变借用 &mut String\nfn change(s: &mut String) {\n    s.push_str(\", world\");\n}\n\n// 按值接收并按值返回：所有权先移动进来，再移动出去\nfn make_welcome(name: String) -> String {\n    format!(\"Welcome, {}!\", name)\n}\n",
+        "explanation": "第 1 段：`let y = x;` 对 i32 是复制（Copy），x 仍然有效，所以能一起打印。\n第 2 段：`let s2 = s1;` 把 String 的所有权（栈上指针+len+cap）移动给 s2，s1 被 Rust 视为失效；取消注释那行会得到 `value used here after move` 的编译错误。\n第 3 段：`calculate_length(&greeting)` 只借用不获取所有权，函数返回后 main 仍可打印 greeting，这是日常写函数最常用的形式。\n第 4 段：`change(&mut text)` 传入可变借用，函数内部 `push_str` 修改堆数据；注意 main 必须把 text 声明为 `mut`，否则连 &mut 都取不出来。\n第 5 段：`original.clone()` 在堆上真正复制了一份数据，两个变量互不影响，代价是 O(n) 的内存拷贝，所以不要在循环里随手 clone。\n第 6 段：`make_welcome(name)` 按值接收，name 的所有权进入函数并随返回值转移出来，main 拿到的是 welcome；如果还想用 name，就需要改成 `make_welcome(&name)` 或 `name.clone()`。\n整体结束时，所有 String 变量离开作用域，Rust 自动插入 Drop 释放堆内存，无需手写 free。"
       },
       "keyPoints": [
-        "sync.Pool 是 per-P 设计：Get/Put 优先命中本地 private 槽位，无锁化带来近乎线性的多核扩展性",
-        "每次 GC 会清空 Pool（victim cache 仅延缓一个 GC 周期），因此它只适合“复用临时对象”，绝不适合做连接池或缓存",
-        "归还前必须彻底复位状态（[:0]、Reset、清 map），否则会产生跨请求的数据污染",
-        "池内对象的引用绝不能逃逸出去，务必 copy 或 string() 拷贝后再归还，避免数据竞争",
-        "是否引入 Pool 要以 -benchmem 的 allocs/op 与 GC CPU 占比为依据，先测量后优化"
+        "三条所有权规则：一个值只有一个所有者、所有者离开作用域自动 Drop、赋值/传参/返回会发生 move",
+        "栈上实现了 Copy 的类型（i32、bool、f64、char 等）赋值是复制，堆上类型（String、Vec 等）赋值是移动",
+        "借用 `&T` 可同时存在多个，可变借用 `&mut T` 同一时刻只能有一个，且与其它借用互斥",
+        "函数参数优先写 `&T` / `&mut T`，只有要表达「转移所有权」时才按值传递",
+        "显式 `clone()` 可获得独立副本，但有 O(n) 开销；共享所有权才用 Rc/Arc，不要用 clone 规避所有权问题"
       ],
       "exercise": {
-        "description": "实现一个基于 sync.Pool 复用 bytes.Buffer 的 JSON 报文编码器：提供 func MarshalWithPool(v map[string]string) []byte，要求内部从池中取 *bytes.Buffer、调用 Reset() 复位后写入 {\"k1\":\"v1\",...} 格式（可简化为手写拼接），编码完成后归还 Buffer 并返回独立的 []byte。然后写一个 BenchmarkMarshal，用 go test -bench . -benchmem 对比直接分配版本与池化版本的 ns/op 和 allocs/op，并解释差异。",
-        "hint": "用 sync.Pool{New: func() any { return new(bytes.Buffer) }} 初始化；Get 后立即 b.Reset()；最终用 append([]byte(nil), b.Bytes()...) 或 copy 出一份独立内存再 Put(b)。基准测试里用 b.ReportAllocs() 或直接 -benchmem 参数观察 allocs/op，池化版本在预热后 allocs/op 应显著低于 1。",
+        "description": "编写两个函数并在 main 中调用：(1) `describe(s: &String) -> String`，接收不可变借用，返回形如 `内容: xxx，长度: n` 的描述字符串，调用后原字符串必须仍能继续使用；(2) `append_bang(s: &mut String)`，在原字符串末尾追加 `!`。要求 main 中先打印 describe 的结果，再调用 append_bang，最后打印修改后的字符串，全程不允许 clone()。",
+        "hint": "describe 只需要读取，用 `&String` 借用并配合 `format!` 生成新字符串返回；append_bang 需要修改调用者的 String，所以参数写 `&mut String`，函数体内用 `s.push('!')` 或 `s.push_str(\"!\")`。注意 main 中被可变借用的变量要声明为 `mut`，并且不可变借用和可变借用不要同时存在（让 describe 的调用先结束即可）。",
         "challenges": [
           {
             "id": "ch-1",
             "type": "fillBlank",
-            "question": "补全类型断言，从 sync.Pool 中取出可复用的缓冲区指针。",
-            "codeContext": "var bufPool = sync.Pool{\n\tNew: func() any {\n\t\tb := make([]byte, 0, 4096)\n\t\treturn &b\n\t},\n}\n\nfunc encode(msg string) []byte {\n\tbp := bufPool.Get().(\n",
+            "question": "补全代码，让 describe 只借用而不夺取所有权，且 main 中调用后仍能打印 msg。",
+            "codeContext": "fn main() {\n    let msg = String::from(\"Rust\");\n    let desc = describe(______);\n    println!(\"{}\", desc);\n    println!(\"原始字符串仍在: {}\", msg);\n}\n\nfn describe(s: &String) -> String {\n    format!(\"内容: {}，长度: {}\", s, s.len())\n}",
             "segments": [
               {
                 "type": "text",
-                "content": "bp := bufPool.Get().(",
+                "content": "let desc = describe(",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -40,56 +40,56 @@
               {
                 "type": "blank",
                 "content": null,
-                "placeholder": "[选择类型]",
+                "placeholder": "[选择传参方式]",
                 "options": [
-                  "*[]byte",
-                  "[]byte",
-                  "any",
-                  "byte"
+                  "&msg",
+                  "msg",
+                  "&mut msg",
+                  "msg.clone()"
                 ],
-                "correctAnswer": "*[]byte"
+                "correctAnswer": "&msg"
               },
               {
                 "type": "text",
-                "content": ")\n\tbuf := (*bp)[:0]\n\t_ = buf\n\tbufPool.Put(bp)\n\treturn nil\n}",
+                "content": ");\n    println!(\"{}\", desc);\n    println!(\"原始字符串仍在: {}\", msg);",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
               }
             ],
             "options": null,
-            "correctAnswer": "*[]byte",
-            "explanation": "New 返回的是 &b，即 *[]byte，所以取出时必须断言为 *[]byte。若断言为 []byte 会 panic（interface 内部存储的动态类型是 *[]byte）。存指针的原因是 slice 头是值类型，只有通过指针才能原地复位长度并复用底层数组。"
+            "correctAnswer": "&msg",
+            "explanation": "函数签名是 `describe(s: &String)`，只接受不可变借用，因此必须传 `&msg`。传 `msg` 会把所有权移动进函数，后面再打印 msg 就报 `value used here after move`；`&mut msg` 既与参数类型 `&String` 不匹配，也要求 msg 声明为 mut；`msg.clone()` 虽然能跑通，但多了一次堆拷贝，且题目要求禁止 clone。"
           },
           {
             "id": "ch-2",
             "type": "multipleChoice",
-            "question": "关于 sync.Pool 的语义，下列说法正确的是？",
-            "codeContext": "var pool = sync.Pool{New: func() any { return make([]byte, 0, 1024) }}",
+            "question": "关于 Rust 的借用规则，下列哪一项描述是正确的？",
+            "codeContext": "let mut v = vec![1, 2, 3];\nlet r1 = &v;\nlet r2 = &v;\nprintln!(\"{} {}\", r1, r2);\nlet r3 = &mut v;\nr3.push(4);",
             "segments": null,
             "options": [
-              "Pool 中的对象在 GC 时会被清理，因此不能用它实现连接池或长期缓存",
-              "Get 一定会返回之前 Put 进去的那个对象，保证 FIFO 顺序",
-              "Pool 适合存放数据库连接，能保证连接在空闲时长期保活",
-              "Put 之后外部仍可安全持有该对象的引用继续读写"
+              "同一作用域内可以有多个可变借用，只要都来自同一个变量",
+              "同一作用域内可以有多个不可变借用，或恰好一个可变借用，二者不能同时存在",
+              "不可变借用存在时，依然可以创建一个可变借用",
+              "借用结束后必须手动调用 drop() 释放引用"
             ],
-            "correctAnswer": "Pool 中的对象在 GC 时会被清理，因此不能用它实现连接池或长期缓存",
-            "explanation": "sync.Pool 与 GC 强绑定，每次 GC 会清空池（victim cache 延缓一个周期），对象随时可能被回收，所以它只适合复用临时对象。Get 不保证命中也不保证顺序；Pool 不保活任何资源；Put 后继续持有引用会造成数据竞争与脏数据，必须拷贝出去。"
+            "correctAnswer": "同一作用域内可以有多个不可变借用，或恰好一个可变借用，二者不能同时存在",
+            "explanation": "Rust 的借用规则是「多个 &T 或一个 &mut T」，且可变借用与任何其它借用互斥，这从编译期就杜绝了数据竞争。示例代码中 r1、r2 是两个同时存在的不可变借用（合法），但在它们最后一次使用之后才创建 r3 = &mut v 才合法；若 r1/r2 在 r3 之后仍被使用，编译器会报 `cannot borrow v as mutable ... also borrowed as immutable`。引用由编译器自动管理生命周期，不需要也不能手动 drop。"
           },
           {
             "id": "ch-3",
             "type": "codePrediction",
-            "question": "下面这段单 goroutine 代码的输出是什么？",
-            "codeContext": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\ntype Conn struct{ id int }\n\nvar p = sync.Pool{New: func() any { return &Conn{} }}\n\nfunc main() {\n\tc := p.Get().(*Conn)\n\tc.id = 1\n\tp.Put(c)\n\n\tc2 := p.Get().(*Conn)\n\tc2.id = 2\n\tp.Put(c2)\n\n\tc3 := p.Get().(*Conn)\n\tfmt.Println(c3.id)\n}",
+            "question": "下面这段代码编译运行后，控制台会输出什么？",
+            "codeContext": "fn main() {\n    let mut text = String::from(\"Hello\");\n    add_world(&mut text);\n    let copy = text.clone();\n    print_len(&text);\n    println!(\"{} / {}\", text, copy);\n}\n\nfn add_world(s: &mut String) {\n    s.push_str(\", World\");\n}\n\nfn print_len(s: &String) {\n    println!(\"len = {}\", s.len());\n}",
             "segments": null,
             "options": [
-              "0",
-              "1",
-              "2",
-              "panic: interface conversion failed"
+              "len = 12\nHello, World / Hello, World",
+              "len = 5\nHello / Hello, World",
+              "len = 12\nHello, World / Hello",
+              "编译错误：text 在借用期间被移动"
             ],
-            "correctAnswer": "2",
-            "explanation": "在单 goroutine 中，Put 写入当前 P 的 private 槽位，Get 优先从 private 取出，因此 c、c2、c3 实际是同一个 *Conn 对象。c.id=1 后被覆盖为 c2.id=2，最终打印 2。注意这并不是 Pool 的“保证”，换到多 goroutine 或发生 GC 时结果就不可预期了——这正是不能把 Pool 当作确定性缓存的原因。"
+            "correctAnswer": "len = 12\nHello, World / Hello, World",
+            "explanation": "`add_world(&mut text)` 通过可变借用把 text 改成 \"Hello, World\"（12 个字符），text 本身并未被移动。`text.clone()` 得到一份独立副本 copy，内容同样是 \"Hello, World\"。`print_len(&text)` 借用读取并打印 `len = 12`。最后打印 `Hello, World / Hello, World`。所有借用都在各自语句结束时结束，因此完全合法，不会报错。"
           }
         ]
       }

@@ -1,8 +1,8 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "briefing": {
-  "date": "2026-12-21",
-  "quote": "When agents start thinking for us, the truly scarce skills become asking good questions and holding firm boundaries.",
+  "date": "2026-12-22",
+  "quote": "When AI agents start writing your code, booking your tickets, and running your batch jobs, what becomes truly scarce is no longer computing power, but the judgment to break complex goals down into executable steps.",
   "sections": [
    {
     "id": "openclaw",
@@ -10,59 +10,59 @@
     "icon": "🦞",
     "articles": [
      {
-      "id": "brief-oc-001",
-      "title": "OpenClaw v0.38 Released: Built-in Sandbox Execution and Skill Hot-Loading Go Live",
-      "summary": "The new release introduces process-level sandbox isolation and skill hot-loading, so plugin crashes no longer take down the main session, delivering a major stability boost.",
-      "detail": "The OpenClaw community shipped v0.38 this week, focusing on runtime security and extensibility. The release moves all tool calls into isolated sandbox processes by default, with filesystem allowlists and egress network policies enabled out of the box; plugin exceptions are captured and reported instead of interrupting the entire conversation flow. Skills also now support hot-loading, letting developers edit SKILL.md and see changes take effect without restarting the service. Official figures show P95 response latency dropped by about 34% under a load test of 200 concurrent sessions.",
-      "impact": "For developers, the sandbox mechanism gives OpenClaw a compliance foundation for enterprise internal environments. For end users, it means fewer sudden session drops and noticeably better long-term memory and parallel multitasking, further narrowing the gap between open-source agents and commercial offerings.",
+      "id": "brief-oc-01",
+      "title": "OpenClaw Releases 2.4: Built-In Multi-Agent Orchestrator ClawFlow Goes GA",
+      "summary": "OpenClaw 2.4 bakes multi-agent orchestration into the core, supporting visual definition of task dispatch, rollback, and state synchronization between agents.",
+      "detail": "Open-source agent framework OpenClaw released version 2.4 this week, with its biggest highlight being the promotion of the experimental ClawFlow orchestrator to general availability. The new orchestrator supports both DAG and state-machine modes, allowing developers to schedule browser agents, code agents, and filesystem agents within a single runtime, while introducing checkpoint resume, failure rollback, and cost-budget guardrails. Official figures show the average success rate on complex, long-running tasks rising from 61% to 83%. The release also adds a plugin sandbox signature mechanism, requiring third-party skill packs to pass signature verification before loading.",
+      "impact": "Kernel-level multi-agent orchestration means individual developers can build automation workflows close to enterprise-grade RPA at low cost, directly disrupting traditional process automation vendors and pushing reliable long-task execution into the center of competition.",
       "source": "OpenClaw Official Release Notes / GitHub Discussions"
      },
      {
-      "id": "brief-oc-002",
-      "title": "OpenClaw Ecosystem Weekly: Skill Store Tops 12,000 Packages in First Three Months",
-      "summary": "The official skill store has collected over 12,000 skill packages, with office automation, code operations, and content creation emerging as the top three categories.",
-      "detail": "OpenClaw's official skill store has grown rapidly since launching in September, now hosting more than 12,000 skill packages, of which around 18% carry an official quality badge. Data shows office automation skills account for 31% of downloads, followed by DevOps and operations at 22% and content creation at 19%. The community also announced new review rules: skills involving credential access or external write operations must provide a permission declaration file and undergo automated security scans, with failing packages removed from the store.",
-      "impact": "A more standardized skill ecosystem opens new monetization channels for individual developers and provides SMEs with low-cost automation solutions. However, homogenization and security review pressures are rising in tandem, making high-quality, auditable skill packages the next competitive battleground.",
-      "source": "OpenClaw Skills Marketplace Official Weekly Report"
+      "id": "brief-oc-02",
+      "title": "OpenClaw Ecosystem Skill Packs Surpass 8,000; Localization Skills Emerge as Growth Driver",
+      "summary": "The third-party skill marketplace adds over 900 packs per month, with Chinese-language office tools, expense reimbursement, and local NAS management skills growing fastest.",
+      "detail": "The OpenClaw community skill registry showed this week that the total number of available skill packs has exceeded 8,000, of which about 35% were submitted by Chinese developers. The three fastest-growing categories are: Chinese-language document and spreadsheet processing, enterprise intranet system integration (OA/ERP/DingTalk/Feishu), and home server and NAS operations. Several community teams have begun offering skill certification services that perform static audits of skill permission declarations and outbound data behavior. The official team also warned users to watch out for skill packs that request excessive file and network permissions.",
+      "impact": "The skill ecosystem boom is shifting OpenClaw from a chat tool into a composable automation foundation, but risks of permission abuse and data leaks are rising in tandem; skill auditing may become a new service segment.",
+      "source": "OpenClaw Skills Registry / Community Weekly"
      },
      {
-      "id": "brief-oc-003",
-      "title": "Multiple Cloud Providers Adopt OpenClaw Runtime Standard as Agent Hosting Moves Toward Interoperability",
-      "summary": "Major cloud vendors announce compatibility with the OpenClaw runtime interface, enabling cross-platform skill package migration and weakening agent \"lock-in.\"",
-      "detail": "Following last month's open-sourcing of the runtime reference implementation, several mainstream cloud service providers have announced that their hosted agent products will support OpenClaw's runtime interface and skill packaging format. This means a SKILL.md skill package written by developers can be migrated across different cloud platforms with essentially no changes. Industry analysts see this as the beginning of de facto standardization at the agent infrastructure layer, echoing the evolution path of the early container orchestration ecosystem.",
-      "impact": "For developers and enterprises, platform migration costs drop sharply and bargaining power increases. For cloud vendors, competition will shift from \"framework wars\" to compute pricing, observability, and compliance services, while smaller teams can deploy production-grade agents at far lower cost.",
-      "source": "Cloud Native Agent Ecosystem Watch / Vendor Announcements"
+      "id": "brief-oc-03",
+      "title": "Enterprise Deployment: Two Manufacturers Use OpenClaw for Closed-Loop Quality Inspection Ticketing",
+      "summary": "Vision agents identify defects and automatically generate, assign, and track work orders, cutting labor on a single production line by about 30%.",
+      "detail": "Two domestic precision manufacturing firms disclosed OpenClaw deployment cases: a vision agent connects to production-line cameras to detect surface defects, a decision agent judges severity based on historical work orders, a ticket agent automatically writes into the MES system and notifies the shift supervisor, and a review agent summarizes rectification rates daily. Project teams reported a roughly 30% reduction in quality inspection labor per production line and an 18% drop in missed detection rates. The cases also exposed issues—long tasks require a local retry strategy during on-site network jitter, which helped drive the checkpoint-resume capability in version 2.4.",
+      "impact": "These perceive-decide-execute-review closed-loop cases provide a replicable template for agents moving from demos to the production floor; industrial quality inspection, patrol, and ops will be the first mature scenarios for agent commercialization.",
+      "source": "Manufacturing Digital Transformation Case Collection / Industrial Internet Watch"
      }
     ]
    },
    {
     "id": "skills",
-    "title": "Top Skills Picks",
-    "icon": "🧩",
+    "title": "Top Skills in Demand",
+    "icon": "🎯",
     "articles": [
      {
-      "id": "brief-sk-001",
-      "title": "Skill of the Week: meeting-to-action Turns Meeting Recordings into Actionable Tasks in One Click",
-      "summary": "The skill combines meeting transcription, key-point extraction and task assignment into a single workflow, with weekly downloads up 210% month-on-month.",
-      "detail": "The meeting-to-action skill pack integrates speech-to-text, speaker diarization, structured key-point extraction and checklist generation, with outputs that sync directly to common project management tools. Its design highlight is a prompt structure that \"separates decisions from to-dos,\" accurately distinguishing what was discussed from what was decided. According to marketplace data, the skill saw 34,000 new installs this week, mostly from small and mid-sized teams and remote-first organizations.",
-      "impact": "Meeting-minutes workflows have long been in demand but poorly automated. This skill upgrades \"record-keeping\" into \"execution-ready output,\" potentially replacing large volumes of manual note organizing — while also raising flags around recording-data compliance and member consent.",
-      "source": "OpenClaw Skills Marketplace Trending List"
+      "id": "brief-sk-01",
+      "title": "Agent Skill Engineering Emerges as the Hottest New Skill of 2026",
+      "summary": "Talent who can translate business workflows into executable agent skills is in short supply, with hiring demand up more than 200% year on year.",
+      "detail": "As agent platforms proliferate, a wave of new roles is taking shape: skill engineers, agent operations (AgentOps), and prompt-and-tool orchestration specialists. The core requirement is breaking down ambiguous business goals into sequences of tool calls, permission boundaries, and failure-fallback strategies. Data from multiple job platforms shows related hiring demand up more than 200% year on year, with median salaries roughly 25% above traditional backend development. Common learning paths include tool description design, context compression, evaluation set construction, and cost-latency trade-offs.",
+      "impact": "Skill engineering upgrades \"knowing how to use AI\" into \"being able to make AI work reliably\" — the capability most likely to build a personal moat before 2027. Developers are advised to start assembling a portfolio of skill packages from real business scenarios early.",
+      "source": "Job platform hiring data / tech community surveys"
      },
      {
-      "id": "brief-sk-002",
-      "title": "Developer Tools on the Rise: code-review-guard Becomes a Staple on Code Hosting Platforms",
-      "summary": "A code review skill with a built-in security rules library is spreading fast across open-source projects, catching common vulnerabilities and secret leaks before merges.",
-      "detail": "The code-review-guard skill automatically runs style checks, dependency risk alerts and common security vulnerability scans on pull requests, offering ready-to-apply fix patches. The latest version supports custom team rule files, turning internal coding standards into executable checks. Several large open-source projects have added it to their CI pipelines, with officially reported false-positive rates falling below 6%.",
-      "impact": "Amid the shift-left security trend, automated code review is moving from a \"nice-to-have\" to core infrastructure. For small and mid-sized teams, such skills greatly lower the barrier to security coverage — but over-reliance on automated review risks hollowing out human oversight.",
-      "source": "Open Source Community Tech Weekly"
+      "id": "brief-sk-02",
+      "title": "Getting Started with On-Device Fine-Tuning: LoRA and Small Datasets Win Over Solo Developers",
+      "summary": "7B-class open-source models fine-tuned with LoRA can produce a dedicated assistant from just a few hundred examples, with the VRAM barrier now down to 12GB.",
+      "detail": "As quantization and VRAM-optimization tools mature, the barrier to fine-tuning small models on consumer GPUs has dropped sharply. The current mainstream approach: 300–1,000 high-quality domain examples paired with LoRA low-rank adaptation, trained for a few hours on a 12GB device to produce a custom-styled or domain-specialized assistant. The supporting toolchain — automated data cleaning, evaluation comparison, deployment export — is also becoming more complete. Experts caution that data quality matters far more than quantity, and that deduplication, factual consistency, and licensing compliance deserve close attention.",
+      "impact": "On-device fine-tuning makes \"personalized AI without uploading your data\" a reality, especially attractive for sensitive sectors like healthcare, legal, and education, and expected to keep AI PCs and local-compute products selling strongly.",
+      "source": "Open-source model communities / on-device AI practitioner sharing"
      },
      {
-      "id": "brief-sk-003",
-      "title": "Efficiency Skill Trio: Scheduling, Document Diffing and Multilingual Communication Win Over Office Workers",
-      "summary": "A lightweight bundle of everyday office skills is trending for its low learning curve and strong privacy protections, with near-zero setup barriers.",
-      "detail": "The three hot office skills include smart scheduling (cross-timezone conflict detection), document comparison (multi-version diff summarization) and a multilingual communication assistant (tone localization and polishing). All three share a single-file skill structure, require no external API keys and process everything locally by default. Evaluations show the bundle can save members roughly 4–6 hours of repetitive communication per week in typical multinational team settings.",
-      "impact": "A lightweight, local-first skill path offers viable automation for privacy-sensitive industries such as finance, healthcare and legal — and signals the skill ecosystem is shifting from flashy demos to high-frequency, must-have productivity tools.",
-      "source": "Productivity Tools Review Community"
+      "id": "brief-sk-03",
+      "title": "Old-School Skills Make a Comeback in the AI Era: Structured Writing and Requirements-Clarification Courses Double Enrollment",
+      "summary": "The more we rely on AI, the more clearly we need to communicate. Courses in structured writing and systems thinking are seeing a notable rebound.",
+      "detail": "Annual reports from several online education platforms show enrollment for soft-skill courses such as \"structured communication,\" \"requirements clarification,\" and \"critical thinking\" has doubled year on year. Instructors report that the most common student pain points are vague instructions to AI leading to runaway outputs, and an inability to judge the reliability of AI-generated work. Course content now commonly includes new modules on prompt writing, evidence-chain checking, and output acceptance checklists. Corporate training programs are also building AI collaboration into job competency models.",
+      "impact": "The stronger the tools, the more valuable human judgment and communication become. Soft skills are shifting from a \"nice-to-have\" to a prerequisite for using AI — hybrid course products aimed at working professionals are worth watching.",
+      "source": "Online education platform annual reports / corporate training observations"
      }
     ]
    },
@@ -72,132 +72,132 @@
     "icon": "📱",
     "articles": [
      {
-      "id": "brief-ios-001",
-      "title": "Apple Expands On-Device AI Access, Letting Third-Party Apps Tap More System-Level Intelligence APIs",
-      "summary": "A new system update opens richer on-device intelligence interfaces to developers, enabling local access to summarization, image understanding, and semantic search.",
-      "detail": "In its latest iOS system update, Apple has expanded its on-device intelligence framework for developers, allowing apps — with user permission — to call system-level text summarization, image understanding, and semantic search capabilities. All inference is performed on-device by default, with no sensitive content uploaded. The accompanying privacy label framework has also been updated, requiring apps to declare whether they use on-device intelligence capabilities and for what purpose. The first wave of adopting apps focuses on note-taking, email, and photo management.",
-      "impact": "Opening on-device capabilities means small and mid-sized developers can gain high-quality AI features without building their own models, lowering app development costs. At the same time, privacy advantages are becoming a new competitive dimension in the App Store, while purely cloud-based solutions will face growing user-trust pressure.",
-      "source": "Apple Developer Release Notes"
+      "id": "brief-ios-01",
+      "title": "Apple Opens More On-Device Model Capabilities; Third-Party Apps Can Call System-Level Agent APIs Directly",
+      "summary": "New APIs let apps perform text understanding, image captioning, and task orchestration locally, without sending data to the cloud.",
+      "detail": "In its latest system update, Apple has given developers access to a fuller set of on-device intelligence interfaces, including text summarization, entity extraction, image captioning, and controlled task orchestration. With user authorization, apps can hand multi-step workflows to a system-level agent, executed entirely on-device. Several productivity apps have already integrated the technology to enable scenarios such as automatically turning meeting recordings into to-dated tasks and syncing them to the calendar. On privacy, the system requires apps to declare their purpose and enforces limits on call frequency.",
+      "impact": "Opening on-device intelligence APIs allows smaller developers to ship high-quality AI features while turning privacy protection into a selling point; cloud LLM vendors lose bargaining power in lightweight consumer scenarios.",
+      "source": "Apple Developer Documentation / WWDC Technical Briefing"
      },
      {
-      "id": "brief-ios-002",
-      "title": "Subscription Fatigue Sets In: A Batch of iOS Productivity Apps Shift to Buyout-Plus-Add-On Hybrid Models",
-      "summary": "As users grow more conservative with subscription spending, several leading productivity apps have announced permanent buyout options and local-first versions.",
-      "detail": "Developers of several well-known productivity apps have recently adjusted their pricing strategies, introducing one-time buyout versions alongside existing subscriptions. These versions emphasize local storage, no sync account, and lifetime updates for core features. Community surveys show that more than 60% of respondents expressed dissatisfaction with the \"monthly billing\" model, particularly for utility-type apps. Buyout versions are typically priced at 1.5–2 times the original annual fee, and short-term revenue has in fact risen.",
-      "impact": "The shift in business models reflects a return to value for utility apps: users are more willing to pay for certainty and ownership. This bodes well for indie developers, while also forcing subscription-based products to continuously deliver clear incremental value.",
-      "source": "Indie Developer Community Discussion / App Store Pricing Watch"
+      "id": "brief-ios-02",
+      "title": "Health and Sleep Apps Face Tighter Regulation; Data Compliance Becomes a Hard Gate for App Store Listing",
+      "summary": "Multiple countries are stepping up reviews of health apps, requiring clear disclosure of data use, algorithmic basis, and third-party sharing.",
+      "detail": "As health-monitoring apps expand aggressively, regulators are intensifying scrutiny of features such as health advice, sleep scores, and emotion recognition. New rules require apps to publicly disclose the scope of data collection and the basis for algorithmic evaluation, and to obtain explicit consent before sharing data with third parties. Some apps have been removed from stores or ordered to make corrections after claiming medical effects. Developers generally say compliance costs are rising, but also view it as a necessary step toward industry maturity.",
+      "impact": "Compliance capability will become a core competitive advantage for health apps; products with medical partnerships backing them and transparent algorithms will earn greater user trust and long-term retention.",
+      "source": "App Store Review Policy Update / Industry Compliance Briefing"
      },
      {
-      "id": "brief-ios-003",
-      "title": "Health and Sleep Apps Face New Data-Interoperability Rules as Health Data Portability Becomes a Selling Point",
-      "summary": "Standards for health data export and cross-app interoperability are tightening, lifting downloads for health apps that emphasize portability and data transparency.",
-      "detail": "As health data interoperability standards advance, health and sleep apps on iOS are beginning to offer standardized data export interfaces, allowing users to migrate sleep, heart rate, and workout records to other apps or medical institutions in universal formats. Several apps market \"your data belongs to you\" as a core selling point, providing fully machine-readable exports and audit trails for deletion records. Downloads for such products have risen notably month-on-month over the past month.",
-      "impact": "Data portability increases user freedom of choice in the health sector while raising data-governance costs for vendors. In the long run, whoever strikes the right balance between compliance and user experience will build a reputation moat in the highly sticky health market.",
-      "source": "Mobile Health Industry Watch"
+      "id": "brief-ios-03",
+      "title": "Indie Developer Hit: A 'Local-First' Notes App Ranks Near the Top of Paid Charts Two Weeks After Launch",
+      "summary": "Pitching offline availability, on-device semantic search, and zero subscription fees, it quickly won over privacy-conscious users.",
+      "detail": "A local-first notes app has recently gone viral: all data is stored on the device and in user-controlled sync spaces, with on-device semantic search and auto-tagging, priced as a one-time purchase rather than a subscription. The developer says its core idea is that tools should belong to the users. Within two weeks of launch, the product ranked near the top of paid charts in multiple regions, and the community has spontaneously contributed plugins and import tools. User feedback focuses on two points: fast on-device search, and the peace of mind that comes with having no account system.",
+      "impact": "Subscription fatigue and privacy anxiety are reshaping the business models of utility apps; buyout pricing plus local-first design could become the new paradigm for productivity tools, worth attention from indie developers.",
+      "source": "App Store Charts / Indie Developer Community Interviews"
      }
     ]
    },
    {
     "id": "startups",
-    "title": "Tech Startups",
+    "title": "Startup Radar",
     "icon": "🚀",
     "articles": [
      {
-      "id": "brief-st-001",
-      "title": "Agent observability heats up as startups target 'auditable AI decision chains'",
-      "summary": "A wave of new companies is entering the agent runtime tracing and audit market, helping enterprises answer 'why did the AI make this decision.'",
-      "detail": "As AI agents move into production environments, enterprise demand for decision traceability is rising rapidly. Several startups have recently launched observability products for agents, offering tool-call chain tracing, prompt version management, result replay, and automated compliance audit report generation. A number of them have completed new funding rounds, with investors including firms focused on enterprise software. Market research firms expect this niche segment to maintain rapid growth over the next two years.",
-      "impact": "Observability is a prerequisite for agents entering heavily regulated industries such as finance and healthcare. For startups, it represents a structural opportunity beyond the model and application layers; for enterprise buyers, such capabilities will gradually become a mandatory item in compliance reviews.",
-      "source": "Tech VC media / Enterprise software funding updates"
+      "id": "brief-st-01",
+      "title": "Startups Bet on 'Agent Infrastructure': Observability and Cost Governance Emerge as New Frontier",
+      "summary": "As enterprises deploy agents at scale, demand for call-chain tracing, cost accounting and security audits is surging, with several startups securing fresh funding rounds.",
+      "detail": "As the number of in-house agents grows from single digits into the hundreds, new questions emerge: Who called which tool? How much did it cost? Where did it fail? A wave of startups focused on agent observability has sprung up, offering call-chain tracing, cost attribution, permission auditing and red-teaming capabilities. Several companies recently closed new funding rounds, with investors broadly calling this 'mission-critical operations infrastructure for the agent era.' Industry forecasts suggest significant consolidation in this segment over the next two years.",
+      "impact": "Observability and governance tools are a prerequisite for scaling agents and heavily influence enterprise procurement decisions. They could also become a prime target for M&A by cloud and security vendors.",
+      "source": "Venture Capital Database / Enterprise AI Infrastructure Report"
      },
      {
-      "id": "brief-st-002",
-      "title": "Robot data collection studios emerge as embodied AI 'data factories' become new infrastructure",
-      "summary": "Professional robot operation data collection and labeling hubs are springing up in multiple cities, supplying real-world training corpora for embodied AI.",
-      "detail": "Training embodied AI models depends on large volumes of real-world operational data. Recently, specialized robot data collection studios have appeared in multiple cities — equipped with robotic arms, dexterous hands, and multi-view capture devices to record grasping, assembly, and household chore sequences by task type, then apply fine-grained labeling. Some studios have established long-term supply relationships with universities and robot manufacturers. Industry estimates indicate that prices for high-quality operational data have risen significantly over the past year, with the supply gap remaining pronounced.",
-      "impact": "Data supply is the bottleneck in commercializing embodied AI. The emergence of specialized collection agencies lowers the data barrier for startup teams and may give rise to new 'data-as-a-service' business models; however, data quality standards and copyright ownership issues urgently need regulation.",
-      "source": "Embodied AI industry survey"
+      "id": "brief-st-02",
+      "title": "Embodied AI Deployment Accelerates: Warehouse and Inspection Robots Enter Mass Delivery Stage",
+      "summary": "Several startups have announced mass-production orders, with wheeled mobility plus robotic arms becoming the dominant deployment format.",
+      "detail": "After two years of real-world testing, embodied AI is entering genuine delivery phase. This quarter, multiple companies announced bulk orders across warehouse sorting, data-center inspection and campus security scenarios. The mainstream technical approach pairs a wheeled chassis with a lightweight robotic arm, using large models for task understanding and path planning. Industry insiders note that the real bottleneck is no longer algorithms, but supply chain, on-site deployment efficiency and after-sales maintenance networks. Some companies are forming deep ties with integrators to cut delivery costs.",
+      "impact": "Embodied AI's move from demos to orders validates the possibility of a commercial closed loop, but scaled profitability still hinges on delivery and service capabilities. Valuation logic for pure-play algorithm companies faces a reassessment.",
+      "source": "Robotics Industry Survey / Supply Chain Interviews"
      },
      {
-      "id": "brief-st-003",
-      "title": "Senior-friendly AI apps for the aging population attract multiple funding rounds, simplified interaction as key edge",
-      "summary": "Voice-first, extra-large interface, and family-collaboration AI apps for older users continue to draw capital, with user growth exceeding expectations.",
-      "detail": "Several tech companies focused on elderly users have recently announced new funding rounds. Their products share key features: voice-first interaction, minimalist visual design, medication and appointment reminders, and a remote assistance panel for family members. Research shows that senior-friendly apps achieve significantly higher monthly retention than typical health apps, with relatively stable willingness to pay. Some products have partnered with community medical institutions to explore a hybrid 'app + service' model.",
-      "impact": "Aging is a definitive long-term trend, and senior-friendly products demonstrate unique advantages in user acquisition and retention. For entrepreneurs, this is a track with relatively mild competition and favorable policies; the key lies in truly understanding the usability barriers elderly users face, rather than simply enlarging icons.",
-      "source": "Social innovation and silver economy watch"
+      "id": "brief-st-03",
+      "title": "Vertical AI Assistant Companies Diverge: Medical and Legal Sectors Produce First Scaled Revenue",
+      "summary": "Companies with genuine workflow integration and professional data moats are first to achieve revenue at scale, while generic assistants remain locked in fierce competition.",
+      "detail": "Two types of companies stand in sharp contrast. One builds general-purpose AI assistants, which grow users quickly but struggle with retention and monetization. The other focuses on vertical scenarios such as medical records, legal documents and tax filing, embedding AI into existing workflows while taking responsibility for outcomes — and is seeing significant revenue growth. The latter typically possesses high-quality proprietary data, in-house domain expert teams and compliance credentials. Investors tend to believe that a 'clear liability boundary plus data moat' is the true competitive advantage in verticals.",
+      "impact": "The success path for vertical AI is being validated. General-purpose capability is no longer scarce; industry knowledge and delivery accountability have become the new competitive dimensions.",
+      "source": "Industry Funding Watch / Enterprise Customer Interviews"
      }
     ]
    }
   ]
  },
  "hotProjects": {
-  "date": "2026-12-21",
-  "quote": "You don't chase a wave — you position yourself in the right scenario just as the infrastructure matures.",
-  "summary": "AI agents are moving from \"works\" to \"governable, controllable, auditable,\" with supporting runtime standards, observability, and vertical data infrastructure emerging as the hottest trends of the week.",
+  "date": "2026-12-22",
+  "quote": "When a wave arrives, those who get rich first are rarely the ones selling tickets — but the ones repairing the docks.",
+  "summary": "Today's biggest trend: AI agents moving from \"usable\" to \"deliverable at scale\" — orchestration, governance, and vertical deployment all exploding in parallel.",
   "projects": [
    {
     "id": "hot-001",
     "rank": 1,
-    "name": "Agent Observability and Audit Platforms",
+    "name": "Multi-Agent Orchestration & Execution Platforms",
     "heat": "🔥🔥🔥🔥🔥",
     "heatLevel": 5,
-    "oneLiner": "Letting enterprises see every step of AI's decision chain — the passport for agents entering highly regulated industries.",
-    "whyHot": "As agents scale into enterprise production environments, \"why did it do that?\" has become the top compliance and operations question. Several related startups have recently secured back-to-back funding rounds, while cloud providers and the open-source community are filling in tracing interfaces in parallel. A standardization window is opening, making this a classic infrastructure-level opportunity.",
+    "oneLiner": "Assembling multiple agents into stable, reliable automation pipelines — the critical foundation for scaling AI agents.",
+    "whyHot": "As single-agent capabilities converge, the competitive focus shifts to the stability and controllability of long-running tasks. OpenClaw has turned orchestration into a core kernel, and leading enterprises are building their own scheduling layers — a sign that orchestration has gone from a nice-to-have to core infrastructure. Market demand is clear, willingness to pay is strong, and no absolute monopolist has emerged yet.",
     "highlights": [
-     "Tool-call chain tracing and result replay",
-     "Prompt and skill version management with staged rollouts",
-     "Automated compliance audit reporting with full audit trails",
-     "Integration cost with mainstream agent runtimes"
+     "Resume-from-breakpoint, failure rollback, and cost guardrails as engineering capabilities",
+     "Developer experience in visual orchestration and low-code configuration",
+     "State synchronization and accountability across multiple agents",
+     "Depth of integration with existing enterprise systems (ERP/CRM/OA)"
     ],
-    "riskTip": "Major platforms may build basic tracing capabilities natively; independent vendors must build moats in industry compliance templates and deep analytics to avoid being replaced by platform features."
+    "riskTip": "Rapid iteration of underlying foundation models could absorb part of orchestration's value — beware the risk of being \"done on the side\" by platform vendors."
    },
    {
     "id": "hot-002",
     "rank": 2,
-    "name": "Embodied AI Data Collection and Annotation Services",
+    "name": "Agent Observability & Governance (AgentOps)",
     "heat": "🔥🔥🔥🔥🔥",
     "heatLevel": 5,
-    "oneLiner": "The robotics industry's \"data factory\" — feeding the next generation of general-purpose manipulation models with real operational corpora.",
-    "whyHot": "Embodied AI model performance depends heavily on real manipulation data, yet high-quality supply has long been scarce. Specialized collection studios have launched across multiple regions and established stable supply relationships. Data prices continue to rise, carrying clear resource scarcity and network effects, and this is seen as one of the first segments in the embodied AI value chain to turn a profit.",
+    "oneLiner": "Tracking what agents call, what they cost, and where they fail — the essential companion for enterprise-scale deployment.",
+    "whyHot": "As the number of internal agents surges, cost overruns, permission abuse, and untraceable outcomes have become core CIO anxieties. Several startups have recently raised funding, and investors broadly view the category as \"the Datadog of the agent era.\" In procurement decisions, observability is often a precondition for enterprises to greenlight deployment.",
     "highlights": [
-     "Multi-view, multimodal manipulation data collection",
-     "Task standardization and quality scoring systems",
-     "Long-term supply agreements with robot makers and universities",
-     "Data rights and licensing compliance frameworks"
+     "Trace-level call chains and root-cause failure analysis",
+     "Cost attribution and budget alerting",
+     "Permission auditing, data-egress monitoring, and red-teaming",
+     "Automated compliance reporting (finance, healthcare, and other regulated industries)"
     ],
-    "riskTip": "Data standards are not yet unified, and upfront equipment and facility costs are heavy; if simulation data technology advances quickly, demand for real-world collection could be partly substituted — monitor shifts in technical approach."
+    "riskTip": "The technical barrier is moderate; cloud providers and security giants may enter quickly via bundled sales — building data and customer-relationship moats is essential."
    },
    {
     "id": "hot-003",
     "rank": 3,
-    "name": "On-Device AI-Native Apps (iOS/Mobile)",
+    "name": "Vertical Industry AI Workflows (Healthcare / Legal / Tax & Finance)",
     "heat": "🔥🔥🔥🔥",
     "heatLevel": 4,
-    "oneLiner": "All inference runs on the phone — redefining the mobile experience through privacy and speed.",
-    "whyHot": "The opening of system-level on-device AI interfaces has dramatically lowered the development barrier, letting small teams ship high-quality AI features without training their own models. Coupled with rising user privacy awareness and subscription fatigue, local-first, buyout-priced on-device apps are showing strong growth, with multiple breakout hits emerging in notes, photo, and health categories.",
+    "oneLiner": "Embedding AI into professional workflows and taking responsibility for outcomes — the track producing the first wave of scaled revenue.",
+    "whyHot": "Generic assistants face cutthroat competition, while vertical scenarios offer high-quality data, clear liability boundaries, and strong willingness to pay. Medical records, legal documents, and tax filings have already proven ROI, with high customer stickiness and high switching costs — the moat comes from domain expertise and compliance credentials, not the model itself.",
     "highlights": [
-     "Depth of integration with system on-device AI APIs",
-     "Local-first data architecture and portability",
-     "Buyout + value-added pricing models",
-     "Consistent experience under weak or offline connectivity"
+     "Acquiring and licensing high-quality domain data",
+     "Industry expert teams and accountability mechanisms",
+     "Compliance qualifications and market-access thresholds",
+     "Deep integration with existing professional software"
     ],
-    "riskTip": "On-device capabilities are heavily constrained by OS version and device model, requiring solid feature-degradation plans; also guard against trust risks from privacy claims that don't match actual data practices."
+    "riskTip": "Regulatory shifts can directly reshape product form; liability risk from professional errors is high, requiring rigorous evaluation and fallback mechanisms."
    },
    {
     "id": "hot-004",
     "rank": 4,
-    "name": "Senior-Friendly AI Assistants and Silver-Hair Services",
-    "heat": "🔥🔥🔥",
-    "heatLevel": 3,
-    "oneLiner": "Voice-first, family-connected smart apps for seniors — policy-friendly with remarkable retention.",
-    "whyHot": "Aging demographics are a certainty. Senior-friendly products show significantly better monthly retention and willingness to pay than ordinary health apps, and they enjoy policy support. Several related companies have recently completed funding rounds, extending from single-purpose tools toward \"app + community healthcare services,\" with the business model gradually clarifying.",
+    "name": "Local-first Productivity Tools (Local-first Apps)",
+    "heat": "🔥🔥🔥🔥",
+    "heatLevel": 4,
+    "oneLiner": "Offline-capable, data-owning, lifetime-priced — reshaping the business model of productivity apps.",
+    "whyHot": "With subscription fatigue and privacy anxiety compounding, users are voting with real money. A local-first notes app recently reached the top of paid charts within two weeks of launch, proving the market gap. The opening of on-device model capabilities has further lowered the technical barrier, giving indie and small developers a window for differentiation.",
     "highlights": [
-     "Voice-first and ultra-simple interaction design",
-     "High-frequency essential scenarios like medication and clinic visits",
-     "Remote coordination panel for family members",
-     "Service integration with community healthcare institutions"
+     "On-device semantic search and local AI capabilities",
+     "User-controlled syncing and data portability",
+     "Lifetime pricing and a community plugin ecosystem",
+     "Minimalist account and permission systems"
     ],
-    "riskTip": "Acquiring elderly users relies on offline channels and word of mouth, so growth is slow; medical services involve licensing and regulatory red lines — never offer diagnostic or treatment advice without proper permits."
+    "riskTip": "Lifetime pricing demands strong sustained cash flow — striking a balance between revenue model and update cadence is key to avoiding \"sell once, then stall.\""
    }
   ]
  }
