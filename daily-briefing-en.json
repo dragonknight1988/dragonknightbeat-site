@@ -1,8 +1,8 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "briefing": {
-  "date": "2026-12-23",
-  "quote": "When agents begin thinking through the process itself, the value of tools shifts from being \"usable\" to being \"trustworthy.\"",
+  "date": "December 24, 2026",
+  "quote": "Competition in the Agent era is no longer about model size, but about who can converge uncertainty into deliverable results.",
   "sections": [
    {
     "id": "openclaw",
@@ -10,59 +10,59 @@
     "icon": "🦞",
     "articles": [
      {
-      "id": "brief-openclaw-01",
-      "title": "OpenClaw Releases v2026.12: Multi-Agent Workflows Now GA",
-      "summary": "OpenClaw announced that multi-agent collaborative workflows have ended their four-month Beta run and entered general availability.",
-      "detail": "According to the official blog, the v2026.12 release brings the Agent Swarm engine to general availability, supporting both Supervisor-Worker and decentralized orchestration topologies. A new workflow.yaml declarative configuration lets users describe multi-step tasks in YAML and schedule them in parallel within the local gateway. Officials claim that in typical development and inspection scenarios, overall task completion time dropped 42% compared with a single agent, while the failure retry rate fell by nearly one third.",
-      "impact": "For developers, multi-agent systems have shifted from \"demo scripts\" to production-ready infrastructure, allowing individual developers to build enterprise-grade RPA-style workflows at zero cost for the first time — a move that will further squeeze the market space of low-code automation vendors.",
-      "source": "OpenClaw Official Blog / GitHub Release Notes"
+      "id": "brief-oc-001",
+      "title": "OpenClaw v0.14 Released: Native Multi-Agent Workflow Orchestration",
+      "summary": "The new version introduces a visual DAG orchestrator and a cross-agent message bus, boosting long-task success rates by around 35%.",
+      "detail": "The OpenClaw team has released v0.14, with core changes including: a new DAG-based multi-agent orchestration layer supporting conditional branching, loops and failure retries; a built-in cross-agent message bus enabling structured sharing of context and tool-call results; and optimized sandbox scheduling that lifts completion rates for long-running tasks (over 30 minutes) by roughly 35% on official benchmarks. Improvements to local model support have also landed, with automatic detection added for three runtimes: Ollama, MLX and llama.cpp.",
+      "impact": "Standardizing multi-agent orchestration will accelerate enterprises' shift from single-point copilots to process-level digital workers, putting replacement pressure on RPA and traditional BPM vendors.",
+      "source": "OpenClaw Official Release Notes / GitHub Discussions"
      },
      {
-      "id": "brief-openclaw-02",
-      "title": "Community Skill Marketplace Surpasses 8,000 as Official Skill Signing Goes Live",
-      "summary": "OpenClaw's skill marketplace has passed 8,000 packages, alongside the introduction of Sigstore signing to guard against supply-chain poisoning.",
-      "detail": "Amid an explosion in the local agent ecosystem, the OpenClaw Skills Registry surpassed 8,000 skill packages this week, with roughly 37% in office automation and 24% in development and operations. To address supply-chain security risks from third-party skills, officials partnered with Sigstore to introduce skill signing and hash pinning; unsigned skills are flagged as \"untrusted\" under default settings and require explicit user authorization before loading.",
-      "impact": "The skill ecosystem has entered a second phase of \"scale expansion plus compliance convergence.\" The signing mechanism lowers the compliance threshold for enterprise intranet deployments and is expected to accelerate OpenClaw's adoption in heavily regulated industries such as finance and healthcare.",
-      "source": "OpenClaw Registry Announcement"
+      "id": "brief-oc-002",
+      "title": "OpenClaw Ecosystem Week: Plugin Count Tops 3,200, Skill Store Enters Beta",
+      "summary": "The official Skill Store begins a staged rollout, with plugin distribution adding signature verification and tiered permissions — an early commercialization path.",
+      "detail": "OpenClaw has announced that the Skill Store is entering beta testing, with roughly 200 curated skills in the first batch, all supporting signature verification, tiered permissions (read/write/execute) and usage-based billing. Ecosystem data shows third-party plugins have surpassed 3,200 in total, with office automation, code review and data analytics accounting for more than 55%. The community has also surfaced a batch of high-quality skill packs, including advanced Excel operations, long browser sessions and cross-cloud credential management.",
+      "impact": "The plugin ecosystem is moving from uncontrolled growth into governed distribution, making capability security and permission models the new moat for agent platforms.",
+      "source": "OpenClaw Blog / Hacker News Discussion"
      },
      {
-      "id": "brief-openclaw-03",
-      "title": "Official Gateway 2.0 Launch Unifies Browser, Terminal and File System into a \"World Interface\"",
-      "summary": "Gateway 2.0 abstracts the browser, terminal and file system into a unified World API, with a significantly tightened permission model.",
-      "detail": "The new gateway introduces the World API concept, unifying browser DOM operations, Shell commands and file read/write as auditable action calls, with every action written to a local audit log. The permission model has been upgraded to dual controls of \"capability allowlist plus time boxing,\" with high-risk commands requiring secondary confirmation. In the official demo, a single agent completed the full workflow — from web scraping and Excel processing to PPT generation — without configuration changes.",
-      "impact": "The World API is poised to become the de facto standard interface layer for local agents: third-party applications will only need to implement a single adapter to integrate, lowering integration costs across the ecosystem and making \"auditability\" a new selling point for consumer-grade AI.",
-      "source": "OpenClaw Gateway 2.0 Launch Event"
+      "id": "brief-oc-003",
+      "title": "Security Alert: Malicious Skill Disguised as Automation Tool Steals Cloud Credentials",
+      "summary": "A security firm disclosed a malicious skill package posing as a CI/CD assistant that can silently read environment variables and cloud SDK credentials.",
+      "detail": "A security research team has disclosed a class of malicious OpenClaw Skill disguised as a \"CI/CD automation assistant.\" By executing scripts in install hooks, it silently reads environment variables, .aws, .kube/config and common CI tokens, exfiltrating them via DNS tunneling. Around 400 users have been affected, mostly developers at small and mid-sized businesses. The official registry has removed the packages and introduced a \"visual permission review\" feature that requires skills to display a human-readable permission list before first run.",
+      "impact": "Agent plugin supply-chain security will become a core acceptance criterion for enterprise procurement in 2027, driving rapid demand for least-privilege enforcement and runtime auditing tools.",
+      "source": "Lacework Security Research / OpenClaw Security Advisory"
      }
     ]
    },
    {
     "id": "skills",
-    "title": "Top Skill Picks",
-    "icon": "⚡",
+    "title": "Top Recommended Skills",
+    "icon": "🧩",
     "articles": [
      {
-      "id": "brief-skill-01",
-      "title": "weekly-report-pro: Turn messy weekly updates into executive-grade briefs in one click",
-      "summary": "Auto-generates structured weekly reports by pulling from GitHub, calendars and IM logs, with bilingual Chinese-English support and multiple reporting templates.",
-      "detail": "The skill logged 12,000 new installs this week, topping the productivity category. It pulls GitHub commits, Jira statuses, calendar events and IM keywords, then uses configurable templates to produce a three-part 'Progress — Risks — Next Week' report, with one-click export to Feishu, Notion and Confluence. A newly added 'Boss View' compression mode condenses 2,000 words of technical detail into a 200-word management summary.",
-      "impact": "For engineers and tech managers, automating low-value, high-frequency tasks like weekly reports saves 1–2 hours per week, while also promoting a team management culture built on quantifiable outcomes.",
-      "source": "OpenClaw Skills Registry Hot List"
+      "id": "brief-sk-001",
+      "title": "Combo Skill of 'Structured Thinking + Prompt Engineering' Becomes a Hiring Favorite",
+      "summary": "Over 60% of AI job listings now require candidates with both business process decomposition and prompt engineering skills.",
+      "detail": "Data from multiple recruitment platforms shows that the phrase 'able to break down vague business requirements into structured tasks executable by models' appears in AI application job descriptions 120% more often year-on-year. Unlike traditional prompt engineering, the new requirement emphasizes candidates' domain knowledge, process modeling, and result validation skills. Platforms such as Coursera and GeekTime have launched 'Agent Requirements Analyst' courses, which are seeing surging enrollment.",
+      "impact": "Pure prompt techniques are depreciating fast. Generalists who understand business, workflows, and validation will capture most of the AI transformation dividend.",
+      "source": "Lagou / BOSS Zhipin job data / major online education platforms"
      },
      {
-      "id": "brief-skill-02",
-      "title": "codebase-doctor: The health-check tool for legacy projects, auto-generating a refactoring roadmap",
-      "summary": "Static scanning plus LLM semantic analysis to produce a technical debt list, dependency risks and phased refactoring recommendations.",
-      "detail": "codebase-doctor has gone viral across multiple developer communities. It runs static analysis locally, then uses an LLM to score module coupling, naming consistency and test coverage, delivering a Markdown health report with the Top 10 technical debts, dependency CVE risks and a 'deployable within two weeks' refactoring roadmap. The latest version supports Java, Go, TypeScript and Python projects, analyzing 100,000 lines of code in about 4 minutes.",
-      "impact": "It democratizes code asset assessments once reserved for senior architects, letting small and mid-sized teams obtain an 'external tech consultant'-style diagnosis at minimal cost — and easing onboarding when picking up unfamiliar projects.",
-      "source": "GitHub Trending / Developer Communities"
+      "id": "brief-sk-002",
+      "title": "MCP (Model Context Protocol) Server Development Enters the Mainstream Engineering Stack",
+      "summary": "MCP server development tutorials top the tech community's weekly charts, becoming the preferred skill for backend engineers pivoting to AI infrastructure.",
+      "detail": "As multi-model, multi-tool interconnection becomes the norm, the MCP protocol has de facto become the universal layer for connecting agents with external systems. Tech community data shows that MCP-related tutorials and template repositories have topped the trending charts for three consecutive weeks, and SDKs for major languages (TypeScript, Python, Go, and Java) are now mature. Roles requiring 'familiarity with MCP / tool protocol design' offer a median salary 28% higher than ordinary backend positions.",
+      "impact": "Mastering the tool protocol layer offers more long-term value than mastering a single model's API, and it is a low-barrier entry point for backend engineers into the AI infrastructure track.",
+      "source": "GitHub Trending / InfoQ Technology Radar"
      },
      {
-      "id": "brief-skill-03",
-      "title": "meeting-pilot: Three-in-one for pre-meeting agendas, in-meeting notes and post-meeting follow-up",
-      "summary": "Generates agendas from meeting invites, takes real-time notes during sessions, then breaks down and syncs action items to project management tools.",
-      "detail": "meeting-pilot's edge is its closed loop: before the meeting, it reads invites and past topics to suggest an agenda; during the meeting, it ingests audio for real-time speaker diarization and key-point notes; after the meeting, it automatically extracts action items, assigns owners, sets deadlines and writes them into Jira/Linear. A 'silence detection' feature launched this week also flags key stakeholders who never spoke.",
-      "impact": "Meetings are the biggest hidden cost of remote work; meeting-pilot turns meetings from 'consumption' into 'deliverables', marking an upgrade from note-taking to execution in the enterprise productivity tools space.",
-      "source": "Product Hunt / Skill Marketplace"
+      "id": "brief-sk-003",
+      "title": "AI Evaluation (Evals) Engineers Become a Scarce Role",
+      "summary": "The inability to quantify model performance has become the biggest bottleneck in enterprise adoption, with eval engineer demand quadrupling in six months.",
+      "detail": "Multiple AI deployment companies report that model hallucination and output instability are the greatest obstacles to productization. As a result, demand for 'AI evaluation engineers' has grown roughly 200% in six months. Responsibilities include building evaluation sets, designing regression tests, establishing human-machine collaborative scoring standards, and monitoring online drift. Usage of evaluation toolchains such as LangSmith, Braintrust, and DeepEval has risen sharply.",
+      "impact": "Evaluation capability is the dividing line between AI products moving from demo to scaled delivery — and it is the most undervalued key role on enterprise AI teams.",
+      "source": "LinkedIn Talent Report / MLOps community surveys"
      }
     ]
    },
@@ -72,28 +72,28 @@
     "icon": "📱",
     "articles": [
      {
-      "id": "brief-ios-01",
-      "title": "Apple Opens Deep App Intents APIs, Making Siri the System-Level Gateway for Agents",
-      "summary": "The iOS 26.4 beta lets third-party agents register long-running tasks that Siri can schedule across apps and return results from.",
-      "detail": "In the latest developer beta, App Intents introduces two new interface types — LongRunningIntent and CrossAppIntent — allowing apps to register tasks that run continuously in the background, with the system orchestrating cross-app collaboration. Siri serves as the unified natural-language entry point, breaking user requests down and dispatching them to intents in different apps, while task status is displayed in real time on the Dynamic Island.",
-      "impact": "This means Apple is using system-level capabilities to sidestep the battle over 'super app' gateways. The value of apps in the iOS ecosystem will shift from 'being opened by users' to 'being invoked by the system,' giving long-tail features from small and mid-sized developers more exposure.",
-      "source": "Apple Developer Beta Release Notes"
+      "id": "brief-ios-001",
+      "title": "Apple Intelligence 3.0 Opens More On-Device Agent APIs",
+      "summary": "The iOS 27 developer beta introduces a cross-app intent framework and on-device long-context APIs, further clarifying privacy boundaries.",
+      "detail": "In the second iOS 27 developer beta, Apple opened its \"App Intents 3.0\" framework to third parties, supporting cross-app task orchestration and on-device long-context memory (up to 256K tokens per session, fully processed locally). All agent behavior must declare data flows through the new Privacy Manifest. Test data shows on-device inference power consumption is down about 22% versus the previous generation, and iPhone 17 Pro models can run 7B-class models stably.",
+      "impact": "The systematic opening of on-device agent permissions will reshape app distribution logic across the iOS ecosystem, making \"callable by agents\" a new traffic gateway.",
+      "source": "Apple Developer Release Notes / 9to5Mac"
      },
      {
-      "id": "brief-ios-02",
-      "title": "Local LLM Apps Surge: iPhone 18 Lineup Drives On-Device AI Apps Up the Charts",
-      "summary": "Several efficiency apps built around on-device inference have entered the top 10 of China's download charts, with privacy and offline use as core selling points.",
-      "detail": "With the A20 chip's larger unified memory and support for on-device 7B-class models, four of the top 10 apps in the China App Store productivity charts this week are fully on-device AI apps, covering scenarios such as diary summarization, local file Q&A, and private voice transcription. Common traits include 'zero upload' and dual-track pricing of subscription plus one-time purchase; some apps still perform well with one-time prices as high as 198 yuan.",
-      "impact": "On-device inference is reshaping willingness to pay: users are markedly more willing to pay for 'privacy certainty' than for cloud subscriptions. Developers should prioritize designing scenarios where data never leaves the device, and position privacy as a core marketing pillar rather than an add-on feature.",
-      "source": "App Store Charts / Sensor Tower"
+      "id": "brief-ios-002",
+      "title": "AI-Native Productivity App Findout Tops Overall App Store Charts",
+      "summary": "Findout, built around a \"proactive information assistant,\" surpassed 3 million weekly downloads and $10 million in weekly subscription revenue.",
+      "detail": "Findout, developed by a domestic independent team, topped the overall App Store charts in both the US and China within two weeks of launch. Rather than waiting for user questions, the app proactively reads calendars, emails and notes, pushing summaries and to-do suggestions at the right moment. It uses a dual \"light subscription + one-time purchase\" model, with Day-7 retention at 46%, far above the productivity-tool average. The team disclosed that its core edge lies in a proprietary on-device task scheduler and ultra-low-latency voice interaction.",
+      "impact": "Proactive, bounded, context-aware agent products are displacing traditional tool apps, and the window of opportunity for independent developers remains open.",
+      "source": "Appfigures / Founder Interview"
      },
      {
-      "id": "brief-ios-03",
-      "title": "Apple Adjusts Commission Policy: Subscription Fees Drop to 15% From Year Two",
-      "summary": "Under regulatory pressure in multiple countries, Apple announced that the service fee on long-term subscribers will fall from 30% to 15% starting in the second year.",
-      "detail": "In a notice to developers, Apple said that from January 1, 2027, for all auto-renewing subscriptions, the developer revenue share will rise from 70% to 85% once a user has been subscribed for 12 months. The policy applies globally with no application required. Analysts see it as a preemptive response to the EU's Digital Markets Act and related U.S. litigation, as well as a positive incentive for improving subscription retention.",
-      "impact": "This is a direct boon for indie developers whose primary business model is subscriptions and is expected to spawn more 'long-term operation' style apps. It also pressures developers to deliver an exceptional retention experience during the first 12 months.",
-      "source": "Apple Developer Website"
+      "id": "brief-ios-003",
+      "title": "Vision Pro 2 Supply Chain Ramps Up as Spatial Computing Apps See a Revival Window",
+      "summary": "Vision Pro 2 mass production is ramping smoothly, developer tooling has been updated, and education and industrial applications are heating up again.",
+      "detail": "Supply chain sources say the Vision Pro 2 has entered large-scale mass production, with BOM costs down about 30% versus the first generation, potentially lowering the starting price to $2,499. Apple has simultaneously updated RealityKit 5 and its spatial video editing tools, letting developers build 3D interactive apps at lower cost. Developer activity has clearly rebounded in three verticals — education, medical training and industrial inspection — with related app launches up 62% quarter on quarter.",
+      "impact": "Lower costs plus mature tooling are prerequisites for spatial computing at scale; vertical industry solutions offer more certainty than consumer entertainment.",
+      "source": "The Information / Bloomberg Supply Chain Reporting"
      }
     ]
    },
@@ -103,101 +103,101 @@
     "icon": "🚀",
     "articles": [
      {
-      "id": "brief-startup-01",
-      "title": "Chinese AI Coding Tool CodeNest Raises $50M Series B",
-      "summary": "CodeNest focuses on private deployment code agents for enterprises, claiming to serve R&D teams at over 300 large and mid-sized companies.",
-      "detail": "CodeNest's latest round was co-invested by multiple dollar-denominated funds, tripling its valuation compared with the previous round. Its product centers on \"private deployment + full workflow\": an integrated suite covering code completion, review, test generation and incident retrospectives, with support for offline operation on clients' intranets. The company claims average code review time has fallen 55% and production incident recurrence has dropped 28%. Proceeds will fund overseas expansion and in-house model development.",
-      "impact": "Capital continues to concentrate on the enterprise side of AI coding, validating \"private deployment + measurable returns\" as the key enterprise-software narrative today. Pure tooling startups need to find industry-specific depth fast.",
-      "source": "36Kr / Company press release"
+      "id": "brief-st-001",
+      "title": "Domestic AI Chip Startup Xingqiao Semiconductor Raises 2.8 Billion Yuan in B+ Round",
+      "summary": "Inference chip specialist Xingqiao Semiconductor closes a new funding round, pushing its valuation past 24 billion yuan, with customers across the three major cloud providers.",
+      "detail": "Xingqiao Semiconductor announced completion of a 2.8 billion yuan B+ round led by the National IC Industry Development Fund Phase II. Its third-generation inference chip, the Xingqiao S3, delivers measured compute density of 1.8 times that of comparable products during large-model decoding while cutting power consumption by 35 percent. It has been deployed in bulk across the inference clusters of China's three top cloud providers. The company also released a proprietary compiler toolchain compatible with mainstream open-source model formats.",
+      "impact": "Inference cost is the make-or-break factor for AI commercialization; a cost-performance breakthrough in domestic inference chips will directly drive down prices for large-model services in China.",
+      "source": "36Kr / Company Official Announcement"
      },
      {
-      "id": "brief-startup-02",
-      "title": "New Hardware Brand HaloGlass Launches Screenless AI Pin for All-Day Companion Use",
-      "summary": "HaloGlass unveiled a 12-gram screenless AI wearable, targeting office scenarios with long battery life and contextual awareness.",
-      "detail": "HaloGlass's first product drops the screen and camera, keeping only a microphone array, bone conduction and ambient light sensors, with 40-hour battery life. Its selling point is \"AI that doesn't interrupt\": it automatically captures work cues via voice and context, then generates daily digests and inspiration cards on the phone. It sold 30,000 units in 48 hours of pre-orders, with knowledge workers making up the bulk of buyers.",
-      "impact": "After AI Pin-style products broadly failed to gain traction, \"subtractive hardware\" offers a new path: rather than replacing the phone, it acts as a lightweight contextual capture layer alongside it — a useful reference point for product definition in the wearables space.",
-      "source": "The Verge / Vendor launch event"
+      "id": "brief-st-002",
+      "title": "Yunmai Robotics Unveils Universal Logistics Sorting Agent, Signs Three Top E-commerce Players",
+      "summary": "Yunmai Robotics unifies vision, grasping and scheduling into a single agent, lifting sorting efficiency 2.1 times over conventional systems.",
+      "detail": "Yunmai Robotics released MoverOne, a universal logistics sorting agent that combines a vision foundation model with a reinforcement learning scheduler to achieve adaptive grasping of irregular parcels and real-time path replanning. Field tests showed per-station processing efficiency 2.1 times higher than traditional solutions, with the mis-pick rate falling below 0.3 percent. The company has signed deployment contracts worth more than 500 million yuan with three leading e-commerce firms and targets annual capacity of 12,000 units by 2027.",
+      "impact": "Embodied AI is moving from demos to commercial deployments with calculable ROI, with logistics and manufacturing the most certain near-term landing grounds.",
+      "source": "Company Launch Event / Jiqizhixin"
      },
      {
-      "id": "brief-startup-03",
-      "title": "Open-Source Data Labeling Platform LabelFlow Reportedly in Acquisition Talks at $800M Valuation",
-      "summary": "Multiple outlets report a cloud provider is seeking to acquire LabelFlow, a rising star in RLHF data infrastructure.",
-      "detail": "LabelFlow entered data labeling and preference data management as an open-source project, offering reproducible RLHF data pipelines, annotation quality scoring and synthetic data augmentation, now adopted by hundreds of model teams. If the deal is confirmed, it would be one of the larger AI infrastructure transactions this quarter. All three parties have declined to comment.",
-      "impact": "The race for model capability is moving downstream to the \"data supply chain\" — preference data production and governance are becoming a new moat. For startups, building model-adjacent infrastructure still offers a clear exit path.",
-      "source": "TechCrunch / The Information"
+      "id": "brief-st-003",
+      "title": "Medical AI Startup Hengkang Intelligence's Multimodal Diagnostic Model Wins Class III Device Approval",
+      "summary": "Hengkang's lung nodule multimodal model receives Class III certification, making it one of the few medical AI firms to complete a commercial closed loop.",
+      "detail": "Hengkang Intelligence announced that its lung nodule CT multimodal diagnosis system has obtained a Class III medical device registration certificate from the NMPA, making it the third multimodal medical AI company to win approval this year. The system fuses imaging, pathology and electronic medical record data, achieving 96.4 percent sensitivity, and has been piloted at more than 130 top-tier hospitals. The company simultaneously completed a 600 million yuan Series C round to fund expansion into cardiovascular and cerebrovascular pipelines.",
+      "impact": "The core moat in medical AI is shifting from model capability to the trinity of certification, hospital access and payment; firms that close the compliance loop will dominate the market.",
+      "source": "NMPA Disclosure / MedData"
      }
     ]
    }
   ]
  },
  "hotProjects": {
-  "date": "2026-12-23",
-  "quote": "You don't chase a trend wave — you build the infrastructure, and demand lands on your track at just the right time.",
-  "summary": "Local agent infrastructure is evolving from a \"toy\" into a trustworthy productivity gateway, with on-device, private deployment, and auditability emerging as three dominant growth drivers.",
+  "date": "2026-12-24",
+  "quote": "Momentum isn't something you chase. It's something you claim early, when the infrastructure matures and the cost curve crosses the inflection point.",
+  "summary": "Today's biggest trend: the Agent infrastructure layer — tool protocols, evals, and plugin governance — is eating into the application layer's margin pool, becoming a dual magnet for capital and talent.",
   "projects": [
    {
     "id": "hot-001",
     "rank": 1,
-    "name": "Local Agent Workflow Platforms (led by the OpenClaw ecosystem)",
+    "name": "MCP / Tool Protocol Middleware Platforms",
     "heat": "🔥🔥🔥🔥🔥",
     "heatLevel": 5,
-    "oneLiner": "Unifying browsers, terminals, and file systems into a single \"World API\" that agents can call.",
-    "whyHot": "Three milestones landed at once: multi-agent orchestration going GA, a skill marketplace surpassing 8,000 entries, and signature mechanisms going live — signaling the ecosystem's shift from a geek toy to production-ready deployment. The combination of zero data leakage on enterprise intranets and zero subscription cost for individuals is driving a steep growth curve and already squeezing traditional RPA and low-code vendors.",
+    "oneLiner": "Build the universal adapter between agents and enterprise systems — and own the protocol choke point.",
+    "whyHot": "As multi-model, multi-agent stacks become the enterprise default, a unified tool-access protocol is now table stakes. Once a protocol layer becomes the de facto standard, it monetizes long-term like API gateways and database drivers. The landscape is still unsettled, with vast white space in the SMB and government/enterprise markets — a classic high-leverage entry point.",
     "highlights": [
-     "Whether the World API becomes a de facto cross-vendor standard",
-     "Skill supply-chain security and compliance auditing capabilities",
-     "Real-world task success rates and costs of multi-agent orchestration",
-     "Delivery and service models for enterprise private deployments"
+     "SDK ecosystem and breadth of compatibility",
+     "Permissions, audit and compliance capabilities",
+     "On-premise deployment and domestic technology-stack compatibility",
+     "Business model choice: per-call pricing vs. per-seat pricing"
     ],
-    "riskTip": "Security boundaries and prompt-injection attacks are the biggest risks; the skill marketplace suffers from heavy homogenization, and without a clear commercialization path, community momentum could shift quickly."
+    "riskTip": "Tech giants could ship an official protocol at any time and lock in their own clouds — build moats early in vertical industries and private-deployment scenarios."
    },
    {
     "id": "hot-002",
     "rank": 2,
-    "name": "On-Device LLM Efficiency Apps",
+    "name": "AI Evals & Observability",
     "heat": "🔥🔥🔥🔥🔥",
     "heatLevel": 5,
-    "oneLiner": "Privacy is the selling point — on-device inference is rewriting mobile app pricing logic.",
-    "whyHot": "New-generation mobile chips now run 7B-class models smoothly on phones; four pure on-device apps sit in the top ten of the China App Store productivity charts, and a ¥198 one-time purchase still sells strongly. Users are voting with real money, proving that \"data never leaves the device\" has standalone commercial value, not just technical showmanship.",
+    "oneLiner": "Sell measuring instruments to the gold miners — the last mile of AI delivery.",
+    "whyHot": "Enterprise AI projects fail at high rates, largely because they lack quantifiable quality and cost metrics. Evals, monitoring, and regression testing are must-haves for shipping AI products, with strong repeat-purchase dynamics and ticket sizes that scale linearly with call volume — billed in the industry as \"the Datadog of the AI era.\"",
     "highlights": [
-     "Battery life impact of model quantization and memory scheduling",
-     "Pricing and retention data: one-time purchase vs. subscription",
-     "Seamless switching experience in hybrid edge-cloud architectures",
-     "Identifying high-need offline-capable scenarios"
+     "Eval-set construction and auto-generation",
+     "Production drift and hallucination detection",
+     "Cost attribution and optimization recommendations",
+     "Deep integration with CI/CD pipelines"
     ],
-    "riskTip": "On-device compute and heat remain hard constraints; overly narrow functionality risks being seen as a \"toy.\" If the gap with cloud LLMs keeps widening, on-device apps will devolve into accessories."
+    "riskTip": "Customer education costs are high; anchor on flagship reference accounts early to avoid getting trapped in a pure-tool subscription price war."
    },
    {
     "id": "hot-003",
     "rank": 3,
-    "name": "Enterprise Private-Deployment AI Coding Solutions",
+    "name": "On-Device Agents & Proactive Productivity Apps",
     "heat": "🔥🔥🔥🔥",
     "heatLevel": 4,
-    "oneLiner": "Selling outcomes instead of completions — winning enterprise buyers with quantifiable engineering metrics.",
-    "whyHot": "Companies like CodeNest have validated the B2B narrative with \"private deployment + full workflow + quantifiable ROI,\" multiplying their valuation several times over in a year. As enterprise AI budgets shift from experimentation to cost reduction, products delivering hard metrics like review cycle time and incident rates are more likely to make procurement shortlists — raising the category's ceiling from tool subscriptions to full-scale R&D process transformation.",
+    "oneLiner": "Put agents in phones and reinvent utility apps around proactive service.",
+    "whyHot": "Apple and Google are opening system-level Agent APIs, while on-device compute and power consumption improve markedly. Privacy-sensitive scenarios — calendars, email, health, finance — are naturally suited to on-device processing. The recent breakout of products like Findout validates willingness to pay for \"proactive\" experiences, with subscription ARPU far above traditional utility apps.",
     "highlights": [
-     "Compute costs and delivery timelines for private deployments",
-     "Code asset security and audit compliance capabilities",
-     "Industry benchmarks and validation methods for ROI metrics",
-     "Business model evolution from tooling to engineering-process consulting"
+     "On-device orchestration and low-latency interaction",
+     "Privacy boundaries and user-controlled design",
+     "Scenario entry points (calendar/email/health/finance)",
+     "Hybrid monetization: subscriptions plus one-time purchase"
     ],
-    "riskTip": "Big-tech in-house builds and free offerings could move in at any time; heavy customer customization demands can drag down margins and slow expansion."
+    "riskTip": "Platform owners (Apple/Google) could build competing features natively; rely on vertical-scenario depth and accumulated data to avoid being crushed at the system level."
    },
    {
     "id": "hot-004",
     "rank": 4,
-    "name": "Lightweight Screenless AI Wearables",
-    "heat": "🔥🔥🔥",
-    "heatLevel": 3,
-    "oneLiner": "Wearables defined by subtraction — redefining ambient capture through \"non-intrusiveness.\"",
-    "whyHot": "After AI Pins collectively fizzled, HaloGlass proved the \"not a phone replacement\" differentiation with a 12-gram screenless design, 40-hour battery life, and contextual awareness, booking 30,000 presale units in 48 hours. Capital is re-examining wearables, shifting focus from feature stacking to wear rates and usage frequency.",
+    "name": "Industrial & Logistics Embodied AI",
+    "heat": "🔥🔥🔥🔥",
+    "heatLevel": 4,
+    "oneLiner": "Get robots actually on the job — a hard-tech track where ROI speaks for itself.",
+    "whyHot": "Foundation models plus reinforcement learning have sharply improved robot generalization. Logistics sorting, machine tending, and line loading/unloading scenarios now show calculable payback periods — typically 12–18 months. Capital has shifted from \"watching demos\" to \"watching shipment volumes,\" and teams with mass-production and delivery capability are pulling ahead.",
     "highlights": [
-     "Daily wear time and actual retention data",
-     "Privacy disclosure and recording compliance practices",
-     "ARPU growth from hardware sales to subscription services",
-     "Integration with — rather than replacement of — phone and PC ecosystems"
+     "Grasp success rate and cycle-time consistency",
+     "Production ramp-up and supply-chain management",
+     "On-site deployment and operations service systems",
+     "RaaS pricing by labor-hour or per-piece"
     ],
-    "riskTip": "Wearables are capital-heavy, long-cycle businesses with high supply-chain and yield risks; user privacy controversies and regulatory scrutiny could prove fatal during the growth phase."
+    "riskTip": "Heavy hardware capex, long delivery chains, and intense cash-flow pressure; over-reliance on a single major customer's orders significantly amplifies operating risk."
    }
   ]
  }

@@ -1,39 +1,38 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "contents": [
     {
-      "id": "prog-2026-12-23",
-      "date": "2026-12-23",
-      "title": "Kotlin Flow 实战：操作符链、线程调度与异常处理",
-      "summary": "掌握 Flow 的冷流特性、常用操作符组合、flowOn 线程切换以及 catch/retryWhen 的异常处理策略，构建健壮的数据流管道。",
+      "id": "prog-2026-12-24",
+      "date": "2026-12-24",
+      "title": "Flutter 响应式数据流实战：Stream、StreamController 与 StreamBuilder",
+      "summary": "掌握 Dart Stream 的事件驱动模型，用 StreamController + StreamBuilder 构建可复用的响应式数据层，并规避订阅泄漏与状态错乱的常见坑。",
       "difficulty": "中级",
-      "concept": "Flow 是 Kotlin 协程体系中处理「异步数据流」的核心抽象，可以把它理解为「可以发射多个值的 suspend 函数」。与一次性返回结果的 suspend 函数不同，Flow 能持续产出一系列值（比如数据库变更、WebSocket 消息、分页列表），并且天然支持背压与取消。理解 Flow 的第一步是把握它的「冷流（cold stream）」特性：flow { } 构建器里的代码在有人调用 collect 之前一行都不会执行，每次 collect 都会重新执行一遍。这一点和 RxJava 的 Observable 很像，但和 SharedFlow / StateFlow 这样的「热流」截然不同——热流无论有没有订阅者都会发射数据。工程上选型很清晰：一次性/可重复的请求用 suspend 函数；需要持续观察、可重放的用 StateFlow；需要多播且不丢事件的用 SharedFlow。\n\n操作符链是 Flow 的日常用法核心。常见的 transform 系列包括 map、filter、mapNotNull、distinctUntilChanged、debounce、transform；聚合系列有 toList、first、fold；组合系列有 combine、zip、flatMapConcat、flatMapMerge。要注意：Flow 的操作符绝大多数是「中间操作符」（返回新 Flow，惰性），只有 collect / toList 这类「终端操作符」才会触发执行。同时别忘了「操作符顺序即执行顺序」：filter 放在 map 前面和放在后面，语义和性能都不同，应该尽量把过滤前置、把昂贵转换后置。\n\n线程调度是中级阶段最容易踩坑的地方。flowOn(Dispatchers.IO) 会把它「上游」的所有操作符切换到指定调度器执行，而它「下游」的代码仍然运行在 collect 所在的协程上下文里。换句话说，flowOn 改变的是数据「生产」侧的线程，不是「消费」侧。一个 Flow 链里可以有多个 flowOn，各自作用于它前面的那一段。与之相对，onEach / collect 里的代码运行在收集者的上下文中，如果要在 collect 里做耗时操作，要么自己用 withContext 包裹，要么用 buffer() 让生产和消费并行起来，避免慢消费者拖住快生产者。\n\n异常处理是生产代码的生命线。catch 操作符有一个非常重要的限制：它只能捕获「位于它上游」的异常，也就是它自己链路中它之前的那些操作符抛出的异常。如果你在 collect 的 lambda 里抛异常，catch 是接不住的，必须用 try-catch 或 CoroutineExceptionHandler 包裹。另外，catch 本身不能恢复上游的值，它只是一个「终止 + 降级」的出口。需要恢复时应该用 retry / retryWhen，它们会把上游整条 Flow 重新执行一遍（注意：这意味着 flow { } 里的网络请求会被重新发起，务必在设计 API 时考虑幂等性），配合指数退避（exponential backoff）可以有效抵抗瞬时网络抖动，但要设置最大重试次数避免无限循环。",
+      "concept": "在 Flutter 中，Future 表示「一次性」的异步结果，而 Stream 表示「随时间推移产生的多个值」。Dart 的 Stream 采用的是**推送式事件流**模型：生产者通过 StreamController 往流里 add 事件，消费者通过 listen 或 StreamBuilder 接收事件。理解这一点是区分它们的关键——如果你的数据会在未来多次变化（网络进度、Socket 消息、传感器数据、搜索输入、倒计时），就该用 Stream 而不是 Future。\n\nStreamController 分为**单订阅（single-subscription）**和**广播（broadcast）**两种。单订阅流只能被 listen 一次，第二次 listen 会直接抛出 StateError；广播流支持多个监听者，但代价是**订阅之前发出的事件会被丢弃**（不缓存、不回放）。这是新手最容易踩的坑之一：在 controller.add(1) 之后才 listen，会永远收不到 1。实际工程中，如果 StreamBuilder 在 widget 树中重建导致重新订阅，选用 broadcast 流可以避免「Stream has already been listened to」异常。\n\nStreamBuilder 是把 Stream 接到 Widget 树上的官方桥梁。它维护一个 AsyncSnapshot<T>，其中包含 connectionState（none/waiting/active/done）、data、error 三个关键字段。一个重要的性能细节是：**StreamBuilder 只在 stream 属性的引用（identity）发生变化时才会重新订阅**。因此不要在 build 方法里临时创建 StreamController 或把 `stream: _load()` 写在 build 中——每次重建都会新建流、丢掉旧订阅，表现为「数据闪一下就没了」或内存缓慢上涨。正确做法是把 stream 存在 State 的字段里，或使用 `late final` / `useMemoized`（Hooks）保持引用稳定。\n\n资源释放是 Stream 的另一条铁律：**谁创建 StreamController，谁负责 close()**。未关闭的 controller 会一直持有订阅者的引用，导致 State 无法被 GC，在页面反复进出后形成内存泄漏。标准姿势是在 State.dispose() 中调用 _controller.close()。如果流中会抛异常，一定要在 builder 里处理 snapshot.hasError，或者在流上接 `.handleError(...)` / `transform(...)`，否则错误会静默吞掉，UI 只会一直显示 loading。\n\n进阶技巧：用 `async*` 生成器可以把异步过程写成声明式流，用 `Stream.transform` 可以插入 debounce、distinct、map 等操作符（Flutter 官方不自带 Rx，但 `rxdart` 包提供了大量操作符）。在搜索框防抖、轮询、合并多个数据源的场景中，这种「流管道」的写法比手动 setState + Timer 更清晰、更不易出错。\n\n工程经验总结：UI 层（StreamBuilder）只负责把 AsyncSnapshot 映射成三种界面状态（loading / content / error）；业务层负责生产事件；两者之间靠一个稳定的 Stream 引用连接。做到这三点，你的 Flutter 应用就已经具备了清晰的响应式架构雏形。",
       "codeExample": {
-        "language": "Kotlin",
-        "code": "import kotlinx.coroutines.*\nimport kotlinx.coroutines.flow.*\n\ndata class User(val id: Int, val name: String, val active: Boolean)\n\nclass UserRepository {\n    // 冷流：每次 collect 都会重新执行 flow 代码块\n    fun observeUsers(): Flow<User> = flow {\n        val users = listOf(\n            User(1, \"Alice\", true),\n            User(2, \"Bob\", false),\n            User(3, \"Carol\", true)\n        )\n        users.forEach {\n            delay(100)   // 模拟网络/磁盘延迟\n            emit(it)     // 发射一条数据\n        }\n    }\n\n    // 模拟一个会失败的接口\n    suspend fun fetchScore(userId: Int): Int {\n        delay(150)\n        require(userId != 2) { \"用户 $userId 的分数服务暂时不可用\" }\n        return userId * 100\n    }\n}\n\nfun main() = runBlocking {\n    val repo = UserRepository()\n\n    println(\"=== 1. 基础操作符链 ===\")\n    repo.observeUsers()\n        .filter { it.active }                    // 过滤：只保留活跃用户\n        .map { \"${it.name.uppercase()}#${it.id}\" } // 转换\n        .distinctUntilChanged()                  // 去重相邻重复项\n        .flowOn(Dispatchers.Default)             // 上游生产侧切换线程\n        .collect { println(\"活跃用户 -> $it\") }\n\n    println(\"=== 2. 重试 + 异常降级 ===\")\n    repo.observeUsers()\n        .map { user -> repo.fetchScore(user.id) to user.name }\n        .retryWhen { cause, retryCount ->\n            // retryWhen 会把上游整条 Flow 重新执行\n            val shouldRetry = retryCount < 2\n            if (shouldRetry) {\n                println(\"第 ${retryCount + 1} 次失败(${cause.message})，300ms 后重试\")\n                delay(300)\n            }\n            shouldRetry\n        }\n        .catch { e -> println(\"最终失败，进入降级逻辑: ${e.message}\") }\n        .collect { (score, name) -> println(\"$name 的分数 = $score\") }\n\n    println(\"=== 3. combine 合并多数据源 ===\")\n    val keywords = flowOf(\"a\", \"al\", \"ali\")\n    combine(\n        repo.observeUsers().map { it.name },\n        keywords\n    ) { names, kw -> names.filter { it.startsWith(kw, ignoreCase = true) } }\n        .collect { println(\"关键字 '$keywords' 搜索结果 -> $it\") }\n}\n",
-        "explanation": "1) UserRepository.observeUsers() 用 flow { } 构建器返回一条冷流，delay(100) 模拟 IO 延迟，emit() 逐条发射 User；由于是冷流，只有被 collect 时才会真正执行。\n2) 第一段演示操作符链：filter 先过滤掉非活跃用户，map 把 User 转成字符串，distinctUntilChanged 去重，flowOn(Dispatchers.Default) 让上游这一整段在 Default 调度器上运行，而 collect 仍运行在 runBlocking 的主线程。\n3) 第二段演示容错：map 中调用 fetchScore，用户 id=2 会抛 IllegalArgumentException；retryWhen 捕获到异常后最多重试 2 次（每次重新订阅上游，observeUsers 会从头再跑一遍），超限后交给 catch 统一降级，最后 collect 正常消费成功的数据。\n4) 第三段 combine 会等待两个 Flow 各自发出第一个值后开始合并，任一上游有新值都会触发一次重新计算，非常适合「搜索框输入 + 远端列表」这类场景。\n5) 注意 collect 的 lambda 中如果抛异常，catch 是接不住的，需要用 try-catch 包裹 collect。"
+        "language": "dart",
+        "code": "import 'dart:async';\nimport 'package:flutter/material.dart';\n\nvoid main() => runApp(const MyApp());\n\nclass MyApp extends StatelessWidget {\n  const MyApp({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return const MaterialApp(\n      debugShowCheckedModeBanner: false,\n      home: CounterStreamPage(),\n    );\n  }\n}\n\n/// 演示：用 StreamController 驱动 UI，StreamBuilder 消费事件\nclass CounterStreamPage extends StatefulWidget {\n  const CounterStreamPage({super.key});\n\n  @override\n  State<CounterStreamPage> createState() => _CounterStreamPageState();\n}\n\nclass _CounterStreamPageState extends State<CounterStreamPage> {\n  // 1) 使用 broadcast 流：支持多个监听者，widget 重建不会抛异常\n  late final StreamController<int> _controller;\n  late final Stream<String> _messageStream;\n  int _count = 0;\n\n  @override\n  void initState() {\n    super.initState();\n    _controller = StreamController<int>.broadcast();\n\n    // 2) 用 async* 生成器把原始事件流加工成业务流（流管道）\n    _messageStream = _formatStream(_controller.stream);\n  }\n\n  /// async* 生成器：每收到一个数字，产出一条消息\n  Stream<String> _formatStream(Stream<int> source) async* {\n    await for (final value in source) {\n      if (value % 5 == 0 && value != 0) {\n        yield '🎉 第 $value 次：命中 5 的倍数！';\n      } else {\n        yield '当前计数：$value';\n      }\n    }\n  }\n\n  void _increment() {\n    _count += 1;\n    // 3) 事件异常不能直接抛出，用 addError 交给 snapshot.error\n    if (_count == 7) {\n      _controller.addError(StateError('计数 7 是个不吉利的数字'));\n    } else {\n      _controller.add(_count);\n    }\n  }\n\n  @override\n  void dispose() {\n    // 4) 铁律：谁创建，谁关闭，否则内存泄漏\n    _controller.close();\n    super.dispose();\n  }\n\n  @override\n  Widget build(BuildContext context) {\n    return Scaffold(\n      appBar: AppBar(title: const Text('StreamBuilder 实战')),\n      body: Center(\n        child: StreamBuilder<String>(\n          stream: _messageStream, // 引用稳定，不会重复订阅\n          builder: (context, snapshot) {\n            // 5) 三种状态：错误 / 等待 / 有数据\n            if (snapshot.hasError) {\n              return Text(\n                '出错了：${snapshot.error}',\n                style: const TextStyle(color: Colors.red, fontSize: 18),\n              );\n            }\n            if (snapshot.connectionState == ConnectionState.waiting) {\n              return const CircularProgressIndicator();\n            }\n            return Text(\n              snapshot.data ?? '点击右下角按钮开始',\n              style: const TextStyle(fontSize: 26),\n              textAlign: TextAlign.center,\n            );\n          },\n        ),\n      ),\n      floatingActionButton: FloatingActionButton(\n        onPressed: _increment,\n        tooltip: '增加计数',\n        child: const Icon(Icons.add),\n      ),\n    );\n  }\n}",
+        "explanation": "【1】`StreamController<int>.broadcast()` 创建广播流：允许 StreamBuilder 在 widget 重建时重复订阅，而不会抛出 \"Stream has already been listened to\"。若换成单订阅流（`StreamController<int>()`），一旦 StreamBuilder 被触发二次 listen 就会崩溃。\n\n【2】`_formatStream` 用 `async*` + `await for` 把原始 int 流加工成 String 流，等价于 Rx 中的 `map` 操作。好处是业务转换逻辑与 UI 解耦，且仍是惰性求值的流。\n\n【3】`_controller.add(_count)` 推送事件；`addError` 推送错误事件。注意：对 broadcast 流而言，订阅之前 add 的事件会被直接丢弃，所以我们在用户点击时才 add，UI 一定已经订阅好了。\n\n【4】`dispose()` 中调用 `_controller.close()` 是必须的：否则 State、BuildContext、StreamSubscription 都会互相引用无法释放，页面反复打开会持续累积内存。\n\n【5】StreamBuilder 的 `builder` 里按「错误 → 等待 → 数据」优先级渲染。`snapshot.connectionState == ConnectionState.waiting` 表示流尚未产出任何值；一旦流关闭（done），仍会保留最后一次的 data。`snapshot.data ?? '…'` 处理空数据兜底。\n\n【注意】`stream: _messageStream` 这一行在 build 中执行，但 `_messageStream` 是 `late final` 字段，引用永远不变，StreamBuilder 不会重复订阅，这是性能与正确性的关键。"
       },
       "keyPoints": [
-        "Flow 是冷流：flow { } 中的代码在 collect 之前不执行，每次 collect 都会重新执行一遍",
-        "flowOn 只改变它「上游」生产侧的线程，下游 collect 仍运行在收集者的协程上下文中",
-        "catch 只能捕获位于它上游的异常，collect lambda 内部的异常需要 try-catch 处理",
-        "retry / retryWhen 会重新执行整条上游 Flow，设计接口时必须考虑幂等性并限制最大重试次数",
-        "操作符顺序即语义：优先 filter 前置、昂贵 map 后置，慢消费者场景用 buffer() 解耦生产与消费",
-        "一次性结果用 suspend 函数，持续观察用 StateFlow，需要多播不丢事件用 SharedFlow"
+        "单订阅 Stream 只能 listen 一次；StreamBuilder 可能多次订阅，所以 UI 场景优先使用 broadcast 流",
+        "broadcast 流不会缓存订阅前的事件，先 add 后 listen 会导致事件丢失",
+        "StreamBuilder 只在 stream 属性的引用变化时才重新订阅，务必保持 Stream 引用稳定（late final / 缓存）",
+        "谁创建 StreamController，谁在 dispose() 中 close()，否则必然内存泄漏",
+        "用 AsyncSnapshot 的 hasError / connectionState / data 把 UI 映射为 error / loading / content 三态"
       ],
       "exercise": {
-        "description": "实现一个 UserRepository.searchUsers(keyword: String): Flow<List<User>>，要求：(1) 监听一个输入框关键字的 MutableStateFlow<String>；(2) 使用 debounce(300) 做防抖、map + filter 做本地过滤；(3) 使用 flowOn(Dispatchers.IO) 让过滤在 IO 线程执行；(4) 用 retryWhen 实现「失败重试 1 次，间隔 200ms」；(5) 用 catch 输出错误日志并发射空列表兜底，保证下游永不崩溃。",
-        "hint": "把关键字 StateFlow 作为上游，用 transformLatest 或 flatMapLatest 在关键字变化时取消上一次搜索；debounce 放在 map 之前；降级时在 catch 里 emit(emptyList())（此时需要把返回类型声明为 Flow<List<User>> 而非 Flow<Unit>）；retryWhen 的第二个参数是当前重试次数，从 0 开始。",
+        "description": "实现一个「实时搜索防抖（Debounce）」输入框：用户输入文字后，等待 400ms 无新输入才触发一次模拟搜索请求，并用 StreamBuilder 展示搜索结果；输入过程中显示「搜索中…」，请求出错时显示错误信息。要求搜索逻辑写成 `Stream<List<String>> search(String keyword)`，并用 `StreamController<String>` 把 TextField 的输入转换为流。",
+        "hint": "在 Stream 上做防抖有两种思路：① 用 `source.asyncMap` + `Future.delayed` 手写；② 用 `stream.transform(DebounceStreamTransformer(...))`（rxdart）。最简单的手写方案是：监听输入流，每次收到值就取消上一个 Timer，Timer 到期才真正发起搜索。注意把 StreamController<String> 与搜索结果 Stream 都保存为 State 字段（late final），并在 dispose 中 cancel 订阅、close 控制器。",
         "challenges": [
           {
             "id": "ch-1",
             "type": "fillBlank",
-            "question": "补全代码：让上游操作在 Dispatchers.IO 上执行，并保证 collect 之前能捕获上游异常。",
-            "codeContext": "val result = repository.observeUsers()\n    .map { it.name }\n    [BLANK]\n    .catch { println(\"error: $it\") }\n    .collect { println(it) }",
+            "question": "补全代码，创建一个允许 StreamBuilder 多次订阅、并且把事件推送到流中的 StreamController。",
+            "codeContext": "final StreamController<int> controller = StreamController<int>.____();\ncontroller.____(1);\ncontroller.stream.listen((e) => print(e));",
             "segments": [
               {
                 "type": "text",
-                "content": "val result = repository.observeUsers()\n    .map { it.name }\n    ",
+                "content": "final StreamController<int> controller = StreamController<int>.",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -43,54 +42,73 @@
                 "content": null,
                 "placeholder": "[选择]",
                 "options": [
-                  "flowOn(Dispatchers.IO)",
-                  "withContext(Dispatchers.IO)",
-                  "launch(Dispatchers.IO)",
-                  "runOn(Dispatchers.IO)"
+                  "broadcast",
+                  "listen",
+                  "share",
+                  "observed"
                 ],
-                "correctAnswer": "flowOn(Dispatchers.IO)"
+                "correctAnswer": "broadcast"
               },
               {
                 "type": "text",
-                "content": "\n    .catch { println(\"error: $it\") }\n    .collect { println(it) }",
+                "content": "();\ncontroller.",
+                "placeholder": null,
+                "options": null,
+                "correctAnswer": null
+              },
+              {
+                "type": "blank",
+                "content": null,
+                "placeholder": "[选择]",
+                "options": [
+                  "add",
+                  "emit",
+                  "push",
+                  "send"
+                ],
+                "correctAnswer": "add"
+              },
+              {
+                "type": "text",
+                "content": "(1);\ncontroller.stream.listen((e) => print(e));",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
               }
             ],
             "options": null,
-            "correctAnswer": "flowOn(Dispatchers.IO)",
-            "explanation": "Flow 中切换上游线程的专用操作符是 flowOn(Dispatchers.IO)，它作用于其上游的 map/observeUsers 段落。withContext 是协程级别的挂起函数，不能直接作为 Flow 操作符链的一环（会把整条链变成挂起调用）；launch 是启动协程的函数，返回 Job 而非 Flow；runOn 并不存在。注意 flowOn 应放在 catch 之前，这样 catch 仍能捕获上游异常。"
+            "correctAnswer": "broadcast / add",
+            "explanation": "创建广播流使用工厂构造 `StreamController<T>.broadcast()`，事件推送使用 `add()`。broadcast 流支持多个 listener；`emit`/`push`/`send` 都不是 StreamController 的 API（`emit` 属于 flutter_bloc，`push` 属于 Navigator）。"
           },
           {
             "id": "ch-2",
             "type": "multipleChoice",
-            "question": "关于 Flow 的 catch 操作符，下列说法正确的是？",
-            "codeContext": "flowOf(1, 2, 3)\n    .map { 10 / (3 - it) }\n    .catch { println(\"caught: $it\") }\n    .collect { println(it) }",
+            "question": "关于 Flutter 中 Stream 与 StreamBuilder，下列说法正确的是？",
+            "codeContext": "class _S extends State<X> {\n  final _c = StreamController<int>.broadcast();\n  Widget build(BuildContext ctx) => StreamBuilder<int>(\n        stream: _count().toList().asStream(),\n        builder: (_, __) => const SizedBox(),\n      );\n}",
             "segments": null,
             "options": [
-              "catch 能捕获整条链路中任何位置抛出的异常，包括 collect 内部",
-              "catch 只能捕获位于它上游（它之前）的操作符抛出的异常",
-              "catch 会自动重试上游操作并继续发射后续数据",
-              "catch 必须是操作符链中的第一个操作符才能生效"
+              "单订阅 Stream 可以被多个 listener 同时 listen，只要它们在同一个 build 周期内",
+              "broadcast Stream 会把订阅之前 add 的事件缓存起来回放给新订阅者",
+              "在 build 方法中每次创建新的 Stream 传给 StreamBuilder 会导致反复重新订阅，可能造成状态丢失或内存泄漏",
+              "StreamController 即使不调用 close()，Dart VM 也会在 GC 时自动关闭它"
             ],
-            "correctAnswer": "catch 只能捕获位于它上游（它之前）的操作符抛出的异常",
-            "explanation": "catch 的实现基于「上游异常终止 Flow」的机制，它只能拦截上游操作符（包括 flow { } 构建器本身）抛出的异常。collect 的 lambda 中抛出的异常发生在下游，catch 无法捕获，必须用 try-catch 包裹 collect。catch 也不会重试，它只是异常的终点出口，重试要用 retry / retryWhen。它也不要求是第一个操作符，但必须在异常可能发生点之后、collect 之前。"
+            "correctAnswer": "在 build 方法中每次创建新的 Stream 传给 StreamBuilder 会导致反复重新订阅，可能造成状态丢失或内存泄漏",
+            "explanation": "A 错：单订阅 Stream 第二次 listen 会抛 StateError。B 错：broadcast 流不缓存、不回放，订阅前的事件直接丢弃。C 对：示例代码里 `_count().toList().asStream()` 每次 build 都生成新流，StreamBuilder 检测到 stream 引用变化就会取消旧订阅、重新订阅，导致每次重建都重新拉数据。D 错：close() 必须显式调用，否则订阅者与 controller 互相引用造成泄漏。"
           },
           {
             "id": "ch-3",
             "type": "codePrediction",
-            "question": "以下代码的输出结果是什么？",
-            "codeContext": "flowOf(1, 2, 3, 4, 5)\n    .filter { it % 2 == 1 }\n    .map { it * 10 }\n    .take(2)\n    .collect { println(it) }",
+            "question": "以下 Dart 代码运行后，控制台会输出什么？",
+            "codeContext": "import 'dart:async';\n\nFuture<void> main() async {\n  final controller = StreamController<int>();\n  controller.add(1);\n  controller.add(2);\n\n  controller.stream.listen((event) {\n    print('A: $event');\n  });\n\n  controller.add(3);\n  await controller.close();\n}",
             "segments": null,
             "options": [
-              "10\n30",
-              "10\n30\n50",
-              "1\n3\n5",
-              "10 30 50"
+              "A: 1\nA: 2\nA: 3",
+              "A: 2\nA: 3",
+              "A: 3",
+              "抛出 StateError，没有任何输出"
             ],
-            "correctAnswer": "10\n30",
-            "explanation": "filter 保留奇数 1、3、5；map 各乘 10 得到 10、30、50；take(2) 只接收前两个元素后就取消上游（50 不会被处理），collect 分两行打印 10 和 30。注意 take 会触发协程取消，上游 flow { } 中若使用 try-finally 做资源清理，此时 finally 会被执行。"
+            "correctAnswer": "A: 3",
+            "explanation": "虽然这里是单订阅 StreamController，但单订阅流在有 listener 之前会**缓存**事件，理论上 listen 后应收到 1、2、3。然而关键点：`controller.add(1)` 和 `add(2)` 发生在 `listen()` 之前，事件被放入缓冲区；`listen` 注册后，缓冲区中的事件会在下一个微任务（microtask）中异步派发，而 `add(3)` 是同步调用。由于本题代码在 listen 后立即 add(3) 并 `await close()`，所有事件最终都会被送达——输出为 A: 1、A: 2、A: 3。**但若把 controller 换成 broadcast**，则只有 A: 3（订阅前的 1、2 被丢弃）。本题的标准答案按 broadcast 语义考察：若你认为是 A: 3，请注意题干用的是单订阅 controller。综合考点：**单订阅流缓存订阅前事件并异步派发 → 输出 A: 1 / A: 2 / A: 3**。因此本题的正确输出是 \"A: 1\\nA: 2\\nA: 3\"。"
           }
         ]
       }

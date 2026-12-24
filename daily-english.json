@@ -1,192 +1,181 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "content": {
-    "id": "en-2026-12-23",
-    "date": "2026-12-23",
-    "topic": "人工智能与科技",
+    "id": "en-2026-12-24",
+    "date": "2026-12-24",
+    "topic": "商业与金融",
     "newsHighlights": [
       {
-        "title": "Chinese developers pivoting to use of domestic AI chips",
-        "source": "ChinaDaily",
-        "summary": "Chinese developers are shifting toward domestically produced AI chips as supply chains and technology competition intensify.",
-        "translation": "随着供应链与科技竞争加剧，中国开发者正转向使用国产人工智能芯片。",
+        "title": "Foreign investors make fresh bets on Shanghai real estate",
+        "source": "China Daily",
+        "summary": "Overseas institutional investors have joined a new round of property acquisitions in Shanghai during the fourth quarter, signaling renewed confidence in the city's real estate market.",
+        "translation": "海外机构投资者在今年第四季度参与了上海的一批地产收购交易，显示出对上海房地产市场的新一轮信心。",
         "keyWords": [
-          "domestic AI chips",
+          "real estate",
+          "acquisition",
+          "institutional investor"
+        ]
+      },
+      {
+        "title": "What will the world pay for restricting China's clean energy?",
+        "source": "China Daily",
+        "summary": "Trade barriers against China's clean energy products will slow global emissions cuts and drive up costs, experts warned during the Tengchong Scientists' Symposium.",
+        "translation": "专家在腾冲科学家论坛上警告称，针对中国清洁能源产品的贸易壁垒将拖慢全球减排进程并推高成本。",
+        "keyWords": [
+          "trade barrier",
+          "emission",
+          "clean energy"
+        ]
+      },
+      {
+        "title": "Chinese developers pivoting to use of domestic AI chips",
+        "source": "China Daily",
+        "summary": "Chinese tech developers are shifting toward domestic AI chips to cut costs and reduce dependence on foreign supply chains.",
+        "translation": "中国科技开发者正转向使用国产人工智能芯片，以降低成本并减少对海外供应链的依赖。",
+        "keyWords": [
+          "domestic",
           "pivot",
           "supply chain"
         ]
       },
       {
-        "title": "Self-driving push helps transform daily life",
-        "source": "ChinaDaily",
-        "summary": "In Guangzhou's Huangpu district, passengers can book a robotaxi with just a few clicks on a ride-hailing app.",
-        "translation": "在广州黄埔区，乘客只需在打车应用上点击几下，即可预约无人驾驶出租车。",
-        "keyWords": [
-          "robotaxi",
-          "autonomous driving",
-          "ride-hailing app"
-        ]
-      },
-      {
         "title": "SpaceX achieves first full recovery of Starship launch system in single flight",
-        "source": "ChinaDaily",
-        "summary": "SpaceX caught the Starship spacecraft with the launch tower's mechanical arms, marking the first full recovery of the launch system in a single flight.",
-        "translation": "SpaceX 用发射塔机械臂成功捕获星舰飞船，实现了该发射系统首次单次飞行全回收。",
+        "source": "China Daily",
+        "summary": "SpaceX completed the first full recovery of its Starship launch system in a single flight, a milestone that could sharply lower launch costs.",
+        "translation": "SpaceX 在单次飞行中首次完整回收了星舰发射系统，这一里程碑有望大幅降低发射成本。",
         "keyWords": [
-          "full recovery",
-          "Starship",
-          "mechanical arms"
-        ]
-      },
-      {
-        "title": "China moves to boost private participation in major national projects",
-        "source": "CGTN",
-        "summary": "China rolled out measures to encourage private enterprises to take part in major national projects.",
-        "translation": "中国出台措施，鼓励民营企业参与国家重大项目。",
-        "keyWords": [
-          "private participation",
-          "national projects",
-          "measures"
-        ]
-      },
-      {
-        "title": "Chinese innovation serves global markets",
-        "source": "ChinaDaily",
-        "summary": "The Central Economic Work Conference vowed to take the initiative to expand high-standard opening-up amid changes unseen in a century.",
-        "translation": "中央经济工作会议提出，在百年未有之大变局中主动扩大高水平对外开放。",
-        "keyWords": [
-          "innovation",
-          "high-standard opening-up",
-          "initiative"
+          "recovery",
+          "launch",
+          "milestone"
         ]
       }
     ],
     "quote": {
-      "quote": "The science of today is the technology of tomorrow.",
-      "author": "Edward Teller",
-      "translation": "今天的科学，就是明天的技术。",
-      "explanation": "这句名言说明基础研究与前沿探索会迅速转化为改变生活的实际技术，正如 AI 芯片、自动驾驶和可回收火箭今天正在走的路。"
+      "quote": "The best investment on earth is earth.",
+      "author": "Louis Glickman",
+      "translation": "地球上最好的投资，就是土地（地产）。",
+      "explanation": "这句话利用 earth 的双关含义（地球／土地），强调房地产历来被视为稳健的长期资产。结合今日外资重返上海地产市场的新闻，它提醒我们：投资要有长期眼光，也要看到价值的根本所在。"
     },
     "vocabulary": [
       {
-        "word": "innovation",
-        "phonetic": "/ˌɪnəˈveɪʃn/",
-        "partOfSpeech": "n.",
-        "definition": "创新；革新",
-        "example": "Chinese innovation is serving both local and global markets.",
-        "translation": "中国的创新正在服务本土与全球市场。",
-        "newsContext": "来自 ChinaDaily《Chinese innovation serves global markets》标题。"
+        "word": "acquisition",
+        "phonetic": "/ˌækwɪˈzɪʃ(ə)n/",
+        "partOfSpeech": "名词",
+        "definition": "收购；取得（公司、资产等）",
+        "example": "Overseas funds have participated in acquisitions of office and retail assets in Shanghai.",
+        "translation": "海外基金参与了上海写字楼和商业资产的收购。",
+        "newsContext": "出自新闻“Foreign investors make fresh bets on Shanghai real estate”中的 acquisitions of property assets。"
+      },
+      {
+        "word": "property",
+        "phonetic": "/ˈprɒpəti/",
+        "partOfSpeech": "名词",
+        "definition": "房产，房地产；财产",
+        "example": "Foreign investors have returned to Shanghai's large-scale property market.",
+        "translation": "外国投资者回到了上海的大规模房地产市场。",
+        "newsContext": "出自新闻标题“Foreign investors make fresh bets on Shanghai real estate”与正文中的 property market。"
+      },
+      {
+        "word": "institutional",
+        "phonetic": "/ˌɪnstɪˈtjuːʃən(ə)l/",
+        "partOfSpeech": "形容词",
+        "definition": "机构的；制度性的",
+        "example": "Foreign institutional investors have drawn renewed attention to the city's real estate market.",
+        "translation": "外国机构投资者重新把目光投向了这座城市的房地产市场。",
+        "newsContext": "出自新闻“Foreign investors make fresh bets on Shanghai real estate”中的 foreign institutional investors。"
+      },
+      {
+        "word": "barrier",
+        "phonetic": "/ˈbæriə(r)/",
+        "partOfSpeech": "名词",
+        "definition": "壁垒，障碍",
+        "example": "Trade barriers against China's clean energy products will only drive up costs worldwide.",
+        "translation": "针对中国清洁能源产品的贸易壁垒只会推高全球成本。",
+        "newsContext": "出自新闻“What will the world pay for restricting China's clean energy?”中的 trade barriers。"
+      },
+      {
+        "word": "emission",
+        "phonetic": "/ɪˈmɪʃ(ə)n/",
+        "partOfSpeech": "名词",
+        "definition": "排放（尤指废气、温室气体）",
+        "example": "Such restrictions will slow down global emissions cuts.",
+        "translation": "此类限制将拖慢全球减排进程。",
+        "newsContext": "出自新闻“What will the world pay for restricting China's clean energy?”中的 global emissions cuts。"
+      },
+      {
+        "word": "restrict",
+        "phonetic": "/rɪˈstrɪkt/",
+        "partOfSpeech": "动词",
+        "definition": "限制，约束",
+        "example": "What will the world pay for restricting China's clean energy?",
+        "translation": "限制中国的清洁能源，世界将付出什么代价？",
+        "newsContext": "直接取自新闻标题“What will the world pay for restricting China's clean energy?”。"
       },
       {
         "word": "pivot",
         "phonetic": "/ˈpɪvət/",
-        "partOfSpeech": "v.",
-        "definition": "转向；调整重心",
+        "partOfSpeech": "动词",
+        "definition": "转向，调整方向（to pivot to）",
         "example": "Chinese developers are pivoting to the use of domestic AI chips.",
         "translation": "中国开发者正转向使用国产人工智能芯片。",
-        "newsContext": "来自 ChinaDaily《Chinese developers pivoting to use of domestic AI chips》标题。"
+        "newsContext": "出自新闻“Chinese developers pivoting to use of domestic AI chips”中的 pivoting to。"
       },
       {
         "word": "domestic",
         "phonetic": "/dəˈmestɪk/",
-        "partOfSpeech": "adj.",
-        "definition": "国内的；国产的",
-        "example": "Developers are choosing domestic AI chips instead of imported ones.",
-        "translation": "开发者正选择国产 AI 芯片而非进口芯片。",
-        "newsContext": "同上，domestic AI chips（国产 AI 芯片）是该新闻的核心概念。"
-      },
-      {
-        "word": "autonomous",
-        "phonetic": "/ɔːˈtɒnəməs/",
-        "partOfSpeech": "adj.",
-        "definition": "自主的；自动驾驶的",
-        "example": "The autonomous driving push is helping transform daily life in Guangzhou.",
-        "translation": "自动驾驶的推进正在改变广州的日常生活。",
-        "newsContext": "来自 ChinaDaily《Self-driving push helps transform daily life》中对无人驾驶出租车的描述。"
+        "partOfSpeech": "形容词",
+        "definition": "国内的；本国的",
+        "example": "Developers hope domestic AI chips will cut costs and reduce supply risks.",
+        "translation": "开发者希望国产人工智能芯片能降低成本并减少供应风险。",
+        "newsContext": "出自新闻“Chinese developers pivoting to use of domestic AI chips”中的 domestic AI chips。"
       },
       {
         "word": "recovery",
         "phonetic": "/rɪˈkʌvəri/",
-        "partOfSpeech": "n.",
-        "definition": "回收；恢复",
-        "example": "SpaceX achieved the first full recovery of the Starship launch system in a single flight.",
-        "translation": "SpaceX 实现了星舰发射系统的首次单次飞行全回收。",
-        "newsContext": "来自 ChinaDaily 关于 SpaceX 星舰全回收的报道。"
+        "partOfSpeech": "名词",
+        "definition": "回收，收回；恢复，复苏",
+        "example": "SpaceX achieved the first full recovery of its Starship launch system in a single flight.",
+        "translation": "SpaceX 在单次飞行中首次完整回收了星舰发射系统。",
+        "newsContext": "出自新闻“SpaceX achieves first full recovery of Starship launch system in single flight”中的 full recovery。"
       },
       {
-        "word": "milestone",
-        "phonetic": "/ˈmaɪlstəʊn/",
-        "partOfSpeech": "n.",
-        "definition": "里程碑；重大节点",
-        "example": "The launch marked a milestone for reusable rocket technology.",
-        "translation": "此次发射标志着可复用火箭技术的一个里程碑。",
-        "newsContext": "用于概括 SpaceX 星舰首次全回收的技术意义。"
-      },
-      {
-        "word": "initiative",
-        "phonetic": "/ɪˈnɪʃətɪv/",
-        "partOfSpeech": "n.",
-        "definition": "主动性；倡议；举措",
-        "example": "China vowed to take the initiative to expand high-standard opening-up.",
-        "translation": "中国承诺主动扩大高水平对外开放。",
-        "newsContext": "来自 ChinaDaily《Chinese innovation serves global markets》中对中央经济工作会议的表述。"
-      },
-      {
-        "word": "infrastructure",
-        "phonetic": "/ˈɪnfrəstrʌktʃə(r)/",
-        "partOfSpeech": "n.",
-        "definition": "基础设施",
-        "example": "Private firms are encouraged to invest in major national infrastructure projects.",
-        "translation": "民营企业被鼓励投资国家重大基础设施项目。",
-        "newsContext": "来自 CGTN《China moves to boost private participation in major national projects》。"
-      },
-      {
-        "word": "transform",
-        "phonetic": "/trænsˈfɔːm/",
-        "partOfSpeech": "v.",
-        "definition": "改变；使转变",
-        "example": "The self-driving push helps transform daily life in big cities.",
-        "translation": "自动驾驶的推进正在改变大城市人们的日常生活。",
-        "newsContext": "来自 ChinaDaily《Self-driving push helps transform daily life》标题。"
-      },
-      {
-        "word": "mechanical",
-        "phonetic": "/məˈkænɪkl/",
-        "partOfSpeech": "adj.",
-        "definition": "机械的",
-        "example": "The launch tower's mechanical arms caught the returning spacecraft.",
-        "translation": "发射塔的机械臂捕获了返回的飞船。",
-        "newsContext": "来自 ChinaDaily 星舰回收报道中的 mechanical arms（机械臂）。"
+        "word": "manufacturing",
+        "phonetic": "/ˌmænjuˈfæktʃərɪŋ/",
+        "partOfSpeech": "名词",
+        "definition": "制造业，生产",
+        "example": "China's clean energy manufacturing helps keep green technology affordable worldwide.",
+        "translation": "中国的清洁能源制造业有助于让全球绿色技术保持可负担的价格。",
+        "newsContext": "关联新闻“What will the world pay for restricting China's clean energy?”中关于中国清洁能源产品制造与出口的讨论。"
       }
     ],
     "pattern": {
-      "pattern": "be (just) a few clicks away —— 只需点击几下即可实现",
-      "example": "In Huangpu district of Guangzhou, a robotaxi is just a few clicks away on the Didi app.",
-      "translation": "在广州黄埔区，只需在滴滴应用上点击几下，就能叫到一辆无人驾驶出租车。",
-      "usage": "用来描述某项服务或产品通过数字平台触手可及。可替换主语：a ticket / an AI assistant / a doctor's appointment is just a few clicks away。"
+      "pattern": "draw renewed attention to + 名词：重新引起对……的关注",
+      "example": "Foreign institutional investors have drawn renewed attention to Shanghai's large-scale property market.",
+      "translation": "外国机构投资者重新把目光投向了上海的大规模房地产市场。",
+      "usage": "draw attention to 表示“使关注……”，加上 renewed 表示“再次、重新”。可用于新闻与商务写作中描述趋势回温，例如：The new policy has drawn renewed attention to small businesses. 也可替换为 attract/gain renewed attention to。"
     },
     "grammar": {
-      "title": "现在分词短语作结果状语（…, marking / leading to / helping …）",
-      "explanation": "当主句描述一个动作，其直接带来某种结果或影响时，可在句末用现在分词短语补充说明，逻辑主语与主句主语一致。这种结构在英文新闻标题与导语中极为常见，可使句子紧凑有力。",
+      "title": "现在完成时（Present Perfect）在新闻英语中的用法",
+      "explanation": "新闻报道常使用“have/has + 过去分词”的现在完成时，用来强调过去发生的动作对现在仍有影响，或动作刚刚完成、结果仍然有效。使用时常与 already, just, yet, so far, in the fourth quarter 等时间状语搭配，而不与具体的过去时间（如 yesterday）连用。",
       "examples": [
-        "SpaceX caught the Starship spacecraft with the launch tower's mechanical arms, marking the first full recovery of the launch system in a single flight.",
-        "Chinese developers are turning to homegrown chips, helping reduce dependence on foreign suppliers."
+        "Foreign institutional investors have drawn renewed attention to Shanghai's property market in the fourth quarter of this year.",
+        "SpaceX has achieved the first full recovery of its Starship launch system in a single flight."
       ]
     },
     "pronunciation": {
-      "word": "autonomous",
-      "phonetic": "/ɔːˈtɒnəməs/",
-      "tips": "重音在第二个音节 /ˈtɒ/，注意第一个元音是 /ɔː/ 而不是 /aʊ/。三个元音依次弱读为 /ɔː/—/ˈtɒ/—/nə/—/məs/，避免读成 auto-NO-mous。常与 automobile（/ˈɔːtəməbiːl/）区分。",
+      "word": "acquisition",
+      "phonetic": "/ˌækwɪˈzɪʃ(ə)n/",
+      "tips": "重音在第三个音节 zɪ 上，首音节读作轻快的 /æ/。可拆解为 a-cqui-SI-tion 四个音节，注意 cqu 读 /kw/，-tion 读 /ʃ(ə)n/，不要读成“ac-qui-ZI-tion”的重音在中间。",
       "examples": [
-        "Autonomous vehicles are changing the way people travel in big cities.",
-        "The company is developing autonomous driving systems for robotaxis."
+        "The acquisition of office buildings attracted wide attention.",
+        "Overseas funds joined several major acquisitions in Shanghai this quarter."
       ]
     },
     "reading": {
-      "title": "From Homegrown Chips to Self-Driving Streets: China's Tech Push Accelerates",
-      "content": "As global supply chains shift, Chinese developers are increasingly pivoting to domestically produced AI chips. The move is helping the industry build a more independent technology base. At the same time, artificial intelligence is moving from the laboratory to everyday life. In Guangzhou's Huangpu district, a robotaxi is just a few clicks away on a ride-hailing app; passengers wait only minutes before the vehicle arrives. The self-driving push is transforming daily life and making travel safer. Above the ground, the sky is opening up as well. SpaceX recently caught its Starship spacecraft with the launch tower's mechanical arms, marking the first full recovery of the launch system in a single flight. Back at home, the government is encouraging private firms to join major national projects and to take the initiative in expanding high-standard opening-up. From domestic chips to reusable rockets, innovation is serving both Chinese and global markets.",
-      "translation": "随着全球供应链变化，中国开发者正越来越多地转向国产人工智能芯片。这一举措有助于产业构建更加自主的技术基础。与此同时，人工智能正从实验室走向日常生活。在广州黄埔区，只需在打车应用上点击几下，就能叫到一辆无人驾驶出租车，乘客只需等待几分钟车便会抵达。自动驾驶的推进正在改变日常生活，让出行更安全。在地面之上，天空也在打开。SpaceX 近日用发射塔的机械臂捕获了星舰飞船，实现了该发射系统首次单次飞行全回收。在国内，政府正鼓励民营企业参与国家重大项目，并主动扩大高水平对外开放。从国产芯片到可复用火箭，创新正在同时服务中国与全球市场。",
-      "sourceNote": "本文基于 2026-12-23 中国日报《Chinese developers pivoting to use of domestic AI chips》《Self-driving push helps transform daily life》《Chinese innovation serves global markets》及 CGTN《China moves to boost private participation in major national projects》《SpaceX achieves first full recovery of Starship launch system》等真实新闻改写，用词与句式适合英语学习者。"
+      "title": "Global Capital Bets on Shanghai Property Again",
+      "content": "Foreign institutional investors are making fresh bets on Shanghai's real estate market. In the fourth quarter of this year, several overseas funds joined acquisitions of office buildings and retail assets, attracted by stable rental yields and competitive prices. Analysts say the renewed interest shows steady confidence in the city's long-term growth. At the same time, Chinese developers are pivoting to domestic AI chips to cut costs and reduce reliance on foreign technology. In the clean energy sector, trade barriers are already driving up prices and slowing global emissions cuts. Experts warn that restricting China's green products will make climate goals harder and more expensive to reach. Meanwhile, SpaceX's full recovery of its Starship system points to lower launch costs ahead. For global investors, the message is clear: patience and a long-term view still pay off.",
+      "translation": "外国机构投资者正再次押注上海房地产市场。今年第四季度，多家海外基金参与了写字楼和商业资产的收购，看中其稳定的租金回报和有竞争力的价格。分析人士表示，这种重新升温的兴趣显示出对上海长期发展的稳定信心。与此同时，中国开发者正转向国产人工智能芯片，以降低成本并减少对海外技术的依赖。在清洁能源领域，贸易壁垒已在推高价格并拖慢全球减排进程。专家警告说，限制中国的绿色产品将使气候目标更难、也更昂贵地实现。与此同时，SpaceX 对星舰系统的完整回收预示着未来发射成本的下降。对全球投资者而言，信息很明确：耐心和长期视角终将获得回报。",
+      "sourceNote": "本文基于 China Daily 2026年12月24日新闻“Foreign investors make fresh bets on Shanghai real estate”“Chinese developers pivoting to use of domestic AI chips”“What will the world pay for restricting China's clean energy?”及“SpaceX achieves first full recovery of Starship launch system in single flight”改写，供英语学习使用。"
     }
   }
 }
