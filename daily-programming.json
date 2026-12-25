@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "contents": [
     {
-      "id": "prog-2026-12-24",
-      "date": "2026-12-24",
-      "title": "Flutter 响应式数据流实战：Stream、StreamController 与 StreamBuilder",
-      "summary": "掌握 Dart Stream 的事件驱动模型，用 StreamController + StreamBuilder 构建可复用的响应式数据层，并规避订阅泄漏与状态错乱的常见坑。",
-      "difficulty": "中级",
-      "concept": "在 Flutter 中，Future 表示「一次性」的异步结果，而 Stream 表示「随时间推移产生的多个值」。Dart 的 Stream 采用的是**推送式事件流**模型：生产者通过 StreamController 往流里 add 事件，消费者通过 listen 或 StreamBuilder 接收事件。理解这一点是区分它们的关键——如果你的数据会在未来多次变化（网络进度、Socket 消息、传感器数据、搜索输入、倒计时），就该用 Stream 而不是 Future。\n\nStreamController 分为**单订阅（single-subscription）**和**广播（broadcast）**两种。单订阅流只能被 listen 一次，第二次 listen 会直接抛出 StateError；广播流支持多个监听者，但代价是**订阅之前发出的事件会被丢弃**（不缓存、不回放）。这是新手最容易踩的坑之一：在 controller.add(1) 之后才 listen，会永远收不到 1。实际工程中，如果 StreamBuilder 在 widget 树中重建导致重新订阅，选用 broadcast 流可以避免「Stream has already been listened to」异常。\n\nStreamBuilder 是把 Stream 接到 Widget 树上的官方桥梁。它维护一个 AsyncSnapshot<T>，其中包含 connectionState（none/waiting/active/done）、data、error 三个关键字段。一个重要的性能细节是：**StreamBuilder 只在 stream 属性的引用（identity）发生变化时才会重新订阅**。因此不要在 build 方法里临时创建 StreamController 或把 `stream: _load()` 写在 build 中——每次重建都会新建流、丢掉旧订阅，表现为「数据闪一下就没了」或内存缓慢上涨。正确做法是把 stream 存在 State 的字段里，或使用 `late final` / `useMemoized`（Hooks）保持引用稳定。\n\n资源释放是 Stream 的另一条铁律：**谁创建 StreamController，谁负责 close()**。未关闭的 controller 会一直持有订阅者的引用，导致 State 无法被 GC，在页面反复进出后形成内存泄漏。标准姿势是在 State.dispose() 中调用 _controller.close()。如果流中会抛异常，一定要在 builder 里处理 snapshot.hasError，或者在流上接 `.handleError(...)` / `transform(...)`，否则错误会静默吞掉，UI 只会一直显示 loading。\n\n进阶技巧：用 `async*` 生成器可以把异步过程写成声明式流，用 `Stream.transform` 可以插入 debounce、distinct、map 等操作符（Flutter 官方不自带 Rx，但 `rxdart` 包提供了大量操作符）。在搜索框防抖、轮询、合并多个数据源的场景中，这种「流管道」的写法比手动 setState + Timer 更清晰、更不易出错。\n\n工程经验总结：UI 层（StreamBuilder）只负责把 AsyncSnapshot 映射成三种界面状态（loading / content / error）；业务层负责生产事件；两者之间靠一个稳定的 Stream 引用连接。做到这三点，你的 Flutter 应用就已经具备了清晰的响应式架构雏形。",
+      "id": "prog-2026-12-25",
+      "date": "2026-12-25",
+      "title": "GitOps 渐进式交付：基于 Argo Rollouts 的金丝雀发布与自动化回滚",
+      "summary": "用声明式 Git 配置驱动金丝雀发布，结合指标分析实现自动熔断与秒级回滚。",
+      "difficulty": "高级",
+      "concept": "渐进式交付（Progressive Delivery）是持续交付的进化形态：它不满足于「部署成功」，而是要求「业务指标健康」才允许新版本继续扩大影响面。蓝绿发布通过一整套并行环境瞬时切换流量，回滚快但成本高、且瞬间全量切换仍可能炸掉全局；金丝雀发布则把风险切成若干份，先让 5% 流量落到新版本上，用真实流量验证后再逐步放大到 25%、50%、100%。在高级工程语境下，我们关心的不是「怎么发」，而是「如何在无人值守时让系统自己判断该不该继续发」。\n\nGitOps 的核心是「Git 仓库是基础设施与应用状态的唯一事实来源（Single Source of Truth）」。所有 Rollout、AnalysisTemplate、Service 权重配置都以 YAML 形式提交进 Git，ArgoCD 之类的控制器持续做 diff + sync，把集群状态拉回到声明态。这带来三个巨大优势：审计可追溯（谁在哪个 commit 把权重改成了 50%）、回滚天然免费（revert 一个 commit 即回滚）、以及环境一致性（staging 与 prod 用同一套 Kustomize overlay）。但也要注意副作用——任何绕过 Git 直接 kubectl edit 的操作都会被控制器覆盖，这正是我们想要的强制力。\n\n必须理解的一个关键工程细节：「流量权重」和「Pod 副本比例」是两个独立的东西。Argo Rollouts 默认行为是按 Pod 份数做近似比例分流（例如 canary 1 份、stable 9 份 ≈ 10%），这在副本数少时误差极大（3 个 Pod 时 1 份就是 33%）。要实现真正的 5%、10% 精细切分，必须接入 Istio、Nginx Ingress、ALB、SMI 等流量网格或网关，在 Service/VS 层做权重路由，Rollouts 只负责扩容副本。生产环境里 5% 灰度如果被实现成 33%，就是事故。\n\n自动化分析（Analysis）是渐进式交付的大脑。AnalysisTemplate 定义一组可执行的指标查询（Prometheus、Datadog、Kayenta、Web 化 Job），Rollout 在每个 step 之后运行一次分析，根据 successCondition 判定 fail 后自动 abort 并把流量切回 stable。设计时要处理三个坑：指标窗口与分析间隔（新版本刚上线时 5xx 必然有毛刺，需要 30~60s 的稳定窗口）、连续失败计数（consecutiveErrorLimit / failureLimit 防止偶发抖动误杀）、以及冷启动与缓存预热（新 Pod 命中率低导致 P99 上升，属于预期而非故障，应先预热再切流）。\n\n最后是兼容性与组织层面的架构设计。金丝雀期间新旧版本必须共存并同时对外服务，因此数据库 schema 变更必须遵循 Expand-Contract 模式：先加列（兼容旧代码），再迁移数据，最后删旧列，绝不允许一次迁移破坏兼容。同时要定义「发布预算（Release Budget）」：单次发布允许的最大错误率增量、最长灰度时长、以及人工卡点（如 50% 之前需人工 approve）。把这些规则编码进 YAML 与 CI 流水线，而不是写在 wiki 里，才是真正的 GitOps。",
       "codeExample": {
-        "language": "dart",
-        "code": "import 'dart:async';\nimport 'package:flutter/material.dart';\n\nvoid main() => runApp(const MyApp());\n\nclass MyApp extends StatelessWidget {\n  const MyApp({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return const MaterialApp(\n      debugShowCheckedModeBanner: false,\n      home: CounterStreamPage(),\n    );\n  }\n}\n\n/// 演示：用 StreamController 驱动 UI，StreamBuilder 消费事件\nclass CounterStreamPage extends StatefulWidget {\n  const CounterStreamPage({super.key});\n\n  @override\n  State<CounterStreamPage> createState() => _CounterStreamPageState();\n}\n\nclass _CounterStreamPageState extends State<CounterStreamPage> {\n  // 1) 使用 broadcast 流：支持多个监听者，widget 重建不会抛异常\n  late final StreamController<int> _controller;\n  late final Stream<String> _messageStream;\n  int _count = 0;\n\n  @override\n  void initState() {\n    super.initState();\n    _controller = StreamController<int>.broadcast();\n\n    // 2) 用 async* 生成器把原始事件流加工成业务流（流管道）\n    _messageStream = _formatStream(_controller.stream);\n  }\n\n  /// async* 生成器：每收到一个数字，产出一条消息\n  Stream<String> _formatStream(Stream<int> source) async* {\n    await for (final value in source) {\n      if (value % 5 == 0 && value != 0) {\n        yield '🎉 第 $value 次：命中 5 的倍数！';\n      } else {\n        yield '当前计数：$value';\n      }\n    }\n  }\n\n  void _increment() {\n    _count += 1;\n    // 3) 事件异常不能直接抛出，用 addError 交给 snapshot.error\n    if (_count == 7) {\n      _controller.addError(StateError('计数 7 是个不吉利的数字'));\n    } else {\n      _controller.add(_count);\n    }\n  }\n\n  @override\n  void dispose() {\n    // 4) 铁律：谁创建，谁关闭，否则内存泄漏\n    _controller.close();\n    super.dispose();\n  }\n\n  @override\n  Widget build(BuildContext context) {\n    return Scaffold(\n      appBar: AppBar(title: const Text('StreamBuilder 实战')),\n      body: Center(\n        child: StreamBuilder<String>(\n          stream: _messageStream, // 引用稳定，不会重复订阅\n          builder: (context, snapshot) {\n            // 5) 三种状态：错误 / 等待 / 有数据\n            if (snapshot.hasError) {\n              return Text(\n                '出错了：${snapshot.error}',\n                style: const TextStyle(color: Colors.red, fontSize: 18),\n              );\n            }\n            if (snapshot.connectionState == ConnectionState.waiting) {\n              return const CircularProgressIndicator();\n            }\n            return Text(\n              snapshot.data ?? '点击右下角按钮开始',\n              style: const TextStyle(fontSize: 26),\n              textAlign: TextAlign.center,\n            );\n          },\n        ),\n      ),\n      floatingActionButton: FloatingActionButton(\n        onPressed: _increment,\n        tooltip: '增加计数',\n        child: const Icon(Icons.add),\n      ),\n    );\n  }\n}",
-        "explanation": "【1】`StreamController<int>.broadcast()` 创建广播流：允许 StreamBuilder 在 widget 重建时重复订阅，而不会抛出 \"Stream has already been listened to\"。若换成单订阅流（`StreamController<int>()`），一旦 StreamBuilder 被触发二次 listen 就会崩溃。\n\n【2】`_formatStream` 用 `async*` + `await for` 把原始 int 流加工成 String 流，等价于 Rx 中的 `map` 操作。好处是业务转换逻辑与 UI 解耦，且仍是惰性求值的流。\n\n【3】`_controller.add(_count)` 推送事件；`addError` 推送错误事件。注意：对 broadcast 流而言，订阅之前 add 的事件会被直接丢弃，所以我们在用户点击时才 add，UI 一定已经订阅好了。\n\n【4】`dispose()` 中调用 `_controller.close()` 是必须的：否则 State、BuildContext、StreamSubscription 都会互相引用无法释放，页面反复打开会持续累积内存。\n\n【5】StreamBuilder 的 `builder` 里按「错误 → 等待 → 数据」优先级渲染。`snapshot.connectionState == ConnectionState.waiting` 表示流尚未产出任何值；一旦流关闭（done），仍会保留最后一次的 data。`snapshot.data ?? '…'` 处理空数据兜底。\n\n【注意】`stream: _messageStream` 这一行在 build 中执行，但 `_messageStream` 是 `late final` 字段，引用永远不变，StreamBuilder 不会重复订阅，这是性能与正确性的关键。"
+        "language": "YAML",
+        "code": "# ============================================================\n# 1) 金丝雀 Rollout：5% -> 20% -> 50% -> 100%，每步自动指标分析\n# 应用方式：kubectl apply -f rollout.yaml -n shop\n# ============================================================\napiVersion: argoproj.io/v1alpha1\nkind: Rollout\nmetadata:\n  name: shop-api\n  namespace: shop\nspec:\n  replicas: 20\n  # 旧版本保留策略：回滚时不需要重新拉镜像，秒级恢复\n  revisionHistoryLimit: 5\n  # 稳定版本 selector，禁止修改，用于回滚锚点\n  selector:\n    matchLabels:\n      app: shop-api\n  strategy:\n    canary:\n      # 接入 Istio，权重按流量百分比精确控制（而非 Pod 份数）\n      trafficRouting:\n        istio:\n          virtualServices:\n            - name: shop-api-vsvc\n              routes:\n                - primary\n      # 每个 step 之间强制等待，给指标留出观察窗口\n      analysis:\n        templates:\n          - templateName: shop-api-success-rate\n        startingStep: 1\n        args:\n          - name: service-name\n            value: shop-api.shop.svc.cluster.local\n      steps:\n        - setWeight: 5\n        - pause: { duration: 2m }      # 让 5% 流量跑 2 分钟并做首轮分析\n        - setWeight: 20\n        - pause: { duration: 5m }\n        - setWeight: 50\n        - pause: {}                    # 无限暂停，等待人工 approve 后继续\n  template:\n    metadata:\n      labels:\n        app: shop-api\n    spec:\n      containers:\n        - name: shop-api\n          image: registry.example.com/shop-api:2026.12.25\n          ports:\n            - containerPort: 8080\n          # 探针必须调优：金丝雀 Pod 未就绪就会被切流\n          readinessProbe:\n            httpGet: { path: /healthz, port: 8080 }\n            initialDelaySeconds: 5\n            periodSeconds: 5\n          resources:\n            requests: { cpu: 250m, memory: 256Mi }\n            limits:   { cpu: '1',    memory: 512Mi }\n---\n# ============================================================\n# 2) 指标分析模板：连续 3 次 5xx 率 < 95% 才判定失败\n# ============================================================\napiVersion: argoproj.io/v1alpha1\nkind: AnalysisTemplate\nmetadata:\n  name: shop-api-success-rate\n  namespace: shop\nspec:\n  args:\n    - name: service-name\n  metrics:\n    - name: success-rate\n      # 每 60s 采样一次，共 5 次，即观察窗口 5 分钟\n      interval: 60s\n      count: 5\n      # 至少连续 3 次满足失败条件才 abort，避免单点毛刺误杀\n      failureLimit: 3\n      failureCondition: result < 0.95\n      successCondition: result >= 0.99\n      provider:\n        prometheus:\n          address: http://prometheus.monitoring:9090\n          query: |\n            sum(rate(http_requests_total{\n              service=\"{{args.service-name}}\",\n              status!~\"5..\"\n            }[2m]))\n            /\n            clamp_min(sum(rate(http_requests_total{\n              service=\"{{args.service-name}}\"\n            }[2m])), 0.001)\n    - name: p99-latency\n      interval: 60s\n      count: 5\n      failureLimit: 3\n      failureCondition: result > 0.800\n      provider:\n        prometheus:\n          address: http://prometheus.monitoring:9090\n          query: |\n            histogram_quantile(0.99,\n              sum(rate(http_request_duration_seconds_bucket{\n                service=\"{{args.service-name}}\"\n              }[2m])) by (le)\n            )",
+        "explanation": "Rollout 部分：spec.strategy.canary 定义灰度策略，steps 数组是切流剧本——setWeight 5 表示把 5% 流量导向新版本，随后 pause 2m 做指标观察。revisionHistoryLimit: 5 保证旧 ReplicaSet 仍存在，回滚时无需重新拉镜像，这是「秒级回滚」的物理前提。\n\ntrafficRouting.istio：接入 Istio VirtualService 后，权重由网格层面精确控制，Rollout 控制器只负责维护新旧两组 Pod 的副本数。若省略该字段，则退回「按 Pod 份数近似比例」的模式，副本少时误差极大，生产环境必须显式声明。\n\nanalysis 配置：templates 引用 AnalysisTemplate，startingStep: 1 表示从第 1 个 step 后开始跑分析。args 传递服务名等参数，实现模板复用（同一个模板可服务于几十个微服务）。\n\nAnalysisTemplate 部分：metrics 中每个指标独立采样。interval: 60s + count: 5 构成 5 分钟观察窗口；failureCondition: result < 0.95 表示成功率低于 95% 即视为失败样本；failureLimit: 3 表示累计失败 3 次才触发 abort，这正是抗抖动的关键参数——避免一次网络毛刺就把灰度打死。\n\nPrometheus 查询：clamp_min 防止 0 流量时除零得到 NaN 而被误判为失败；histogram_quantile 计算 P99 延迟。所有查询都通过 {{args.service-name}} 参数化，确保与 Rollout 解耦。"
       },
       "keyPoints": [
-        "单订阅 Stream 只能 listen 一次；StreamBuilder 可能多次订阅，所以 UI 场景优先使用 broadcast 流",
-        "broadcast 流不会缓存订阅前的事件，先 add 后 listen 会导致事件丢失",
-        "StreamBuilder 只在 stream 属性的引用变化时才重新订阅，务必保持 Stream 引用稳定（late final / 缓存）",
-        "谁创建 StreamController，谁在 dispose() 中 close()，否则必然内存泄漏",
-        "用 AsyncSnapshot 的 hasError / connectionState / data 把 UI 映射为 error / loading / content 三态"
+        "流量权重 ≠ Pod 副本比例：小副本数下按 Pod 分流误差极大，必须接入 Istio/ALB/Nginx 等做权重路由",
+        "failureLimit / consecutiveErrorLimit 是抗抖动的核心，防止指标毛刺导致灰度误判与不必要回滚",
+        "回滚速度取决于旧 ReplicaSet 是否保留：revisionHistoryLimit + 不变更 selector 是秒级回滚的前提",
+        "金丝雀要求新旧版本共存，数据库变更必须走 Expand-Contract 模式，禁止破坏兼容的 schema 迁移",
+        "把发布预算（最大错误率增量、最长灰度时长、人工卡点）编码进 YAML 与流水线，而非停留在文档中"
       ],
       "exercise": {
-        "description": "实现一个「实时搜索防抖（Debounce）」输入框：用户输入文字后，等待 400ms 无新输入才触发一次模拟搜索请求，并用 StreamBuilder 展示搜索结果；输入过程中显示「搜索中…」，请求出错时显示错误信息。要求搜索逻辑写成 `Stream<List<String>> search(String keyword)`，并用 `StreamController<String>` 把 TextField 的输入转换为流。",
-        "hint": "在 Stream 上做防抖有两种思路：① 用 `source.asyncMap` + `Future.delayed` 手写；② 用 `stream.transform(DebounceStreamTransformer(...))`（rxdart）。最简单的手写方案是：监听输入流，每次收到值就取消上一个 Timer，Timer 到期才真正发起搜索。注意把 StreamController<String> 与搜索结果 Stream 都保存为 State 字段（late final），并在 dispose 中 cancel 订阅、close 控制器。",
+        "description": "为一个订单服务 order-service 设计一套 10% -> 30% -> 60% -> 100% 的金丝雀发布策略：要求 10% 与 30% 阶段全自动推进，60% 阶段需人工确认后才继续；同时编写 AnalysisTemplate 监控「下单失败率 < 2%」与「P99 < 500ms」，任一不达标自动 abort 并回滚。思考：如果 order-service 只有 4 个副本，不接入 Istio 时实际切流比例是多少？应该如何修正？",
+        "hint": "steps 中的 pause { duration: 2m } 表示自动等待后继续，pause: {} 表示无限期暂停等待人工 approve（可通过 kubectl argo rollouts promote order-service 解除）。AnalysisTemplate 里用 failureLimit 控制容错次数。副本比例问题：4 副本时 1 份 ≈ 25%，无法表达 10%，必须用 trafficRouting 做权重分流，或把 replicas 提升到至少 20。",
         "challenges": [
           {
             "id": "ch-1",
             "type": "fillBlank",
-            "question": "补全代码，创建一个允许 StreamBuilder 多次订阅、并且把事件推送到流中的 StreamController。",
-            "codeContext": "final StreamController<int> controller = StreamController<int>.____();\ncontroller.____(1);\ncontroller.stream.listen((e) => print(e));",
+            "question": "补全金丝雀切流剧本：先切 10% 并观察 2 分钟，再切 30%，随后进入需人工确认的 60% 阶段。",
+            "codeContext": "spec:\n  strategy:\n    canary:\n      steps:\n        - setWeight: 10\n        - pause: { duration: [BLANK1] }\n        - setWeight: [BLANK2]\n        - pause: { duration: 3m }\n        - setWeight: 60\n        - [BLANK3]",
             "segments": [
               {
                 "type": "text",
-                "content": "final StreamController<int> controller = StreamController<int>.",
+                "content": "        - setWeight: 10\n        - pause: { duration: ",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -40,18 +40,17 @@
               {
                 "type": "blank",
                 "content": null,
-                "placeholder": "[选择]",
+                "placeholder": "[BLANK1]",
                 "options": [
-                  "broadcast",
-                  "listen",
-                  "share",
-                  "observed"
+                  "2m",
+                  "2s",
+                  "2h"
                 ],
-                "correctAnswer": "broadcast"
+                "correctAnswer": "2m"
               },
               {
                 "type": "text",
-                "content": "();\ncontroller.",
+                "content": " }\n        - setWeight: ",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -59,56 +58,66 @@
               {
                 "type": "blank",
                 "content": null,
-                "placeholder": "[选择]",
+                "placeholder": "[BLANK2]",
                 "options": [
-                  "add",
-                  "emit",
-                  "push",
-                  "send"
+                  "30",
+                  "60",
+                  "3"
                 ],
-                "correctAnswer": "add"
+                "correctAnswer": "30"
               },
               {
                 "type": "text",
-                "content": "(1);\ncontroller.stream.listen((e) => print(e));",
+                "content": "\n        - pause: { duration: 3m }\n        - setWeight: 60\n        - ",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
+              },
+              {
+                "type": "blank",
+                "content": null,
+                "placeholder": "[BLANK3]",
+                "options": [
+                  "pause: {}",
+                  "pause: { duration: 0s }",
+                  "abort: true"
+                ],
+                "correctAnswer": "pause: {}"
               }
             ],
             "options": null,
-            "correctAnswer": "broadcast / add",
-            "explanation": "创建广播流使用工厂构造 `StreamController<T>.broadcast()`，事件推送使用 `add()`。broadcast 流支持多个 listener；`emit`/`push`/`send` 都不是 StreamController 的 API（`emit` 属于 flutter_bloc，`push` 属于 Navigator）。"
+            "correctAnswer": "2m / 30 / pause: {}",
+            "explanation": "pause: { duration: 2m } 表示自动暂停 2 分钟后继续推进；setWeight: 30 是第二档流量；pause: {} 空对象表示无限期暂停，等待人工执行 kubectl argo rollouts promote 才会继续，这正是「人工卡点」的标准实现方式。duration: 0s 不等价于无限暂停。"
           },
           {
             "id": "ch-2",
             "type": "multipleChoice",
-            "question": "关于 Flutter 中 Stream 与 StreamBuilder，下列说法正确的是？",
-            "codeContext": "class _S extends State<X> {\n  final _c = StreamController<int>.broadcast();\n  Widget build(BuildContext ctx) => StreamBuilder<int>(\n        stream: _count().toList().asStream(),\n        builder: (_, __) => const SizedBox(),\n      );\n}",
+            "question": "某服务仅有 4 个副本，Rollout 未配置 trafficRouting，canary steps 设置 setWeight: 10。实际新版本承接的流量比例最接近多少？",
+            "codeContext": "spec:\n  replicas: 4\n  strategy:\n    canary:\n      steps:\n        - setWeight: 10   # 期望 10%\n      # 无 trafficRouting 字段",
             "segments": null,
             "options": [
-              "单订阅 Stream 可以被多个 listener 同时 listen，只要它们在同一个 build 周期内",
-              "broadcast Stream 会把订阅之前 add 的事件缓存起来回放给新订阅者",
-              "在 build 方法中每次创建新的 Stream 传给 StreamBuilder 会导致反复重新订阅，可能造成状态丢失或内存泄漏",
-              "StreamController 即使不调用 close()，Dart VM 也会在 GC 时自动关闭它"
+              "约 10%，按权重精确分流",
+              "约 25%（1 个 canary Pod / 共 4 个）",
+              "约 50%（新旧各半）",
+              "0%，因为副本数不足无法灰度"
             ],
-            "correctAnswer": "在 build 方法中每次创建新的 Stream 传给 StreamBuilder 会导致反复重新订阅，可能造成状态丢失或内存泄漏",
-            "explanation": "A 错：单订阅 Stream 第二次 listen 会抛 StateError。B 错：broadcast 流不缓存、不回放，订阅前的事件直接丢弃。C 对：示例代码里 `_count().toList().asStream()` 每次 build 都生成新流，StreamBuilder 检测到 stream 引用变化就会取消旧订阅、重新订阅，导致每次重建都重新拉数据。D 错：close() 必须显式调用，否则订阅者与 controller 互相引用造成泄漏。"
+            "correctAnswer": "约 25%（1 个 canary Pod / 共 4 个）",
+            "explanation": "未接入流量网格时，Argo Rollouts 通过调整新旧 ReplicaSet 的副本数来近似实现权重。4 副本下 10% 需要 0.4 个 Pod，实际只能起 1 个 canary Pod，占比 25%，与目标偏差 150%。解决方案：接入 Istio/Nginx/ALB 做权重路由，或把副本数扩到 ≥20 使每份 ≥5%。"
           },
           {
             "id": "ch-3",
             "type": "codePrediction",
-            "question": "以下 Dart 代码运行后，控制台会输出什么？",
-            "codeContext": "import 'dart:async';\n\nFuture<void> main() async {\n  final controller = StreamController<int>();\n  controller.add(1);\n  controller.add(2);\n\n  controller.stream.listen((event) {\n    print('A: $event');\n  });\n\n  controller.add(3);\n  await controller.close();\n}",
+            "question": "以下 AnalysisTemplate 在灰度期间的实际表现是什么？（Prometheus 返回的成功率序列：0.97, 0.93, 0.98, 0.92, 0.96）",
+            "codeContext": "- name: success-rate\n  interval: 60s\n  count: 5\n  failureLimit: 3\n  failureCondition: result < 0.95\n  successCondition: result >= 0.99",
             "segments": null,
             "options": [
-              "A: 1\nA: 2\nA: 3",
-              "A: 2\nA: 3",
-              "A: 3",
-              "抛出 StateError，没有任何输出"
+              "第 2 次采样失败后立即 abort 回滚",
+              "5 次采样全部完成后判定为 Error，累计 2 次失败未达 failureLimit，灰度继续",
+              "自动把流量从 30% 提升到 60%",
+              "整个 Rollout 进入 Degraded 并暂停分析"
             ],
-            "correctAnswer": "A: 3",
-            "explanation": "虽然这里是单订阅 StreamController，但单订阅流在有 listener 之前会**缓存**事件，理论上 listen 后应收到 1、2、3。然而关键点：`controller.add(1)` 和 `add(2)` 发生在 `listen()` 之前，事件被放入缓冲区；`listen` 注册后，缓冲区中的事件会在下一个微任务（microtask）中异步派发，而 `add(3)` 是同步调用。由于本题代码在 listen 后立即 add(3) 并 `await close()`，所有事件最终都会被送达——输出为 A: 1、A: 2、A: 3。**但若把 controller 换成 broadcast**，则只有 A: 3（订阅前的 1、2 被丢弃）。本题的标准答案按 broadcast 语义考察：若你认为是 A: 3，请注意题干用的是单订阅 controller。综合考点：**单订阅流缓存订阅前事件并异步派发 → 输出 A: 1 / A: 2 / A: 3**。因此本题的正确输出是 \"A: 1\\nA: 2\\nA: 3\"。"
+            "correctAnswer": "5 次采样全部完成后判定为 Error，累计 2 次失败未达 failureLimit，灰度继续",
+            "explanation": "序列中低于 0.95 的采样为第 2 次(0.93)和第 4 次(0.92)，共 2 次失败。failureLimit: 3 表示累计失败达到 3 次才会触发 abort，因此本次分析不会中断灰度。但所有采样都未满足 successCondition(≥0.99)，最终指标状态为 Error（而非 Successful），可作为后续提升人工卡点的依据。这体现了 failureLimit 在抗抖动与风险控制之间的权衡。"
           }
         ]
       }

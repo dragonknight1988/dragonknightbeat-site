@@ -1,267 +1,262 @@
 {
- "date": "2026-12-24",
- "weekday": "Thursday",
- "overview": "Consumer expansion and major projects accelerating, with medical insurance bulk procurement continuing to benefit the public; international conflicts and energy market volatility are the focus of global attention.",
+ "date": "December 25, 2026",
+ "weekday": "Friday",
+ "overview": "Year-end wrap: Express deliveries top 200 billion parcels and medical insurance covers over 1.3 billion people, as domestic demand and manufacturing upgrades paint a picture of resilience.",
  "trendingTopics": [
-  "Healthcare insurance reform",
-  "Metropolitan area development",
-  "Consumer expansion",
-  "Biopharmaceutical bulk procurement",
-  "Cross-border e-commerce",
-  "Global energy",
-  "Computing-power and electricity coordination",
-  "Entertainment industry"
+  "Express logistics",
+  "Domestic consumption",
+  "Healthcare and livelihoods",
+  "NEV exports",
+  "Humanoid robots",
+  "Box office spending",
+  "Biopharma"
  ],
  "sections": [
   {
    "id": "domestic",
-   "title": "China Domestic Politics",
+   "title": "国内时政",
    "icon": "🇨🇳",
    "articles": [
     {
      "id": "news-001",
-     "title": "多地延长职工医保最低缴费年限",
-     "summary": "多地近期陆续调整政策，延长职工医保最低缴费年限，引发参保人关注与讨论。",
-     "detail": "素材显示多地延长职工医保最低缴费年限。这一调整关系参保职工退休后的医保待遇享受，属于医保制度层面的重要变化。",
-     "impact": "医保缴费年限调整将影响参保人长期缴费规划，有助于医保基金可持续运行。",
+     "title": "以高品质生态环境支撑高质量发展",
+     "summary": "围绕人民情怀主题，阐释以高品质生态环境支撑高质量发展的理念与实践要求。",
+     "detail": "相关表述强调生态环境保护与高质量发展协同推进。通过高水平保护为经济社会发展提供支撑，让良好生态成为普惠民生的重要组成部分。",
+     "impact": "为地方推动绿色低碳转型、统筹发展与保护提供政策取向指引。",
      "importance": "hot",
      "tags": [
-      "医保改革",
-      "社会保障",
-      "民生服务"
+      "生态文明",
+      "高质量发展",
+      "绿色发展"
      ]
     },
     {
      "id": "news-002",
-     "title": "国家级都市圈再+1",
-     "summary": "又一个国家级都市圈获批，我国国家级都市圈阵容继续扩容。",
-     "detail": "素材显示国家级都市圈数量再增加一个。都市圈建设是区域协调发展的重要抓手，有助于中心城市与周边城市联动发展。",
-     "impact": "都市圈扩容将进一步推动区域一体化，带动交通、产业与公共服务协同。",
+     "title": "快递业务量首次突破2000亿件",
+     "summary": "我国快递年业务量首次突破2000亿件，从“小包裹”透视经济运行活力与消费韧性。",
+     "detail": "快递规模再上台阶，反映出线上消费、下沉市场和产业供应链的持续活跃。物流基础设施与寄递网络的完善，成为观察内需与制造业联动的重要窗口。",
+     "impact": "指标意义明显，可作为衡量国内消费和电商景气度的高频观察变量。",
      "importance": "hot",
      "tags": [
-      "区域经济",
-      "都市圈建设",
-      "城镇化"
+      "快递物流",
+      "电子商务",
+      "消费市场"
      ]
     },
     {
      "id": "news-003",
-     "title": "优质医疗资源下沉基层：接得住、管得细、随访实",
-     "summary": "素材提出通过接得住、管得细、随访实，让优质医疗资源在基层扎下根。",
-     "detail": "素材聚焦基层医疗能力建设，强调优质医疗资源要在基层真正落地，做到承接有序、管理细致、随访扎实。",
-     "impact": "医疗资源下沉有助于缓解看病难问题，提升基层医疗服务能力。",
+     "title": "2026年我国收购粮食4亿吨",
+     "summary": "2026年我国粮食收购量达到4亿吨，粮食收储与保供稳价工作稳步推进。",
+     "detail": "粮食收购数据反映全年农业生产与收储体系运行情况。稳定的收储规模有助于保障口粮绝对安全、保护种粮农民收益。",
+     "impact": "为粮食安全底线与农产品价格稳定提供基础支撑。",
      "importance": "important",
      "tags": [
-      "基层医疗",
-      "公共卫生",
-      "医改"
+      "粮食安全",
+      "农业",
+      "收储体系"
      ]
     },
     {
      "id": "news-004",
-     "title": "平陆运河通航过货量突破500万吨",
-     "summary": "平陆运河通航过货量突破500万吨，西部陆海新通道建设取得新进展。",
-     "detail": "素材显示平陆运河通航过货量已突破500万吨，反映这条重大运河通道的运输能力正在加快释放。",
-     "impact": "运河货运量增长将提升西部出海通道效率，带动沿线物流与产业发展。",
+     "title": "2026医保账本覆盖13.31亿人",
+     "summary": "2026年医保账本出炉，覆盖13.31亿人，托起亿万群众的踏实与暖意。",
+     "detail": "医保参保覆盖规模持续扩大，成为基本民生保障的重要支柱。基金运行、待遇保障和经办服务共同织密健康安全网。",
+     "impact": "民生保障力度增强，为健康消费和医疗服务需求释放提供底气。",
      "importance": "important",
      "tags": [
-      "基础设施",
-      "内河航运",
-      "物流运输"
+      "医疗保障",
+      "公共卫生",
+      "民生保障"
      ]
     },
     {
      "id": "news-005",
-     "title": "努力让广大老干部生活幸福、老有所为",
-     "summary": "相关工作要求强调，努力让广大老干部生活幸福、老有所为。",
-     "detail": "素材提出要关心关爱老干部，努力让他们生活幸福、老有所为。",
-     "impact": "有利于完善离退休人员服务保障，弘扬尊老敬老的社会风尚。",
+     "title": "中国小学生数量前10省份出炉",
+     "summary": "各地小学生数量排名出炉，反映学龄人口分布与区域教育资源配置差异。",
+     "detail": "小学生规模分布折射人口流动与生育结构变化，为教育资源布局、教师编制与学位供给提供参考依据。",
+     "impact": "对地方教育规划、学位建设和人口政策调整具有参考价值。",
      "importance": "normal",
      "tags": [
-      "老龄事业",
-      "民生服务"
+      "教育",
+      "人口结构",
+      "基础教育"
      ]
     }
    ]
   },
   {
    "id": "international",
-   "title": "World & Politics",
+   "title": "World Politics",
    "icon": "🌍",
    "articles": [
     {
      "id": "news-006",
-     "title": "Russia-Ukraine Conflict Escalates: Kyiv Hit by Sustained Strikes, Multiple Casualties",
-     "summary": "Ukrainian officials report that Kyiv has come under sustained drone and missile attacks since the evening of the 22nd, leaving at least 6 dead and many more injured.",
-     "detail": "The mayor of Kyiv said Russian forces continued to strike the city with various drones and missiles, damaging residential buildings and other facilities. Ukraine's State Emergency Service said the latest attack injured at least two people, one of whom was hospitalized. Russia's Defense Ministry said it struck military-industrial facilities in Kyiv and hit a vessel in the Black Sea carrying military supplies.",
-     "impact": "Continued attacks will deepen the regional humanitarian crisis and threaten the safety of personnel and assets belonging to the countries involved.",
-     "importance": "hot",
+     "title": "Israel Calls for Non-Violent Protests",
+     "summary": "Israeli officials issued a statement calling on the public to join demonstrations while strongly stressing that no violence must occur.",
+     "detail": "The remarks mobilize people to join rallies while drawing a firm non-violence line, highlighting the coexistence of internal pressure and order constraints amid the situation.",
+     "impact": "If social mobilization spirals out of control, it could inflame domestic divisions; the evolving situation warrants close monitoring.",
+     "importance": "important",
      "tags": [
-      "Eastern Europe",
-      "Drone Warfare",
-      "International Security"
+      "Middle East situation",
+      "Social dynamics"
      ]
     },
     {
      "id": "news-007",
-     "title": "Multiple Oil Tankers Attacked Near Iraq's Basra Port",
-     "summary": "Iraqi officials said two tankers were attacked south of Basra port on Wednesday, with a third nearby tanker also struck.",
-     "detail": "Sources said a third tanker near Basra port was attacked; Iraqi officials had earlier reported that two tankers were struck south of Basra port on Wednesday.",
-     "impact": "Attacks on the port and tankers will raise regional energy shipping risks and disrupt expectations for global crude oil supply.",
+     "title": "Russia Says Ceasefire Largely Being Observed",
+     "summary": "Russia said it has received reports from the General Staff showing minor violations of the ceasefire, but that it is being upheld overall.",
+     "detail": "The statement said the ceasefire agreement is largely implemented, minor breaches are not serious, and no strikes have been carried out into deeper territories. It also expressed hope for achieving lasting peace.",
+     "impact": "Ceasefire compliance directly affects the window for further negotiations and regional security expectations.",
      "importance": "hot",
      "tags": [
-      "Global Energy",
-      "Shipping Security",
-      "Middle East"
+      "International security",
+      "Peace talks"
      ]
     },
     {
      "id": "news-008",
-     "title": "Japan's Upper House Passes Bill to Cut Lower House Seats",
-     "summary": "Japan's upper house voted on the 23rd to pass a bill cutting 31 seats from the House of Representatives, which had already cleared the lower house.",
-     "detail": "Japan's upper house passed the bill to reduce the House of Representatives by 31 seats in a plenary session on the 23rd; the bill had previously been approved by the lower house. The change will alter the allocation of proportional representation seats in the lower house, a move that has drawn concern.",
-     "impact": "The reallocation of seats could shift the balance of power among political parties and spark debate over electoral fairness.",
+     "title": "Ukraine Proposes Uninterrupted Holiday Ceasefire",
+     "summary": "Ukraine proposed that the next round of ceasefire should run \"without interruption\" from Christmas to the Orthodox holiday period; Russia said the arrangement has not been discussed.",
+     "detail": "Ukraine put forward a proposal for a continuous ceasefire spanning the holidays in hopes of extending the calm period, while Russia said it has not yet held discussions on that specific arrangement.",
+     "impact": "If an extended ceasefire gains consensus, it would create more stable space for diplomatic mediation and humanitarian arrangements.",
      "importance": "important",
      "tags": [
-      "Parliamentary System",
-      "Electoral Reform",
-      "Political Shift"
+      "International security"
      ]
     },
     {
      "id": "news-009",
-     "title": "France to Hold 2027 Presidential Election One Week Earlier",
-     "summary": "The Élysée Palace announced on the 23rd that France's 2027 presidential election will be held one week earlier than planned.",
-     "detail": "The Élysée Palace announced that the 2027 presidential election will be held one week earlier. The French president serves a five-year term, and the election uses a two-round majority voting system.",
-     "impact": "The change in timing will affect the campaign schedules and policy agendas of political forces.",
+     "title": "Russia Imposes Entry Bans on Multiple Japanese and British Nationals",
+     "summary": "The Russian Foreign Ministry announced indefinite entry restrictions on 15 Japanese nationals and one British national in response to sanctions.",
+     "detail": "The move was explicitly described as a retaliatory measure in response to relevant sanctions, constituting diplomatic reciprocity. The incident reflects continuing tensions between the countries involved.",
+     "impact": "Diplomatic reciprocal countermeasures could further affect bilateral relations and the climate of international and multilateral interactions.",
      "importance": "normal",
      "tags": [
-      "European Politics",
-      "Public Policy"
+      "International sanctions"
      ]
     },
     {
      "id": "news-010",
-     "title": "UN Security Council Urges Somalia to Ensure Unimpeded Humanitarian Aid",
-     "summary": "The UN Security Council called on all parties to the conflict in Somalia to ensure humanitarian aid reaches those in need and to protect civilians and aid workers.",
-     "detail": "The UN Security Council urged all parties to the conflict in Somalia to ensure that humanitarian aid reaches everyone in need and to protect civilians and aid workers.",
-     "impact": "The Security Council's stance could help restore humanitarian corridors in the region and ease the plight of civilians.",
+     "title": "China's Image Among Gen Z Is Being Rewritten",
+     "summary": "The global \"attractiveness map\" is shifting, and Gen Z's perceptions and impressions of China are showing new characteristics.",
+     "detail": "The report examines the evolving views of international youth toward China, reflecting the combined effects of cultural dissemination, travel experience and economic vitality in shaping global public opinion.",
+     "impact": "Changes in grassroots perceptions help create a better environment for foreign cooperation, cultural and tourism exchanges, and brands going global.",
      "importance": "normal",
      "tags": [
-      "International Organizations",
-      "Humanitarian",
-      "Regional Security"
+      "International communication",
+      "Youth culture",
+      "Cultural and tourism exchange"
      ]
     }
    ]
   },
   {
    "id": "finance",
-   "title": "Financial News",
+   "title": "Finance News",
    "icon": "📈",
    "articles": [
     {
      "id": "news-011",
-     "title": "NDRC Promotes 46 Investment Projects to Private Enterprises",
-     "summary": "The NDRC's private economy bureau has publicly presented 46 investment projects, further institutionalizing private enterprise participation in major projects.",
-     "detail": "The Private Economy Bureau of the National Development and Reform Commission has publicly presented 46 investment projects to private enterprises. Participation by private firms in major projects is becoming increasingly institutionalized, with supporting mechanisms continuously improved.",
-     "impact": "Opening more major projects to private enterprises should help expand private investment and stabilize expectations among social capital.",
+     "title": "Domestic Premium Consumer Brand Sells 100 Million Yuan in One Hour",
+     "summary": "A domestic high-end brand dubbed \"China's Hermès\" saw blockbuster sales, raking in 100 million yuan in a single hour and drawing wide attention.",
+     "detail": "Domestic brands' breakthroughs in premium positioning, craftsmanship storytelling and channel operations have been validated by the market. Consumer acceptance of local brands continues to rise, with high-end consumption showing a trend toward localization.",
+     "impact": "Reflects the rise of premium domestic brands and a shift in spending back home, offering a market benchmark for elevating local brand value.",
      "importance": "hot",
      "tags": [
-      "Private Economy",
-      "Investment Promotion",
-      "Project Implementation"
+      "Domestic Brands",
+      "Consumer Market",
+      "Retail Sector"
      ]
     },
     {
      "id": "news-012",
-     "title": "Consumer Market Steady in First 11 Months; Trade-In Program Likely to Continue",
-     "summary": "The consumer market expanded steadily in the first 11 months, and the trade-in program is expected to continue next year.",
-     "detail": "Data shows the consumer market expanded steadily in the first 11 months, with consumption-boosting policies continuing to take effect. The trade-in program is expected to be extended into next year.",
-     "impact": "Continuation of the trade-in policy will keep releasing replacement demand for durable goods such as home appliances and automobiles.",
+     "title": "Year-End Box Office Surpasses 1.5 Billion Yuan",
+     "summary": "Year-end film releases have pushed the box office past 1.5 billion yuan, as \"film-plus\" tie-ups with culture and tourism drive fresh consumer spending.",
+     "detail": "The year-end lineup has boosted theater attendance, while cross-sector integration of film and TV with tourism, dining and cultural creative products has emerged as a new highlight. Linking content supply with consumer scenarios has amplified the box office's multiplier effect.",
+     "impact": "Helps spur pre-holiday culture and tourism spending and the recovery of offline venues, linking box office receipts with broader consumption.",
      "importance": "hot",
      "tags": [
-      "Consumer Market",
-      "Trade-In Program",
-      "Domestic Demand Expansion"
+      "Film & TV Industry",
+      "Culture & Tourism Spending",
+      "Cultural Consumption"
      ]
     },
     {
      "id": "news-013",
-     "title": "First Nationwide Bulk Procurement of Monoclonal Antibody Biologics Launched; Experts Weigh In",
-     "summary": "Healthcare insurance authorities' experts interpret the first nationwide bulk procurement of monoclonal antibody biologics, marking a shift in biologics pricing mechanisms.",
-     "detail": "The first nationwide bulk procurement of monoclonal antibody biologics has been launched, with healthcare insurance authorities' experts providing interpretation. This marks an important step in bulk procurement for the biologics sector.",
-     "impact": "Extending bulk procurement to monoclonal antibody biologics is expected to ease patients' financial burden and reshape competition in the biologics market.",
-     "importance": "hot",
+     "title": "Industrial Parks: China's Scorecard on Innovation-Driven Growth",
+     "summary": "Industrial parks have become a key window into China's shift toward new growth drivers, showcasing the clustering of innovation resources and the results of transformation.",
+     "detail": "The reports focus on the role industrial parks play in industrial upgrading, tech innovation and investment attraction. By aggregating factors and building ecosystems, parks have become important vehicles for the transition from old to new growth engines.",
+     "impact": "If the park model continues to gain strength, it will further drive regional industrial clusters and expand employment.",
+     "importance": "important",
      "tags": [
-      "Pharmaceutical Procurement",
-      "Biopharmaceuticals",
-      "Healthcare Reform"
+      "Industrial Parks",
+      "Economic Transformation",
+      "Tech Innovation"
      ]
     },
     {
      "id": "news-014",
-     "title": "Shanghai-Listed Consumer Giants Look Ahead to 2027",
-     "summary": "Leading consumer companies on the Shanghai Stock Exchange are optimistic about 2027, expressing confidence in the consumer market outlook.",
-     "detail": "Leading consumer companies on the Shanghai Stock Exchange hold a positive outlook on business prospects for 2027, signaling expectations of a consumer recovery.",
-     "impact": "Renewed confidence among industry leaders should help stabilize valuation expectations for the consumer sector.",
+     "title": "The Hidden Partner Cities Behind EVs Going Global",
+     "summary": "Behind the accelerating overseas push of new energy vehicles, a group of cities has emerged as \"hidden partners\" in the supply chain and export support.",
+     "detail": "The reports analyze the roles of ports, parts supply, logistics and policy services along the export chain. Inter-city coordination has become a key support for the efficiency of vehicle exports.",
+     "impact": "Expected to drive industrial upgrading in both coastal and inland supporting cities and improve the automotive export ecosystem.",
      "importance": "important",
      "tags": [
-      "Consumer Sector",
-      "Listed Companies",
-      "Capital Markets"
+      "New Energy Vehicles",
+      "Auto Industry",
+      "Foreign Trade Exports"
      ]
     },
     {
      "id": "news-015",
-     "title": "Key Takeaways from Shanghai's New Taxi Rules: Operating Rights Regime Overhauled",
-     "summary": "Shanghai's new taxi rules have drawn attention, with the real focus being changes to the operating rights regime, as platform companies pledge to meet compliance requirements.",
-     "detail": "The core highlight of Shanghai's new taxi rules lies in changes to the operating rights regime. Platform companies including Didi have responded by vowing to meet compliance requirements and ensure residents' mobility.",
-     "impact": "Reform of the operating rights system could reshape rules for both metered taxis and ride-hailing services, affecting the supply of mobility services.",
+     "title": "From \"Waiting for Orders\" to \"Producing on Demand\"",
+     "summary": "The reinvention of a single patterned fabric mirrors manufacturing's transformation: shifting from passively taking orders to on-demand production and flexible manufacturing.",
+     "detail": "The traditional textile industry is reshaping its production organization through digital upgrades and demand insight. The manufacturing side is moving from scale-driven to demand-driven models, improving inventory efficiency and product value-added.",
+     "impact": "Provides a replicable reference path for the digital and flexible transformation of traditional manufacturing.",
      "importance": "important",
      "tags": [
-      "Urban Transport",
-      "Ride Platforms",
-      "Industry Regulation"
+      "Manufacturing",
+      "Textiles & Apparel",
+      "Digital Transformation"
      ]
     },
     {
      "id": "news-016",
-     "title": "State Grid Unveils 22 Measures to Support Computing-Power and Power Grid Coordination",
-     "summary": "State Grid has drawn up 22 measures to better serve the coordinated development of computing power and electricity.",
-     "detail": "State Grid Corporation has formulated 22 measures to better support coordinated development between computing power and electricity, promoting efficient matching of computing demand with power supply.",
-     "impact": "Computing-power and power grid coordination will provide more stable electricity guarantees for energy-intensive computing facilities such as data centers.",
+     "title": "A 1.6 Trillion Yuan Incremental Market Takes Shape",
+     "summary": "A 1.6 trillion yuan incremental market long watched by many is opening up, with multiple sectors seen as having strong growth potential.",
+     "detail": "The reports note that domestic demand potential is expected to translate into development momentum, with growth expected in relevant sectors. The incremental room mainly comes from upgrades in demand structure and the accelerated penetration of new technologies and models.",
+     "impact": "Expansion of the incremental market will inject new momentum into investment, employment and consumption in related industries.",
      "importance": "important",
      "tags": [
-      "Power Industry",
-      "Computing-Power Coordination",
-      "Energy Infrastructure"
+      "Domestic Demand & Consumption",
+      "Industry Upgrading",
+      "Emerging Markets"
      ]
     },
     {
      "id": "news-017",
-     "title": "E-Commerce Maintains Steady and Innovative Growth in First 11 Months",
-     "summary": "Data shows e-commerce maintained steady, innovation-driven growth in the first 11 months.",
-     "detail": "Data presented in the materials shows e-commerce operations in the first 11 months maintained an overall trajectory of steady, innovation-driven development.",
-     "impact": "Steady e-commerce growth will continue to support online consumption and related sectors such as logistics and payments.",
-     "importance": "important",
+     "title": "Domestic Airfares Fall Sharply",
+     "summary": "Domestic airfares have plunged, with lower travel costs driving a rise in passenger interest and search activity.",
+     "detail": "The fare decline reflects changes in supply and demand before the holiday, and is also tied to capacity deployment and airline marketing strategies. Lower prices are expected to stimulate leisure travel and family trip demand.",
+     "impact": "Benefits a rebound in civil aviation passenger volume and supports related spending such as culture, tourism and hotels.",
+     "importance": "normal",
      "tags": [
-      "E-Commerce",
-      "Digital Economy",
-      "Consumer Market"
+      "Air Transport",
+      "Travel Spending",
+      "Holiday Economy"
      ]
     },
     {
      "id": "news-018",
-     "title": "A Single Code, A Single Form: Signs of China's Accelerating High-Level Financial Opening",
-     "summary": "A single code and a single form mark the acceleration of China's high-level financial opening-up.",
-     "detail": "Through the lens of a single code and a single form, the materials illustrate the continued advance of institutional opening-up in the financial sector.",
-     "impact": "Faster financial opening should help attract more overseas institutions to participate in domestic markets.",
-     "importance": "normal",
+     "title": "Officials Set Up Task Force at Beverage Company's Plant",
+     "summary": "Authorities have dispatched a task force to Wahaha's Xiasha facility, drawing attention from the industry and capital markets.",
+     "detail": "The task force's deployment points to closer scrutiny of the company's production, operations and compliance. The incident has triggered discussion in the consumer sector and public opinion, with the follow-up outcome yet to be seen.",
+     "impact": "The handling of the case could affect expectations for compliance in the beverage industry and brand trust.",
+     "importance": "important",
      "tags": [
-      "Financial Opening",
-      "Cross-Border Finance",
-      "Institutional Innovation"
+      "Food & Beverage",
+      "Corporate Regulation",
+      "Consumer Market"
      ]
     }
    ]
@@ -273,67 +268,80 @@
    "articles": [
     {
      "id": "news-019",
-     "title": "EIA: U.S. Refinery Crude Intake Hits Multi-Year High",
-     "summary": "The EIA said U.S. refinery net crude input rose to its highest level since December 2019 in the latest week.",
-     "detail": "U.S. Energy Information Administration data showed net crude input at U.S. refineries rose to the highest level since December 2019 in the latest week; Gulf Coast refinery utilization climbed to a record high over the same period.",
-     "impact": "High refinery runs reflect robust refined product demand and will shape crude processing and inventory trends.",
+     "title": "China Concept Stocks Index Up Over 2% as Tech Leads Gains",
+     "summary": "The Nasdaq Golden Dragon China Index rose more than 2%, with multiple Chinese concept tech and mobility companies posting leading gains.",
+     "detail": "In market trading, EHang, MAAS, ANL, Xunlei, Hesai Technology and others saw notable advances. Tech, mobility and autonomous driving-related stocks led the rebound.",
+     "impact": "Improving sentiment toward China concept stocks may carry over positively to Hong Kong tech stocks and related A-share industry chains the following day.",
      "importance": "hot",
      "tags": [
-      "International Energy",
-      "Crude Oil Market",
-      "Refining Industry"
+      "China concept stocks",
+      "Overseas capital markets",
+      "Tech finance"
      ]
     },
     {
      "id": "news-020",
-     "title": "EIA: U.S. Crude Inventories Rise 828,000 Barrels Last Week",
-     "summary": "EIA data showed U.S. crude inventories rose 828,000 barrels last week, contrary to market expectations of a decline.",
-     "detail": "The U.S. Energy Information Administration's inventory report showed crude stocks rose 828,000 barrels last week, against a median forecast of a 1 million barrel draw; gasoline inventories increased 877,000 barrels.",
-     "impact": "The unexpected inventory build could pressure oil prices and weigh on energy trading sentiment.",
+     "title": "Moderna Reports Positive Results in Key Rare Disease Study",
+     "summary": "Moderna and Recordati's mRNA-3927, targeting propionic acidemia, delivered positive results in a pivotal study.",
+     "detail": "Data showed a statistically significant and clinically meaningful annualized reduction in hospitalizations and metabolic decompensation events. The findings are expected to support subsequent registration and commercialization efforts.",
+     "impact": "Opens new areas of validation for the mRNA technology platform in rare disease treatment.",
      "importance": "important",
      "tags": [
-      "Crude Oil Market",
-      "Inventory Data",
-      "Commodities"
+      "Biopharma",
+      "Rare diseases",
+      "Innovative drugs"
      ]
     },
     {
      "id": "news-021",
-     "title": "Ericsson Shares Rise 3%",
-     "summary": "Ericsson shares climbed 3%, drawing attention to the communications equipment sector.",
-     "detail": "Source material showed Ericsson shares rose 3% on the day.",
-     "impact": "The stronger share price reflects improving market expectations for communications equipment companies.",
-     "importance": "normal",
+     "title": "Japanese Telecom Giant Plans Next-Generation Fiber Rollout by 2029",
+     "summary": "NTT, one of Japan's largest telecom groups, will begin laying next-generation fiber cables as early as 2029 and is in talks with US cloud service providers.",
+     "detail": "NTT subsidiaries have held discussions with multiple hyperscale cloud providers regarding data center interconnectivity and bandwidth demands. The next-generation fiber build-out is aimed at meeting the higher transmission requirements of AI compute.",
+     "impact": "Reflects a new wave of global capital expenditure in optical communications and cloud infrastructure driven by AI data centers.",
+     "importance": "important",
      "tags": [
-      "Communications Equipment",
-      "Overseas Markets",
-      "Stock Moves"
+      "Optical communications",
+      "Data centers",
+      "Cloud computing"
      ]
     },
     {
      "id": "news-022",
-     "title": "U.S. Lawmakers Push to Sign Bill Restricting Advanced Chip Exports",
-     "summary": "The top Democrat in the U.S. House urged relevant parties to sign a bill restricting exports of advanced chips.",
-     "detail": "Source material showed the House Democratic leader urged Trump to sign a bill restricting advanced chip exports, reviving the debate over chip export controls.",
-     "impact": "Tighter controls would affect the global semiconductor supply chain and companies' export strategies.",
-     "importance": "important",
+     "title": "Robusta Coffee Futures Rise for Eighth Straight Session",
+     "summary": "Robusta coffee futures gained 1.19%, marking an eighth consecutive session of gains and a 4.03% rise for the week.",
+     "detail": "Coffee futures prices have remained strong, climbing nearly 10% over the period with a broadly steady uptrend. Supply-side disruptions and resilient demand have jointly supported price performance.",
+     "impact": "Rising coffee bean costs may pressure profit margins at downstream coffee chains and food processors.",
+     "importance": "normal",
      "tags": [
-      "Semiconductors",
-      "Export Controls",
-      "Technology Policy"
+      "Commodities",
+      "Agricultural futures",
+      "International goods"
      ]
     },
     {
      "id": "news-023",
-     "title": "Russia Weekly Consumer Price Index Rises 7.82%",
-     "summary": "Russia's consumer price index rose 7.82% year on year and 0.26% week on week in the week ended December 21.",
-     "detail": "Data showed Russia's consumer price index rose 7.82% in the week ended December 21, with a week-on-week gain of 0.26%.",
-     "impact": "Persistently high inflation will continue to weigh on household purchasing power and the monetary policy outlook.",
+     "title": "High Winds Extend Flight Groundings in New York Area",
+     "summary": "Due to high winds, the US Federal Aviation Administration extended flight groundings at three major New York-area airports.",
+     "detail": "Weather conditions and sustained winds continued to disrupt operations, with departures to Newark Airport suspended until the morning hours in the US Eastern time zone. Severe weather has caused notable disruptions to air travel.",
+     "impact": "Could temporarily affect year-end travel peak demand and airline operational efficiency.",
      "importance": "normal",
      "tags": [
-      "Overseas Inflation",
-      "Macro Data",
-      "Monetary Policy"
+      "Aviation safety",
+      "Transportation and travel",
+      "Extreme weather"
+     ]
+    },
+    {
+     "id": "news-024",
+     "title": "Canada Posts Deficit of Over C$10 Billion in First Seven Months of New Fiscal Year",
+     "summary": "Canada's budget deficit reached C$10.97 billion in the first seven months of the 2026/27 fiscal year, drawing attention to fiscal pressure.",
+     "detail": "Latest fiscal data shows the deficit remaining at a relatively high level. Revenue and expenditure conditions will be a key reference for assessing the region's economic resilience and policy space.",
+     "impact": "Fiscal pressure may affect the pace of future public spending and sovereign credit expectations.",
+     "importance": "normal",
+     "tags": [
+      "Overseas fiscal policy",
+      "Macroeconomics",
+      "International finance"
      ]
     }
    ]
@@ -344,140 +352,153 @@
    "icon": "💡",
    "articles": [
     {
-     "id": "news-024",
-     "title": "High-Energy Synchrotron Radiation Source Passes National Acceptance",
-     "summary": "The high-energy synchrotron radiation source has passed national acceptance, adding another major milestone to China's big science facilities.",
-     "detail": "Materials show that the high-energy synchrotron radiation source has passed national acceptance, providing a key supporting platform for related basic research.",
-     "impact": "The launch of big science facilities will boost frontier research capabilities and drive studies in materials, life sciences and other fields.",
-     "importance": "hot",
-     "tags": [
-      "Big Science Facility",
-      "Basic Research",
-      "Research Platform"
-     ]
-    },
-    {
      "id": "news-025",
-     "title": "Baidu Baige Reveals Progress in Speeding Up Embodied AI Training Evaluation",
-     "summary": "Baidu AI Cloud disclosed that embodied training evaluation has been accelerated, with a 5,000-episode evaluation compressed to 1.77 hours.",
-     "detail": "On December 23, at Baidu AI Cloud's Super Agent Conference, the company unveiled its latest AI cloud infrastructure progress for agents, with Baidu Baige compressing a 5,000-episode evaluation to 1.77 hours.",
-     "impact": "Improved training and evaluation efficiency is expected to speed up the R&D iteration of embodied intelligence.",
-     "importance": "hot",
+     "title": "Jetpack Achieves Breakthrough in Manned Flight",
+     "summary": "A domestically developed jetpack has reached a milestone, sparking tech-sector interest over whether Chinese consumers can truly take to the skies.",
+     "detail": "The report focuses on the journey of personal flight devices from concept to validation. Power, endurance, and safety controls remain key challenges for commercialization.",
+     "impact": "Could boost industry and capital interest in the low-altitude economy and personal flight equipment sector.",
+     "importance": "important",
      "tags": [
-      "Artificial Intelligence",
-      "AI Agent",
-      "Cloud Computing"
+      "Low-Altitude Economy",
+      "Aviation Equipment",
+      "Tech Innovation"
      ]
     },
     {
      "id": "news-026",
-     "title": "\"AI Tax\" Comes Into View: From the EU to the UK",
-     "summary": "From the EU to the UK, the idea of an \"AI tax\" targeting artificial intelligence is entering policy discussions.",
-     "detail": "Materials show that the EU, the UK and other regions are beginning to focus on an \"AI tax\" for artificial intelligence, with related discussions gradually coming to the fore.",
-     "impact": "If such tax regimes are implemented, they would affect the cost structure of AI companies and the global layout of computing power.",
-     "importance": "important",
+     "title": "400 Humanoid Robots Train Overnight on Household Chores",
+     "summary": "Four hundred humanoid robots practiced tasks such as washing dishes overnight, drawing widespread discussion over the scale of embodied AI training.",
+     "detail": "Large-scale robotic data collection and training have become a key means of iterating embodied AI. Household and service scenarios are seen as early entry points for humanoid robot commercialization.",
+     "impact": "Signals that humanoid robots are moving from the lab into large-scale data training and real-world scenario validation.",
+     "importance": "hot",
      "tags": [
-      "Artificial Intelligence",
-      "Digital Tax",
-      "Tech Policy"
+      "Humanoid Robots",
+      "Embodied AI",
+      "Artificial Intelligence"
      ]
     },
     {
      "id": "news-027",
-     "title": "Changchun Steps Up Development of Optoelectronic Information Industry",
-     "summary": "Changchun is stepping up development of the optoelectronic information industry to build up related industrial clusters.",
-     "detail": "Materials show that Changchun is accelerating the layout and development of the optoelectronic information industry to cultivate new growth drivers.",
-     "impact": "Increased local industry investment will help complete the optoelectronic information supply chain and drive regional economic transformation.",
-     "importance": "normal",
+     "title": "Internet User Penalized for Spreading Fake Layoff Claims Made with AI",
+     "summary": "A user used AI to fabricate so-called inside information about mass layoffs at a major tech firm, raising concerns about AI content governance.",
+     "detail": "The case highlights governance challenges as generative AI lowers the barrier to spreading rumors. Platform and regulator mechanisms for identifying and handling AI-generated misinformation are being tested.",
+     "impact": "May drive more detailed implementation of rules on AI content labeling and online information governance.",
+     "importance": "important",
      "tags": [
-      "Optoelectronic Information",
-      "Industrial Cluster",
-      "Regional Innovation"
+      "Artificial Intelligence",
+      "Online Governance",
+      "Content Regulation"
      ]
     },
     {
      "id": "news-028",
-     "title": "US Open-Source AI Organizations Form Alliance",
-     "summary": "US open-source AI organizations have formed an alliance in an effort to influence policy directions in the new Congress.",
-     "detail": "Market reports show that US open-source AI-related organizations have formed an alliance, hoping to play a role in the new Congress and influence related policymaking.",
-     "impact": "The mobilization of open-source forces could reshape the dynamics of AI regulation and open-source policy debates.",
+     "title": "Binance Wallet Details Response to Contract Vulnerability",
+     "summary": "Binance Wallet issued a statement on a contract flaw, freezing related approvals and blacklisting the affected contract address.",
+     "detail": "Following disclosure, users were told to stop granting new approvals to the affected contracts. The platform blacklisted the contract addresses to limit the spread of risk.",
+     "impact": "Serves as a reminder for crypto wallet users to manage approvals, while underscoring ongoing smart contract security risks.",
      "importance": "normal",
      "tags": [
-      "Open-Source Ecosystem",
-      "Artificial Intelligence",
-      "Industrial Policy"
+      "Digital Assets",
+      "Cybersecurity",
+      "FinTech"
+     ]
+    },
+    {
+     "id": "news-029",
+     "title": "Chinese Toys Gain Popularity in Overseas Markets",
+     "summary": "A Chinese toy has become a hit in overseas consumer markets, winning over local children and families.",
+     "detail": "The report examines the overseas competitiveness of Chinese toy brands in design, value for money, and distribution channels. Designer toys and educational toys are emerging as bright spots among consumer categories going global.",
+     "impact": "Offers a benchmark for branding and premium positioning as toys and cultural-creative consumer products expand abroad.",
+     "importance": "normal",
+     "tags": [
+      "Toy Industry",
+      "Consumer Products Going Global",
+      "Designer Toy Economy"
      ]
     }
    ]
   },
   {
    "id": "other",
-   "title": "Other Top Stories",
+   "title": "Other Top News",
    "icon": "📰",
    "articles": [
     {
-     "id": "news-029",
-     "title": "315 Gala Targets Tinghua Liquor Over Anti-Tumor, Immunity Claims",
-     "summary": "China's annual 315 consumer rights gala exposed issues surrounding Tinghua liquor, spotlighting its anti-tumor and immunity-boosting claims.",
-     "detail": "Footage shows Tinghua liquor was singled out at the 315 gala for marketing claims including anti-tumor effects and immune system enhancement.",
-     "impact": "The exposure is expected to tighten oversight of false advertising in the liquor sector and serve as a warning to the consumer market on compliant operations.",
-     "importance": "hot",
-     "tags": [
-      "Consumer Rights",
-      "Baijiu Industry",
-      "Advertising Regulation"
-     ]
-    },
-    {
      "id": "news-030",
-     "title": "Death of 19-Year-Old After Selling Plasma 16 Times in 8 Months Sparks Outrage",
-     "summary": "A 19-year-old is suspected to have died after selling blood plasma 16 times within eight months, drawing public concern.",
-     "detail": "Reports indicate a 19-year-old died after allegedly selling blood plasma 16 times over eight months, raising questions about plasma collection management.",
-     "impact": "The case is expected to intensify scrutiny of operational standards at plasma collection centers and the protection of donors' health.",
+     "title": "Key Breakthrough in Leukemia Treatment",
+     "summary": "Leukemia treatment continues to advance, gradually shedding its historical reputation as an \"incurable disease.\"",
+     "detail": "The report outlines improving trends in leukemia treatment and prognosis, with targeted and immunotherapies bringing new hope to patients. Disease management models are also shifting from acute care to long-term management.",
+     "impact": "Boosts public confidence in standardized treatment of blood cancers and promotes early diagnosis and treatment awareness.",
      "importance": "hot",
      "tags": [
-      "Public Health",
-      "Blood Products",
-      "Youth Health"
+      "Hematology",
+      "Clinical Medicine",
+      "Cancer Treatment"
      ]
     },
     {
      "id": "news-031",
-     "title": "Rising Cases of Precocious Puberty in Children Draw Attention",
-     "summary": "Reports on the growing trend of precocious puberty among Chinese children are sparking discussion among parents and the public.",
-     "detail": "Reports note that a rising number of children in China are experiencing precocious puberty, a trend drawing growing attention.",
-     "impact": "The trend may drive stronger childhood endocrinology health screening and related public science outreach.",
+     "title": "315 Exposé Highlights Misleading Claims by Tinghua Liquor",
+     "summary": "The exposé focuses on issues with Tinghua Liquor's efficacy claims, including \"anti-tumor\" and \"boosting immunity\" effects.",
+     "detail": "The report covers compliance disputes over the product's efficacy statements. The case again underscores the importance of advertising boundaries for food products and consumer protection.",
+     "impact": "Helps drive compliance oversight of alcohol and health supplement advertising and improves consumer awareness.",
      "importance": "important",
      "tags": [
-      "Child Health",
-      "Public Health",
-      "Medical Science Communication"
+      "Consumer Rights",
+      "Advertising Compliance",
+      "Food Industry"
      ]
     },
     {
      "id": "news-032",
-     "title": "Leukemia Treatment Advances: No Longer a 'Terminal Diagnosis'",
-     "summary": "Reports highlight progress in leukemia treatment, noting the disease is finally no longer considered incurable.",
-     "detail": "Reports focus on new advances in leukemia diagnosis and treatment, arguing the disease is no longer an 'incurable illness.'",
-     "impact": "Treatment progress is expected to boost patient confidence and expand access to standardized care for blood disorders.",
+     "title": "Lung Nodule Diagnosed as Lung Cancer Two Years Later Sparks Concern",
+     "summary": "A woman who discovered a lung nodule but paid it no attention was diagnosed with lung cancer two years later, sparking public discussion on follow-up checkups.",
+     "detail": "The case highlights the need for regular follow-up monitoring of lung nodules as advised by doctors, with no room for complacency. Early screening, early diagnosis, and standardized management are key to improving outcomes.",
+     "impact": "Helps raise public awareness of lung health screening and standardized follow-up care.",
      "importance": "important",
      "tags": [
-      "Blood Disorders",
-      "Medical Technology",
-      "Biopharma"
+      "Cancer Early Screening",
+      "Public Health",
+      "Respiratory Health"
      ]
     },
     {
      "id": "news-033",
-     "title": "Flower Markets Heated Up as Twin Holidays Approach",
-     "summary": "Flower viewing, citrus tree shopping and tea drinking are drawing crowds as the twin holidays approach.",
-     "detail": "With the twin holidays drawing near, activities such as flower viewing, choosing citrus trees and drinking tea are lifting footfall at flower markets and building a festive shopping atmosphere.",
-     "impact": "Rising holiday spending is expected to boost sales across flower markets, agricultural produce and related sectors.",
+     "title": "Athlete Writes About Age and Mindset",
+     "summary": "National table tennis player Lin Gaoyuan posted about \"accepting that I'm no longer young,\" resonating with sports fans.",
+     "detail": "The athlete openly reflected on age and competitive form, showing mindset adjustments in the later stage of a professional sports career. The topic has drawn attention to athletes' career planning and mental health.",
+     "impact": "Promotes public attention to athletes' career transitions and mental health issues.",
      "importance": "normal",
      "tags": [
-      "Holiday Economy",
-      "Flower Market",
-      "Consumer Market"
+      "Competitive Sports",
+      "Table Tennis",
+      "Sports Culture"
+     ]
+    },
+    {
+     "id": "news-034",
+     "title": "Fanjingshan Scenic Area Hires \"Worry-Screaming Stand-In\" at 20,000 Yuan Monthly Salary",
+     "summary": "Fanjingshan scenic area is recruiting a \"worry-screaming stand-in\" at a monthly salary of 20,000 yuan, sparking debate in job-seeking and cultural tourism circles.",
+     "detail": "The creative role combines emotional release with mountain tourism experiences, becoming a new trick in cultural tourism marketing. Behind the phenomenon is the scenic area's exploration of experiential, emotion-driven consumption.",
+     "impact": "Provides a novel case study for cultural tourism marketing innovation and emotional consumption experience design.",
+     "importance": "normal",
+     "tags": [
+      "Cultural Tourism Marketing",
+      "Emotional Consumption",
+      "Job Market"
+     ]
+    },
+    {
+     "id": "news-035",
+     "title": "Blind Box Spending Spree Sparks Consumer Complaints",
+     "summary": "One consumer spent 15,000 yuan on 120 blind box orders, only to receive almost all keychains, sparking controversy.",
+     "detail": "The case highlights the gap between disclosed blind box probabilities and consumer expectations. Regulatory and platform improvements to draw mechanism transparency are drawing attention.",
+     "impact": "Drives improvements in information disclosure and consumer protection rules in the blind box and designer toy sector.",
+     "importance": "normal",
+     "tags": [
+      "Consumer Rights",
+      "Designer Toy Economy",
+      "Retail Regulation"
      ]
     }
    ]
