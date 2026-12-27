@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "contents": [
     {
-      "id": "prog-2026-12-26",
-      "date": "2026-12-26",
-      "title": "SwiftUI 状态管理入门：@State 与 @Binding",
-      "summary": "掌握 SwiftUI 中最基础也最重要的两个属性包装器，理解数据如何驱动界面更新以及父子视图之间如何共享同一份状态。",
-      "difficulty": "初级",
-      "concept": "SwiftUI 的核心理念是「声明式 UI」：你只需要描述界面在某个状态下应该长什么样，而不需要手动去调用 addSubview、修改 frame 或刷新表格。那么界面什么时候会更新？答案就是——当它依赖的数据发生变化时。这些「被界面依赖的数据」在 SwiftUI 里被称为状态（State），而 @State 就是用来声明这种状态的属性包装器（Property Wrapper）。简单说：@State 让一个普通的存储属性变成了「可被 SwiftUI 监听并触发界面刷新的响应式数据」。\n\n为什么 @State 的变量通常都写成 private？因为状态的归属（ownership）很重要。@State 会把这份数据的生命周期交给 SwiftUI 来管理，保存在视图外部的一个「存储槽」里，即使 View 结构体被重新创建，数据也不会丢失。因此这份数据只应该由声明它的那个视图来修改，标记为 private 是一种约定俗成的自我保护：防止子视图或外部代码直接赋值破坏数据流。这是实际开发中一个高频的编译错误来源，理解「谁拥有数据，谁才能改数据」能帮你少走很多弯路。\n\n但真实项目中，数据经常需要在父子视图之间传递：父视图持有状态，子视图需要读取它，甚至需要修改它。这时候如果用 init 把 Bool 值直接传给子视图，拿到的只是一份「拷贝」，子视图怎么改都不会影响父视图的界面。SwiftUI 的解决方案是 @Binding——它不拥有数据，而是建立一条指向父视图状态的「双向通道」。创建 binding 的语法是 $变量名（美元符号前缀），父视图把 $isOn 传给子视图的 @Binding var isOn: Bool，从此父子两边看到的就是同一份数据，任何一边修改，两边的界面都会同步刷新。\n\n初学者最容易混淆的三个点：第一，@State 是「数据的主人」，@Binding 是「数据的租客」，租客可以改，但房子是主人的；第二，$ 符号只能作用在 @State、@Binding 这类响应式属性上，对普通 let/var 使用会直接编译报错；第三，不要在 View 的 body 里修改 @State，那会导致无限刷新，状态修改应该放在按钮动作、手势回调等事件里。理解这套数据流，是学好 SwiftUI 后续 @ObservedObject、@StateObject、@Environment 一切内容的地基。",
+      "id": "prog-2026-12-27",
+      "date": "2026-12-27",
+      "title": "Python 上下文管理器进阶：with 协议、__exit__ 语义与 contextlib 实战",
+      "summary": "深入理解 with 语句背后的上下文管理器协议，学会用类与 contextlib 两种方式实现资源管理、临时状态与事务式操作。",
+      "difficulty": "中级",
+      "concept": "很多 Python 开发者每天都在写 with open(...) as f，却很少思考 with 到底做了什么。PEP 343 定义的上下文管理器协议非常简单：with 语句会先调用对象的 __enter__()，其返回值绑定给 as 后面的变量；无论 with 块是正常结束还是抛出异常，__exit__(exc_type, exc_val, exc_tb) 都保证被调用。它本质上是 try/finally 的语法糖，但比手写 try/finally 更不容易遗漏清理逻辑，尤其在一个函数里需要管理多个资源时。需要澄清一个常见误区：__enter__ 的返回值不一定是 self——像 decimal.localcontext() 返回的是上下文对象本身，而 open() 返回的是文件对象，这取决于语义上你想让 as 拿到什么。\n\n__exit__ 的三个参数在异常发生时分别是异常类型、异常实例和 traceback 对象，正常结束时三者全为 None。它的返回值决定异常是否被\"吞掉\"：返回 True 表示异常已被处理、不再向外传播；返回 False（默认）则异常继续向上抛。工程实践中一定要谨慎使用 return True，绝大多数资源管理型上下文管理器应该返回 False，否则 bug 会被静默掩盖。另一个陷阱是：如果 __exit__ 自己抛出异常，它会覆盖 with 块内原有的异常，调试时会非常痛苦。如果确实需要在清理时抛错，用 raise NewError(...) from original 让异常链完整保留。\n\n对于简单的场景，写一个类太啰嗦，这时用 @contextlib.contextmanager 把生成器函数包装成上下文管理器更优雅。yield 之前的代码相当于 __enter__，yield 的值绑定给 as 变量，yield 之后的代码相当于 __exit__。关键点在于：with 块中抛出的异常会在 yield 那一行被重新抛出，因此必须用 try/finally 或 try/except/else 把 yield 包起来，否则清理代码不会执行。另外这种写法只支持一个 yield，且不支持在生成器里用 return 返回值。\n\n上下文管理器的价值远不止\"关闭文件\"。它可以表达任何\"进入时获取、退出时还原\"的语义：threading.Lock 的加锁解锁、数据库事务的 commit/rollback、临时修改全局配置或环境变量（改完自动还原，即使中途报错）、性能计时、临时目录与工作目录切换、测试中替换属性做 mock、以及连接池的借出与归还。当一个操作需要\"保证收尾\"时，第一时间就该想到上下文管理器，而不是 try/finally。\n\n最后是几条实战经验：一，把所有清理逻辑放在 finally 里（或 __exit__），别依赖\"代码不会出错\"；二，资源数量不确定时用 contextlib.ExitStack（例如一次打开 N 个文件，全部退出时一起关闭）；三，用 contextlib.suppress(SomeError) 可以优雅地忽略特定异常；四，@contextmanager 里如果想吞掉异常，在 except 分支中正常 return 即可（注意不能 bare yield 再吞）；五，为了让上下文管理器可用作装饰器，可以继承 contextlib.ContextDecorator。这些组合起来，能显著减少资源泄漏和状态污染类 bug。",
       "codeExample": {
-        "language": "Swift / SwiftUI",
-        "code": "import SwiftUI\n\n// 父视图：拥有 isOn 这份状态（Data Owner）\nstruct ContentView: View {\n    // @State 让 SwiftUI 监听 isOn 的变化并自动刷新界面\n    @State private var isOn = false\n\n    var body: some View {\n        VStack(spacing: 24) {\n            // 界面完全由数据驱动：数据变，文案自动变\n            Text(isOn ? \"灯亮了 💡\" : \"灯灭了 🌑\")\n                .font(.largeTitle)\n                .fontWeight(.bold)\n\n            // 用 $isOn 创建 Binding，把「修改权」共享给子视图\n            LightSwitchView(isOn: $isOn)\n\n            // 一个简单的复位按钮，验证双向绑定是否生效\n            Button(\"全部复位\") {\n                isOn = false\n            }\n            .foregroundColor(.blue)\n        }\n        .padding()\n    }\n}\n\n// 子视图：只借用数据，不拥有数据（Borrower）\nstruct LightSwitchView: View {\n    // @Binding 建立到父视图状态的双向通道\n    @Binding var isOn: Bool\n\n    var body: some View {\n        Button(action: {\n            // 修改 @Binding，父视图的 @State 会同步变化，两边界面一起刷新\n            isOn.toggle()\n        }) {\n            Text(isOn ? \"关灯\" : \"开灯\")\n                .font(.headline)\n                .foregroundColor(.white)\n                .padding(.horizontal, 32)\n                .padding(.vertical, 14)\n                .background(isOn ? Color.orange : Color.gray)\n                .cornerRadius(12)\n        }\n    }\n}\n\n#Preview {\n    ContentView()\n}",
-        "explanation": "1) ContentView 中的 @State private var isOn = false 声明了一个由 SwiftUI 托管的状态变量。每当 isOn 的值改变，SwiftUI 就会重新调用 ContentView 的 body，用新的数据重新描述界面。\n\n2) Text(isOn ? \"灯亮了 💡\" : \"灯灭了 🌑\") 是典型的「声明式」写法：我们不手动 setText，只描述「isOn 为真时显示 A，否则显示 B」，刷新交给框架。\n\n3) LightSwitchView(isOn: $isOn) 中的 $isOn 把 @State 属性包装成一个 Binding<Bool>。注意 $ 是属性包装器的 projectedValue，只能用在被 @State/@Binding 等修饰的变量上。\n\n4) 子视图用 @Binding var isOn: Bool 接收这条通道。它内部没有真实的存储，读写都直接作用到父视图的那份 @State 上。\n\n5) 按钮回调里调用 isOn.toggle()，这一行同时让父子两个视图的界面更新，这就是双向绑定的价值：状态只有一份，界面各处保持一致。\n\n6) #Preview 提供 Xcode 预览画布入口，方便实时查看效果。"
+        "language": "Python",
+        "code": "import time\nfrom contextlib import contextmanager\n\n\nclass Timer:\n    \"\"\"上下文管理器（类版）：测量 with 块的执行耗时。\"\"\"\n\n    def __init__(self, label: str = \"block\"):\n        self.label = label\n        self.elapsed = 0.0\n\n    def __enter__(self) -> \"Timer\":\n        self.start = time.perf_counter()  # 高精度计时\n        return self                       # as t 绑定到这个实例\n\n    def __exit__(self, exc_type, exc_val, exc_tb) -> bool:\n        self.elapsed = time.perf_counter() - self.start\n        print(f\"[{self.label}] 耗时 {self.elapsed:.4f}s\")\n        if exc_type is not None:\n            print(f\"[{self.label}] 块内发生异常: {exc_type.__name__}: {exc_val}\")\n        return False   # 不吞掉异常，让它继续向外传播\n\n\n@contextmanager\ndef temp_attr(obj, name: str, value):\n    \"\"\"临时修改对象属性，退出时（无论是否异常）自动还原。\"\"\"\n    had_attr = hasattr(obj, name)\n    old_value = getattr(obj, name, None)\n    setattr(obj, name, value)\n    try:\n        yield getattr(obj, name)   # yield 的值绑定给 as 变量\n    finally:\n        if had_attr:\n            setattr(obj, name, old_value)\n        else:\n            delattr(obj, name)\n\n\nclass Config:\n    debug = False\n\n\nif __name__ == \"__main__\":\n    # 1) 类式上下文管理器\n    with Timer(\"排序 10000 个元素\") as t:\n        data = sorted(range(10000, 0, -1))\n    print(\"块外也能拿到结果:\", t.elapsed > 0, \"| data[:3] =\", data[:3])\n\n    # 2) 生成器式上下文管理器：临时改配置\n    cfg = Config()\n    print(\"before:\", cfg.debug)\n    with temp_attr(cfg, \"debug\", True) as d:\n        print(\"inside :\", d, cfg.debug)\n    print(\"after  :\", cfg.debug)\n\n    # 3) 异常路径同样会被还原\n    try:\n        with temp_attr(cfg, \"debug\", True):\n            raise ValueError(\"boom\")\n    except ValueError as e:\n        print(\"捕获异常:\", e, \"| debug =\", cfg.debug)\n\n    # 4) 嵌套使用，退出顺序与进入顺序相反\n    with Timer(\"外层\"):\n        with Timer(\"内层\"):\n            sum(range(100000))\n",
+        "explanation": "【1】Timer 类实现 __enter__/__exit__ 两个方法：__enter__ 记录起始时间并返回自身，因此 with Timer(...) as t 里的 t 就是这个 Timer 实例，with 块结束后仍可读取 t.elapsed。\n【2】__exit__ 在块结束时一定被调用（正常或异常），先计算耗时再打印；如果 exc_type 不为 None 说明块内抛了异常，此处仅记录不处理，最后 return False 让异常继续传播——这是资源管理器的正确姿势。\n【3】temp_attr 用 @contextmanager 把生成器函数变成上下文管理器：yield 之前完成\"进入\"动作（保存旧值、设置新值），yield 的值作为 as 变量；finally 中无论如何都还原属性，如果是原本不存在的属性则删除，保证对象状态不被污染。\n【4】第 3 段演示了异常安全：即使 with 块里 raise，finally 仍执行，cfg.debug 被还原为 False，异常本身被外层 except 捕获。\n【5】最后一段展示嵌套：内层 Timer 先 __exit__，外层后 __exit__，与 try/finally 的展开顺序一致。"
       },
       "keyPoints": [
-        "@State 用于「拥有」一份可被 SwiftUI 监听的本地状态，通常声明为 private var，且赋予初始值",
-        "@Binding 用于「借用」父视图的状态，自身不存储数据，读写都会反映到源头",
-        "创建 Binding 的语法是 $变量名，它只能作用于 @State/@Binding 等响应式属性上",
-        "SwiftUI 是数据驱动的：状态变化 → body 重新求值 → 界面自动更新，切勿手动刷新 UI",
-        "状态修改必须放在事件回调（按钮、手势、onChange 等）中，绝不要在 body 里修改 @State，否则会触发无限刷新"
+        "with 语句等价于调用 __enter__() 与 __exit__()，本质上是 try/finally 的语法糖，保证清理代码一定执行",
+        "__exit__(exc_type, exc_val, exc_tb) 返回 True 会吞掉异常，返回 False（默认）会继续抛出；资源管理器应默认返回 False",
+        "@contextmanager 中 yield 之前对应 __enter__、之后对应 __exit__，with 块内的异常会在 yield 处重新抛出，必须用 try/finally 包裹",
+        "上下文管理器适用于一切\"进入获取、退出还原\"的场景：事务、锁、计时、临时配置、mock、临时目录",
+        "清理代码中抛出的异常会覆盖原始异常，必要时用 raise ... from 保留异常链；动态数量资源用 contextlib.ExitStack"
       ],
       "exercise": {
-        "description": "制作一个「用户资料卡」练习：父视图 ProfileView 用 @State 持有用户名 name（String）和是否接收通知 isNotifyOn（Bool）。写一个子视图 ProfileEditorView，内部包含一个 TextField 用于修改用户名、一个 Toggle 用于切换通知开关，二者都通过 @Binding 与父视图共享数据。父视图上方实时显示「你好，XXX！」以及通知状态文案。",
-        "hint": "先在 ProfileView 里声明两个 @State 属性；创建子视图时用 $name 和 $isNotifyOn 传值；子视图的属性写成 @Binding var name: String 与 @Binding var isNotifyOn: Bool。TextField 的用法是 TextField(\"请输入名字\", text: $name)，Toggle 的用法是 Toggle(\"接收通知\", isOn: $isNotifyOn)。把子视图用 Form 或 VStack 包起来，就能看到输入时上方文案实时变化。",
+        "description": "实现一个名为 atomic_write(path, mode='w', encoding='utf-8') 的上下文管理器：进入时在同一目录下创建 path + '.tmp' 临时文件，并把文件对象交给 with 块使用；当 with 块正常结束时，用 os.replace 将临时文件原子性地移动到目标路径（写入一半崩溃也不会留下半截文件）；当 with 块内抛出任何异常时，删除临时文件并让异常正常传播。分别用类和 @contextmanager 两种风格实现，并测试异常场景。",
+        "hint": "核心是把\"关闭文件、替换/删除临时文件\"放进 finally。类版在 __enter__ 里打开临时文件并 return f，__exit__ 里先关闭文件，再根据 exc_type 是否为 None 决定调用 os.replace(tmp, path) 还是 os.remove(tmp)，最后记得 return False。生成器版用 try: yield f / finally: 做同样的事，注意 yield 必须在 try 内部。os.replace 在同一文件系统内是原子操作，这正是它优于直接写目标文件的地方。",
         "challenges": [
           {
             "id": "ch-1",
             "type": "fillBlank",
-            "question": "补全代码，让 count 成为一个可以驱动界面刷新的本地状态变量。",
-            "codeContext": "struct CounterView: View {\n    ▢ private var count = 0\n\n    var body: some View {\n        Button(\"当前计数：\\(count)\") { count += 1 }\n    }\n}",
+            "question": "补全下面的上下文管理器方法，使其在 with 块结束（无论正常还是异常）时都能清理资源，并且不吞掉异常。",
+            "codeContext": "class Resource:\n    def __enter__(self):\n        self.conn = open_connection()\n        return self.conn\n\n    def __exit__(self, exc_type, exc_val, exc_tb):\n        self.conn.close()\n        return ______",
             "segments": [
               {
                 "type": "text",
-                "content": "struct CounterView: View {\n    ",
+                "content": "    def __exit__(self, exc_type, exc_val, exc_tb):\n        self.conn.close()\n        return ",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -40,55 +40,49 @@
               {
                 "type": "blank",
                 "content": null,
-                "placeholder": "[填入属性包装器]",
+                "placeholder": "[选择]",
                 "options": [
-                  "@State",
-                  "@Binding",
-                  "@ObservedObject"
+                  "True",
+                  "False",
+                  "None",
+                  "raise exc_val"
                 ],
-                "correctAnswer": "@State"
-              },
-              {
-                "type": "text",
-                "content": " private var count = 0\n\n    var body: some View {\n        Button(\"当前计数：\\(count)\") { count += 1 }\n    }\n}",
-                "placeholder": null,
-                "options": null,
-                "correctAnswer": null
+                "correctAnswer": "False"
               }
             ],
             "options": null,
-            "correctAnswer": "@State",
-            "explanation": "这是视图自己「拥有」的本地状态，应该使用 @State。@Binding 用于借用父视图数据，@ObservedObject 用于引用外部的 ObservableObject 类实例，都不符合这里的语义。"
+            "correctAnswer": "False",
+            "explanation": "__exit__ 的返回值决定异常是否被吞掉：返回 True 表示\"我已处理该异常\"，异常不再向外传播；返回 False（或 None，两者等价于假值）则异常继续抛出。对于只负责关闭连接的资源管理器，必须返回 False，否则程序出错时会被静默掩盖，排查极其困难。"
           },
           {
             "id": "ch-2",
             "type": "multipleChoice",
-            "question": "父视图要把 @State var isOn 的「修改权」传给子视图，子视图的属性应该怎么声明？",
-            "codeContext": "struct ParentView: View {\n    @State private var isOn = false\n    var body: some View {\n        ChildView(/* 这里传什么？ */)\n    }\n}",
+            "question": "关于 @contextlib.contextmanager 装饰的生成器式上下文管理器，下列说法正确的是？",
+            "codeContext": "@contextmanager\ndef managed():\n    print('enter')\n    try:\n        yield 42\n    finally:\n        print('exit')\n\nwith managed() as x:\n    raise ValueError('boom')",
             "segments": null,
             "options": [
-              "var isOn: Bool，调用处传 isOn",
-              "@Binding var isOn: Bool，调用处传 $isOn",
-              "@State var isOn: Bool，调用处传 isOn",
-              "let isOn: Bool，调用处传 $isOn"
+              "with 块中抛出的异常会在 yield 语句处被重新抛出，finally 仍会执行",
+              "with 块中抛出的异常会被生成器自动吞掉，finally 也永远不会执行",
+              "生成器可以使用多个 yield，分别对应多次进出",
+              "yield 之后的代码只在 with 块正常结束时执行，异常时会被跳过"
             ],
-            "correctAnswer": "@Binding var isOn: Bool，调用处传 $isOn",
-            "explanation": "子视图需要读写父视图的状态时，必须用 @Binding 声明，并在调用处用 $ 前缀生成 Binding 值传入。传普通值只会得到一份拷贝，子视图的修改不会影响父视图；子视图再声明 @State 则会创建一份全新的、独立的状态。"
+            "correctAnswer": "with 块中抛出的异常会在 yield 语句处被重新抛出，finally 仍会执行",
+            "explanation": "@contextmanager 的实现是：next(g) 执行到 yield 处作为 __enter__，之后把 g.throw(exc) 当作 __exit__，因此异常精确地在 yield 那一行被重新抛出。由于 yield 位于 try 块内，finally 一定会执行，输出 enter / boom / exit。选项 B 错在 finally 不会执行；选项 C 错在只允许一个 yield；选项 D 错在 finally 会在异常路径上执行。"
           },
           {
             "id": "ch-3",
             "type": "codePrediction",
-            "question": "运行下面的代码，初始界面文字显示什么？点击按钮之后又显示什么？",
-            "codeContext": "struct DemoView: View {\n    @State private var isLoggedIn = false\n\n    var body: some View {\n        VStack {\n            Text(isLoggedIn ? \"欢迎回来！\" : \"请先登录\")\n            Button(\"切换\") { isLoggedIn.toggle() }\n        }\n    }\n}",
+            "question": "以下代码的输出结果是什么？",
+            "codeContext": "from contextlib import contextmanager\n\n@contextmanager\ndef tag(name):\n    print(f\"<{name}>\")\n    try:\n        yield\n    finally:\n        print(f\"</{name}>\")\n\nprint(\"start\")\ntry:\n    with tag(\"outer\"):\n        with tag(\"inner\"):\n            print(\"body\")\n            raise RuntimeError(\"x\")\nexcept RuntimeError:\n    print(\"caught\")\nprint(\"end\")",
             "segments": null,
             "options": [
-              "始终显示「请先登录」",
-              "初始「请先登录」，点击后变为「欢迎回来！」",
-              "初始「欢迎回来！」，点击后变为「请先登录」",
-              "两个文案同时显示"
+              "start\n<outer>\n<inner>\nbody\n</inner>\n</outer>\ncatched\nend",
+              "start\n<outer>\n<inner>\nbody\n</inner>\n</outer>\ncaught\nend",
+              "start\n<outer>\n<inner>\nbody\n</outer>\n</inner>\ncaught\nend",
+              "start\n<outer>\n<inner>\nbody\n</inner>\n</outer>\nend"
             ],
-            "correctAnswer": "初始「请先登录」，点击后变为「欢迎回来！」",
-            "explanation": "isLoggedIn 初始为 false，三元表达式取 else 分支显示「请先登录」。点击按钮调用 toggle() 把它变为 true，@State 检测到变化后重新求值 body，Text 变成「欢迎回来！」。这是 SwiftUI「数据驱动界面」最直观的例子。"
+            "correctAnswer": "start\n<outer>\n<inner>\nbody\n</inner>\n</outer>\ncaught\nend",
+            "explanation": "嵌套上下文管理器的退出顺序与进入顺序相反：内层 </inner> 先打印，外层 </outer> 后打印（等价于 try/finally 的展开）。异常从内层 raise 后，依次触发两层的 finally，然后传播到外层 try/except 被捕获，打印 caught，最后执行 end。注意 except 分支里打印的是 caught 而非 catched，且该分支一定会被执行（异常没有被吞掉）。"
           }
         ]
       }
