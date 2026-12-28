@@ -1,169 +1,156 @@
 {
- "date": "2026-12-27",
- "weekday": "Sunday",
- "overview": "Market-stabilization policies and new industry regulations rolled out in rapid succession, with notable progress in AI and energy storage; meanwhile, the Middle East conflict continues and consumer and livelihood issues are gaining attention.",
+ "date": "2026-12-28",
+ "weekday": "Monday",
+ "overview": "Conflicts escalate across multiple fronts in the Middle East and Eastern Europe; at home, focus turns to innovative drug pricing mechanisms, breaking through trade headwinds, and computing power infrastructure, while AI safety governance becomes a global focal point.",
  "trendingTopics": [
-  "Future Industries",
-  "Private Economy",
-  "Capital Markets",
-  "Solar and Lithium Battery Overcapacity",
-  "Artificial Intelligence",
-  "Middle East Situation",
-  "Cybersecurity",
-  "Public Health"
+  "Middle East situation",
+  "Regional conflicts",
+  "AI safety governance",
+  "Computing power economy",
+  "Innovative drug mechanisms",
+  "Consumer rights protection",
+  "Foreign trade growth",
+  "International shipping"
  ],
  "sections": [
   {
    "id": "domestic",
-   "title": "Domestic Politics",
+   "title": "国内时政",
    "icon": "🇨🇳",
    "articles": [
     {
      "id": "news-001",
-     "title": "Fostering the Rapid Growth of Future Industries",
-     "summary": "Authoritative media, under the headline \"Fostering the Rapid Growth of Future Industries,\" focuses on the cultivation and development of future industries.",
-     "detail": "The material examines the growth momentum of future industries from a perspective of key public concerns. The core theme is accelerating the cultivation and rapid growth of future industries. Specific wording is subject to the content released by authoritative media.",
-     "impact": "Future industries continue to receive top-level attention, which is expected to drive investment in cutting-edge technologies and accelerate related industrial planning.",
-     "importance": "important",
+     "title": "习近平：共产党就是为老百姓服务的",
+     "summary": "相关报道重温习近平总书记重要论述：共产党就是为老百姓服务的，凸显为民服务的根本宗旨。",
+     "detail": "报道围绕习近平总书记“共产党就是为老百姓服务的”这一重要论述展开。相关内容强调党的一切工作都要以服务百姓为出发点。",
+     "impact": "为各级政府部门和基层治理工作提供价值指引，强化民生导向的服务意识。",
+     "importance": "hot",
      "tags": [
-      "Future Industries",
-      "Industrial Policy",
-      "Technology Innovation"
+      "民生服务",
+      "基层治理"
      ]
     },
     {
      "id": "news-002",
-     "title": "30 Bold Measures Unveiled to Safeguard the Private Economy",
-     "summary": "A new round of 30 hard-hitting measures has been rolled out to support the private economy across multiple fronts and ensure its sustained and healthy development.",
-     "detail": "The 30 measures unveiled cover comprehensive support for the private economy. The policies aim to create a more stable and predictable environment for private businesses. The measures are widely seen by the public as another concrete step to support the private economy.",
-     "impact": "Systematic measures help stabilize expectations among private firms, improve the business environment and boost market confidence.",
+     "title": "我国建立新药首发价格形成机制",
+     "summary": "我国建立新药首发价格形成机制，旨在让创新药更快、更顺畅地惠及普通百姓。",
+     "detail": "新机制聚焦创新药的首发价格形成环节，推动创新药加快进入临床使用。报道指出，此举有利于让创新成果更快转化为患者可及的治疗选择。",
+     "impact": "有望改善创新药入院和定价链条，激励医药创新并提升患者用药可及性。",
      "importance": "hot",
      "tags": [
-      "Private Economy",
-      "Business Environment",
-      "Policy Support"
+      "创新药",
+      "医药价格改革",
+      "公共卫生"
      ]
     },
     {
      "id": "news-003",
-     "title": "Regions Take Multi-Pronged Action to Tackle Cold Wave, Ensure Safety and Livelihoods",
-     "summary": "As a cold wave hits, regions are taking multi-pronged action to respond to the low temperatures, with a focus on safety and public welfare.",
-     "detail": "In the face of cold wave conditions, localities have rolled out a range of measures. The work prioritizes safety and people's livelihoods. The deployments emphasize action on multiple fronts to minimize the impact of the cold wave to the greatest extent possible.",
-     "impact": "Cold wave response affects daily life and travel safety, while putting supply stability, price control and emergency response capacity to the test.",
+     "title": "重大工程项目刷新“进度条” 中国经济“新”潮澎湃",
+     "summary": "一批重大工程项目持续刷新建设进度，成为观察中国经济新动能与投资活力的重要窗口。",
+     "detail": "报道梳理了多个刷新进度条的重大工程项目。这些项目被视为中国经济新动能加速涌动的缩影，展现出较强的投资与建设活力。",
+     "impact": "重大工程持续推进有助于稳定投资基本盘，并带动上下游产业链景气度。",
      "importance": "important",
      "tags": [
-      "Emergency Management",
-      "Livelihood Support",
-      "Disaster Response"
+      "基建投资",
+      "中国经济",
+      "工程建设"
      ]
     },
     {
      "id": "news-004",
-     "title": "Warring States Silk Manuscript \"Seasonal Ordinances\" Returns to China",
-     "summary": "The Zidanku Warring States silk manuscript \"Seasonal Ordinances\" has returned to China, reuniting national treasures and drawing widespread attention from cultural circles.",
-     "detail": "The Zidanku Warring States silk manuscript \"Seasonal Ordinances\" has returned and been reunited with related relics in a \"reunion of national treasures.\" The return of this important artifact is seen as a landmark event in the protection and repatriation of cultural heritage.",
-     "impact": "The return of important artifacts helps complete related research and raises public awareness of cultural heritage protection.",
-     "importance": "important",
+     "title": "京沪高铁告别和谐号",
+     "summary": "京沪高铁告别和谐号动车组，标志这条干线铁路的车型装备进入新的迭代阶段。",
+     "detail": "京沪高铁迎来车型更替，和谐号退出该线路运营。报道以装备升级为切口，反映铁路客运服务水平的持续变化。",
+     "impact": "干线铁路车型更新将进一步提升运力与乘坐体验，带动轨道交通装备升级。",
+     "importance": "normal",
      "tags": [
-      "Cultural Relic Protection",
-      "Cultural Heritage",
-      "Museum Sector"
+      "轨道交通",
+      "铁路运输",
+      "高端装备"
      ]
     },
     {
      "id": "news-005",
-     "title": "Protecting and Making Good Use of Historic and Cultural Districts",
-     "summary": "An authoritative media article focuses on the protection and use of historic and cultural districts, stressing the need for revitalization on the basis of preservation.",
-     "detail": "Presented in the form of notes on state governance, the related content discusses the protection and use of historic and cultural districts. The core view is that protecting and making good use of these districts should be placed in an important position.",
-     "impact": "The approach to protecting and utilizing historic and cultural districts is becoming clearer, which will shape practice in urban renewal and cultural tourism development.",
-     "importance": "normal",
-     "tags": [
-      "Historic Preservation",
-      "Urban Renewal",
-      "Culture-Tourism Integration"
-     ]
-    },
-    {
-     "id": "news-006",
-     "title": "Converter Explosion at Tongling Company Occurred During Maintenance",
-     "summary": "Local fire and rescue authorities reported that the company accident was caused by a converter explosion during maintenance, resulting in fatalities.",
-     "detail": "The fire and rescue authorities and other departments said the accident occurred during maintenance operations. The cause was a converter explosion. The incident has caused fatalities, and investigation and response efforts are underway.",
-     "impact": "Safety risks in maintenance operations sound a fresh alarm, potentially prompting industrial enterprises to strengthen maintenance safety management.",
+     "title": "湖南平江成立联合调查组 整改酒厂废水外排",
+     "summary": "总台曝光多地酒厂废水肆意外排后，湖南平江成立联合调查组，对污染问题开展整改整治。",
+     "detail": "总台《财经调查》栏目曝光多地酒厂废水肆意外排、污染环境，影响居民生产生活。节目播出后，湖南平江成立联合调查组推进整改。海南省委常委会会议也专题部署了海口南北通物流园安全隐患整改整治工作。",
+     "impact": "舆论监督推动属地整改，有助于压实企业环保责任和地方监管职责。",
      "importance": "important",
      "tags": [
-      "Workplace Safety",
-      "Industrial Safety",
-      "Emergency Management"
+      "环境保护",
+      "水污染治理",
+      "舆论监督"
      ]
     }
    ]
   },
   {
    "id": "international",
-   "title": "World & Politics",
+   "title": "World Politics",
    "icon": "🌍",
    "articles": [
     {
-     "id": "news-007",
-     "title": "Missile Attacks Resume as Ceasefire Ends; Pre-New Year Strike Warning Issued",
-     "summary": "Russia launched missile strikes on Ukraine after the ceasefire expired, while Kyiv's leader warned of potential large-scale attacks before the New Year.",
-     "detail": "Following the end of the ceasefire, Russia launched missile strikes on Ukraine. Ukraine's leader warned that the other side could launch large-scale attacks before the New Year. Ukraine is also using ground robots to evacuate civilians from dangerous areas near the front lines.",
-     "impact": "Conflict intensity is rebounding, regional security risks are rising, and broader security and market sentiment may be further disrupted.",
+     "id": "news-006",
+     "title": "Ukraine says it fired domestically built ballistic missiles at targets inside Russia for first time",
+     "summary": "Ukraine says it successfully struck targets inside Russian territory with domestically built ballistic missiles for the first time, signaling further escalation of the conflict.",
+     "detail": "Ukraine's president said on the 27th that the country had for the first time successfully used domestically built ballistic missiles to strike targets inside Russia, explaining the move in a social media post. Earlier the same day, multiple explosions were heard in Kyiv, and a residential building was hit by a drone, causing casualties.",
+     "impact": "The demonstration of indigenous long-range strike capability could shift the balance of attack and defense between the two sides and heighten regional security tensions.",
      "importance": "hot",
      "tags": [
       "Regional Conflict",
-      "International Security"
+      "International Security",
+      "Defense Industry"
      ]
     },
     {
-     "id": "news-008",
-     "title": "Israeli Military Operations Across Gaza Kill 8",
-     "summary": "Palestinian news agency reports say Israeli forces carried out military operations in multiple areas of Gaza, killing 8 people including 1 child.",
-     "detail": "According to the Palestinian news agency, Israeli forces launched military operations in multiple areas of Gaza. The operations left 8 people dead. Among the dead was 1 child.",
-     "impact": "The conflict continues to cause civilian casualties, the humanitarian situation is deteriorating, and pressure on international mediation is mounting.",
-     "importance": "important",
+     "id": "news-007",
+     "title": "Yemen conflict intensifies: fierce fighting in Taiz and airstrikes across multiple regions",
+     "summary": "Houthi forces claim control of large parts of Taiz province, Saudi airstrikes kill and wound civilians, and Yemeni forces say they have carried out over a thousand strikes.",
+     "detail": "Houthi forces said their troops are gaining control of large areas of the Sabr Mountains in Taiz province. Yemen's military said that over the past 24 hours it detected 14 ballistic missiles and multiple suicide drones launched by the Houthis at Taiz city. Houthi-affiliated media said Saudi airstrikes across Yemen killed 11 people and injured dozens; Yemeni forces said they had carried out 1,023 strikes against the Houthis.",
+     "impact": "The struggle between the warring sides over strategic locations complicates prospects for a ceasefire and raises humanitarian pressure.",
+     "importance": "hot",
      "tags": [
-      "Middle East Situation",
+      "Middle East",
       "Regional Conflict",
       "Humanitarian"
      ]
     },
     {
+     "id": "news-008",
+     "title": "Six nations issue joint statement of concern over Sudan situation",
+     "summary": "Saudi Arabia, Egypt, Qatar, Kuwait, Türkiye and Pakistan express concern over the situation in Sudan and oppose undermining state institutions.",
+     "detail": "The six countries voiced concern over developments in Sudan and opposed attempts to undermine the country's state institutions. The statement also warned of consequences should armed Rapid Support Forces personnel cross into Sudan from Ethiopia.",
+     "impact": "A collective stance by regional states could help build diplomatic pressure and contain the risk of the Sudan conflict spilling over.",
+     "importance": "normal",
+     "tags": [
+      "Regional Conflict",
+      "International Mediation",
+      "International Relations"
+     ]
+    },
+    {
      "id": "news-009",
-     "title": "Saudi Intercepts Missile; School Attack in Yemen Leaves Dozens Casualties",
-     "summary": "Saudi Arabia intercepted a Houthi cruise missile, with falling debris killing 2 and wounding 24; a school in Yemen was attacked, killing 7 and wounding 60.",
-     "detail": "Saudi civil defense said a cruise missile fired by the Houthis toward Saudi Arabia's Riyadh Province was intercepted and destroyed, with falling debris killing 2 people and wounding 24. Separately, Yemen's government army said a school housing displaced people in Taiz was struck by Houthi forces, killing 7 and wounding 60. The Saudi-led coalition said it had dealt with multiple vessels violating the UN inspection mechanism.",
-     "impact": "Regional hostilities and maritime controls are escalating in tandem, and the security situation in the Red Sea and surrounding areas is tightening.",
+     "title": "US military threats against Cuba draw widespread concern",
+     "summary": "CARICOM expresses concern over Washington's escalating military threats against Cuba, while a US Republican senator calls for sanctions instead of military action.",
+     "detail": "The CARICOM heads of government conference issued a statement expressing concern over the escalating US threats of military action against Cuba, noting that military operations would carry risks. US Republican Senator Schmidt said economic pressure on Cuba has already taken effect, reducing the need for military action. Market sources reported that American Airlines flights to Havana were still operating that day.",
+     "impact": "A collective stance by regional organizations combined with divisions within the United States could further cool talk of military options.",
      "importance": "important",
      "tags": [
-      "Middle East Situation",
-      "Regional Security",
-      "Humanitarian Crisis"
+      "Regional Situation",
+      "International Relations",
+      "Air Transport"
      ]
     },
     {
      "id": "news-010",
-     "title": "Iraq Steps Up Security, Holds Call with Iranian FM to Prevent Escalation",
-     "summary": "Amid threats to the US embassy, Iraq heightened security in the capital, placed forces at maximum readiness, and held a de-escalation call with Iran's foreign minister.",
-     "detail": "Iraq's Interior Ministry instructed all security units to deploy across the capital Baghdad to strengthen security. Iraq's prime minister has placed all forces at maximum readiness. Iraq's foreign minister held a call with Iran's foreign minister, emphasizing the need to avoid escalation.",
-     "impact": "The risk of regional tensions spilling over is rising; communication among all parties helps create room for de-escalation.",
-     "importance": "important",
+     "title": "Iraq and Iran hold talks, reiterate that sovereignty is non-negotiable",
+     "summary": "An Iraqi delegation told Iranian officials in Tehran that Iraq's sovereignty is non-negotiable and its territory must not be used to launch attacks.",
+     "detail": "Sources said that during tense talks in Tehran, the Iraqi delegation told Iranian officials that Iraq's sovereignty is non-negotiable and Baghdad will not allow its territory to be used to launch attacks. The delegation also urged Tehran to deal directly with the Iraqi government.",
+     "impact": "The talks reflect regional states' reiteration of security red lines, providing a diplomatic channel to de-escalate regional tensions.",
+     "importance": "normal",
      "tags": [
-      "Middle East Situation",
+      "Middle East",
       "Regional Security"
-     ]
-    },
-    {
-     "id": "news-011",
-     "title": "British Media: Global Public Opinion Shifting in China's Favor",
-     "summary": "British media reports argue that global public opinion is shifting in a direction favorable to China.",
-     "detail": "British media articles note a trend of global public opinion shifting in China's favor. The assessment is based on observations and reporting by UK media outlets.",
-     "impact": "If the shift in international sentiment continues, it will support further improvement in external economic and trade cooperation and China's international image.",
-     "importance": "important",
-     "tags": [
-      "International Communication",
-      "International Relations",
-      "National Image"
      ]
     }
    ]
@@ -174,107 +161,107 @@
    "icon": "📈",
    "articles": [
     {
-     "id": "news-012",
-     "title": "CSRC and Multiple Ministries Step Up Market-Stabilization Role",
-     "summary": "The CSRC has held talks with the PBOC, SASAC and others, calling for a stronger market-stabilization role by the \"national team\" and planning more incremental policies.",
-     "detail": "The CSRC held exchanges with the PBOC, SASAC and other agencies. Discussions included ramping up the market-stabilization role of the \"national team.\" All parties also proposed drawing up and rolling out more incremental policies.",
-     "impact": "Clear signals of multi-agency coordination to stabilize the market should help anchor capital market expectations and boost investor confidence.",
+     "id": "news-011",
+     "title": "Foreign Trade Builds Momentum, Delivering Growth Results",
+     "summary": "Xinhua-affiliated financial media spotlight China's foreign trade breakout, summing up the growth achieved in a complex environment.",
+     "detail": "Four major financial media outlets under Xinhua reviewed the opening scoreboard of the 15th Five-Year Plan, reporting on the growth results of foreign trade under the theme 'Setting Sail on Open Seas.' The coverage treats trade performance as a key lens for gauging China's economic resilience.",
+     "impact": "Certainty in trade growth helps bolster market confidence and provides support for related export-oriented industrial chains.",
      "importance": "hot",
      "tags": [
-      "Capital Markets",
-      "Financial Policy",
-      "Market Stability"
+      "Foreign Trade",
+      "China Economy",
+      "Imports and Exports"
+     ]
+    },
+    {
+     "id": "news-012",
+     "title": "Analyst: Fed Rate Hikes May End by March 2027",
+     "summary": "Guotai Haitong chief macro strategist Yu Bo predicts Fed rate hikes may end in March 2027, with the yuan poised for steady appreciation.",
+     "detail": "Guotai Haitong chief macro strategist Yu Bo said the Fed's rate-hike cycle could conclude in March 2027. He also judged that, against this backdrop, the yuan exchange rate is likely to see steady appreciation.",
+     "impact": "If external rate hikes draw to a close, pressure on the yuan and cross-border capital flows could ease.",
+     "importance": "important",
+     "tags": [
+      "Exchange Rate Trends",
+      "Monetary Policy",
+      "Macroeconomy"
      ]
     },
     {
      "id": "news-013",
-     "title": "MIIT Unveils Task List: Capacity Controls for Solar PV and Lithium Batteries",
-     "summary": "The MIIT has released its 2027 task list, covering capacity regulation for solar PV and lithium battery production, with \"AI+\" repeatedly flagged.",
-     "detail": "The Ministry of Industry and Information Technology published its 2027 task list. The list calls for capacity regulation in the solar PV and lithium battery sectors. \"AI+\"-related content was mentioned multiple times throughout the list.",
-     "impact": "Capacity controls are expected to ease supply pressure in related industries, while AI integration will receive clearer policy backing.",
-     "importance": "hot",
+     "title": "Brokerages Advance High-Quality Development as Business Models Reshape",
+     "summary": "In 2026, brokerages are pushing ahead with high-quality development across the board, with the industry's business landscape undergoing structural reshaping and competition evolving rapidly.",
+     "detail": "The report summarizes the high-quality development of the securities industry in 2026, noting a structural reshaping of brokerage business. The sector is advancing toward higher quality under regulatory guidance, with continuous adjustment of business structures.",
+     "impact": "Structural reshaping will push resources toward leading institutions, making service capability and compliance the key competitive factors.",
+     "importance": "important",
      "tags": [
-      "Solar PV Industry",
-      "Lithium Batteries",
-      "Capacity Regulation"
+      "Securities Industry",
+      "Capital Markets",
+      "Financial Reform"
      ]
     },
     {
      "id": "news-014",
-     "title": "Individual Income Tax App Renamed; Info Confirmation Deadline Nears",
-     "summary": "The individual income tax app has completed its renaming, and the State Taxation Administration previously reminded taxpayers that the annual information confirmation deadline is approaching.",
-     "detail": "The individual income tax app has been renamed. The State Taxation Administration earlier issued a reminder that the deadline for related personal information confirmation is drawing near. Taxpayers should keep an eye on the confirmation time requirements.",
-     "impact": "Taxpayers should complete information confirmation promptly to avoid disruptions to annual tax-related matters.",
+     "title": "Direct Financing Reform Reshapes Tech Innovation Valuation and Growth Curves",
+     "summary": "As the push to build a strong financial nation accelerates, direct financing reform is reshaping the valuation systems and growth trajectories of tech innovation firms.",
+     "detail": "The report notes that the building of a strong financial nation is accelerating, with reforms related to direct financing reshaping valuation and growth expectations for tech innovation companies. The reform direction is seen as a key institutional arrangement to support technological innovation.",
+     "impact": "A improved direct financing system helps broaden funding channels for tech innovators and improve their valuation and pricing logic.",
      "importance": "important",
      "tags": [
-      "Individual Income Tax",
-      "Tax Services",
-      "Livelihood Policy"
+      "Capital Markets",
+      "Tech Innovation",
+      "Financial Reform"
      ]
     },
     {
      "id": "news-015",
-     "title": "Railway Investment Expected to Hit 800 Billion Yuan Next Year, Returns First",
-     "summary": "Railway investment is shifting gear at the start of the 15th Five-Year Plan, with some 800 billion yuan earmarked for the full year, prioritizing high-return projects.",
-     "detail": "At the opening stage of the 15th Five-Year Plan, the pace of railway investment has shifted. Some 800 billion yuan is expected to be invested in railway construction over the year, with an investment principle emphasizing returns first.",
-     "impact": "A shift in the railway investment mix will direct more funds toward higher-return projects, potentially improving infrastructure investment efficiency.",
+     "title": "Computing Power Network Build to Drive Trillion-Yuan Market",
+     "summary": "Experts estimate that the build-out of computing power networks could generate a trillion-yuan market spanning upstream and downstream industries such as servers.",
+     "detail": "Yang Yiyong, senior advisory expert at the Chinese Academy of Macroeconomic Research, said in an interview that the computing power network build-out could drive upstream and downstream industries, including servers, to form a trillion-yuan market. He also noted that investment will shift toward computing power scheduling systems.",
+     "impact": "A shift in investment toward computing power scheduling will benefit related software, hardware and operational service segments.",
      "importance": "important",
      "tags": [
-      "Railway Investment",
-      "Infrastructure",
-      "Transport Construction"
+      "Computing Power Economy",
+      "Infrastructure Investment",
+      "Digital Economy"
      ]
     },
     {
      "id": "news-016",
-     "title": "Beijing Releases 15th Five-Year Plan for Financial Industry Development",
-     "summary": "Beijing has unveiled its financial industry development plan for the 15th Five-Year Plan period, offering favorable policy guidance for the sector.",
-     "detail": "Beijing has released its financial industry development plan for the 15th Five-Year Plan period. The plan provides directional guidance for the future development of the local financial industry. The related favorable policies have drawn market attention.",
-     "impact": "Implementation of the financial development plan will guide resource concentration and support coordinated growth between financial institutions and related industries.",
+     "title": "Kweichow Moutai: BAIjiu Output Next Year to Match This Year",
+     "summary": "Kweichow Moutai management said next year's supply of its sauce-flavored baijiu will remain flat with this year, and a tiered admission system will be applied to distributors.",
+     "detail": "At Kweichow Moutai's 2027 national sauce-flavored baijiu distributor conference, management said supply for next year will be on par with this year. The company will also implement a tiered admission system for distributors to further standardize channel management.",
+     "impact": "Stable supply and tiered channel management help dampen price swings and reinforce order across the distribution network.",
      "importance": "important",
      "tags": [
-      "Financial Industry",
-      "Policy Planning",
-      "Regional Economy"
+      "Baijiu Industry",
+      "Consumer Market",
+      "Channel Management"
      ]
     },
     {
      "id": "news-017",
-     "title": "\"Good Land, Good Homes\": New Trends for Next Year's Property Market",
-     "summary": "The property market has proposed supporting \"good land matched with good homes,\" alongside an assessment of new trends in the real estate market next year.",
-     "detail": "Related analysis has put forward the concept of supporting \"good land matched with good homes.\" The content looks ahead to potential new trends in the real estate market next year, with a focus on matching land supply with housing quality.",
-     "impact": "The \"good land, good homes\" direction could drive a dual upgrade in land supply and product quality, with improvement-oriented demand likely to gain more attention.",
+     "title": "2026 Auto Industry Enters Period of Rules and Efficiency Rebuilding",
+     "summary": "With tighter rules, faster consolidation and technologies hitting the road, the auto industry in 2026 enters a critical phase of rebuilding rules and efficiency.",
+     "detail": "The report summarizes the auto industry's operating characteristics in 2026: tighter rules, accelerating consolidation and continued technology deployment. The sector as a whole is entering a period of rebuilding rules and efficiency, with competitive methods and the industry structure adjusting accordingly.",
+     "impact": "The rebuilding of rules will accelerate industry consolidation, making efficiency and compliance core competitiveness for automakers.",
      "importance": "important",
      "tags": [
-      "Real Estate",
-      "Housing Policy",
-      "Land Market"
+      "Auto Industry",
+      "Industry Consolidation",
+      "Smart Manufacturing"
      ]
     },
     {
      "id": "news-018",
-     "title": "Hackers Use AI to Attack Bank-Enterprise Direct-Link Payment Accounts",
-     "summary": "Bank-enterprise direct-link ports at multiple third-party payment providers have been hit by AI-powered hacker attacks, with some companies losing millions of yuan.",
-     "detail": "Multiple payment industry insiders reported that settlement accounts on the bank-enterprise direct-link business ports of more than 50 third-party payment institutions were attacked by hackers using AI. Some companies had millions of yuan stolen. The related risks have drawn close attention from the payment industry.",
-     "impact": "AI-driven attack methods are escalating, placing greater pressure on corporate fund security and the risk-control systems of payment institutions.",
-     "importance": "hot",
-     "tags": [
-      "Cybersecurity",
-      "Payments Industry",
-      "Fintech"
-     ]
-    },
-    {
-     "id": "news-019",
-     "title": "Putian Shoe Fair: One Pair of Shoes Across Four Industry Chains",
-     "summary": "The 2026 Putian Footwear Trade Fair has been held, with observations focused on the coordination of four industry chains behind a single pair of shoes.",
-     "detail": "The 2026 Putian Footwear Trade Fair took place. The observational lens focused on the industrial chains behind the shoe industry, with coverage summing up the characteristics of industry coordination as \"one pair of shoes across four chains.\"",
-     "impact": "Showcasing coordination across the footwear industry chain can help raise the profile of regional manufacturing brands and drive the transformation and upgrading of traditional industries.",
+     "title": "Rename of Individual Income Tax App Draws Attention; Tax Authority Responds",
+     "summary": "The renaming of the individual income tax app has drawn public attention, and the State Taxation Administration has responded, explaining the situation.",
+     "detail": "A name change to the individual income tax app has triggered user concern. The State Taxation Administration responded, explaining the circumstances behind the rename.",
+     "impact": "A prompt official response helps dispel user doubts and ensures a smooth transition for tax service channels.",
      "importance": "normal",
      "tags": [
-      "Footwear Industry",
-      "Industry Chain",
-      "Traditional Manufacturing"
+      "Tax Services",
+      "Digital Government",
+      "Public Services"
      ]
     }
    ]
@@ -285,140 +272,114 @@
    "icon": "🌐",
    "articles": [
     {
-     "id": "news-020",
-     "title": "ARK Invest Founder: The AI Revolution Has Only Just Begun",
-     "summary": "The founder of ARK Invest said the AI revolution is only getting started, and the chip shortage will persist for a considerable time.",
-     "detail": "In his latest comments, the founder of ARK Invest said the AI revolution has only just begun. He also assessed that the chip shortage will continue for a considerable period.",
-     "impact": "Views on the AI boom cycle and chip supply and demand could influence capital allocation in tech stocks and supply chain expectations.",
+     "id": "news-019",
+     "title": "Hormuz Shipping Lane Under Frequent Attack, Tanker Traffic Under Pressure",
+     "summary": "Multi-national maritime reports say merchant vessels in the strait have been struck by projectiles; 16 tankers hit so far in December, raising concerns over tanker transit volumes.",
+     "detail": "The Joint Maritime Information Center says 35 tankers have been passing through the Strait of Hormuz daily over the past three days, and 16 tankers have been attacked in the strait in December. Multi-national maritime security reports say official notices continue to indicate the attacks came from projectiles rather than mines. The UK's Maritime Trade Operations reported that a tanker was struck by an unidentified projectile about 69 nautical miles northeast of Jubail, Saudi Arabia, sparking a fire in the engine room. Iraq's transport ministry also held an emergency meeting on security conditions in its territorial waters.",
+     "impact": "Rising security risks on a key shipping corridor could push up marine insurance costs for oil cargoes and disrupt energy transport schedules.",
      "importance": "hot",
      "tags": [
-      "Artificial Intelligence",
-      "Chips",
-      "Tech Investment"
+      "International Shipping",
+      "Crude Oil Transport",
+      "Commodities"
+     ]
+    },
+    {
+     "id": "news-020",
+     "title": "Goldman Sachs: Strong Demand for Cybersecurity in Japan",
+     "summary": "Goldman Sachs says demand for cybersecurity in Japan is robust, with related firms posting 16% year-on-year sales growth and major budget expansion expected ahead.",
+     "detail": "A Goldman Sachs report says demand for cybersecurity in Japan remains strong, with 11 related companies reporting combined sales up 16% year-on-year to 169.8 billion yen in July-September 2026. The report expects large-scale budget expansion to materialize in fiscal year 2028.",
+     "impact": "Budget expansion expectations should support order growth for related companies, with the cybersecurity sector's upbeat momentum likely to continue.",
+     "importance": "normal",
+     "tags": [
+      "Cybersecurity",
+      "IT Industry",
+      "Overseas Markets"
      ]
     },
     {
      "id": "news-021",
-     "title": "Anglo American Yet to Meet Conditions for Copper Mine Restart",
-     "summary": "Chile's mining minister said Anglo American remains far from securing approval to restart a local copper mine.",
-     "detail": "Chile's mining minister said Anglo American has not yet met the conditions for resuming operations at a copper mine. The company must comply with mining and environmental regulations, and remains far from obtaining approval to restart the local mine.",
-     "impact": "A delay in copper mine restarts could affect global copper concentrate supply expectations, potentially supporting copper prices and mining investment sentiment.",
-     "importance": "important",
+     "title": "First Shipment of Chilean Cherries This Winter Arrives at Tianjin Port",
+     "summary": "The first shipment of Chilean imported cherries to northern China this winter has arrived at Tianjin Port after a 20-plus-day voyage from San Antonio, Chile.",
+     "detail": "On the night of December 27, Tianjin Port welcomed the first shipment of Chilean imported cherries to northern China for the 2026-2027 season. The cargo ship sailed more than 20 days from Chile's San Antonio Port to reach Tianjin Port.",
+     "impact": "The peak season for imported fruit will enrich winter consumer supply and boost activity at port cold-chain facilities and the consumer market.",
+     "importance": "normal",
      "tags": [
-      "Copper",
-      "Mining",
-      "Global Commodities"
+      "Imported Consumer Goods",
+      "Cold-Chain Logistics",
+      "Port Trade"
      ]
     },
     {
      "id": "news-022",
-     "title": "Rogers Faces Cybersecurity Incident, Data May Be Exposed",
-     "summary": "Rogers confirmed a cybersecurity incident in which a third party may have accessed customer names, contact details and other data.",
-     "detail": "A spokesperson for Rogers confirmed a cybersecurity incident. A third party may have accessed customer names, contact details and other data. The company said the breach did not involve certain specified content.",
-     "impact": "Another data security incident at a multinational company could prompt more firms to increase investment in protecting customer data.",
-     "importance": "important",
-     "tags": [
-      "Cybersecurity",
-      "Data Security",
-      "Corporate Risk"
-     ]
-    },
-    {
-     "id": "news-023",
-     "title": "US Government Urges States to Use Tax Credits to Back School Choice",
-     "summary": "The US government is urging states to use tax credit funding to support school choice programs, but the window to opt in is running out.",
-     "detail": "The US government is urging states to take advantage of unprecedented tax credit funding to support their school choice programs. The time left for states to join the program is limited.",
-     "impact": "The use of education finance tools could reshape local education spending, with state decision windows tightening.",
+     "title": "Global Engine Shortage Slows Fighter Jet Maintenance",
+     "summary": "Belgium's defense minister says a global engine shortage has stalled maintenance of fighter jets in the country, with about half nearing flight-ready status.",
+     "detail": "Belgium's defense minister says a global engine shortage has slowed maintenance of Ukrainian F-16s being serviced by Belgium's SABCA engineering firm. Of more than 20 jets, about half are close to being flight-ready but lack engines.",
+     "impact": "Bottlenecks in the aero-engine supply chain are laid bare, with shortages of key components set to keep affecting delivery and maintenance timelines.",
      "importance": "normal",
      "tags": [
-      "Education Policy",
-      "Tax and Fiscal Policy",
-      "Overseas Education"
+      "Aerospace Manufacturing",
+      "Supply Chain",
+      "Defense Industry"
      ]
     }
    ]
   },
   {
    "id": "tech",
-   "title": "Tech Frontiers",
+   "title": "Tech Frontier",
    "icon": "💡",
    "articles": [
     {
      "id": "news-024",
-     "title": "China's Most Thrilling Tech Moments in 60 Seconds",
-     "summary": "A short video spotlights China's most thrilling tech moments in 60 seconds, showcasing highlights of the year's scientific and technological advances.",
-     "detail": "Related content recaps China's most thrilling tech moments in a 60-second short video format, focusing on the year's key technology advances and landmark achievements.",
-     "impact": "A concentrated showcase of technological achievements is expected to boost public attention and confidence in indigenous innovation.",
-     "importance": "important",
+     "title": "Microsoft CEO: AI Agents Should Be Treated as Internal Security Risks",
+     "summary": "Microsoft CEO Satya Nadella calls for restricting AI agent system access, treating models and agents as internal security risks.",
+     "detail": "Nadella argued that AI agents should be considered internal security risks, as any entity powerful enough to access critical systems could make errors or be compromised. He called for limiting agents' system access, establishing control mechanisms independent of the AI models themselves, and equipping AI with emergency brake systems that can be activated by approved personnel. He also urged global cooperation on cross-border AI risks.",
+     "impact": "Statements from a top tech executive could push the industry toward unified standards for AI access control and safety brakes.",
+     "importance": "hot",
      "tags": [
-      "tech innovation",
-      "cutting-edge technology",
-      "tech achievements"
+      "Artificial Intelligence",
+      "AI Security Governance",
+      "Cybersecurity"
      ]
     },
     {
      "id": "news-025",
-     "title": "Xingyao Photonics' 8-Inch Silicon Photonics Production Line Comes Online",
-     "summary": "Xingyao Photonics has brought its 8-inch silicon photonics production line online, with a planned annual capacity of 60,000 wafers, marking a mass-production breakthrough for silicon photonics chips.",
-     "detail": "Xingyao Photonics officially brought its 8-inch silicon photonics production line online. The line is designed for an annual output of 60,000 wafers, signaling that the related silicon photonics chips have entered mass production.",
-     "impact": "The rollout of the silicon photonics production line will accelerate the domestic substitution of optical interconnect chips, benefiting data center and communications supply chains.",
+     "title": "Baidu Kunlun Chip Explores Radiation-Hardening for Space Computing",
+     "summary": "Baidu's Kunlun chip unit is partnering with a space computing firm on radiation-hardening, with validation expected in H2 2027.",
+     "detail": "At the 2026 First Future Space Industry Conference, Baidu AI Cloud was reported to be contributing a full-stack AI approach to the effort. Baidu Kunlun chip is jointly exploring radiation-hardening modifications with a space computing company, with validation expected in the second half of 2027.",
+     "impact": "In-orbit computing is a key link in the space industry; validating radiation-hardened chips will pave the way for commercial applications.",
      "importance": "important",
      "tags": [
-      "photonics chips",
-      "semiconductors",
-      "integrated circuits"
+      "Chips",
+      "Space Industry",
+      "Artificial Intelligence"
      ]
     },
     {
      "id": "news-026",
-     "title": "China's First Compressed Air + Lithium Battery Hybrid Energy Storage Project Passes Verification",
-     "summary": "China's first grid-side shared energy storage demonstration project combining compressed air and lithium battery technology has passed full-load cycle verification in winter.",
-     "detail": "According to the State Power Investment Corporation, China's first grid-side shared energy storage innovation demonstration project combining compressed air and lithium battery technology has passed full-load cycle verification during winter. The project serves as a demonstration application of hybrid energy storage technology.",
-     "impact": "The hybrid energy storage technology route has been validated, providing an engineering reference for the large-scale deployment of new energy storage.",
+     "title": "Beijing Mobile's Thousand-GPU AI Compute Center Runs at Full Capacity From Launch",
+     "summary": "Phase one of Beijing Mobile's thousand-card \"Jingxin\" smart computing center went live and reached full load in its first month, signaling strong compute demand.",
+     "detail": "According to Moore Threads, phase one of Beijing Mobile's thousand-card \"Jingxin\" smart computing center was launched this November and reached full capacity in its first month of operation.",
+     "impact": "A computing center hitting full load in its first month reflects compute supply falling short of demand and will accelerate expansion of domestic computing infrastructure.",
      "importance": "important",
      "tags": [
-      "new energy storage",
-      "energy storage technology",
-      "energy tech"
+      "Compute Economy",
+      "Data Centers",
+      "Domestic Chips"
      ]
     },
     {
      "id": "news-027",
-     "title": "Lithium Battery Energy Storage Cabinets Complete First Rail Transport",
-     "summary": "China has completed the first-ever rail transport of lithium battery energy storage cabinets, opening a new logistics channel for energy storage equipment.",
-     "detail": "Lithium battery energy storage cabinets have been transported by rail for the first time, providing a new logistics solution for the large-scale movement of energy storage equipment.",
-     "impact": "The breakthrough in transport mode is expected to lower logistics costs for energy storage equipment and support the large-scale deployment of storage projects.",
+     "title": "Musk Says Starlink Covers Earth's Most Remote Regions",
+     "summary": "Musk says Starlink can deliver high-bandwidth, lowest-latency connectivity in the most remote areas on Earth.",
+     "detail": "Musk claimed Starlink provides high bandwidth and the lowest latency in Earth's most remote regions, underscoring the coverage and network performance of the satellite internet service.",
+     "impact": "Expanding satellite internet coverage will continue to open up communication and commercial use cases in remote areas.",
      "importance": "normal",
      "tags": [
-      "lithium batteries",
-      "energy storage",
-      "logistics and transport"
-     ]
-    },
-    {
-     "id": "news-028",
-     "title": "Multiple Chinese Companies Move to Boycott Anthropic",
-     "summary": "Multiple Chinese companies have taken action against Anthropic, drawing attention from the technology sector.",
-     "detail": "Several Chinese companies have moved to boycott Anthropic. The moves trended on social media and drew industry attention. Details of the specific boycott measures have not been disclosed.",
-     "impact": "Friction between Chinese and foreign AI companies is heating up, which could affect the ecosystem and partnership landscape for related large language model services.",
-     "importance": "important",
-     "tags": [
-      "artificial intelligence",
-      "large language models",
-      "tech industry"
-     ]
-    },
-    {
-     "id": "news-029",
-     "title": "AI Companions Reach the Desktop: WorkBuddy Targets the Delivery Layer",
-     "summary": "AI companions are rapidly moving down to individual workstations, with WorkBuddy first staking a claim in the 'delivery layer' and drawing attention.",
-     "detail": "AI applications are rapidly moving into specific workstation scenarios. WorkBuddy is first to position itself in what is called the 'delivery layer.' The exploration reflects the growing trend of AI office applications moving into real-world deployment.",
-     "impact": "AI assistants penetrating specific work delivery stages could reshape enterprise office workflows and human-machine collaboration.",
-     "importance": "normal",
-     "tags": [
-      "AI applications",
-      "enterprise services",
-      "smart office"
+      "Satellite Internet",
+      "Commercial Space",
+      "Communications Technology"
      ]
     }
    ]
@@ -429,80 +390,68 @@
    "icon": "📰",
    "articles": [
     {
+     "id": "news-028",
+     "title": "Breakthrough in Leukemia Treatment: No Longer an 'Incurable Disease'",
+     "summary": "Reports say leukemia has gradually shed its 'incurable disease' label, with significant advances in treatment markedly improving patient outcomes.",
+     "detail": "Coverage focuses on progress in leukemia diagnosis and treatment, noting that medical advances have removed the 'incurable disease' label. The reports highlight how improved therapies bring new hope to patients.",
+     "impact": "Better diagnostic and treatment capabilities will improve patient survival expectations and drive continued investment in hematology care.",
+     "importance": "important",
+     "tags": [
+      "Blood Disorders",
+      "Medical Technology",
+      "Clinical Medicine"
+     ]
+    },
+    {
+     "id": "news-029",
+     "title": "Rising Cases of Precocious Puberty Among Chinese Children Draw Concern",
+     "summary": "Reports highlight a growing trend of precocious puberty among Chinese children, signaling health and parenting issues that warrant attention.",
+     "detail": "Coverage focuses on the rise of precocious puberty among Chinese children, analyzing the underlying health and lifestyle factors. The issue has drawn widespread attention from parents and society.",
+     "impact": "Growing attention to childhood development issues is expected to spur stronger pediatric screening and public health education.",
+     "importance": "important",
+     "tags": [
+      "Child Health",
+      "Public Health",
+      "Pediatrics"
+     ]
+    },
+    {
      "id": "news-030",
-     "title": "Leukemia No Longer a 'Terminal Illness'",
-     "summary": "Media reports say leukemia is no longer considered a \"terminal illness,\" with treatment advances giving more patients a chance at care.",
-     "detail": "Reports focus on progress in leukemia diagnosis and treatment. The core message is that leukemia is no longer an incurable disease, giving more patients hope of treatment.",
-     "impact": "Advances in blood disease treatment ease burdens on patients and will drive investment in related R&D for diagnostics and drugs.",
+     "title": "315 Exposé Flags 'Anti-Tumor' Claims and Other Promotions by Tinghua Liquor",
+     "summary": "A 315 exposé found Tinghua Liquor marketing claims such as 'anti-tumor' and 'immune-boosting' benefits, sparking consumer rights concerns.",
+     "detail": "The exposé focuses on Tinghua Liquor promoting its product with claims like 'anti-tumor' and 'immune-boosting' effects. The reports have fueled debate over compliance in liquor and health product advertising.",
+     "impact": "Regulators may tighten oversight of efficacy claims, bringing liquor and health product marketing into line with rules.",
      "importance": "hot",
      "tags": [
-      "Hematology",
-      "Medical Advances",
-      "Biopharma"
+      "Consumer Rights",
+      "Baijiu Industry",
+      "Advertising Compliance"
      ]
     },
     {
      "id": "news-031",
-     "title": "Rising Cases of Precocious Puberty Among Chinese Children",
-     "summary": "Reports highlight a growing trend of precocious puberty among children in China, sparking discussion on childhood growth and development issues.",
-     "detail": "Coverage focuses on the increase in cases of precocious puberty among Chinese children, raising issues related to child health and growth management.",
-     "impact": "Growing attention to pediatric endocrine health may prompt stronger screening and public education efforts among parents, schools and medical institutions.",
+     "title": "19-Year-Old Suspected of Health Issues After Selling Plasma 16 Times in 8 Months",
+     "summary": "A 19-year-old reportedly suffered health problems after selling plasma 16 times in eight months, drawing attention to plasma collection management.",
+     "detail": "Media reports say a 19-year-old developed problems after selling plasma 16 times within eight months. The case has brought frequency limits in plasma collection and associated health risks into the public spotlight.",
+     "impact": "The incident may prompt tighter regulation and scrutiny of plasma collection centers, strengthening protections for plasma donors.",
      "importance": "important",
      "tags": [
-      "Child Health",
-      "Endocrine Health",
+      "Blood Products",
+      "Medical Regulation",
       "Public Health"
      ]
     },
     {
      "id": "news-032",
-     "title": "19-Year-Old Dies After Suspected Frequent Plasma Selling",
-     "summary": "A 19-year-old reportedly died after selling plasma 16 times in eight months, raising concerns over oversight and safety at plasma collection stations.",
-     "detail": "A 19-year-old is believed to have died after selling plasma 16 times within eight months. The case has drawn public scrutiny of operating standards at plasma collection centers. Investigations and liability determinations remain to be disclosed.",
-     "impact": "The incident will intensify scrutiny of plasma collection and supply regulations and the health protection of workers in the sector.",
-     "importance": "hot",
-     "tags": [
-      "Plasma Collection Safety",
-      "Public Health",
-      "Industry Regulation"
-     ]
-    },
-    {
-     "id": "news-033",
-     "title": "315 Gala Exposes Tinghua Liquor's Anti-Tumor and Immunity Claims",
-     "summary": "Tinghua liquor was exposed by the annual 315 gala, with its claims of anti-tumor and immunity-boosting effects called into question.",
-     "detail": "Tinghua liquor was named in the 315 consumer rights gala. Questioned claims include anti-tumor and immunity-enhancing effects. The exaggerated marketing has drawn attention in the consumer sector.",
-     "impact": "The case will tighten regulation of efficacy claims for health-oriented liquor products and remind consumers to view such claims critically.",
-     "importance": "important",
-     "tags": [
-      "Consumer Rights",
-      "Health Liquor",
-      "Advertising Compliance"
-     ]
-    },
-    {
-     "id": "news-034",
-     "title": "Stampede in Nigeria Kills at Least 20",
-     "summary": "A stampede at a gift distribution event in Bauchi State, Nigeria, left at least 20 people dead and many others injured.",
-     "detail": "The governor of Bauchi State, Nigeria, said a stampede occurred during a local gift distribution event. At least 20 people were killed and several others injured.",
-     "impact": "The incident serves as another warning on crowd management and safety at large gatherings, potentially tightening security standards for events worldwide.",
-     "importance": "important",
-     "tags": [
-      "Large Events",
-      "Emergency Management"
-     ]
-    },
-    {
-     "id": "news-035",
-     "title": "Holiday Flower Market Heats Up Ahead of Festive Season",
-     "summary": "With the festive season approaching, spending on New Year flower markets is picking up, bringing peak sales for holiday blooms.",
-     "detail": "The approaching holiday season is boosting consumption in New Year flower markets as flower sales enter their peak season, with festive demand adding incremental volume to the market.",
-     "impact": "A pre-holiday consumer rebound will lift business sentiment in the floral and related retail sectors.",
+     "title": "China's Competitive Sports Posts Strong Scorecard in 2026",
+     "summary": "China's competitive sports delivered a strong 'scorecard' in 2026, drawing attention to overall performance and system development.",
+     "detail": "Reports review China's competitive sports performance in 2026, describing it as a high-scoring 'scorecard.' Coverage spans competitive results and the overall development of sports disciplines.",
+     "impact": "Improved competitive results are expected to boost the sports industry and public fitness enthusiasm, strengthening the influence of China's sports brands.",
      "importance": "normal",
      "tags": [
-      "Flower Economy",
-      "Consumer Market",
-      "Holiday Economy"
+      "Competitive Sports",
+      "Sports Industry",
+      "Sports Events"
      ]
     }
    ]

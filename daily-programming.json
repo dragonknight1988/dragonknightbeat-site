@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "contents": [
     {
-      "id": "prog-2026-12-27",
-      "date": "2026-12-27",
-      "title": "Python 上下文管理器进阶：with 协议、__exit__ 语义与 contextlib 实战",
-      "summary": "深入理解 with 语句背后的上下文管理器协议，学会用类与 contextlib 两种方式实现资源管理、临时状态与事务式操作。",
+      "id": "prog-2026-12-28",
+      "date": "2026-12-28",
+      "title": "TypeScript 类型收窄（Type Narrowing）与类型守卫的工程实践",
+      "summary": "掌握 typeof / instanceof / in / 可辨识联合 / 自定义类型守卫与断言函数，用类型收窄消灭 any 与 as，写出真正安全的 TypeScript 代码。",
       "difficulty": "中级",
-      "concept": "很多 Python 开发者每天都在写 with open(...) as f，却很少思考 with 到底做了什么。PEP 343 定义的上下文管理器协议非常简单：with 语句会先调用对象的 __enter__()，其返回值绑定给 as 后面的变量；无论 with 块是正常结束还是抛出异常，__exit__(exc_type, exc_val, exc_tb) 都保证被调用。它本质上是 try/finally 的语法糖，但比手写 try/finally 更不容易遗漏清理逻辑，尤其在一个函数里需要管理多个资源时。需要澄清一个常见误区：__enter__ 的返回值不一定是 self——像 decimal.localcontext() 返回的是上下文对象本身，而 open() 返回的是文件对象，这取决于语义上你想让 as 拿到什么。\n\n__exit__ 的三个参数在异常发生时分别是异常类型、异常实例和 traceback 对象，正常结束时三者全为 None。它的返回值决定异常是否被\"吞掉\"：返回 True 表示异常已被处理、不再向外传播；返回 False（默认）则异常继续向上抛。工程实践中一定要谨慎使用 return True，绝大多数资源管理型上下文管理器应该返回 False，否则 bug 会被静默掩盖。另一个陷阱是：如果 __exit__ 自己抛出异常，它会覆盖 with 块内原有的异常，调试时会非常痛苦。如果确实需要在清理时抛错，用 raise NewError(...) from original 让异常链完整保留。\n\n对于简单的场景，写一个类太啰嗦，这时用 @contextlib.contextmanager 把生成器函数包装成上下文管理器更优雅。yield 之前的代码相当于 __enter__，yield 的值绑定给 as 变量，yield 之后的代码相当于 __exit__。关键点在于：with 块中抛出的异常会在 yield 那一行被重新抛出，因此必须用 try/finally 或 try/except/else 把 yield 包起来，否则清理代码不会执行。另外这种写法只支持一个 yield，且不支持在生成器里用 return 返回值。\n\n上下文管理器的价值远不止\"关闭文件\"。它可以表达任何\"进入时获取、退出时还原\"的语义：threading.Lock 的加锁解锁、数据库事务的 commit/rollback、临时修改全局配置或环境变量（改完自动还原，即使中途报错）、性能计时、临时目录与工作目录切换、测试中替换属性做 mock、以及连接池的借出与归还。当一个操作需要\"保证收尾\"时，第一时间就该想到上下文管理器，而不是 try/finally。\n\n最后是几条实战经验：一，把所有清理逻辑放在 finally 里（或 __exit__），别依赖\"代码不会出错\"；二，资源数量不确定时用 contextlib.ExitStack（例如一次打开 N 个文件，全部退出时一起关闭）；三，用 contextlib.suppress(SomeError) 可以优雅地忽略特定异常；四，@contextmanager 里如果想吞掉异常，在 except 分支中正常 return 即可（注意不能 bare yield 再吞）；五，为了让上下文管理器可用作装饰器，可以继承 contextlib.ContextDecorator。这些组合起来，能显著减少资源泄漏和状态污染类 bug。",
+      "concept": "类型收窄（Type Narrowing）是 TypeScript 类型系统中最核心、最实用的能力之一：它让编译器根据运行时的控制流（if、switch、return、throw、&& 等），把一个宽泛的联合类型在特定分支中“收窄”成更精确的类型。没有收窄，你就只能不断写 as；有了收窄，代码既安全又能获得完整的自动补全。它不是单纯的语法糖，而是类型检查器与你写下的控制流之间的“契约”。\n\n内置的收窄手段主要有五种。第一是 typeof，用于区分 string / number / bigint / boolean / symbol / undefined / function / object；注意 typeof null === 'object' 这个 JS 历史遗留坑，判断 null 必须显式写 === null。第二是 instanceof，用于收窄类的实例，对继承体系（Error、Date、自定义基类）特别有效。第三是 in 操作符，用于收窄“具有某个属性”的对象类型，是处理可选属性（a?: string）的唯一可靠手段。第四是真值收窄（truthiness narrowing），配合 &&、||、! 使用，会把 null / undefined / '' / 0 / NaN 一并剔除，要小心 0 和空字符串被误杀。第五也是最重要的：可辨识联合（Discriminated Union，也叫 tagged union），即所有分支共享一个字面量类型的公共字段（如 status、kind、type），用 switch 该字段即可精确收窄。\n\n当内置手段不够用时，可以用自定义类型守卫 `function isCat(x: Cat | Dog): x is Cat`。`x is Cat` 被称为类型谓词（type predicate），它告诉编译器：如果函数返回 true，请把 x 当作 Cat。守卫函数体内部无法被类型系统验证，所以它是一个“信任边界”，必须只用于运行时校验器（schema validation）、instanceof 之外的鸭子类型判断等场景。另一类是断言函数 `function assertDefined<T>(v: T | null | undefined): asserts v is T`，它在不满足条件时直接抛错，返回时把变量收窄为 T，非常适合做防御式编程的“前置断言”，比反复写 if 更能表达意图。\n\n工程实践上有几条经验。其一，把所有跨边界数据（接口返回、localStorage、消息队列、环境变量）统一收敛到一个校验层，用类型守卫或 zod/yup 生成类型，避免在业务代码里到处 as。其二，用可辨识联合 + never 穷尽性检查（exhaustiveness check）：在 switch 的 default 分支写 `const _x: never = res`，一旦有人新增联合成员却忘记处理分支，编译期就会报错——这是把“运行时漏分支”的 bug 提前到编译期的最有效技巧。其三，优先返回可辨识联合而非“对象 + 布尔标记”，例如 `{ ok: true; data } | { ok: false; error }` 会让类型系统强制你处理失败分支。\n\n最后是几个常见陷阱：收窄结果不会跨函数边界保存（变量被赋值给回调后，闭包里拿到的是声明时的宽类型，需要重新收窄或把收窄后的值赋给局部常量）；用 let 声明并在别处赋值的变量收窄会失效，尽量用 const；可选属性在被读取后如果不立刻缓存到局部变量，收窄可能丢失；不要用 typeof 判断数组（要用 Array.isArray），不要用 !x 判断 null（会误杀 0）；绝不为了图省事写 as unknown as T，那等于把类型检查彻底关掉。",
       "codeExample": {
-        "language": "Python",
-        "code": "import time\nfrom contextlib import contextmanager\n\n\nclass Timer:\n    \"\"\"上下文管理器（类版）：测量 with 块的执行耗时。\"\"\"\n\n    def __init__(self, label: str = \"block\"):\n        self.label = label\n        self.elapsed = 0.0\n\n    def __enter__(self) -> \"Timer\":\n        self.start = time.perf_counter()  # 高精度计时\n        return self                       # as t 绑定到这个实例\n\n    def __exit__(self, exc_type, exc_val, exc_tb) -> bool:\n        self.elapsed = time.perf_counter() - self.start\n        print(f\"[{self.label}] 耗时 {self.elapsed:.4f}s\")\n        if exc_type is not None:\n            print(f\"[{self.label}] 块内发生异常: {exc_type.__name__}: {exc_val}\")\n        return False   # 不吞掉异常，让它继续向外传播\n\n\n@contextmanager\ndef temp_attr(obj, name: str, value):\n    \"\"\"临时修改对象属性，退出时（无论是否异常）自动还原。\"\"\"\n    had_attr = hasattr(obj, name)\n    old_value = getattr(obj, name, None)\n    setattr(obj, name, value)\n    try:\n        yield getattr(obj, name)   # yield 的值绑定给 as 变量\n    finally:\n        if had_attr:\n            setattr(obj, name, old_value)\n        else:\n            delattr(obj, name)\n\n\nclass Config:\n    debug = False\n\n\nif __name__ == \"__main__\":\n    # 1) 类式上下文管理器\n    with Timer(\"排序 10000 个元素\") as t:\n        data = sorted(range(10000, 0, -1))\n    print(\"块外也能拿到结果:\", t.elapsed > 0, \"| data[:3] =\", data[:3])\n\n    # 2) 生成器式上下文管理器：临时改配置\n    cfg = Config()\n    print(\"before:\", cfg.debug)\n    with temp_attr(cfg, \"debug\", True) as d:\n        print(\"inside :\", d, cfg.debug)\n    print(\"after  :\", cfg.debug)\n\n    # 3) 异常路径同样会被还原\n    try:\n        with temp_attr(cfg, \"debug\", True):\n            raise ValueError(\"boom\")\n    except ValueError as e:\n        print(\"捕获异常:\", e, \"| debug =\", cfg.debug)\n\n    # 4) 嵌套使用，退出顺序与进入顺序相反\n    with Timer(\"外层\"):\n        with Timer(\"内层\"):\n            sum(range(100000))\n",
-        "explanation": "【1】Timer 类实现 __enter__/__exit__ 两个方法：__enter__ 记录起始时间并返回自身，因此 with Timer(...) as t 里的 t 就是这个 Timer 实例，with 块结束后仍可读取 t.elapsed。\n【2】__exit__ 在块结束时一定被调用（正常或异常），先计算耗时再打印；如果 exc_type 不为 None 说明块内抛了异常，此处仅记录不处理，最后 return False 让异常继续传播——这是资源管理器的正确姿势。\n【3】temp_attr 用 @contextmanager 把生成器函数变成上下文管理器：yield 之前完成\"进入\"动作（保存旧值、设置新值），yield 的值作为 as 变量；finally 中无论如何都还原属性，如果是原本不存在的属性则删除，保证对象状态不被污染。\n【4】第 3 段演示了异常安全：即使 with 块里 raise，finally 仍执行，cfg.debug 被还原为 False，异常本身被外层 except 捕获。\n【5】最后一段展示嵌套：内层 Timer 先 __exit__，外层后 __exit__，与 try/finally 的展开顺序一致。"
+        "language": "TypeScript",
+        "code": "// ======== 1. 可辨识联合 + 穷尽性检查（never） ========\ntype ApiResult<T> =\n  | { status: 'loading' }\n  | { status: 'success'; data: T }\n  | { status: 'error'; code: number; message: string };\n\nfunction describe<T>(res: ApiResult<T>): string {\n  switch (res.status) {\n    case 'loading':\n      return '加载中...';\n    case 'success':\n      // 这里 res 已收窄为 { status: 'success'; data: T }\n      return `成功: ${JSON.stringify(res.data)}`;\n    case 'error':\n      return `失败[${res.code}]: ${res.message}`;\n    default: {\n      // 若联合类型新增成员却漏写分支，这行会编译报错\n      const _exhaustive: never = res;\n      return _exhaustive;\n    }\n  }\n}\n\n// ======== 2. 自定义类型守卫（type predicate） ========\ninterface Cat { meow(): void }\ninterface Dog { bark(): void }\n\nfunction isCat(animal: Cat | Dog): animal is Cat {\n  return typeof (animal as Cat).meow === 'function';\n}\n\n// ======== 3. 断言函数（asserts） ========\nfunction assertDefined<T>(\n  value: T | null | undefined,\n  field: string\n): asserts value is T {\n  if (value === null || value === undefined) {\n    throw new Error(`字段 ${field} 缺失`);\n  }\n}\n\n// ======== 4. typeof / Array.isArray / in 的组合收窄 ========\nfunction getLength(input: string | string[] | { length: number }): number {\n  if (typeof input === 'string') return input.length;   // 收窄为 string\n  if (Array.isArray(input)) return input.length;        // 收窄为 string[]\n  return input.length;                                  // 剩下 { length: number }\n}\n\n// ======== 演示 ========\nconst ok: ApiResult<number> = { status: 'success', data: 42 };\nconsole.log(describe(ok));          // 成功: 42\n\nfunction loadConfig(raw: { port?: number }): void {\n  assertDefined(raw.port, 'port');\n  // 断言后 raw.port 已收窄为 number，可直接参与运算\n  console.log(`服务监听端口: ${raw.port + 0}`);\n}\nloadConfig({ port: 3000 });          // 服务监听端口: 3000\n\nconsole.log(getLength('abc'), getLength([1, 2, 3]), getLength({ length: 7 }));\n// 3 3 7",
+        "explanation": "【块1】ApiResult 是可辨识联合，公共字段 status 的字面量类型充当“标签”。switch (res.status) 后，每个 case 内 res 都被精确收窄；default 分支把 res 赋值给 never 类型的变量，实现穷尽性检查，新增分支漏写时编译期即报错。\n\n【块2】isCat 是自定义类型守卫，签名中的 `animal is Cat` 是类型谓词。函数体内无法被 TS 验证，所以这里只做鸭子类型探测（注意这里仅作演示，实际场景更推荐 instanceof 或 schema 校验）。调用处 `if (isCat(x)) x.meow()` 即可安全调用。\n\n【块3】assertDefined 是断言函数，参数为 `T | null | undefined`。当传入 `raw.port: number | undefined` 时 T 推断为 number，断言成功后 `raw.port` 被收窄为 number，后续可直接做算术运算而无需 `!` 或 `as`。\n\n【块4】getLength 组合使用 typeof 与 Array.isArray：先排除 string，再排除数组，最后剩下的必然是 `{ length: number }`，编译器自动推导分支内的属性。\n\n【演示部分】loadConfig({ port: 3000 }) 正常执行；若传入 {}，断言函数会抛出 Error，体现“前置断言 + 失败即抛”的防御式编程风格。"
       },
       "keyPoints": [
-        "with 语句等价于调用 __enter__() 与 __exit__()，本质上是 try/finally 的语法糖，保证清理代码一定执行",
-        "__exit__(exc_type, exc_val, exc_tb) 返回 True 会吞掉异常，返回 False（默认）会继续抛出；资源管理器应默认返回 False",
-        "@contextmanager 中 yield 之前对应 __enter__、之后对应 __exit__，with 块内的异常会在 yield 处重新抛出，必须用 try/finally 包裹",
-        "上下文管理器适用于一切\"进入获取、退出还原\"的场景：事务、锁、计时、临时配置、mock、临时目录",
-        "清理代码中抛出的异常会覆盖原始异常，必要时用 raise ... from 保留异常链；动态数量资源用 contextlib.ExitStack"
+        "可辨识联合（tagged union）+ switch 是最可靠的收窄方式，配合 `const _x: never = value` 做穷尽性检查，把漏分支的 bug 提前到编译期",
+        "自定义类型守卫 `value is T` 与断言函数 `asserts value is T` 是类型系统的“信任边界”，只能包裹真实的运行时校验逻辑，禁止用它绕过类型检查",
+        "内置收窄手段：typeof、instanceof、in（判断可选属性）、Array.isArray、真值收窄；注意 typeof null === 'object'、真值收窄会误杀 0 与空字符串",
+        "收窄结果不跨函数边界保留：变量被闭包捕获后拿到的是宽类型，应把收窄后的值赋给 const 局部常量再使用",
+        "跨边界数据（API / localStorage / 环境变量）统一在一层做校验并收窄，业务代码中零 `as`、零 `any`，用 zod 等库可自动生成类型"
       ],
       "exercise": {
-        "description": "实现一个名为 atomic_write(path, mode='w', encoding='utf-8') 的上下文管理器：进入时在同一目录下创建 path + '.tmp' 临时文件，并把文件对象交给 with 块使用；当 with 块正常结束时，用 os.replace 将临时文件原子性地移动到目标路径（写入一半崩溃也不会留下半截文件）；当 with 块内抛出任何异常时，删除临时文件并让异常正常传播。分别用类和 @contextmanager 两种风格实现，并测试异常场景。",
-        "hint": "核心是把\"关闭文件、替换/删除临时文件\"放进 finally。类版在 __enter__ 里打开临时文件并 return f，__exit__ 里先关闭文件，再根据 exc_type 是否为 None 决定调用 os.replace(tmp, path) 还是 os.remove(tmp)，最后记得 return False。生成器版用 try: yield f / finally: 做同样的事，注意 yield 必须在 try 内部。os.replace 在同一文件系统内是原子操作，这正是它优于直接写目标文件的地方。",
+        "description": "实现一个安全的配置解析函数 `parseConfig(input: unknown): AppConfig`。要求：1) 定义可辨识联合 `type ParseResult = { ok: true; value: AppConfig } | { ok: false; errors: string[] }`；2) 在函数内部用类型守卫/断言函数逐字段校验（port 必须是 1~65535 的整数，host 必须是非空字符串，debug 必须是 boolean）；3) 任何一项不合法都收集错误并返回 `{ ok: false, errors }`，全部合法才返回 `{ ok: true, value }`；4) 调用方只能通过 switch (result.ok) 拿到数据，全程不使用 any 与 as 断言业务对象。",
+        "hint": "先把 input 收窄成 `Record<string, unknown>`（可用 `typeof input === 'object' && input !== null`），再对每个字段写一个小的类型守卫，例如 `function isPort(v: unknown): v is number`。收集错误时用 string[] 累积，不要提前 throw。最后用可辨识联合返回，让调用方 switch 收窄。想挑战自己，可以再为 AppConfig 写一个 `assertAppConfig(v: Record<string, unknown>): asserts v is AppConfig`。",
         "challenges": [
           {
             "id": "ch-1",
             "type": "fillBlank",
-            "question": "补全下面的上下文管理器方法，使其在 with 块结束（无论正常还是异常）时都能清理资源，并且不吞掉异常。",
-            "codeContext": "class Resource:\n    def __enter__(self):\n        self.conn = open_connection()\n        return self.conn\n\n    def __exit__(self, exc_type, exc_val, exc_tb):\n        self.conn.close()\n        return ______",
+            "question": "补全断言函数的签名关键字，使其在返回后把 value 收窄为 string。",
+            "codeContext": "function assertString(value: unknown): ______ value is string {\n  if (typeof value !== 'string') {\n    throw new TypeError('expected string');\n  }\n}",
             "segments": [
               {
                 "type": "text",
-                "content": "    def __exit__(self, exc_type, exc_val, exc_tb):\n        self.conn.close()\n        return ",
+                "content": "function assertString(value: unknown): ",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -42,47 +42,54 @@
                 "content": null,
                 "placeholder": "[选择]",
                 "options": [
-                  "True",
-                  "False",
-                  "None",
-                  "raise exc_val"
+                  "asserts",
+                  "narrows",
+                  "refines",
+                  "ensures"
                 ],
-                "correctAnswer": "False"
+                "correctAnswer": "asserts"
+              },
+              {
+                "type": "text",
+                "content": " value is string {\n  if (typeof value !== 'string') {\n    throw new TypeError('expected string');\n  }\n}",
+                "placeholder": null,
+                "options": null,
+                "correctAnswer": null
               }
             ],
             "options": null,
-            "correctAnswer": "False",
-            "explanation": "__exit__ 的返回值决定异常是否被吞掉：返回 True 表示\"我已处理该异常\"，异常不再向外传播；返回 False（或 None，两者等价于假值）则异常继续抛出。对于只负责关闭连接的资源管理器，必须返回 False，否则程序出错时会被静默掩盖，排查极其困难。"
+            "correctAnswer": "asserts",
+            "explanation": "TypeScript 中断言函数的完整签名是 `asserts value is T`（或不带 is 的 `asserts value`）。它与普通类型守卫 `value is T` 的区别在于：断言函数没有返回值，通过“正常返回即成立、否则抛错”的方式收窄调用处的变量。需要注意的是，作为表达式赋值的断言函数必须有显式类型标注，否则会报错。"
           },
           {
             "id": "ch-2",
             "type": "multipleChoice",
-            "question": "关于 @contextlib.contextmanager 装饰的生成器式上下文管理器，下列说法正确的是？",
-            "codeContext": "@contextmanager\ndef managed():\n    print('enter')\n    try:\n        yield 42\n    finally:\n        print('exit')\n\nwith managed() as x:\n    raise ValueError('boom')",
+            "question": "关于下面代码中 res 的类型收窄，哪一项描述是正确的？",
+            "codeContext": "type Res =\n  | { ok: true; data: string }\n  | { ok: false; error: Error };\n\nfunction run(res: Res) {\n  if (res.ok) {\n    console.log(res.data);\n  } else {\n    console.log(res.error.message);\n  }\n}",
             "segments": null,
             "options": [
-              "with 块中抛出的异常会在 yield 语句处被重新抛出，finally 仍会执行",
-              "with 块中抛出的异常会被生成器自动吞掉，finally 也永远不会执行",
-              "生成器可以使用多个 yield，分别对应多次进出",
-              "yield 之后的代码只在 with 块正常结束时执行，异常时会被跳过"
+              "res.ok 只是布尔值，两个分支里 res 仍然是完整联合类型，必须再写 as",
+              "res.ok 是字面量类型 true/false 组成的可辨识属性，两个分支里 res 都被精确收窄",
+              "else 分支中 res 被收窄为 never，因此 res.error 无法访问",
+              "只有用 switch 语句才能收窄，if/else 无法收窄联合类型"
             ],
-            "correctAnswer": "with 块中抛出的异常会在 yield 语句处被重新抛出，finally 仍会执行",
-            "explanation": "@contextmanager 的实现是：next(g) 执行到 yield 处作为 __enter__，之后把 g.throw(exc) 当作 __exit__，因此异常精确地在 yield 那一行被重新抛出。由于 yield 位于 try 块内，finally 一定会执行，输出 enter / boom / exit。选项 B 错在 finally 不会执行；选项 C 错在只允许一个 yield；选项 D 错在 finally 会在异常路径上执行。"
+            "correctAnswer": "res.ok 是字面量类型 true/false 组成的可辨识属性，两个分支里 res 都被精确收窄",
+            "explanation": "布尔字面量类型 true/false 同样可以充当可辨识属性（discriminant）。if (res.ok) 分支收窄为 { ok: true; data: string }，else 分支收窄为 { ok: false; error: Error }，无需任何 as。只有当条件同时排除了所有分支时，res 才会是 never；if/else、三元、&&、||、提前 return 等都能触发收窄，并非只有 switch 可以。"
           },
           {
             "id": "ch-3",
             "type": "codePrediction",
-            "question": "以下代码的输出结果是什么？",
-            "codeContext": "from contextlib import contextmanager\n\n@contextmanager\ndef tag(name):\n    print(f\"<{name}>\")\n    try:\n        yield\n    finally:\n        print(f\"</{name}>\")\n\nprint(\"start\")\ntry:\n    with tag(\"outer\"):\n        with tag(\"inner\"):\n            print(\"body\")\n            raise RuntimeError(\"x\")\nexcept RuntimeError:\n    print(\"caught\")\nprint(\"end\")",
+            "question": "以下代码依次输出什么？",
+            "codeContext": "function len(x: unknown) {\n  if (typeof x === 'object') {\n    return Object.keys(x ?? {}).length;\n  }\n  return -1;\n}\n\nconsole.log(len(null));\nconsole.log(len({ a: 1, b: 2 }));\nconsole.log(len('abc'));\nconsole.log(len(undefined));",
             "segments": null,
             "options": [
-              "start\n<outer>\n<inner>\nbody\n</inner>\n</outer>\ncatched\nend",
-              "start\n<outer>\n<inner>\nbody\n</inner>\n</outer>\ncaught\nend",
-              "start\n<outer>\n<inner>\nbody\n</outer>\n</inner>\ncaught\nend",
-              "start\n<outer>\n<inner>\nbody\n</inner>\n</outer>\nend"
+              "-1，2，-1，-1",
+              "0，2，3，-1",
+              "0，2，-1，-1",
+              "-1，2，3，-1"
             ],
-            "correctAnswer": "start\n<outer>\n<inner>\nbody\n</inner>\n</outer>\ncaught\nend",
-            "explanation": "嵌套上下文管理器的退出顺序与进入顺序相反：内层 </inner> 先打印，外层 </outer> 后打印（等价于 try/finally 的展开）。异常从内层 raise 后，依次触发两层的 finally，然后传播到外层 try/except 被捕获，打印 caught，最后执行 end。注意 except 分支里打印的是 caught 而非 catched，且该分支一定会被执行（异常没有被吞掉）。"
+            "correctAnswer": "0，2，-1，-1",
+            "explanation": "这是 typeof 的经典陷阱：JS 中 typeof null === 'object'，所以 len(null) 进入第一个分支，Object.keys(null ?? {}) 即 Object.keys({}) 得到 []，长度为 0。len({a,b}) 得到 2。len('abc') 时 typeof 'abc' === 'string'，返回 -1（typeof 不会把字符串当 object）。len(undefined) 返回 -1。注意 x ?? {} 在这里恰好兜住了 null，但更严谨的写法应该是 `if (typeof x === 'object' && x !== null)`，否则直接用 Object.keys(x as object) 就会抛错。"
           }
         ]
       }
