@@ -1,156 +1,179 @@
 {
- "date": "2026-12-28",
- "weekday": "Monday",
- "overview": "Conflicts escalate across multiple fronts in the Middle East and Eastern Europe; at home, focus turns to innovative drug pricing mechanisms, breaking through trade headwinds, and computing power infrastructure, while AI safety governance becomes a global focal point.",
+ "date": "2026-12-29",
+ "weekday": "Tuesday",
+ "overview": "U.S. military strikes on Cuba draw global condemnation; domestic focus on the private economy and new regulations taking effect; A-shares see late-session volume surge, consumer rights issues gain traction.",
  "trendingTopics": [
-  "Middle East situation",
-  "Regional conflicts",
-  "AI safety governance",
-  "Computing power economy",
-  "Innovative drug mechanisms",
-  "Consumer rights protection",
-  "Foreign trade growth",
-  "International shipping"
+  "Caribbean situation",
+  "International law disputes",
+  "Private economy",
+  "A-share volume surge",
+  "Consumer rights",
+  "Cybersecurity",
+  "Ice and snow tourism",
+  "Cross-Strait relations"
  ],
  "sections": [
   {
    "id": "domestic",
-   "title": "国内时政",
+   "title": "Domestic Politics",
    "icon": "🇨🇳",
    "articles": [
     {
      "id": "news-001",
-     "title": "习近平：共产党就是为老百姓服务的",
-     "summary": "相关报道重温习近平总书记重要论述：共产党就是为老百姓服务的，凸显为民服务的根本宗旨。",
-     "detail": "报道围绕习近平总书记“共产党就是为老百姓服务的”这一重要论述展开。相关内容强调党的一切工作都要以服务百姓为出发点。",
-     "impact": "为各级政府部门和基层治理工作提供价值指引，强化民生导向的服务意识。",
+     "title": "Pushing for Healthy, High-Quality Growth of the Private Economy",
+     "summary": "A special feature on the General Secretary's people-centered approach focuses on private-sector development, stressing the promotion of healthy, high-quality growth in the private economy.",
+     "detail": "Xinhua released reports under the series 'The General Secretary's People-Centered Sentiment,' centering on fostering healthy and high-quality development of the private economy. The coverage highlights a clear emphasis on supporting private enterprises.",
+     "impact": "Helps stabilize expectations among private business owners and sends further policy signals of support for private-sector growth.",
      "importance": "hot",
      "tags": [
-      "民生服务",
-      "基层治理"
+      "Private Economy",
+      "Macro Policy",
+      "Business Environment"
      ]
     },
     {
      "id": "news-002",
-     "title": "我国建立新药首发价格形成机制",
-     "summary": "我国建立新药首发价格形成机制，旨在让创新药更快、更顺畅地惠及普通百姓。",
-     "detail": "新机制聚焦创新药的首发价格形成环节，推动创新药加快进入临床使用。报道指出，此举有利于让创新成果更快转化为患者可及的治疗选择。",
-     "impact": "有望改善创新药入院和定价链条，激励医药创新并提升患者用药可及性。",
-     "importance": "hot",
+     "title": "New Rules on Medical Insurance, Taxes and Vehicles Take Effect January 1",
+     "summary": "A batch of new regulations covering medical insurance, taxes and fees, and automobiles will formally take effect on January 1, affecting multiple areas of livelihood and consumption.",
+     "detail": "The new rules cover areas closely tied to residents' daily lives, including medical insurance, taxation, and vehicles. Effective January 1, the policies will have direct impacts on related industries and consumers.",
+     "impact": "The rollout will affect residents' use of medical insurance, tax burdens, and car purchases; affected groups should prepare in advance.",
+     "importance": "important",
      "tags": [
-      "创新药",
-      "医药价格改革",
-      "公共卫生"
+      "Livelihood Policy",
+      "Healthcare Security",
+      "Auto Industry"
      ]
     },
     {
      "id": "news-003",
-     "title": "重大工程项目刷新“进度条” 中国经济“新”潮澎湃",
-     "summary": "一批重大工程项目持续刷新建设进度，成为观察中国经济新动能与投资活力的重要窗口。",
-     "detail": "报道梳理了多个刷新进度条的重大工程项目。这些项目被视为中国经济新动能加速涌动的缩影，展现出较强的投资与建设活力。",
-     "impact": "重大工程持续推进有助于稳定投资基本盘，并带动上下游产业链景气度。",
+     "title": "Ministry of Culture and Tourism Issues Travel Tips for New Year and Spring Festival Holidays",
+     "summary": "The Ministry of Culture and Tourism has released travel guidance for the New Year and Spring Festival holidays to advise the public on holiday trips.",
+     "detail": "The ministry issued holiday travel tips ahead of the upcoming New Year and Spring Festival travel rush, aiming to guide tourists toward safe, orderly, and civil travel.",
+     "impact": "Helps maintain holiday travel order and supports steady operation of holiday consumption and tourism services.",
      "importance": "important",
      "tags": [
-      "基建投资",
-      "中国经济",
-      "工程建设"
+      "Holiday Economy",
+      "Cultural Tourism Spending",
+      "Travel Services"
      ]
     },
     {
      "id": "news-004",
-     "title": "京沪高铁告别和谐号",
-     "summary": "京沪高铁告别和谐号动车组，标志这条干线铁路的车型装备进入新的迭代阶段。",
-     "detail": "京沪高铁迎来车型更替，和谐号退出该线路运营。报道以装备升级为切口，反映铁路客运服务水平的持续变化。",
-     "impact": "干线铁路车型更新将进一步提升运力与乘坐体验，带动轨道交通装备升级。",
+     "title": "China's Winter Tourism Market Booms in Both North and South",
+     "summary": "China's winter tourism market is seeing simultaneous growth in the north and south, with ice-and-snow and warm-escape destinations both heating up.",
+     "detail": "Winter tourism is gaining momentum, with both southern and northern destinations performing actively. Coverage links the rebound in the tourism market to consumer confidence.",
+     "impact": "Dual-track growth in winter tourism is expected to drive spending on transport, accommodation, dining and related sectors.",
      "importance": "normal",
      "tags": [
-      "轨道交通",
-      "铁路运输",
-      "高端装备"
+      "Ice and Snow Economy",
+      "Cultural Tourism Spending",
+      "Consumer Recovery"
      ]
     },
     {
      "id": "news-005",
-     "title": "湖南平江成立联合调查组 整改酒厂废水外排",
-     "summary": "总台曝光多地酒厂废水肆意外排后，湖南平江成立联合调查组，对污染问题开展整改整治。",
-     "detail": "总台《财经调查》栏目曝光多地酒厂废水肆意外排、污染环境，影响居民生产生活。节目播出后，湖南平江成立联合调查组推进整改。海南省委常委会会议也专题部署了海口南北通物流园安全隐患整改整治工作。",
-     "impact": "舆论监督推动属地整改，有助于压实企业环保责任和地方监管职责。",
-     "importance": "important",
+     "title": "Multiple Regions Offer Cash Incentives for Marriage to Boost Marriage and Childbearing",
+     "summary": "Several regions have announced subsidies for newlyweds, using direct cash payments to encourage marriage and childbearing among people of childbearing age.",
+     "detail": "A number of regions have rolled out cash measures targeting those getting married, seen by the public as local experiments to encourage marriage and childbirth. The moves echo earlier pro-natal support policies.",
+     "impact": "Stepped-up local support for marriage and childbearing could boost wedding-related and household consumption sectors.",
+     "importance": "normal",
      "tags": [
-      "环境保护",
-      "水污染治理",
-      "舆论监督"
+      "Birth Support",
+      "Livelihood Policy",
+      "Wedding Consumption"
+     ]
+    },
+    {
+     "id": "news-006",
+     "title": "Shaanxi Reshapes Regional Development Through Urban-Rural Integration",
+     "summary": "Shaanxi is advancing urban-rural integration, reshaping its regional development pattern through factor mobility and optimized planning.",
+     "detail": "Shaanxi continues to push forward urban-rural integration to reshape its regional development landscape. Coverage places the effort within the broader context of coordinated regional development.",
+     "impact": "Advancing urban-rural integration helps unlock county-level economic vitality and address uneven regional development.",
+     "importance": "normal",
+     "tags": [
+      "Urban-Rural Integration",
+      "Regional Economy",
+      "Rural Revitalization"
      ]
     }
    ]
   },
   {
    "id": "international",
-   "title": "World Politics",
+   "title": "World & Politics",
    "icon": "🌍",
    "articles": [
     {
-     "id": "news-006",
-     "title": "Ukraine says it fired domestically built ballistic missiles at targets inside Russia for first time",
-     "summary": "Ukraine says it successfully struck targets inside Russian territory with domestically built ballistic missiles for the first time, signaling further escalation of the conflict.",
-     "detail": "Ukraine's president said on the 27th that the country had for the first time successfully used domestically built ballistic missiles to strike targets inside Russia, explaining the move in a social media post. Earlier the same day, multiple explosions were heard in Kyiv, and a residential building was hit by a drone, causing casualties.",
-     "impact": "The demonstration of indigenous long-range strike capability could shift the balance of attack and defense between the two sides and heighten regional security tensions.",
-     "importance": "hot",
-     "tags": [
-      "Regional Conflict",
-      "International Security",
-      "Defense Industry"
-     ]
-    },
-    {
      "id": "news-007",
-     "title": "Yemen conflict intensifies: fierce fighting in Taiz and airstrikes across multiple regions",
-     "summary": "Houthi forces claim control of large parts of Taiz province, Saudi airstrikes kill and wound civilians, and Yemeni forces say they have carried out over a thousand strikes.",
-     "detail": "Houthi forces said their troops are gaining control of large areas of the Sabr Mountains in Taiz province. Yemen's military said that over the past 24 hours it detected 14 ballistic missiles and multiple suicide drones launched by the Houthis at Taiz city. Houthi-affiliated media said Saudi airstrikes across Yemen killed 11 people and injured dozens; Yemeni forces said they had carried out 1,023 strikes against the Houthis.",
-     "impact": "The struggle between the warring sides over strategic locations complicates prospects for a ceasefire and raises humanitarian pressure.",
+     "title": "US Launches Military Strike Against Cuba",
+     "summary": "The United States carried out a military strike against Cuba, calling the operation \"a complete success\" and saying it destroyed alleged weapons facilities.",
+     "detail": "The US president told a press conference that the strike on Cuba was highly successful, adding that the country could not be allowed to possess the weapons in question, so they were destroyed. The US said members of Congress were contacted before the strike. Cuba firmly denies developing or acquiring offensive military equipment, saying the aggression has no justification.",
+     "impact": "The military action is set to significantly heighten regional tensions and trigger a chain reaction of disputes over international law and sovereignty.",
      "importance": "hot",
      "tags": [
-      "Middle East",
-      "Regional Conflict",
-      "Humanitarian"
+      "Caribbean Situation",
+      "International Law"
      ]
     },
     {
      "id": "news-008",
-     "title": "Six nations issue joint statement of concern over Sudan situation",
-     "summary": "Saudi Arabia, Egypt, Qatar, Kuwait, Türkiye and Pakistan express concern over the situation in Sudan and oppose undermining state institutions.",
-     "detail": "The six countries voiced concern over developments in Sudan and opposed attempts to undermine the country's state institutions. The statement also warned of consequences should armed Rapid Support Forces personnel cross into Sudan from Ethiopia.",
-     "impact": "A collective stance by regional states could help build diplomatic pressure and contain the risk of the Sudan conflict spilling over.",
-     "importance": "normal",
+     "title": "Cuba Cuts Diplomatic Ties With United States",
+     "summary": "Cuba announced a rupture in diplomatic relations with the United States and demanded the immediate withdrawal of US personnel, vowing a military response to any aggression.",
+     "detail": "Cuba announced it was severing diplomatic ties with the United States and ordered US diplomatic personnel to leave immediately. Cuban officials said they would respond militarily to any aggression. Residents of the Cuban capital described US military operations lasting about 15 minutes.",
+     "impact": "Bilateral relations have collapsed abruptly, leaving regional diplomacy and people-to-people exchanges facing major uncertainty.",
+     "importance": "hot",
      "tags": [
-      "Regional Conflict",
-      "International Mediation",
+      "Caribbean Situation",
       "International Relations"
      ]
     },
     {
      "id": "news-009",
-     "title": "US military threats against Cuba draw widespread concern",
-     "summary": "CARICOM expresses concern over Washington's escalating military threats against Cuba, while a US Republican senator calls for sanctions instead of military action.",
-     "detail": "The CARICOM heads of government conference issued a statement expressing concern over the escalating US threats of military action against Cuba, noting that military operations would carry risks. US Republican Senator Schmidt said economic pressure on Cuba has already taken effect, reducing the need for military action. Market sources reported that American Airlines flights to Havana were still operating that day.",
-     "impact": "A collective stance by regional organizations combined with divisions within the United States could further cool talk of military options.",
-     "importance": "important",
+     "title": "China Strongly Condemns US Strike on Cuba",
+     "summary": "China strongly condemned the US military strike against Cuba, reiterating its opposition to resolving disputes through the use of force.",
+     "detail": "China expressed strong condemnation over the US strike on Cuba. Beijing has consistently advocated non-interference in internal affairs and the peaceful settlement of disputes, and this statement continues that principled position.",
+     "impact": "China's stance helps build international consensus against unilateral use of force and uphold the basic norms of international relations.",
+     "importance": "hot",
      "tags": [
-      "Regional Situation",
-      "International Relations",
-      "Air Transport"
+      "International Law",
+      "Peace & Security"
      ]
     },
     {
      "id": "news-010",
-     "title": "Iraq and Iran hold talks, reiterate that sovereignty is non-negotiable",
-     "summary": "An Iraqi delegation told Iranian officials in Tehran that Iraq's sovereignty is non-negotiable and its territory must not be used to launch attacks.",
-     "detail": "Sources said that during tense talks in Tehran, the Iraqi delegation told Iranian officials that Iraq's sovereignty is non-negotiable and Baghdad will not allow its territory to be used to launch attacks. The delegation also urged Tehran to deal directly with the Iraqi government.",
-     "impact": "The talks reflect regional states' reiteration of security red lines, providing a diplomatic channel to de-escalate regional tensions.",
+     "title": "Multiple Countries Publicly Condemn US Attack on Cuba",
+     "summary": "Mexico, France and other nations publicly condemned the US military attack on Cuba, while Cuba issued a strong rebuke of the aggression at the United Nations.",
+     "detail": "The Mexican president rejected and opposed the military strike, saying no problem can be solved by force. The French president said the United States violated international law. Cuba's permanent representative to the UN held a press conference strongly condemning the military aggression, saying Cuba has the right to self-defense but never planned attacks on the United States.",
+     "impact": "With multiple countries speaking out and confrontations on the UN stage, the event's international political and diplomatic spillover continues to widen.",
+     "importance": "important",
+     "tags": [
+      "Caribbean Situation",
+      "International Law"
+     ]
+    },
+    {
+     "id": "news-011",
+     "title": "Russia Admits Military Aircraft Entered Finnish Airspace, Expresses Regret",
+     "summary": "Russia acknowledged that its An-124 aircraft entered Finnish airspace for about three minutes, citing a technical malfunction rather than deliberate intent.",
+     "detail": "Russia acknowledged responsibility for the incident and recognized its seriousness, saying the event was caused by a technical malfunction and was not intentional, and expressed regret. Moscow also denied Warsaw's claim of a drone incursion into Polish airspace.",
+     "impact": "The airspace incident, combined with simultaneous admissions and denials, could further strain regional security trust.",
+     "importance": "important",
+     "tags": [
+      "European Security",
+      "Aviation Safety"
+     ]
+    },
+    {
+     "id": "news-012",
+     "title": "Taiwan-Related Wording Draws Attention on the Island",
+     "summary": "Adjustments to US wording on Taiwan have stirred public opinion on the island, with related topics continuing to trend on social media.",
+     "detail": "The Taiwan-related wording has sparked widespread attention and debate in public discourse. The incident is seen as a window into external forces' Taiwan-related moves and reactions within the island.",
+     "impact": "External moves on Taiwan issues easily touch sensitive nerves in cross-strait relations, warranting continued monitoring of further developments.",
      "importance": "normal",
      "tags": [
-      "Middle East",
-      "Regional Security"
+      "Cross-Strait Relations",
+      "Taiwan-Related Developments",
+      "International Opinion"
      ]
     }
    ]
@@ -161,107 +184,107 @@
    "icon": "📈",
    "articles": [
     {
-     "id": "news-011",
-     "title": "Foreign Trade Builds Momentum, Delivering Growth Results",
-     "summary": "Xinhua-affiliated financial media spotlight China's foreign trade breakout, summing up the growth achieved in a complex environment.",
-     "detail": "Four major financial media outlets under Xinhua reviewed the opening scoreboard of the 15th Five-Year Plan, reporting on the growth results of foreign trade under the theme 'Setting Sail on Open Seas.' The coverage treats trade performance as a key lens for gauging China's economic resilience.",
-     "impact": "Certainty in trade growth helps bolster market confidence and provides support for related export-oriented industrial chains.",
+     "id": "news-013",
+     "title": "China A-Share Market Sees Heavy Late-Session Trading Volume",
+     "summary": "A-shares posted massive turnover again in the final trading minutes, signaling warming sentiment and intense capital positioning.",
+     "detail": "China's A-share market recorded a burst of heavyweight trading near the close, becoming the day's most watched phenomenon. Late-session volume surges typically reflect widening bull-bear divergence and active portfolio reshuffling.",
+     "impact": "Heavy late-session volume often points to increased short-term volatility; investors should watch whether momentum carries forward.",
      "importance": "hot",
      "tags": [
-      "Foreign Trade",
-      "China Economy",
-      "Imports and Exports"
-     ]
-    },
-    {
-     "id": "news-012",
-     "title": "Analyst: Fed Rate Hikes May End by March 2027",
-     "summary": "Guotai Haitong chief macro strategist Yu Bo predicts Fed rate hikes may end in March 2027, with the yuan poised for steady appreciation.",
-     "detail": "Guotai Haitong chief macro strategist Yu Bo said the Fed's rate-hike cycle could conclude in March 2027. He also judged that, against this backdrop, the yuan exchange rate is likely to see steady appreciation.",
-     "impact": "If external rate hikes draw to a close, pressure on the yuan and cross-border capital flows could ease.",
-     "importance": "important",
-     "tags": [
-      "Exchange Rate Trends",
-      "Monetary Policy",
-      "Macroeconomy"
-     ]
-    },
-    {
-     "id": "news-013",
-     "title": "Brokerages Advance High-Quality Development as Business Models Reshape",
-     "summary": "In 2026, brokerages are pushing ahead with high-quality development across the board, with the industry's business landscape undergoing structural reshaping and competition evolving rapidly.",
-     "detail": "The report summarizes the high-quality development of the securities industry in 2026, noting a structural reshaping of brokerage business. The sector is advancing toward higher quality under regulatory guidance, with continuous adjustment of business structures.",
-     "impact": "Structural reshaping will push resources toward leading institutions, making service capability and compliance the key competitive factors.",
-     "importance": "important",
-     "tags": [
-      "Securities Industry",
-      "Capital Markets",
-      "Financial Reform"
+      "A-Share Market",
+      "Market Liquidity",
+      "Securities Trading"
      ]
     },
     {
      "id": "news-014",
-     "title": "Direct Financing Reform Reshapes Tech Innovation Valuation and Growth Curves",
-     "summary": "As the push to build a strong financial nation accelerates, direct financing reform is reshaping the valuation systems and growth trajectories of tech innovation firms.",
-     "detail": "The report notes that the building of a strong financial nation is accelerating, with reforms related to direct financing reshaping valuation and growth expectations for tech innovation companies. The reform direction is seen as a key institutional arrangement to support technological innovation.",
-     "impact": "A improved direct financing system helps broaden funding channels for tech innovators and improve their valuation and pricing logic.",
+     "title": "2026 China Economy Review: Powering Forward Momentum",
+     "summary": "The year-end economic review focuses on fueling forward momentum, tracing China's economic trajectory through 2026.",
+     "detail": "A series of reports looks back at China's economy in 2026, analyzing what drove momentum. Related commentary uses a two-character phrase as a lens to interpret the economy's performance over the year.",
+     "impact": "Year-end assessments help clarify the main threads of economic activity, offering a reference point for policy and investment expectations in the new year.",
      "importance": "important",
      "tags": [
-      "Capital Markets",
-      "Tech Innovation",
-      "Financial Reform"
+      "Macroeconomics",
+      "China Economy",
+      "Annual Review"
      ]
     },
     {
      "id": "news-015",
-     "title": "Computing Power Network Build to Drive Trillion-Yuan Market",
-     "summary": "Experts estimate that the build-out of computing power networks could generate a trillion-yuan market spanning upstream and downstream industries such as servers.",
-     "detail": "Yang Yiyong, senior advisory expert at the Chinese Academy of Macroeconomic Research, said in an interview that the computing power network build-out could drive upstream and downstream industries, including servers, to form a trillion-yuan market. He also noted that investment will shift toward computing power scheduling systems.",
-     "impact": "A shift in investment toward computing power scheduling will benefit related software, hardware and operational service segments.",
+     "title": "Former 'Top Civil Service Exam Stock' Edges Toward Delisting",
+     "summary": "A listed company once dubbed the 'top civil service exam stock' is nearing delisting, raising market concerns about its prospects.",
+     "detail": "The company's share price and fundamentals have come under sustained pressure, with reports that it is on the brink of delisting. Its business is closely tied to civil service exam training, drawing attention to shifting sector conditions.",
+     "impact": "Delisting risks highlight profitability pressures in the vocational training space and remind investors to watch for risks in underperforming companies.",
      "importance": "important",
      "tags": [
-      "Computing Power Economy",
-      "Infrastructure Investment",
-      "Digital Economy"
+      "Capital Markets",
+      "Vocational Education",
+      "Listed Company Governance"
      ]
     },
     {
      "id": "news-016",
-     "title": "Kweichow Moutai: BAIjiu Output Next Year to Match This Year",
-     "summary": "Kweichow Moutai management said next year's supply of its sauce-flavored baijiu will remain flat with this year, and a tiered admission system will be applied to distributors.",
-     "detail": "At Kweichow Moutai's 2027 national sauce-flavored baijiu distributor conference, management said supply for next year will be on par with this year. The company will also implement a tiered admission system for distributors to further standardize channel management.",
-     "impact": "Stable supply and tiered channel management help dampen price swings and reinforce order across the distribution network.",
+     "title": "Shoppers Flock to Sam's Club 499-Yuan Wool Coat",
+     "summary": "A 499-yuan wool coat at Sam's Club was snapped up by shoppers, with the topic trending on social media and sparking debate.",
+     "detail": "The 499-yuan wool coat triggered a buying frenzy. The episode underscores the price and quality appeal of membership warehouse clubs in the apparel category.",
+     "impact": "Strong apparel sales at membership clubs could push more retailers to expand their high-value private-label offerings.",
      "importance": "important",
      "tags": [
-      "Baijiu Industry",
-      "Consumer Market",
-      "Channel Management"
+      "Retail & Consumption",
+      "Membership Warehouse Clubs",
+      "Consumer Trends"
      ]
     },
     {
      "id": "news-017",
-     "title": "2026 Auto Industry Enters Period of Rules and Efficiency Rebuilding",
-     "summary": "With tighter rules, faster consolidation and technologies hitting the road, the auto industry in 2026 enters a critical phase of rebuilding rules and efficiency.",
-     "detail": "The report summarizes the auto industry's operating characteristics in 2026: tighter rules, accelerating consolidation and continued technology deployment. The sector as a whole is entering a period of rebuilding rules and efficiency, with competitive methods and the industry structure adjusting accordingly.",
-     "impact": "The rebuilding of rules will accelerate industry consolidation, making efficiency and compliance core competitiveness for automakers.",
+     "title": "3·15 Exposé Claims Tinghua Liquor Promotes Health Benefits",
+     "summary": "A 3·15 exposé alleged that Tinghua Liquor marketing cited anti-tumor and immunity-boosting claims, prompting consumer rights concerns.",
+     "detail": "The exposé pointed to statements in Tinghua Liquor's promotions regarding anti-tumor and immunity-boosting effects. The issue touches on the boundaries of liquor product marketing and consumer protection.",
+     "impact": "The episode may push regulators to tighten oversight of health-benefit claims for liquor and health-related food products.",
      "importance": "important",
      "tags": [
-      "Auto Industry",
-      "Industry Consolidation",
-      "Smart Manufacturing"
+      "Consumer Rights",
+      "Baijiu Industry",
+      "Advertising Compliance"
      ]
     },
     {
      "id": "news-018",
-     "title": "Rename of Individual Income Tax App Draws Attention; Tax Authority Responds",
-     "summary": "The renaming of the individual income tax app has drawn public attention, and the State Taxation Administration has responded, explaining the situation.",
-     "detail": "A name change to the individual income tax app has triggered user concern. The State Taxation Administration responded, explaining the circumstances behind the rename.",
-     "impact": "A prompt official response helps dispel user doubts and ensures a smooth transition for tax service channels.",
+     "title": "AI Cracks Bank-Enterprise Direct Link, Firm Loses Tens of Millions",
+     "summary": "AI was used to breach a bank-enterprise direct connection system, causing losses in the tens of millions for one company and raising risk control alarms.",
+     "detail": "One company reportedly suffered losses of tens of millions of yuan in the attack. The incident shows new technology being deployed against corporate fund channels, testing companies' risk control capabilities.",
+     "impact": "Financial institutions and companies need to upgrade the security of fund channels to defend against risks posed by emerging technologies.",
+     "importance": "important",
+     "tags": [
+      "Cybersecurity",
+      "Fintech",
+      "Corporate Risk Control"
+     ]
+    },
+    {
+     "id": "news-019",
+     "title": "Report: Company Spent 400 Million Yuan on ETFs, Lost About 100 Million",
+     "summary": "Reports allege a company executive used 400 million yuan of corporate funds to buy ETFs, incurring roughly 100 million yuan in losses, drawing attention.",
+     "detail": "The report involves corporate funds being used for ETF investment with significant losses. If confirmed, it would raise questions about use of funds and internal governance at a listed company.",
+     "impact": "If the reports are true, they could draw regulatory scrutiny and deepen market concerns about governance and misappropriation of company funds.",
      "importance": "normal",
      "tags": [
-      "Tax Services",
-      "Digital Government",
-      "Public Services"
+      "Listed Company Governance",
+      "Fund Investment",
+      "Compliance Risk"
+     ]
+    },
+    {
+     "id": "news-020",
+     "title": "Man's 38-Yuan Salon Card Charged 30,000 Yuan in Two Hours",
+     "summary": "A man bought a hair salon card for 38 yuan only to have 30,000 yuan charged within two hours, reigniting debate over prepaid card traps.",
+     "detail": "The consumer purchased a low-cost card and was hit with hefty charges in a short time. The case again exposes coercive tactics and unauthorized deductions in prepaid cards for consumer services.",
+     "impact": "The incident may drive tighter regulation and stronger consumer redress mechanisms in the prepaid services space.",
+     "importance": "normal",
+     "tags": [
+      "Consumer Rights",
+      "Prepaid Cards",
+      "Consumer Services"
      ]
     }
    ]
@@ -272,55 +295,29 @@
    "icon": "🌐",
    "articles": [
     {
-     "id": "news-019",
-     "title": "Hormuz Shipping Lane Under Frequent Attack, Tanker Traffic Under Pressure",
-     "summary": "Multi-national maritime reports say merchant vessels in the strait have been struck by projectiles; 16 tankers hit so far in December, raising concerns over tanker transit volumes.",
-     "detail": "The Joint Maritime Information Center says 35 tankers have been passing through the Strait of Hormuz daily over the past three days, and 16 tankers have been attacked in the strait in December. Multi-national maritime security reports say official notices continue to indicate the attacks came from projectiles rather than mines. The UK's Maritime Trade Operations reported that a tanker was struck by an unidentified projectile about 69 nautical miles northeast of Jubail, Saudi Arabia, sparking a fire in the engine room. Iraq's transport ministry also held an emergency meeting on security conditions in its territorial waters.",
-     "impact": "Rising security risks on a key shipping corridor could push up marine insurance costs for oil cargoes and disrupt energy transport schedules.",
-     "importance": "hot",
-     "tags": [
-      "International Shipping",
-      "Crude Oil Transport",
-      "Commodities"
-     ]
-    },
-    {
-     "id": "news-020",
-     "title": "Goldman Sachs: Strong Demand for Cybersecurity in Japan",
-     "summary": "Goldman Sachs says demand for cybersecurity in Japan is robust, with related firms posting 16% year-on-year sales growth and major budget expansion expected ahead.",
-     "detail": "A Goldman Sachs report says demand for cybersecurity in Japan remains strong, with 11 related companies reporting combined sales up 16% year-on-year to 169.8 billion yen in July-September 2026. The report expects large-scale budget expansion to materialize in fiscal year 2028.",
-     "impact": "Budget expansion expectations should support order growth for related companies, with the cybersecurity sector's upbeat momentum likely to continue.",
-     "importance": "normal",
-     "tags": [
-      "Cybersecurity",
-      "IT Industry",
-      "Overseas Markets"
-     ]
-    },
-    {
      "id": "news-021",
-     "title": "First Shipment of Chilean Cherries This Winter Arrives at Tianjin Port",
-     "summary": "The first shipment of Chilean imported cherries to northern China this winter has arrived at Tianjin Port after a 20-plus-day voyage from San Antonio, Chile.",
-     "detail": "On the night of December 27, Tianjin Port welcomed the first shipment of Chilean imported cherries to northern China for the 2026-2027 season. The cargo ship sailed more than 20 days from Chile's San Antonio Port to reach Tianjin Port.",
-     "impact": "The peak season for imported fruit will enrich winter consumer supply and boost activity at port cold-chain facilities and the consumer market.",
-     "importance": "normal",
+     "title": "U.S. SOFR Fixing Hits Multi-Month High",
+     "summary": "The U.S. SOFR fixing rose to its highest level since October last year as repo rates climbed amid constrained liquidity.",
+     "detail": "General collateral repo rates were pushed higher as Treasury auction settlements combined with holiday-thinned staffing to limit available liquidity. SOFR, the benchmark linked to overnight repo transactions, rose accordingly.",
+     "impact": "Tighter short-term dollar liquidity could lift funding costs, with spillovers to watch in the bond and money markets.",
+     "importance": "important",
      "tags": [
-      "Imported Consumer Goods",
-      "Cold-Chain Logistics",
-      "Port Trade"
+      "Dollar Liquidity",
+      "Money Markets",
+      "Benchmark Rates"
      ]
     },
     {
      "id": "news-022",
-     "title": "Global Engine Shortage Slows Fighter Jet Maintenance",
-     "summary": "Belgium's defense minister says a global engine shortage has stalled maintenance of fighter jets in the country, with about half nearing flight-ready status.",
-     "detail": "Belgium's defense minister says a global engine shortage has slowed maintenance of Ukrainian F-16s being serviced by Belgium's SABCA engineering firm. Of more than 20 jets, about half are close to being flight-ready but lack engines.",
-     "impact": "Bottlenecks in the aero-engine supply chain are laid bare, with shortages of key components set to keep affecting delivery and maintenance timelines.",
+     "title": "Libya's Gas Exports to Italy Surge",
+     "summary": "Libya's natural gas supply to Italy via the relevant pipeline rose sharply compared with the previous day's average.",
+     "detail": "Data showed that gas deliveries to Italy through the relevant corridor increased significantly versus the prior day's average. The supply fluctuation was mainly reflected in intraday flow changes.",
+     "impact": "Heightened intraday swings in European gas supply could affect regional energy price expectations and inventory scheduling.",
      "importance": "normal",
      "tags": [
-      "Aerospace Manufacturing",
-      "Supply Chain",
-      "Defense Industry"
+      "Global Energy",
+      "Natural Gas Market",
+      "European Energy"
      ]
     }
    ]
@@ -331,83 +328,70 @@
    "icon": "💡",
    "articles": [
     {
-     "id": "news-024",
-     "title": "Microsoft CEO: AI Agents Should Be Treated as Internal Security Risks",
-     "summary": "Microsoft CEO Satya Nadella calls for restricting AI agent system access, treating models and agents as internal security risks.",
-     "detail": "Nadella argued that AI agents should be considered internal security risks, as any entity powerful enough to access critical systems could make errors or be compromised. He called for limiting agents' system access, establishing control mechanisms independent of the AI models themselves, and equipping AI with emergency brake systems that can be activated by approved personnel. He also urged global cooperation on cross-border AI risks.",
-     "impact": "Statements from a top tech executive could push the industry toward unified standards for AI access control and safety brakes.",
-     "importance": "hot",
+     "id": "news-023",
+     "title": "AI Breaches Bank-Enterprise Direct Links, Raising Security Alarms",
+     "summary": "AI technology has been used to breach direct bank-enterprise connection channels, with some companies suffering losses in the tens of millions. Upgrading financial security defenses has become urgent.",
+     "detail": "The incident shows attackers are using new technological means to target direct connection channels between companies and banks. Victim firms suffered losses reaching tens of millions of yuan, exposing weaknesses in traditional defense systems.",
+     "impact": "Financial institutions and enterprises urgently need AI-era security solutions to close vulnerabilities in their capital channels.",
+     "importance": "important",
      "tags": [
       "Artificial Intelligence",
-      "AI Security Governance",
-      "Cybersecurity"
+      "Cybersecurity",
+      "Fintech"
+     ]
+    },
+    {
+     "id": "news-024",
+     "title": "Phone Makers Are Making 'Wide' Phones Again",
+     "summary": "Several smartphone manufacturers are revisiting wider device form factors, signaling a resurgence in product design philosophy.",
+     "detail": "Trade-offs between device size and grip comfort in the phone industry are back in focus. Manufacturers' renewed interest in wider designs is seen as a response to user demand.",
+     "impact": "The design comeback could drive corresponding adjustments across the supply chain and accessory ecosystem, making it worth the industry's attention.",
+     "importance": "normal",
+     "tags": [
+      "Consumer Electronics",
+      "Smartphones",
+      "Product Design"
      ]
     },
     {
      "id": "news-025",
-     "title": "Baidu Kunlun Chip Explores Radiation-Hardening for Space Computing",
-     "summary": "Baidu's Kunlun chip unit is partnering with a space computing firm on radiation-hardening, with validation expected in H2 2027.",
-     "detail": "At the 2026 First Future Space Industry Conference, Baidu AI Cloud was reported to be contributing a full-stack AI approach to the effort. Baidu Kunlun chip is jointly exploring radiation-hardening modifications with a space computing company, with validation expected in the second half of 2027.",
-     "impact": "In-orbit computing is a key link in the space industry; validating radiation-hardened chips will pave the way for commercial applications.",
-     "importance": "important",
-     "tags": [
-      "Chips",
-      "Space Industry",
-      "Artificial Intelligence"
-     ]
-    },
-    {
-     "id": "news-026",
-     "title": "Beijing Mobile's Thousand-GPU AI Compute Center Runs at Full Capacity From Launch",
-     "summary": "Phase one of Beijing Mobile's thousand-card \"Jingxin\" smart computing center went live and reached full load in its first month, signaling strong compute demand.",
-     "detail": "According to Moore Threads, phase one of Beijing Mobile's thousand-card \"Jingxin\" smart computing center was launched this November and reached full capacity in its first month of operation.",
-     "impact": "A computing center hitting full load in its first month reflects compute supply falling short of demand and will accelerate expansion of domestic computing infrastructure.",
-     "importance": "important",
-     "tags": [
-      "Compute Economy",
-      "Data Centers",
-      "Domestic Chips"
-     ]
-    },
-    {
-     "id": "news-027",
-     "title": "Musk Says Starlink Covers Earth's Most Remote Regions",
-     "summary": "Musk says Starlink can deliver high-bandwidth, lowest-latency connectivity in the most remote areas on Earth.",
-     "detail": "Musk claimed Starlink provides high bandwidth and the lowest latency in Earth's most remote regions, underscoring the coverage and network performance of the satellite internet service.",
-     "impact": "Expanding satellite internet coverage will continue to open up communication and commercial use cases in remote areas.",
+     "title": "Judge Exposes 'Tech Concept' Scams",
+     "summary": "A judge handling cases has revealed scams disguised as 'tech concepts,' warning the public to be wary of hype-driven gimmicks.",
+     "detail": "The judge broke down the tactics behind so-called 'tech concepts' using real cases. The cases show that concept packaging is often used to mask true intentions and mislead investors or consumers.",
+     "impact": "This helps improve public ability to identify fake tech claims, reducing related investment and consumer losses.",
      "importance": "normal",
      "tags": [
-      "Satellite Internet",
-      "Commercial Space",
-      "Communications Technology"
+      "Investor Education",
+      "Tech Ethics",
+      "Legal Awareness"
      ]
     }
    ]
   },
   {
    "id": "other",
-   "title": "Other Top News",
+   "title": "Other Top Stories",
    "icon": "📰",
    "articles": [
     {
-     "id": "news-028",
-     "title": "Breakthrough in Leukemia Treatment: No Longer an 'Incurable Disease'",
-     "summary": "Reports say leukemia has gradually shed its 'incurable disease' label, with significant advances in treatment markedly improving patient outcomes.",
-     "detail": "Coverage focuses on progress in leukemia diagnosis and treatment, noting that medical advances have removed the 'incurable disease' label. The reports highlight how improved therapies bring new hope to patients.",
-     "impact": "Better diagnostic and treatment capabilities will improve patient survival expectations and drive continued investment in hematology care.",
+     "id": "news-026",
+     "title": "Breakthrough in Leukemia Treatment: No Longer a 'Terminal Illness'",
+     "summary": "Advances in leukemia diagnosis and treatment are steadily shedding the label of 'incurable disease,' benefiting a growing number of patients.",
+     "detail": "Coverage of progress in the leukemia treatment field points out that the disease is no longer simply regarded as an 'incurable illness.' Improvements in therapies are giving patients new hope.",
+     "impact": "Clinical progress is expected to improve patient outcomes and drive demand and industry growth in blood disease-related healthcare.",
      "importance": "important",
      "tags": [
-      "Blood Disorders",
-      "Medical Technology",
+      "Blood Diseases",
+      "Healthcare",
       "Clinical Medicine"
      ]
     },
     {
-     "id": "news-029",
-     "title": "Rising Cases of Precocious Puberty Among Chinese Children Draw Concern",
-     "summary": "Reports highlight a growing trend of precocious puberty among Chinese children, signaling health and parenting issues that warrant attention.",
-     "detail": "Coverage focuses on the rise of precocious puberty among Chinese children, analyzing the underlying health and lifestyle factors. The issue has drawn widespread attention from parents and society.",
-     "impact": "Growing attention to childhood development issues is expected to spur stronger pediatric screening and public health education.",
+     "id": "news-027",
+     "title": "Rising Cases of Precocious Puberty in Children Draw Public Attention",
+     "summary": "Cases of precocious puberty among children are on the rise, sparking widespread discussion among parents and public health experts.",
+     "detail": "Reports focus on the growing number of children experiencing precocious puberty. Causes span diet, lifestyle and other factors, drawing close attention from parents.",
+     "impact": "The trend could fuel demand for pediatric endocrine screening and children's health management services.",
      "importance": "important",
      "tags": [
       "Child Health",
@@ -416,42 +400,42 @@
      ]
     },
     {
-     "id": "news-030",
-     "title": "315 Exposé Flags 'Anti-Tumor' Claims and Other Promotions by Tinghua Liquor",
-     "summary": "A 315 exposé found Tinghua Liquor marketing claims such as 'anti-tumor' and 'immune-boosting' benefits, sparking consumer rights concerns.",
-     "detail": "The exposé focuses on Tinghua Liquor promoting its product with claims like 'anti-tumor' and 'immune-boosting' effects. The reports have fueled debate over compliance in liquor and health product advertising.",
-     "impact": "Regulators may tighten oversight of efficacy claims, bringing liquor and health product marketing into line with rules.",
-     "importance": "hot",
-     "tags": [
-      "Consumer Rights",
-      "Baijiu Industry",
-      "Advertising Compliance"
-     ]
-    },
-    {
-     "id": "news-031",
-     "title": "19-Year-Old Suspected of Health Issues After Selling Plasma 16 Times in 8 Months",
-     "summary": "A 19-year-old reportedly suffered health problems after selling plasma 16 times in eight months, drawing attention to plasma collection management.",
-     "detail": "Media reports say a 19-year-old developed problems after selling plasma 16 times within eight months. The case has brought frequency limits in plasma collection and associated health risks into the public spotlight.",
-     "impact": "The incident may prompt tighter regulation and scrutiny of plasma collection centers, strengthening protections for plasma donors.",
+     "id": "news-028",
+     "title": "19-Year-Old's Illness Suspected to Be Linked to Frequent Plasma Selling",
+     "summary": "A 19-year-old reportedly suffered serious health consequences after selling plasma 16 times in eight months, raising questions over plasma collection oversight.",
+     "detail": "According to reports, the teenager sold plasma 16 times over roughly eight months. The case has triggered public scrutiny of collection frequency limits and regulatory standards at plasma collection centers.",
+     "impact": "The incident may push authorities to tighten oversight and frequency checks at plasma collection centers to ensure donation safety.",
      "importance": "important",
      "tags": [
-      "Blood Products",
+      "Blood Products Industry",
       "Medical Regulation",
       "Public Health"
      ]
     },
     {
-     "id": "news-032",
-     "title": "China's Competitive Sports Posts Strong Scorecard in 2026",
-     "summary": "China's competitive sports delivered a strong 'scorecard' in 2026, drawing attention to overall performance and system development.",
-     "detail": "Reports review China's competitive sports performance in 2026, describing it as a high-scoring 'scorecard.' Coverage spans competitive results and the overall development of sports disciplines.",
-     "impact": "Improved competitive results are expected to boost the sports industry and public fitness enthusiasm, strengthening the influence of China's sports brands.",
+     "id": "news-029",
+     "title": "Anxious Young People Flock to 'Bird Hobby' En Masse",
+     "summary": "Growing numbers of anxious young people are taking up bird-keeping, with the 'bird world' becoming a new emotional outlet on social media.",
+     "detail": "Bird-keeping has become popular among young people, described as a collective 'retreat into the bird world.' The trend is seen as one way for the young to ease anxiety and seek companionship.",
+     "impact": "Spending on pet birds and related supplies is expected to rise, reflecting the expansion of the emotional consumption market.",
      "importance": "normal",
      "tags": [
-      "Competitive Sports",
-      "Sports Industry",
-      "Sports Events"
+      "Pet Economy",
+      "Youth Culture",
+      "Emotional Consumption"
+     ]
+    },
+    {
+     "id": "news-030",
+     "title": "'Cutting Pig Grass' to Perform at CCTV New Year's Eve Gala",
+     "summary": "The work 'Cutting Pig Grass' will take the stage at CCTV's New Year's Eve gala, building anticipation for the rural-themed program.",
+     "detail": "CCTV's New Year's Eve lineup includes a performance of 'Cutting Pig Grass,' a program centered on rural life that has drawn audience interest.",
+     "impact": "A rural-themed piece reaching a mainstream stage could boost the reach and buzz of related cultural content.",
+     "importance": "normal",
+     "tags": [
+      "Broadcasting",
+      "Cultural Performance",
+      "Rural Culture"
      ]
     }
    ]
