@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "contents": [
     {
-      "id": "prog-2026-12-29",
-      "date": "2026-12-29",
-      "title": "Next.js App Router 流式渲染实战：用 Suspense 与 use() 消除数据瀑布",
-      "summary": "掌握在 RSC 架构下把慢数据以 Promise 形式「流」给客户端组件，实现非阻塞首屏与真正的并行数据获取。",
-      "difficulty": "高级",
-      "concept": "在 Next.js App Router 中，一个页面默认是 Server Component，会 await 完所有数据后才开始输出 HTML。当页面依赖多个耗时接口（商品详情、评论、推荐、库存）时，如果串行 await 或在顶层一次性 await，就会形成「数据瀑布（Data Waterfall）」：TTFB 被最慢的那个请求拖住，LCP 劣化，用户长时间白屏。高级优化的核心思想不是把接口调得更快，而是**重新编排渲染顺序**——让关键内容先输出，把非关键内容延后以流（Stream）的形式分块补上。\n\n实现这一点的关键武器是 React 的 Suspense 边界。在 Server Component 中，只要某个子树尚未准备好（例如它内部 await 的数据还在路上），Suspense 就会先渲染 fallback（骨架屏），并在数据到达后通过同一条 HTTP 响应流把真实的 HTML 推送过来，无需重新请求页面。这就是 React 18/19 的 Selective Hydration 与 Streaming SSR 的工程落地形态。\n\n更进一步，React 19 引入了 `use()` Hook，允许你把**一个 Promise 本身当作 props 从 Server Component 传给 Client Component**。Server 端不 await 它，只负责创建；Client 端在渲染时用 `use(promise)` 解包。这样做的好处是：请求在服务端就已经发起（避免了客户端二次网络往返），但渲染不会阻塞页面主体 HTML 的输出。这是目前 App Router 中处理「慢但不重要」数据（评论、评分、动态推荐）最优雅的模式。\n\n工程经验上有三个反模式需要警惕：其一，把所有请求都丢进一个 `Promise.all`——只要有一个慢接口，全部一起卡住；其二，在 Client Component 的 `useEffect` 里 fetch 关键数据——会引入 CSR 请求瀑布并拖累 LCP；其三，为每个小组件都包一层 Suspense——边界粒度过细会导致骨架屏闪烁（Layout Shift）反而劣化 CLS。正确做法是按「用户感知优先级」划分边界：LCP 元素所在的子树必须同步渲染，可延后模块各自一个 Suspense 边界，边界的 fallback 高度要和最终内容一致。\n\n最后是缓存策略的配合。`fetch` 的 `next: { revalidate }` / `next: { tags }` 与 `unstable_cache` 能让流式数据在 CDN/数据缓存层被复用，进一步压缩 TTFB。流式渲染解决的是「渲染时序」，缓存解决的是「数据时延」，两者结合才能在 Core Web Vitals（TTFB / FCP / LCP / CLS / INP）上取得可观测的收益。建议用 Vercel Speed Insights 或 Lighthouse CI 在真实设备上量化改动前后的差异，而不是凭感觉优化。",
+      "id": "prog-2026-12-30",
+      "date": "2026-12-30",
+      "title": "Node.js / Deno 异步编程入门：Promise、async/await 与事件循环",
+      "summary": "用 Promise 与 async/await 写出可读性高的异步代码，并理解 Node.js / Deno 事件循环的执行顺序。",
+      "difficulty": "初级",
+      "concept": "JavaScript 是单线程语言，同一时刻只能执行一段代码。如果所有耗时操作（读文件、请求网络、定时器）都阻塞线程，程序就会卡住。因此 Node.js 和 Deno 都采用「异步 + 事件循环（Event Loop）」的模型：耗时操作交给底层（libuv 或 Deno 的 tokio 运行时）去执行，完成后把回调放入任务队列，主线程空闲时再取出来执行。理解这一点，是写出高性能服务端程序的第一步。\n\n早期异步代码靠回调（callback），多层嵌套后会出现难以维护的「回调地狱」。Promise 是 ES6 引入的异步容器，它代表一个「将来才有结果」的值，状态只能从 pending 变为 fulfilled 或 rejected 一次，并且支持 .then / .catch 链式调用，把横向嵌套变成了纵向流程。\n\nES2017 的 async/await 是 Promise 的语法糖：async 函数必定返回一个 Promise；await 会「暂停」当前 async 函数的执行，等待 Promise 完成后再继续，代码写起来像同步的一样直观。但要注意，await 只是让出当前函数，它并不会阻塞整个线程，其他事件依然会被事件循环处理。\n\n事件循环中的任务分两类：宏任务（setTimeout、setInterval、I/O、setImmediate）和微任务（Promise.then/catch/finally、queueMicrotask、await 后面的续体）。每一轮循环会清空所有微任务，再执行一个宏任务。所以 Promise.resolve().then(...) 的回调总是比 setTimeout(..., 0) 更早执行。排查「打印顺序不对」「状态更新时机奇怪」这类问题时，这个规则非常关键。\n\n工程实践中还有两条经验：其一，并发的独立任务要用 Promise.all / Promise.allSettled 并行发起，而不是一个个 await，否则延迟会累加；其二，任何 await 都要用 try/catch 或 .catch 兜底，未处理的 rejected Promise 在 Node.js 中会触发 unhandledRejection，在较新版本里默认直接导致进程崩溃。\n\n最后，Node.js 和 Deno 在这套模型上是一致的，示例代码可以同时用 `node file.mjs` 和 `deno run file.mjs` 运行。差异主要在 API 获取方式（Node 用 require/import 内置模块，Deno 推荐 `node:` 前缀或 URL 导入）和权限模型，但异步思维是通用的。",
       "codeExample": {
-        "language": "tsx",
-        "code": "// ============================================================\n// app/products/[id]/page.tsx   (Server Component — RSC)\n// 关键数据并行获取 + 非关键数据以 Promise 形式「流」给客户端\n// ============================================================\nimport { Suspense } from 'react'\nimport { getProduct, getStock } from '@/lib/api'\nimport Reviews from './reviews'\nimport { ReviewsSkeleton, StockSkeleton } from './skeletons'\n\nexport default async function ProductPage({\n  params,\n}: {\n  params: Promise<{ id: string }>\n}) {\n  // Next.js 15+：params 是 Promise，需要先解包\n  const { id } = await params\n\n  // 1) 关键数据：必须并行，绝不能串行 await（消除第一层瀑布）\n  const [product, stockPromise] = await Promise.all([\n    getProduct(id),\n    // stock 不是 LCP 关键路径，这里拿到 Promise 后不再 await\n    getStock(id),\n  ])\n\n  // 2) 非关键数据：在服务端立即发起请求，但不 await\n  //    fetch 的 revalidate 让结果进入 Next.js 数据缓存，60 秒内复用\n  const reviewsPromise = fetch(\n    `https://api.example.com/reviews/${id}`,\n    { next: { revalidate: 60 } }\n  ).then((r) => r.json())\n\n  return (\n    <main>\n      {/* ① 关键子树：同步渲染，直接写入首屏 HTML，保障 LCP */}\n      <section>\n        <h1>{product.name}</h1>\n        <p>{product.description}</p>\n      </section>\n\n      {/* ② 流式边界 A：先输出骨架屏，数据就绪后由同一条响应流补齐 */}\n      <Suspense fallback={<ReviewsSkeleton />}>\n        <Reviews promise={reviewsPromise} />\n      </Suspense>\n\n      {/* ③ 流式边界 B：独立边界，慢数据互不阻塞 */}\n      <Suspense fallback={<StockSkeleton />}>\n        <StockBadge promise={stockPromise} />\n      </Suspense>\n    </main>\n  )\n}\n\n// ============================================================\n// app/products/[id]/reviews.tsx   (Client Component)\n// 用 use() 在客户端解包服务端传来的 Promise\n// ============================================================\n'use client'\n\nimport { use } from 'react'\n\ntype Review = { id: string; author: string; content: string; rating: number }\n\nexport default function Reviews({ promise }: { promise: Promise<Review[]> }) {\n  // use() 在渲染期间解包 Promise；若未 resolve，会向上抛出 thenable\n  // 触发最近的 <Suspense> 显示 fallback —— 无需手写 useEffect / useState\n  const reviews = use(promise)\n\n  return (\n    <ul>\n      {reviews.map((r) => (\n        <li key={r.id}>\n          <strong>{r.author}</strong> {'★'.repeat(r.rating)}\n          <p>{r.content}</p>\n        </li>\n      ))}\n    </ul>\n  )\n}\n\n// ============================================================\n// app/products/[id]/skeletons.tsx\n// 骨架屏高度必须与真实内容一致，避免 CLS 劣化\n// ============================================================\nexport function ReviewsSkeleton() {\n  return (\n    <ul aria-busy=\"true\" style={{ minHeight: 240 }}>\n      {Array.from({ length: 3 }).map((_, i) => (\n        <li key={i} style={{ opacity: 0.3 }}>加载评论中…</li>\n      ))}\n    </ul>\n  )\n}\n\nexport function StockSkeleton() {\n  return <span aria-busy=\"true\" style={{ minHeight: 24 }}>…</span>\n}\n\nexport function StockBadge({ promise }: { promise: Promise<{ count: number }> }) {\n  'use client'\n  const stock = use(promise)\n  return <span>库存 {stock.count} 件</span>\n}",
-        "explanation": "【第一块：page.tsx 的参数解包】Next.js 15+ 中 `params` 变为 Promise，必须先 `await params` 才能拿到路由参数，这是升级时最常见的报错来源。\n\n【第二块：Promise.all 并行关键数据】`getProduct` 与 `getStock` 同时发起。注意这里 `await Promise.all` 拿到的是结果数组，但 `stockPromise` 的用途是把**未 resolve 的 Promise**继续向下传递——这要求 `Promise.all` 里放的是这两个函数的返回值本身（Promise），而不是它们的 await 结果。\n\n【第三块：非关键数据不 await】`reviewsPromise` 在服务端立刻发起 fetch（享受服务端内网速度与数据缓存），但页面不等它。`next: { revalidate: 60 }` 声明 ISR 式数据缓存，避免每个请求都打到下游 API。\n\n【第四块：Suspense 边界编排】`<Suspense fallback={<ReviewsSkeleton/>}>` 会在评论未就绪时先输出骨架屏 HTML。数据到达后，React 通过同一 HTTP 响应流（React Flight + 服务端 HTML 流）推送补丁，浏览器替换 fallback，全程无二次导航。两个独立边界保证评论慢不会拖住库存。\n\n【第五块：Client 组件的 use()】`use(promise)` 是 React 19 的 Hook，可以在条件/循环外解包 Promise 或 Context。Promise 未 resolve 时它抛出 thenable，被 Suspense 捕获；resolve 后重新渲染并拿到数据。相比 `useEffect + useState`，它不产生客户端网络瀑布，也不需要 loading state 样板代码。\n\n【第六块：骨架屏的 CLS 约束】`minHeight` 与最终内容对齐是硬性要求，否则流式补内容时会跳动，CLS 指标直接劣化。"
+        "language": "JavaScript",
+        "code": "// main.mjs —— Node.js 与 Deno 均可运行\n// 运行：node main.mjs   或   deno run main.mjs\n\n// 1. 把「稍后给结果」的定时器包装成 Promise\nfunction delay(ms, value) {\n  return new Promise((resolve) => {\n    setTimeout(() => resolve(value), ms);\n  });\n}\n\n// 2. 一个可能失败的异步任务（async 函数必定返回 Promise）\nasync function fetchUser(id) {\n  await delay(100); // 模拟网络延迟\n  if (id <= 0) {\n    throw new Error('id 必须大于 0');\n  }\n  return { id, name: `用户${id}` };\n}\n\nasync function main() {\n  console.log('--- 1) 串行 await：两次 100ms 会累加 ---');\n  const t0 = Date.now();\n  const u1 = await fetchUser(1);\n  const u2 = await fetchUser(2);\n  console.log(u1, u2, `耗时约 ${Date.now() - t0}ms`);\n\n  console.log('--- 2) 并发 Promise.all：三个 200ms 只花一个 200ms ---');\n  const t1 = Date.now();\n  const [a, b, c] = await Promise.all([\n    delay(200, 'A'),\n    delay(200, 'B'),\n    delay(200, 'C'),\n  ]);\n  console.log(a, b, c, `耗时约 ${Date.now() - t1}ms`);\n\n  console.log('--- 3) 错误处理：try/catch 捕获 rejected ---');\n  try {\n    await fetchUser(-1);\n  } catch (err) {\n    console.log('捕获错误:', err.message);\n  }\n\n  console.log('--- 4) 事件循环顺序：微任务先于宏任务 ---');\n  console.log('同步: 1');\n  setTimeout(() => console.log('宏任务 setTimeout: 2'), 0);\n  Promise.resolve().then(() => console.log('微任务 Promise.then: 3'));\n  console.log('同步: 4');\n}\n\n// 兜底处理，避免未捕获的 rejection 让程序行为不可预期\nmain().catch((err) => {\n  console.error('未捕获的错误:', err);\n});\n",
+        "explanation": "• delay(ms, value)：用 new Promise 包装 setTimeout，让「延迟」变成可以 await 的 Promise，resolve(value) 就是把结果交出去。\n• fetchUser(id)：async 函数内部用 await delay(100) 模拟 I/O；id 不合法时直接 throw，在 async 函数里 throw 等价于返回一个 rejected 的 Promise。\n• 第 1 段：两个 await 顺序执行，总耗时约 200ms，这就是「串行」的代价。\n• 第 2 段：Promise.all 同时发起三个任务，只等待最慢的那个，总耗时约 200ms；返回值是一个按顺序排列的结果数组，用解构取出 a、b、c。\n• 第 3 段：try/catch 包住 await，是处理异步失败最直观的方式。\n• 第 4 段：演示事件循环顺序。同步代码 1、4 先打印；接着清空微任务队列打印 3；最后才执行宏任务打印 2，最终顺序是 1 → 4 → 3 → 2。\n• main().catch(...)：async 函数返回的 Promise 若被 reject，必须有人接住，否则会触发 unhandledRejection。"
       },
       "keyPoints": [
-        "数据瀑布的本质是「串行等待」，解法是编排渲染时序：关键数据并行 await，非关键数据只创建 Promise 不 await。",
-        "React 19 的 use() 允许把 Promise 作为 props 从 Server Component 传入 Client Component，在客户端解包，零额外网络往返。",
-        "Suspense 边界的粒度按「用户感知优先级」划分：LCP 子树必须同步渲染，可延后模块各自独立边界。",
-        "骨架屏 fallback 的尺寸必须与真实内容一致，否则流式渲染反而劣化 CLS。",
-        "fetch 的 next.revalidate / next.tags 与 unstable_cache 负责数据时延，流式渲染负责渲染时序，两者配合才见效。"
+        "async 函数一定返回 Promise；await 只能在 async 函数或模块顶层使用",
+        "await 只暂停当前函数，不阻塞事件循环，其他任务照常执行",
+        "微任务（Promise 回调、await 续体）优先于宏任务（setTimeout、I/O）执行",
+        "多个独立的异步任务用 Promise.all 并行，串行 await 会让延迟累加",
+        "必须用 try/catch 或 .catch 处理 rejection，避免 unhandledRejection"
       ],
       "exercise": {
-        "description": "实现一个「用户中心 Dashboard」页面：顶部用户卡片（头像、昵称）为 LCP 关键内容，必须在首屏同步输出；下方「最近订单」和「积分明细」两个模块数据分别需要 2s 和 3s。要求：① 首屏 HTML 中必须已包含用户卡片；② 两个模块各用一个 Suspense 边界显示骨架屏并流式补全；③ 订单数据传 Promise 给 Client Component 并用 use() 解包；④ 全程不得出现任何 useEffect 请求。",
-        "hint": "在 page.tsx（Server Component）中用 Promise.all 并行取用户数据与两个慢接口的 Promise；只 await 用户数据，其余 Promise 直接作为 props 传给带 'use client' 的子组件；每个子组件外包一层 Suspense。注意骨架屏给足 minHeight。",
+        "description": "写一个名为 sleepAll 的 async 函数，接收一个毫秒数数组（例如 [100, 200, 300]），用 Promise.all 并行等待这些延迟，最后返回数组中最大的那个延迟值。要求：如果数组为空则抛出错误；再写一段测试代码，用 Date.now() 验证总耗时约等于最大延迟，而不是所有延迟之和。",
+        "hint": "先把数组中的每个数字 map 成 delay(ms) 生成的 Promise，再交给 Promise.all 等待；用 Math.max(...arr) 求最大值。记得用 try/catch 捕获空数组时 throw 出来的错误。",
         "challenges": [
           {
             "id": "ch-1",
             "type": "fillBlank",
-            "question": "补全客户端组件，使其能解包服务端传来的 Promise。",
-            "codeContext": "'use client'\nimport { use } from 'react'\n\nexport function Orders({ promise }: { promise: Promise<Order[]> }) {\n  const orders = ____promise____\n  return <ul>{orders.map(o => <li key={o.id}>{o.total}</li>)}</ul>\n}",
+            "question": "补全代码，让 main 能正确打印 'ok'。",
+            "codeContext": "async function main() {\n  const result = [BLANK] Promise.resolve('ok');\n  console.log(result);\n}\nmain();",
             "segments": [
               {
                 "type": "text",
-                "content": "  const orders = ",
+                "content": "async function main() {\n  const result = ",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -40,56 +40,56 @@
               {
                 "type": "blank",
                 "content": null,
-                "placeholder": "[选择]",
+                "placeholder": "[选择关键字]",
                 "options": [
-                  "await promise",
-                  "use(promise)",
-                  "useEffect(() => promise)",
-                  "Promise.resolve(promise)"
+                  "await",
+                  "async",
+                  "then",
+                  "yield"
                 ],
-                "correctAnswer": "use(promise)"
+                "correctAnswer": "await"
               },
               {
                 "type": "text",
-                "content": "\n  return <ul>{orders.map(o => <li key={o.id}>{o.total}</li>)}</ul>",
+                "content": " Promise.resolve('ok');\n  console.log(result);\n}\nmain();",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
               }
             ],
             "options": null,
-            "correctAnswer": "use(promise)",
-            "explanation": "Client Component 不能是 async 函数（React 不支持渲染 Promise 组件），因此不能用 await。React 19 提供的 use(promise) 可以在渲染期解包 Promise，未 resolve 时抛出 thenable 触发最近的 Suspense 边界。useEffect 则会产生客户端请求瀑布，是反模式。"
+            "correctAnswer": "await",
+            "explanation": "Promise.resolve('ok') 返回的是 Promise 对象本身，直接 console.log 只会打印 Promise { 'ok' }。要用 await 取出里面的值，才能得到 'ok'。async 用于声明异步函数，then 是 Promise 的链式方法，yield 是生成器的关键字。"
           },
           {
             "id": "ch-2",
             "type": "multipleChoice",
-            "question": "关于把 Server 端创建的 Promise 作为 props 传给 Client Component，下列说法正确的是？",
-            "codeContext": "// page.tsx (Server)\nconst slow = fetch('/api/orders').then(r => r.json())\nreturn <Orders promise={slow} />",
+            "question": "关于 Promise.all，下列说法正确的是？",
+            "codeContext": "await Promise.all([\n  delay(100, 'a'),\n  fetch('/may-fail'),\n  delay(100, 'c'),\n]);",
             "segments": null,
             "options": [
-              "Promise 不可序列化，因此 Next.js 会直接报错",
-              "Next.js 会序列化这个 Promise 并在客户端解包，配合 Suspense 实现流式渲染",
-              "必须在 Server Component 中 await 完再传普通对象，否则数据会丢失",
-              "传 Promise 只能在 Server Component 之间使用，不能传给 Client Component"
+              "只要有一个任务失败，Promise.all 会立即以该失败原因 reject，其他任务的结果被丢弃",
+              "所有任务都结束后，返回失败原因数组",
+              "失败的任务会被自动跳过，返回其余成功结果",
+              "会抛出一个超时错误"
             ],
-            "correctAnswer": "Next.js 会序列化这个 Promise 并在客户端解包，配合 Suspense 实现流式渲染",
-            "explanation": "Next.js 的 RSC 序列化协议（React Flight）支持把「Thenable/Promise」作为特殊引用传递。请求在服务端发起，客户端用 use() 消费。普通不可序列化对象（函数、class 实例）确实不能跨边界，但 Promise 是被显式支持的例外，这也是流式渲染的核心机制之一。"
+            "correctAnswer": "只要有一个任务失败，Promise.all 会立即以该失败原因 reject，其他任务的结果被丢弃",
+            "explanation": "Promise.all 是「全成功才成功，一失败即失败」。注意：其他任务并不会被取消，只是它们的结果不再被 Promise.all 采纳。如果需要无论成败都拿到全部结果，应该用 Promise.allSettled。"
           },
           {
             "id": "ch-3",
             "type": "codePrediction",
-            "question": "以下页面首次响应时，用户最先看到的 HTML 内容是什么？",
-            "codeContext": "export default async function Page() {\n  const user = await getUser() // 100ms\n  const orders = getOrders()   // 2000ms，未 await\n\n  return (\n    <main>\n      <h1>{user.name}</h1>\n      <Suspense fallback={<p>加载订单中…</p>}>\n        <Orders promise={orders} />\n      </Suspense>\n    </main>\n  )\n}",
+            "question": "下面这段代码的输出顺序是什么？",
+            "codeContext": "console.log('1');\nsetTimeout(() => console.log('2'), 0);\nPromise.resolve().then(() => console.log('3'));\nconsole.log('4');",
             "segments": null,
             "options": [
-              "完整页面，包含用户名和订单列表",
-              "只有「加载订单中…」，没有用户名",
-              "用户名 + 「加载订单中…」骨架，订单列表稍后流式补上",
-              "页面空白，直到 2 秒后一次性返回"
+              "1 2 3 4",
+              "1 4 3 2",
+              "1 3 4 2",
+              "1 4 2 3"
             ],
-            "correctAnswer": "用户名 + 「加载订单中…」骨架，订单列表稍后流式补上",
-            "explanation": "getUser() 被 await，约 100ms 后页面开始输出 HTML，此时 <Orders> 尚未 resolve，Suspense 输出 fallback。orders 的 Promise 在服务端继续执行，2 秒后 React 通过同一条响应流推送真实订单 HTML 替换 fallback。TTFB≈100ms 而非 2000ms，这正是流式渲染的价值。"
+            "correctAnswer": "1 4 3 2",
+            "explanation": "同步代码先执行，打印 1 和 4。随后事件循环清空微任务队列，Promise.then 的回调打印 3。最后才轮到宏任务 setTimeout 的回调打印 2。记住规则：先同步 → 再微任务 → 最后宏任务。"
           }
         ]
       }
