@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "contents": [
     {
-      "id": "prog-2026-12-30",
-      "date": "2026-12-30",
-      "title": "Node.js / Deno 异步编程入门：Promise、async/await 与事件循环",
-      "summary": "用 Promise 与 async/await 写出可读性高的异步代码，并理解 Node.js / Deno 事件循环的执行顺序。",
-      "difficulty": "初级",
-      "concept": "JavaScript 是单线程语言，同一时刻只能执行一段代码。如果所有耗时操作（读文件、请求网络、定时器）都阻塞线程，程序就会卡住。因此 Node.js 和 Deno 都采用「异步 + 事件循环（Event Loop）」的模型：耗时操作交给底层（libuv 或 Deno 的 tokio 运行时）去执行，完成后把回调放入任务队列，主线程空闲时再取出来执行。理解这一点，是写出高性能服务端程序的第一步。\n\n早期异步代码靠回调（callback），多层嵌套后会出现难以维护的「回调地狱」。Promise 是 ES6 引入的异步容器，它代表一个「将来才有结果」的值，状态只能从 pending 变为 fulfilled 或 rejected 一次，并且支持 .then / .catch 链式调用，把横向嵌套变成了纵向流程。\n\nES2017 的 async/await 是 Promise 的语法糖：async 函数必定返回一个 Promise；await 会「暂停」当前 async 函数的执行，等待 Promise 完成后再继续，代码写起来像同步的一样直观。但要注意，await 只是让出当前函数，它并不会阻塞整个线程，其他事件依然会被事件循环处理。\n\n事件循环中的任务分两类：宏任务（setTimeout、setInterval、I/O、setImmediate）和微任务（Promise.then/catch/finally、queueMicrotask、await 后面的续体）。每一轮循环会清空所有微任务，再执行一个宏任务。所以 Promise.resolve().then(...) 的回调总是比 setTimeout(..., 0) 更早执行。排查「打印顺序不对」「状态更新时机奇怪」这类问题时，这个规则非常关键。\n\n工程实践中还有两条经验：其一，并发的独立任务要用 Promise.all / Promise.allSettled 并行发起，而不是一个个 await，否则延迟会累加；其二，任何 await 都要用 try/catch 或 .catch 兜底，未处理的 rejected Promise 在 Node.js 中会触发 unhandledRejection，在较新版本里默认直接导致进程崩溃。\n\n最后，Node.js 和 Deno 在这套模型上是一致的，示例代码可以同时用 `node file.mjs` 和 `deno run file.mjs` 运行。差异主要在 API 获取方式（Node 用 require/import 内置模块，Deno 推荐 `node:` 前缀或 URL 导入）和权限模型，但异步思维是通用的。",
+      "id": "prog-2026-12-31",
+      "date": "2026-12-31",
+      "title": "Go Context 深入实践：超时控制、取消传播与并发任务编排",
+      "summary": "掌握 context 的取消/超时传播机制，写出可中断、不泄漏、fail-fast 的并发代码。",
+      "difficulty": "中级",
+      "concept": "在 Go 中，context（上下文）是跨 API 边界、跨 goroutine 传递「取消信号」「截止时间」和「请求级元数据」的标准方式。它的核心思想非常朴素：一个 ctx 会被派生（derive）出子 ctx，父 ctx 结束时，所有子 ctx 一起结束；但子 ctx 结束不会影响父 ctx。这种树形结构让「一个 HTTP 请求超时」能自动级联取消它派生出的所有下游 RPC、数据库查询和后台 goroutine，而不需要每一层都自己维护 stop channel。\n\ncontext.WithCancel 返回一个可手动触发取消的 ctx 和 cancel 函数；context.WithTimeout / WithDeadline 则在到达时间点后自动取消。一个非常重要的工程细节是：无论函数走成功路径还是失败路径，都必须调用 cancel（通常写成 defer cancel()）。这不是风格问题——如果忘了调用，ctx 及其关联的定时器会一直挂在 context 树上，直到父 ctx 结束才释放，这就是典型的「context 泄漏」，在长生命周期的服务里会累积成内存与 goroutine 泄漏。go vet 的 lostcancel 检查就是专门抓这类问题的。\n\n判断「ctx 为什么结束」要用 ctx.Err()，它只会返回两个值：context.Canceled（有人调用了 cancel）或 context.DeadlineExceeded（超时/到达截止时间）。配合 errors.Is(err, context.DeadlineExceeded)，你可以把「用户主动断开」和「服务超时」区分开，前者通常只记 debug 日志，后者则需要报警并触发熔断/降级。注意：当 ctx 结束时，所有阻塞在 ctx.Done() 上的 goroutine 都会同时被唤醒，所以业务代码里要真正「可中断」，必须用 select 同时监听业务 channel 和 ctx.Done()，否则 goroutine 会一直挂在那里——这就是最常见的 goroutine 泄漏。\n\n官方《Go Code Review Comments》给出的三条铁律值得背下来：1）不要把 context 存进 struct，把它作为函数的第一个参数显式传递（func Do(ctx context.Context, ...)）；2）不要传 nil context，如果确实没有上下文，传 context.Background()（在 main、init、测试顶层）或 context.TODO()（表示「这里将来一定会有 ctx，暂时先占位」）；3）WithValue 只用于携带请求作用域的元数据（trace_id、user_id、租户信息），不要用来传可选参数或业务配置，key 要用包内未导出的自定义类型，避免不同包之间撞 key。\n\n在实际工程中，context 的典型组合拳是：入口处用 WithTimeout 给整个调用链设定总预算，中间层用 WithCancel 实现 fail-fast（任意一个子任务失败就取消其余任务），最底层用 select 监听 ctx.Done() 让阻塞操作可中断，并把 ctx 透传给 http.NewRequestWithContext、sql 查询、gRPC 调用等，形成完整的取消链路。下面的示例展示的就是这套「超时预算 + fail-fast + 可中断」的完整写法。",
       "codeExample": {
-        "language": "JavaScript",
-        "code": "// main.mjs —— Node.js 与 Deno 均可运行\n// 运行：node main.mjs   或   deno run main.mjs\n\n// 1. 把「稍后给结果」的定时器包装成 Promise\nfunction delay(ms, value) {\n  return new Promise((resolve) => {\n    setTimeout(() => resolve(value), ms);\n  });\n}\n\n// 2. 一个可能失败的异步任务（async 函数必定返回 Promise）\nasync function fetchUser(id) {\n  await delay(100); // 模拟网络延迟\n  if (id <= 0) {\n    throw new Error('id 必须大于 0');\n  }\n  return { id, name: `用户${id}` };\n}\n\nasync function main() {\n  console.log('--- 1) 串行 await：两次 100ms 会累加 ---');\n  const t0 = Date.now();\n  const u1 = await fetchUser(1);\n  const u2 = await fetchUser(2);\n  console.log(u1, u2, `耗时约 ${Date.now() - t0}ms`);\n\n  console.log('--- 2) 并发 Promise.all：三个 200ms 只花一个 200ms ---');\n  const t1 = Date.now();\n  const [a, b, c] = await Promise.all([\n    delay(200, 'A'),\n    delay(200, 'B'),\n    delay(200, 'C'),\n  ]);\n  console.log(a, b, c, `耗时约 ${Date.now() - t1}ms`);\n\n  console.log('--- 3) 错误处理：try/catch 捕获 rejected ---');\n  try {\n    await fetchUser(-1);\n  } catch (err) {\n    console.log('捕获错误:', err.message);\n  }\n\n  console.log('--- 4) 事件循环顺序：微任务先于宏任务 ---');\n  console.log('同步: 1');\n  setTimeout(() => console.log('宏任务 setTimeout: 2'), 0);\n  Promise.resolve().then(() => console.log('微任务 Promise.then: 3'));\n  console.log('同步: 4');\n}\n\n// 兜底处理，避免未捕获的 rejection 让程序行为不可预期\nmain().catch((err) => {\n  console.error('未捕获的错误:', err);\n});\n",
-        "explanation": "• delay(ms, value)：用 new Promise 包装 setTimeout，让「延迟」变成可以 await 的 Promise，resolve(value) 就是把结果交出去。\n• fetchUser(id)：async 函数内部用 await delay(100) 模拟 I/O；id 不合法时直接 throw，在 async 函数里 throw 等价于返回一个 rejected 的 Promise。\n• 第 1 段：两个 await 顺序执行，总耗时约 200ms，这就是「串行」的代价。\n• 第 2 段：Promise.all 同时发起三个任务，只等待最慢的那个，总耗时约 200ms；返回值是一个按顺序排列的结果数组，用解构取出 a、b、c。\n• 第 3 段：try/catch 包住 await，是处理异步失败最直观的方式。\n• 第 4 段：演示事件循环顺序。同步代码 1、4 先打印；接着清空微任务队列打印 3；最后才执行宏任务打印 2，最终顺序是 1 → 4 → 3 → 2。\n• main().catch(...)：async 函数返回的 Promise 若被 reject，必须有人接住，否则会触发 unhandledRejection。"
+        "language": "go",
+        "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"math/rand\"\n\t\"sync\"\n\t\"time\"\n)\n\n// fetchUserData 模拟一次带随机耗时的远程调用。\n// 关键点：select 同时监听业务结果与 ctx.Done()，保证调用可被取消。\nfunc fetchUserData(ctx context.Context, id int) (string, error) {\n\t// 模拟 50ms ~ 500ms 的网络延迟\n\tdelay := time.Duration(50+rand.Intn(450)) * time.Millisecond\n\n\tselect {\n\tcase <-time.After(delay):\n\t\treturn fmt.Sprintf(\"user-%d\", id), nil\n\tcase <-ctx.Done():\n\t\t// 用 %w 包装 ctx.Err()，上层才能用 errors.Is 判断原因\n\t\treturn \"\", fmt.Errorf(\"fetch user %d: %w\", id, ctx.Err())\n\t}\n}\n\n// fetchAll 并发拉取所有用户；任意一个失败就取消其余任务（fail-fast）。\nfunc fetchAll(ctx context.Context, ids []int) ([]string, error) {\n\t// 派生一个可取消的子 ctx，函数返回时 cancel 会通知所有子任务退出\n\tctx, cancel := context.WithCancel(ctx)\n\tdefer cancel() // 必须调用：防止 ctx 与定时器泄漏\n\n\tvar (\n\t\tmu       sync.Mutex\n\t\tresults  = make([]string, 0, len(ids))\n\t\tfirstErr error\n\t\twg       sync.WaitGroup\n\t)\n\n\tfor _, id := range ids {\n\t\twg.Add(1)\n\t\tgo func(id int) { // 显式传参，避免循环变量捕获问题\n\t\t\tdefer wg.Done()\n\n\t\t\ts, err := fetchUserData(ctx, id)\n\t\t\tif err != nil {\n\t\t\t\tmu.Lock()\n\t\t\t\tif firstErr == nil { // 只记录「首个」错误，即根本原因\n\t\t\t\t\tfirstErr = err\n\t\t\t\t\tcancel() // 通知其他 goroutine 尽快退出\n\t\t\t\t}\n\t\t\t\tmu.Unlock()\n\t\t\t\treturn\n\t\t\t}\n\n\t\t\tmu.Lock()\n\t\t\tresults = append(results, s)\n\t\t\tmu.Unlock()\n\t\t}(id)\n\t}\n\n\twg.Wait() // 等待所有 goroutine 真正退出，避免泄漏\n\tif firstErr != nil {\n\t\treturn nil, firstErr\n\t}\n\treturn results, nil\n}\n\nfunc main() {\n\t// 入口处设定整体超时预算 250ms\n\tctx, cancel := context.WithTimeout(context.Background(), 250*time.Millisecond)\n\tdefer cancel() // 成功路径也要 cancel\n\n\tids := []int{1, 2, 3, 4, 5, 6}\n\tresults, err := fetchAll(ctx, ids)\n\tif err != nil {\n\t\tswitch {\n\t\tcase errors.Is(err, context.DeadlineExceeded):\n\t\t\tfmt.Println(\"整体超时:\", err)\n\t\tcase errors.Is(err, context.Canceled):\n\t\t\tfmt.Println(\"任务被取消:\", err)\n\t\tdefault:\n\t\t\tfmt.Println(\"其他错误:\", err)\n\t\t}\n\t\treturn\n\t}\n\tfmt.Println(\"结果:\", results)\n}\n",
+        "explanation": "【1】fetchUserData 是最底层的「可中断」函数：它用 select 同时等待模拟的网络结果和 ctx.Done()。一旦外层超时或被 cancel，select 会立刻走 ctx.Done() 分支返回错误，而不是把 goroutine 卡死 500ms。返回错误时用 fmt.Errorf 的 %w 包装 ctx.Err()，这是让上层能用 errors.Is 还原错误原因的关键。\n\n【2】fetchAll 内部用 context.WithCancel(ctx) 派生出一个子 ctx。这样外层的超时会自动传导进来，同时本层还能主动触发「fail-fast」取消。defer cancel() 保证无论成功还是失败都会释放 ctx 关联的定时器与 goroutine，避免 context 泄漏。\n\n【3】并发部分用 sync.WaitGroup 等待全部 goroutine 结束、用互斥锁保护共享的 results 与 firstErr。注意只在 firstErr == nil 时才赋值并调用 cancel()，这样记录下来的永远是「第一个真实错误」，其余 goroutine 因被取消而产生的 context.Canceled 不会覆盖它。\n\n【4】go func(id int) {...}(id) 显式把循环变量传进闭包，避免多个 goroutine 捕获到同一个 id（这也是常见面试陷阱）。\n\n【5】main 中用 context.WithTimeout(context.Background(), 250*time.Millisecond) 设定总预算，defer cancel() 必写。最后用 errors.Is 区分 context.DeadlineExceeded（超时，需要报警/降级）与 context.Canceled（主动取消，通常只记日志），这是生产环境错误分类的标准姿势。"
       },
       "keyPoints": [
-        "async 函数一定返回 Promise；await 只能在 async 函数或模块顶层使用",
-        "await 只暂停当前函数，不阻塞事件循环，其他任务照常执行",
-        "微任务（Promise 回调、await 续体）优先于宏任务（setTimeout、I/O）执行",
-        "多个独立的异步任务用 Promise.all 并行，串行 await 会让延迟累加",
-        "必须用 try/catch 或 .catch 处理 rejection，避免 unhandledRejection"
+        "context 必须作为函数第一个参数显式传递，不要存进 struct、不要传 nil",
+        "WithCancel / WithTimeout / WithDeadline 返回的 cancel 必须调用（defer cancel()），否则造成 context 与定时器泄漏",
+        "要让 goroutine 真正可中断，必须用 select 同时监听业务 channel 和 ctx.Done()，否则产生 goroutine 泄漏",
+        "用 %w 包装 ctx.Err()，上层通过 errors.Is(err, context.DeadlineExceeded/Canceled) 区分超时与主动取消",
+        "WithValue 只用于请求作用域的元数据（trace_id、租户等），key 要用未导出自定义类型防冲突；子 ctx 结束不影响父 ctx，父 ctx 结束则级联取消所有子 ctx"
       ],
       "exercise": {
-        "description": "写一个名为 sleepAll 的 async 函数，接收一个毫秒数数组（例如 [100, 200, 300]），用 Promise.all 并行等待这些延迟，最后返回数组中最大的那个延迟值。要求：如果数组为空则抛出错误；再写一段测试代码，用 Date.now() 验证总耗时约等于最大延迟，而不是所有延迟之和。",
-        "hint": "先把数组中的每个数字 map 成 delay(ms) 生成的 Promise，再交给 Promise.all 等待；用 Math.max(...arr) 求最大值。记得用 try/catch 捕获空数组时 throw 出来的错误。",
+        "description": "实现一个可取消的 Worker Pool：函数签名 func RunPool(ctx context.Context, tasks []func(ctx context.Context) error, workers int) error。要求：(1) 最多同时运行 workers 个任务，多余的排队；(2) 任意一个任务返回错误时，立刻取消其余任务并把该错误返回；(3) 传入的 ctx 超时/取消时，所有 worker 必须尽快退出，函数不阻塞；(4) 不允许有任何 goroutine 泄漏（用 go test -race 和 -run 加超时验证）。",
+        "hint": "在函数内部用 context.WithCancel(ctx) 派生子 ctx；用一个带缓冲的 channel 或 WaitGroup + 计数信号量控制并发度；用 sync.Once 或「只记录首个错误」的方式触发 cancel；每个 worker 通过 select 监听 jobs channel 与 ctx.Done() 双通道退出；最后 wg.Wait() 后统一返回 firstErr。别忘了 defer cancel()。",
         "challenges": [
           {
             "id": "ch-1",
             "type": "fillBlank",
-            "question": "补全代码，让 main 能正确打印 'ok'。",
-            "codeContext": "async function main() {\n  const result = [BLANK] Promise.resolve('ok');\n  console.log(result);\n}\nmain();",
+            "question": "补全代码：让 doWork 可被取消，并把取消原因包装后返回给上层。",
+            "codeContext": "func doWork(ctx context.Context) error {\n    select {\n    case <-time.After(2 * time.Second):\n        return nil\n    case <-ctx.______():\n        return fmt.Errorf(\"doWork aborted: %____\", ctx.Err())\n    }\n}",
             "segments": [
               {
                 "type": "text",
-                "content": "async function main() {\n  const result = ",
+                "content": "case <-ctx.",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
@@ -40,56 +40,75 @@
               {
                 "type": "blank",
                 "content": null,
-                "placeholder": "[选择关键字]",
+                "placeholder": "[选择]",
                 "options": [
-                  "await",
-                  "async",
-                  "then",
-                  "yield"
+                  "Done",
+                  "Err",
+                  "Cancel",
+                  "Deadline"
                 ],
-                "correctAnswer": "await"
+                "correctAnswer": "Done"
               },
               {
                 "type": "text",
-                "content": " Promise.resolve('ok');\n  console.log(result);\n}\nmain();",
+                "content": "():\n        return fmt.Errorf(\"doWork aborted: %",
+                "placeholder": null,
+                "options": null,
+                "correctAnswer": null
+              },
+              {
+                "type": "blank",
+                "content": null,
+                "placeholder": "[选择]",
+                "options": [
+                  "v",
+                  "w",
+                  "s",
+                  "d"
+                ],
+                "correctAnswer": "w"
+              },
+              {
+                "type": "text",
+                "content": "\", ctx.Err())",
                 "placeholder": null,
                 "options": null,
                 "correctAnswer": null
               }
             ],
             "options": null,
-            "correctAnswer": "await",
-            "explanation": "Promise.resolve('ok') 返回的是 Promise 对象本身，直接 console.log 只会打印 Promise { 'ok' }。要用 await 取出里面的值，才能得到 'ok'。async 用于声明异步函数，then 是 Promise 的链式方法，yield 是生成器的关键字。"
+            "correctAnswer": "Done, w",
+            "explanation": "ctx.Done() 返回一个 <-chan struct{}，ctx 结束时该 channel 被关闭（所有等待者被唤醒），因此必须用 select 监听它来实现可中断的阻塞。错误包装要用 fmt.Errorf 的 %w 动词，它会把 ctx.Err()（context.Canceled / context.DeadlineExceeded）保存进错误链，供上层用 errors.Is 判断；%v 只会格式化成字符串，丢失错误链。"
           },
           {
             "id": "ch-2",
             "type": "multipleChoice",
-            "question": "关于 Promise.all，下列说法正确的是？",
-            "codeContext": "await Promise.all([\n  delay(100, 'a'),\n  fetch('/may-fail'),\n  delay(100, 'c'),\n]);",
+            "question": "关于 context 的使用，下列哪一项符合 Go 官方推荐的最佳实践？",
+            "codeContext": "type Server struct {\n    ctx context.Context\n    db  *sql.DB\n}\n\nfunc (s *Server) Handle() {\n    ctx := context.Background()\n    go s.worker(nil)\n}",
             "segments": null,
             "options": [
-              "只要有一个任务失败，Promise.all 会立即以该失败原因 reject，其他任务的结果被丢弃",
-              "所有任务都结束后，返回失败原因数组",
-              "失败的任务会被自动跳过，返回其余成功结果",
-              "会抛出一个超时错误"
+              "把 context.Context 存进 struct 字段，方便所有方法随时取用",
+              "函数暂时没有上下文时可以传 nil，内部再判断",
+              "把 ctx 作为函数第一个参数显式传递，没有上下文时传 context.Background() 或 context.TODO()",
+              "WithValue 可以用来传递业务配置项，替代函数参数"
             ],
-            "correctAnswer": "只要有一个任务失败，Promise.all 会立即以该失败原因 reject，其他任务的结果被丢弃",
-            "explanation": "Promise.all 是「全成功才成功，一失败即失败」。注意：其他任务并不会被取消，只是它们的结果不再被 Promise.all 采纳。如果需要无论成败都拿到全部结果，应该用 Promise.allSettled。"
+            "correctAnswer": "把 ctx 作为函数第一个参数显式传递，没有上下文时传 context.Background() 或 context.TODO()",
+            "explanation": "官方明确规定：不要把 context 存入 struct——它代表一次调用的生命周期，存进长生命周期对象会导致取消信号无法正确传播，还会造成泄漏；不要传 nil context，调用方必须显式传入，无上下文时用 context.Background()（main/init/测试）或 context.TODO()（占位）；WithValue 只用于请求作用域的元数据（trace_id 等），不能替代普通函数参数。"
           },
           {
             "id": "ch-3",
             "type": "codePrediction",
-            "question": "下面这段代码的输出顺序是什么？",
-            "codeContext": "console.log('1');\nsetTimeout(() => console.log('2'), 0);\nPromise.resolve().then(() => console.log('3'));\nconsole.log('4');",
+            "question": "以下代码运行后会输出什么？",
+            "codeContext": "package main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"time\"\n)\n\nfunc main() {\n    parent, cancelP := context.WithTimeout(context.Background(), 100*time.Millisecond)\n    defer cancelP()\n\n    child, cancelC := context.WithTimeout(parent, 500*time.Millisecond)\n    defer cancelC()\n\n    time.Sleep(200 * time.Millisecond)\n    fmt.Println(child.Err())\n}",
             "segments": null,
             "options": [
-              "1 2 3 4",
-              "1 4 3 2",
-              "1 3 4 2",
-              "1 4 2 3"
+              "<nil>",
+              "context canceled",
+              "context deadline exceeded",
+              "panic: 无效的 context 层级"
             ],
-            "correctAnswer": "1 4 3 2",
-            "explanation": "同步代码先执行，打印 1 和 4。随后事件循环清空微任务队列，Promise.then 的回调打印 3。最后才轮到宏任务 setTimeout 的回调打印 2。记住规则：先同步 → 再微任务 → 最后宏任务。"
+            "correctAnswer": "context deadline exceeded",
+            "explanation": "子 ctx 的实际截止时间是 min(父截止时间, 自身截止时间)，即 min(100ms, 500ms)=100ms。父 ctx 在 100ms 超时后会级联取消子 ctx，所以 200ms 后打印 child.Err() 得到 context.DeadlineExceeded。注意：即使子 ctx 设置了更长的超时，也无法「延长」父 ctx 的生命周期——这是 context 树形传播的核心特性，也是设置总预算（budget）的理论基础。"
           }
         ]
       }
